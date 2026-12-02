@@ -137,6 +137,7 @@ export const EquipmentView: React.FC = () => {
                 className="relative h-48 overflow-hidden bg-black/60 cursor-pointer"
               >
                 <img
+                loading="lazy"
                   src={eq.image}
                   alt={eq.name}
                   referrerPolicy="no-referrer"

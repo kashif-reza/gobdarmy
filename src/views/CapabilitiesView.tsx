@@ -105,6 +105,7 @@ export const CapabilitiesView: React.FC = () => {
                 {cap.image && (
                   <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 border border-stone-800 aspect-video flex items-center justify-center">
                     <img
+                loading="lazy"
                       src={cap.image}
                       alt={cap.title}
                       referrerPolicy="no-referrer"

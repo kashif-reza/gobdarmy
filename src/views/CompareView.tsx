@@ -220,6 +220,7 @@ export const CompareView: React.FC = () => {
                   <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
                     <div className="h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <img
+                loading="lazy"
                         src={item1.data.image}
                         alt={item1.data.name}
                         referrerPolicy="no-referrer"
@@ -228,6 +229,7 @@ export const CompareView: React.FC = () => {
                     </div>
                     <div className="h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <img
+                loading="lazy"
                         src={item2.data.image}
                         alt={item2.data.name}
                         referrerPolicy="no-referrer"
@@ -295,6 +297,7 @@ export const CompareView: React.FC = () => {
                   <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
                     <div className="h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <img
+                loading="lazy"
                         src={item1.data.image}
                         alt={item1.data.name}
                         referrerPolicy="no-referrer"
@@ -303,6 +306,7 @@ export const CompareView: React.FC = () => {
                     </div>
                     <div className="h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <img
+                loading="lazy"
                         src={item2.data.image}
                         alt={item2.data.name}
                         referrerPolicy="no-referrer"

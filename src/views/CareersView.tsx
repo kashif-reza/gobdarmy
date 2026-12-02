@@ -256,6 +256,7 @@ export const CareersView: React.FC = () => {
                       className="relative h-48 sm:h-52 overflow-hidden bg-black/60 cursor-pointer"
                     >
                       <img
+                loading="lazy"
                         src={career.image}
                         alt={career.title}
                         referrerPolicy="no-referrer"

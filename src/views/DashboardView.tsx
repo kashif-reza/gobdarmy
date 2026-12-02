@@ -145,6 +145,7 @@ export const DashboardView: React.FC = () => {
               {/* Force Banner Image */}
               <div className="relative h-48 overflow-hidden bg-stone-900">
                 <img
+                loading="lazy"
                   src={force.bannerImage}
                   alt={force.name}
                   referrerPolicy="no-referrer"
@@ -351,6 +352,7 @@ export const DashboardView: React.FC = () => {
                 >
                   <div className="flex items-center gap-3">
                     <img
+                loading="lazy"
                       src={eq.image}
                       alt={eq.name}
                       referrerPolicy="no-referrer"
