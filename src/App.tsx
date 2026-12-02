@@ -77,7 +77,7 @@ const MainContent: React.FC = () => {
                   TACTICAL <span className="text-[#c5a059]">//</span> BD
                 </div>
                 <p className="text-stone-500">
-                  Interactive Defense Forces Digital Showcase & Encyclopedia. Verified Public Information.
+                  Interactive Defense Forces Digital Showcase & Encyclopedia. Educational showcase — not an official source. Verify facts against official sources.
                 </p>
               </div>
 
