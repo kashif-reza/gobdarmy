@@ -46,6 +46,7 @@ export const CareerDetailModal: React.FC = () => {
           {selectedCareer.image && (
             <div className="rounded-xl overflow-hidden bg-black/60 border border-stone-800 aspect-video flex items-center justify-center">
               <img
+                loading="lazy"
                 src={selectedCareer.image}
                 alt={selectedCareer.title}
                 referrerPolicy="no-referrer"

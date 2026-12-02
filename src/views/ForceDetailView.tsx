@@ -198,6 +198,7 @@ export const ForceDetailView: React.FC = () => {
               >
                 <div className="h-44 overflow-hidden bg-black/60">
                   <img
+                loading="lazy"
                     src={eq.image}
                     alt={eq.name}
                     referrerPolicy="no-referrer"
@@ -234,6 +235,7 @@ export const ForceDetailView: React.FC = () => {
               >
                 <div className="h-48 overflow-hidden bg-black/60">
                   <img
+                loading="lazy"
                     src={uni.image}
                     alt={uni.name}
                     referrerPolicy="no-referrer"

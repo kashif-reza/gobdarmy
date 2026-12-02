@@ -69,6 +69,7 @@ export const UniformViewerModal: React.FC = () => {
           <div className="lg:col-span-7 relative bg-black/60 flex flex-col items-center justify-center p-4 min-h-[320px] lg:min-h-[460px] overflow-hidden border-b lg:border-b-0 lg:border-r border-stone-800">
             <div className="overflow-hidden w-full h-full flex items-center justify-center rounded-xl bg-[#060a08]">
               <img
+                loading="lazy"
                 src={selectedUniform.image}
                 alt={selectedUniform.name}
                 referrerPolicy="no-referrer"

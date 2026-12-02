@@ -222,6 +222,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
             {currentQ.image && (
               <div className="lg:col-span-5 relative rounded-2xl overflow-hidden bg-black/60 border border-stone-800 group aspect-video sm:aspect-4/3 flex items-center justify-center">
                 <img
+                loading="lazy"
                   src={currentQ.image}
                   alt={currentQ.question}
                   referrerPolicy="no-referrer"
@@ -418,6 +419,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
         >
           <div className="max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden border border-stone-700 bg-black">
             <img
+                loading="lazy"
               src={enlargedImage}
               alt="Enlarged Reference"
               referrerPolicy="no-referrer"

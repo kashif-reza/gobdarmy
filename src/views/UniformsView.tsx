@@ -137,6 +137,7 @@ export const UniformsView: React.FC = () => {
                 className="relative h-56 overflow-hidden bg-black/60 cursor-pointer"
               >
                 <img
+                loading="lazy"
                   src={uniform.image}
                   alt={uniform.name}
                   referrerPolicy="no-referrer"

@@ -45,6 +45,7 @@ export const EquipmentDetailModal: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div className="md:col-span-5 rounded-xl overflow-hidden border border-stone-800 bg-black/50 aspect-video md:aspect-square flex items-center justify-center">
               <img
+                loading="lazy"
                 src={selectedEquipment.image}
                 alt={selectedEquipment.name}
                 referrerPolicy="no-referrer"

@@ -118,6 +118,7 @@ export const FavoritesView: React.FC = () => {
                   {fav.type === 'badge' && <InsigniaView badge={fav.data} size="md" />}
                   {(fav.type === 'equipment' || fav.type === 'uniform') && (
                     <img
+                loading="lazy"
                       src={fav.data.image}
                       alt={fav.data.name}
                       referrerPolicy="no-referrer"

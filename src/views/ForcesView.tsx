@@ -31,6 +31,7 @@ export const ForcesView: React.FC = () => {
             {/* Left: Force Hero Visual */}
             <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[380px] bg-stone-900 overflow-hidden">
               <img
+                loading="lazy"
                 src={force.bannerImage}
                 alt={force.name}
                 referrerPolicy="no-referrer"
