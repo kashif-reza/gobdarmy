@@ -1,0 +1,149 @@
+import React from 'react';
+import { useShowcase } from '../context/ShowcaseContext';
+import { Info, HelpCircle, ShieldCheck, BookOpen, Search, Bookmark, Timer } from 'lucide-react';
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'Is this an official Bangladesh Armed Forces website?',
+    a: 'No. TACTICAL // BD is an educational showcase, not an official government or military website. Verify any factual defence-related information against reliable official sources before relying on it.',
+  },
+  {
+    q: 'Do I need an account to use it?',
+    a: 'No. The site works without signing in. Favourites and anything you add in the Showcase Editor are saved only in your own browser.',
+  },
+  {
+    q: 'What is the ISSB Aptitude Simulator?',
+    a: 'A 5-challenge practice exam with a live timer, built to help you practise for ISSB-style aptitude and reaction tests. It is preparation practice, not the real ISSB test.',
+  },
+  {
+    q: 'Can I add my own equipment, uniforms, posts or ranks?',
+    a: 'Yes, in the Showcase Editor (Workbench in the sidebar). Entries are saved only in your browser using localStorage. They are not shared, uploaded or published anywhere.',
+  },
+  {
+    q: 'Where do the official recruitment links go?',
+    a: 'To the official joining portals of the Bangladesh Army, Navy and Air Force, listed in the Careers & ISSB view. Those sites are run by the services themselves, not by this showcase.',
+  },
+  {
+    q: 'Why do some photos not match the item shown?',
+    a: 'Some images are illustrative photos of the relevant service rather than the exact item. Where a photo is only illustrative, the item text is what matters — and mismatched photos are being corrected over time.',
+  },
+];
+
+const steps: { icon: React.ReactNode; title: string; text: string }[] = [
+  {
+    icon: <Search className="w-5 h-5 text-emerald-400" />,
+    title: '1. Search or browse',
+    text: 'Use Search Catalog (Cmd+K) to find anything — a rank, a piece of equipment, a uniform — or browse the sidebar: Forces, Ranks, Posts, Uniforms, Badges, Equipment, Capabilities, Careers.',
+  },
+  {
+    icon: <BookOpen className="w-5 h-5 text-[#c5a059]" />,
+    title: '2. Open a detail card',
+    text: 'Tap any card to open its full detail view: insignia, tier, command level, responsibilities, and the equivalent rank in the other two services.',
+  },
+  {
+    icon: <Bookmark className="w-5 h-5 text-emerald-400" />,
+    title: '3. Save and compare',
+    text: 'Add items to Favorites or to the Comparison Matrix to look at them side by side. Everything is saved in your own browser.',
+  },
+  {
+    icon: <Timer className="w-5 h-5 text-rose-400" />,
+    title: '4. Try the simulator',
+    text: 'Open the Exam Simulator from the sidebar and take the 5-challenge ISSB-style aptitude test against the clock.',
+  },
+];
+
+export const AboutView: React.FC = () => {
+  const { setActiveView } = useShowcase();
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      {/* Header */}
+      <div className="border-b border-stone-800 pb-5">
+        <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
+          About This Showcase
+        </div>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
+          About, FAQ & Privacy
+        </h1>
+        <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
+          TACTICAL // BD is a free, interactive showcase of the Bangladesh Armed Forces — the Army,
+          Navy and Air Force, their ranks, uniforms, badges, equipment, careers and ISSB preparation —
+          in one place, with no sign-up and nothing to install.
+        </p>
+      </div>
+
+      {/* About + disclaimer */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
+        <div className="flex items-center gap-2">
+          <Info className="w-5 h-5 text-[#c5a059]" />
+          <h2 className="text-xl font-bold text-stone-100 font-display">What this site is</h2>
+        </div>
+        <p className="text-sm text-stone-300 leading-relaxed">
+          An educational reference and showcase project. It organises publicly known information about
+          the three services into browsable views: force overviews, rank hierarchies, posts and roles,
+          uniforms, badges and insignia, equipment and capabilities, career pathways with links to the
+          official joining portals, and a practice aptitude simulator.
+        </p>
+        <p className="text-sm text-stone-400 leading-relaxed">
+          <span className="text-stone-200 font-semibold">Important:</span> this is not an official
+          source. The project is under development and its data may change. Always verify facts against
+          official sources before relying on them, especially for anything related to recruitment,
+          eligibility or service conditions.
+        </p>
+      </section>
+
+      {/* How to use */}
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-stone-100 font-display">How to use it</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {steps.map((step) => (
+            <div key={step.title} className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 space-y-2">
+              <div className="flex items-center gap-2">
+                {step.icon}
+                <h3 className="text-sm font-bold text-stone-100">{step.title}</h3>
+              </div>
+              <p className="text-xs text-stone-400 leading-relaxed">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="space-y-4">
+        <div className="flex items-center gap-2">
+          <HelpCircle className="w-5 h-5 text-[#c5a059]" />
+          <h2 className="text-xl font-bold text-stone-100 font-display">Frequently asked questions</h2>
+        </div>
+        <div className="space-y-3">
+          {faqs.map((faq) => (
+            <div key={faq.q} className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 space-y-1">
+              <h3 className="text-sm font-bold text-stone-100">{faq.q}</h3>
+              <p className="text-xs text-stone-400 leading-relaxed">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Privacy */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
+        <div className="flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-emerald-400" />
+          <h2 className="text-xl font-bold text-stone-100 font-display">Privacy — how your data is handled</h2>
+        </div>
+        <ul className="text-sm text-stone-300 leading-relaxed space-y-1 list-disc list-inside">
+          <li>No account, no sign-in, no personal information is collected by this site.</li>
+          <li>No files are uploaded anywhere — there is no upload feature and no server to send them to.</li>
+          <li>Your favourites and any entries you add in the Showcase Editor are stored only in your own browser (localStorage). They never leave your device, and clearing your browser data removes them.</li>
+          <li>There is no advertising and no analytics tracking installed on this site.</li>
+          <li>Links to the official Army, Navy and Air Force joining portals take you to those services&apos; own websites, which have their own privacy policies.</li>
+        </ul>
+        <button
+          onClick={() => setActiveView('careers')}
+          className="mt-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer"
+        >
+          Explore Careers & ISSB
+        </button>
+      </section>
+    </div>
+  );
+};

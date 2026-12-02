@@ -14,6 +14,7 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
+  Info,
   Anchor,
   Timer,
 } from 'lucide-react';
@@ -54,6 +55,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           onClick={() => setIsCollapsed(!isCollapsed)}
           className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer ml-auto"
           title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+          aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
           {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
         </button>
@@ -291,6 +293,20 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
                   {favorites.length}
                 </span>
               )}
+            </button>
+
+            <button
+              onClick={() => setActiveView('about')}
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                activeView === 'about'
+                  ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
+                  : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
+              }`}
+              title="About, FAQ & Privacy"
+              aria-label="About, frequently asked questions and privacy"
+            >
+              <Info className="w-4 h-4 text-stone-400 shrink-0" />
+              {!isCollapsed && <span>About & FAQ</span>}
             </button>
 
             <button

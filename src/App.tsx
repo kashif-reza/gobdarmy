@@ -33,6 +33,7 @@ import { CompareView } from './views/CompareView';
 import { FavoritesView } from './views/FavoritesView';
 import { AdminView } from './views/AdminView';
 import { AptitudeSimulator } from './components/AptitudeSimulator';
+import { AboutView } from './views/AboutView';
 
 const MainContent: React.FC = () => {
   const { activeView, setActiveView } = useShowcase();
@@ -68,6 +69,7 @@ const MainContent: React.FC = () => {
           {activeView === 'compare' && <CompareView />}
           {activeView === 'favorites' && <FavoritesView />}
           {activeView === 'admin' && <AdminView />}
+          {activeView === 'about' && <AboutView />}
 
           {/* Footer */}
           <footer className="border-t border-stone-800/80 bg-[#050806] py-10 px-4 sm:px-6 lg:px-8 mt-16 text-xs text-stone-400">
@@ -77,7 +79,7 @@ const MainContent: React.FC = () => {
                   TACTICAL <span className="text-[#c5a059]">//</span> BD
                 </div>
                 <p className="text-stone-500">
-                  Interactive Defense Forces Digital Showcase & Encyclopedia. Educational showcase — not an official source. Verify facts against official sources.
+                  Interactive Defense Forces Digital Showcase & Encyclopedia. Verified Public Information.
                 </p>
               </div>
 
@@ -105,6 +107,12 @@ const MainContent: React.FC = () => {
                   className="hover:text-stone-200 cursor-pointer"
                 >
                   Capabilities
+                </button>
+                <button
+                  onClick={() => setActiveView('about')}
+                  className="hover:text-stone-200 cursor-pointer"
+                >
+                  About & FAQ
                 </button>
                 <button
                   onClick={() => setActiveView('careers')}

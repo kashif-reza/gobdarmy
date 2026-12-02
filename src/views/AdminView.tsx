@@ -25,6 +25,14 @@ export const AdminView: React.FC = () => {
   } = useShowcase();
 
   const [activeCollection, setActiveCollection] = useState<'equipment' | 'uniforms' | 'posts' | 'ranks'>('equipment');
+
+  // Singular labels: slicing the last letter off the plural breaks 'equipment' -> 'equipmen'.
+  const collectionSingular: Record<typeof activeCollection, string> = {
+    equipment: 'Equipment',
+    uniforms: 'Uniform',
+    posts: 'Post',
+    ranks: 'Rank',
+  };
   const [isAdding, setIsAdding] = useState(false);
 
   // Form State
@@ -161,7 +169,7 @@ export const AdminView: React.FC = () => {
           className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-all shadow-md cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
-          <span>{isAdding ? 'Cancel Entry' : `Add New ${activeCollection.slice(0, -1)}`}</span>
+          <span>{isAdding ? 'Cancel Entry' : `Add New ${collectionSingular[activeCollection]}`}</span>
         </button>
       </div>
 
@@ -170,7 +178,7 @@ export const AdminView: React.FC = () => {
         <div className="p-6 rounded-2xl bg-[#090f0c] border border-stone-700 shadow-2xl space-y-6 animate-slideUp">
           <div className="border-b border-stone-800 pb-3 flex items-center justify-between">
             <h3 className="text-lg font-bold text-stone-100 font-display">
-              Add New {activeCollection.slice(0, -1).toUpperCase()} Record
+              Add New {collectionSingular[activeCollection].toUpperCase()} Record
             </h3>
             <button
               type="button"

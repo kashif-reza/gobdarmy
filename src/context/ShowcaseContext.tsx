@@ -36,7 +36,8 @@ export type ViewSection =
   | 'simulator'
   | 'compare'
   | 'favorites'
-  | 'admin';
+  | 'admin'
+  | 'about';
 
 export interface ToastMessage {
   id: string;

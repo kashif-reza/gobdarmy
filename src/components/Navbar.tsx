@@ -13,6 +13,7 @@ export const Navbar: React.FC = () => {
     { label: 'Equipment', view: 'equipment' },
     { label: 'Careers', view: 'careers' },
     { label: 'Simulator', view: 'simulator' },
+    { label: 'About', view: 'about' },
   ];
 
   const handleNavClick = (view: ViewSection) => {
@@ -28,6 +29,7 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => handleNavClick('dashboard')}
             className="flex items-center gap-2.5 text-left focus:outline-none group shrink-0"
+            aria-label="TACTICAL // BD — go to dashboard"
           >
             <div className="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
               <Shield className="w-4 h-4 text-emerald-400" />
@@ -65,6 +67,7 @@ export const Navbar: React.FC = () => {
               onClick={() => setIsSearchOpen(true)}
               className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer shadow-sm"
               title="Search Defense Catalog (Cmd+K)"
+              aria-label="Search catalog"
             >
               <Search className="w-3.5 h-3.5 text-emerald-400" />
               <span className="hidden sm:inline">Search Catalog</span>
@@ -82,6 +85,7 @@ export const Navbar: React.FC = () => {
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
               }`}
               title="Comparison Matrix"
+              aria-label="Comparison matrix"
             >
               <SlidersHorizontal className="w-4 h-4" />
               {compareItems.length > 0 && (
@@ -100,6 +104,7 @@ export const Navbar: React.FC = () => {
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
               }`}
               title="Saved Favorites"
+              aria-label="Saved favorites"
             >
               <Bookmark className="w-4 h-4" />
               {favorites.length > 0 && (
