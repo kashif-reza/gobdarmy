@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
   Bookmark,
   Settings,
+  History,
   ChevronLeft,
   ChevronRight,
   Info,
@@ -210,6 +211,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
             >
               <Globe2 className="w-4 h-4 text-teal-400 shrink-0" />
               {!isCollapsed && <span>Capabilities</span>}
+            </button>
+
+            <button
+              onClick={() => setActiveView('history')}
+              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+                activeView === 'history'
+                  ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
+                  : 'text-stone-300 hover:bg-stone-900 hover:text-white'
+              }`}
+              title="History of the Armed Forces"
+            >
+              <History className="w-4 h-4 text-[#c5a059] shrink-0" />
+              {!isCollapsed && <span>History</span>}
             </button>
 
             <button

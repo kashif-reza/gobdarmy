@@ -9,6 +9,7 @@ export const Navbar: React.FC = () => {
   const navLinks: { label: string; view: ViewSection }[] = [
     { label: 'Dashboard', view: 'dashboard' },
     { label: 'Forces', view: 'forces' },
+    { label: 'History', view: 'history' },
     { label: 'Ranks', view: 'ranks' },
     { label: 'Equipment', view: 'equipment' },
     { label: 'Careers', view: 'careers' },
@@ -40,7 +41,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Zone 2: Clean single-line text navigation links */}
-          <nav className="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-300">
+          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-stone-300">
             {navLinks.map((link) => {
               const isActive = activeView === link.view;
               return (
@@ -117,7 +118,7 @@ export const Navbar: React.FC = () => {
             {/* Mobile Hamburger Menu */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
+              className="xl:hidden p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -128,7 +129,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-stone-800 bg-[#090f0c] px-4 py-4 space-y-2">
+        <div className="xl:hidden border-t border-stone-800 bg-[#090f0c] px-4 py-4 space-y-2">
           {navLinks.map((link) => (
             <button
               key={link.view}

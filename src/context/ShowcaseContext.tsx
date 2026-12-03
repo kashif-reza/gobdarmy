@@ -32,6 +32,7 @@ export type ViewSection =
   | 'badges'
   | 'equipment'
   | 'capabilities'
+  | 'history'
   | 'careers'
   | 'simulator'
   | 'compare'

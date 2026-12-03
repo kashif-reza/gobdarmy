@@ -179,3 +179,11 @@ export interface ComparisonItem {
   type: 'rank' | 'uniform' | 'equipment' | 'career';
   data: any;
 }
+
+export interface HistoryTimelineEvent {
+  id: string;
+  date: string;
+  title: string;
+  description: string;
+  source: string;
+}

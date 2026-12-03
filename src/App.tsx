@@ -34,6 +34,7 @@ import { FavoritesView } from './views/FavoritesView';
 import { AdminView } from './views/AdminView';
 import { AptitudeSimulator } from './components/AptitudeSimulator';
 import { AboutView } from './views/AboutView';
+import { HistoryView } from './views/HistoryView';
 
 const MainContent: React.FC = () => {
   const { activeView, setActiveView } = useShowcase();
@@ -70,6 +71,7 @@ const MainContent: React.FC = () => {
           {activeView === 'favorites' && <FavoritesView />}
           {activeView === 'admin' && <AdminView />}
           {activeView === 'about' && <AboutView />}
+          {activeView === 'history' && <HistoryView />}
 
           {/* Footer */}
           <footer className="border-t border-stone-800/80 bg-[#050806] py-10 px-4 sm:px-6 lg:px-8 mt-16 text-xs text-stone-400">
@@ -107,6 +109,12 @@ const MainContent: React.FC = () => {
                   className="hover:text-stone-200 cursor-pointer"
                 >
                   Capabilities
+                </button>
+                <button
+                  onClick={() => setActiveView('history')}
+                  className="hover:text-stone-200 cursor-pointer"
+                >
+                  History
                 </button>
                 <button
                   onClick={() => setActiveView('about')}
