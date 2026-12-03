@@ -66,7 +66,7 @@ export const AboutView: React.FC = () => {
           About, FAQ & Privacy
         </h1>
         <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
-          TACTICAL // BD is a free, interactive showcase of the Bangladesh Armed Forces — the Army,
+          gobdarmy (TACTICAL // BD) is a free, interactive showcase of the Bangladesh Armed Forces — the Army,
           Navy and Air Force, their ranks, uniforms, badges, equipment, careers and ISSB preparation —
           in one place, with no sign-up and nothing to install.
         </p>
