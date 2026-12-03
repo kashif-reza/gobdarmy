@@ -1,0 +1,586 @@
+import React, { useState, useMemo } from 'react';
+import { useShowcase } from '../context/ShowcaseContext';
+import { ArchivalExhibitItem } from '../types/tactical';
+import { soundEngine } from '../utils/audio';
+import {
+  RotateCw,
+  Search,
+  Filter,
+  Maximize2,
+  Calendar,
+  MapPin,
+  Shield,
+  Layers,
+  Sparkles,
+  Bookmark,
+  Share2,
+  Camera,
+  Eye,
+  BookOpen,
+  Anchor,
+  Plane,
+  Grid3X3,
+  List
+} from 'lucide-react';
+
+interface ArchivalFlipCardProps {
+  exhibit: ArchivalExhibitItem;
+  onExamine: (exhibit: ArchivalExhibitItem) => void;
+}
+
+const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine }) => {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const { toggleFavorite, isFavorite } = useShowcase();
+
+  const handleFlip = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    soundEngine.playCardFlip();
+    setIsFlipped(!isFlipped);
+  };
+
+  const handleCardClick = () => {
+    onExamine(exhibit);
+  };
+
+  const forceBadgeColor =
+    exhibit.force === 'Bangladesh Army'
+      ? 'border-emerald-700/60 bg-emerald-950/50 text-emerald-300'
+      : exhibit.force === 'Bangladesh Navy'
+      ? 'border-sky-700/60 bg-sky-950/50 text-sky-300'
+      : exhibit.force === 'Bangladesh Air Force'
+      ? 'border-indigo-700/60 bg-indigo-950/50 text-indigo-300'
+      : 'border-amber-700/60 bg-amber-950/50 text-amber-300';
+
+  return (
+    <div
+      className="relative h-[480px] w-full [perspective:1200px] group cursor-pointer"
+      onClick={handleCardClick}
+    >
+      <div
+        className={`relative w-full h-full duration-500 [transform-style:preserve-3d] transition-transform rounded-2xl ${
+          isFlipped ? '[transform:rotateY(180deg)]' : ''
+        }`}
+      >
+        {/* ================= CARD FRONT (Archival Photograph Presentation) ================= */}
+        <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-[#c5a059]/60 shadow-xl overflow-hidden flex flex-col justify-between transition-colors">
+          {/* Top Accession & Force Header */}
+          <div className="p-3.5 flex items-center justify-between border-b border-stone-800/80 bg-[#060a08]/90">
+            <div className="flex items-center gap-2">
+              <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#c5a059]/15 border border-[#c5a059]/40 text-[#c5a059]">
+                {exhibit.accessionNumber}
+              </span>
+              <span className={`text-[10px] px-2 py-0.5 rounded border ${forceBadgeColor}`}>
+                {exhibit.force === 'National Defense Heritage' ? 'Heritage' : exhibit.force.replace('Bangladesh ', '')}
+              </span>
+            </div>
+
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleFavorite(exhibit.id, 'equipment', exhibit);
+              }}
+              className={`p-1.5 rounded-lg border transition-colors ${
+                isFavorite(exhibit.id)
+                  ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
+                  : 'bg-stone-900 border-stone-800 text-stone-500 hover:text-stone-300'
+              }`}
+              title="Bookmark Photo"
+            >
+              <Bookmark className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Photo Frame with Fine Archival Mount */}
+          <div className="relative flex-1 bg-stone-950 overflow-hidden flex items-center justify-center p-2.5">
+            <img
+              src={exhibit.image}
+              alt={exhibit.title}
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500 shadow-md"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-transparent to-transparent opacity-80" />
+
+            {/* Hover Inspect Overlay */}
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onExamine(exhibit);
+                }}
+                className="px-3.5 py-1.5 rounded-lg bg-stone-900/95 border border-[#c5a059] text-xs font-semibold text-[#c5a059] flex items-center gap-1.5 shadow-xl hover:bg-[#c5a059] hover:text-stone-950 transition-colors"
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Examine High-Res</span>
+              </button>
+            </div>
+
+            {/* Era Tag */}
+            <div className="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-stone-700/60 font-mono text-[10px] text-stone-300">
+              {exhibit.era}
+            </div>
+          </div>
+
+          {/* Bottom Card Information */}
+          <div className="p-4 space-y-3 bg-[#090f0c]">
+            <div>
+              {exhibit.nativeTitle && (
+                <div className="text-[11px] text-stone-400 font-display line-clamp-1">
+                  {exhibit.nativeTitle}
+                </div>
+              )}
+              <h3 className="text-sm font-bold text-stone-100 font-display group-hover:text-[#c5a059] transition-colors line-clamp-1">
+                {exhibit.title}
+              </h3>
+              <p className="text-xs text-stone-400 line-clamp-2 mt-1 leading-relaxed">
+                {exhibit.curatorialSummary}
+              </p>
+            </div>
+
+            {/* Flip Action Trigger Bar */}
+            <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between text-xs">
+              <span className="text-[11px] font-mono text-stone-500 flex items-center gap-1">
+                <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
+                <span className="truncate max-w-[130px]">{exhibit.locationOrUnit || 'Armed Forces'}</span>
+              </span>
+
+              <button
+                onClick={handleFlip}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-[#c5a059]/20 text-[#c5a059] border border-stone-700/80 hover:border-[#c5a059] text-xs font-medium transition-all shadow-sm cursor-pointer"
+                title="Flip to reveal the classified story behind this image"
+              >
+                <RotateCw className="w-3.5 h-3.5" />
+                <span>Flip Card</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* ================= CARD BACK ("Content Behind The Image" Dossier) ================= */}
+        <div className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] rounded-2xl bg-[#070c09] border border-[#c5a059]/70 shadow-2xl p-5 flex flex-col justify-between overflow-y-auto">
+          <div className="space-y-3">
+            {/* Dossier Header */}
+            <div className="flex items-center justify-between border-b border-[#c5a059]/30 pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="px-2 py-0.5 rounded bg-[#c5a059]/15 border border-[#c5a059]/40 font-mono text-[10px] font-bold text-[#c5a059]">
+                  {exhibit.accessionNumber}
+                </span>
+                <span className="text-[11px] font-mono text-stone-400 uppercase">
+                  Classified Dossier
+                </span>
+              </div>
+              <button
+                onClick={handleFlip}
+                className="p-1 rounded bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors"
+                title="Flip back to image"
+              >
+                <RotateCw className="w-3.5 h-3.5 text-[#c5a059]" />
+              </button>
+            </div>
+
+            <div>
+              <div className="text-[11px] font-mono text-[#c5a059] uppercase tracking-wider">
+                The Story Behind The Photograph
+              </div>
+              <h4 className="text-sm font-bold text-stone-100 font-display mt-0.5 line-clamp-2">
+                {exhibit.title}
+              </h4>
+            </div>
+
+            {/* Narrative Content */}
+            <div className="text-xs text-stone-300 leading-relaxed space-y-2 font-serif max-h-44 overflow-y-auto pr-1 scrollbar-thin">
+              {exhibit.storyBehindTheImage.split('\n\n').map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+
+            {/* Technical Context Callout */}
+            {exhibit.technicalContext && (
+              <div className="p-2.5 rounded-lg bg-stone-950/80 border border-stone-800 text-[11px] font-sans">
+                <span className="font-mono text-[10px] text-[#c5a059] uppercase block mb-0.5">
+                  Hardware & Context:
+                </span>
+                <p className="text-stone-400 line-clamp-2">{exhibit.technicalContext}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Back Footer Actions */}
+          <div className="pt-3 border-t border-stone-800 flex items-center justify-between gap-2">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onExamine(exhibit);
+              }}
+              className="text-xs text-[#c5a059] hover:underline font-medium flex items-center gap-1"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>Full Exhibition View</span>
+            </button>
+
+            <button
+              onClick={handleFlip}
+              className="px-3 py-1.5 rounded-lg bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+            >
+              <RotateCw className="w-3.5 h-3.5" />
+              <span>Flip Back</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const MuseumArchiveGallery: React.FC = () => {
+  const { archivalExhibits, setSelectedExhibit } = useShowcase();
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedForce, setSelectedForce] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedEra, setSelectedEra] = useState<string>('all');
+  const [viewMode, setViewMode] = useState<'grid' | 'curator'>('grid');
+
+  const categories = [
+    { id: 'all', label: 'All Exhibits' },
+    { id: 'Museum Showcase', label: 'Museum Pavilion' },
+    { id: 'Fleet & Warships', label: 'Naval Fleet & SWADS' },
+    { id: 'Aviation & Pilots', label: 'Air Force & Flightlines' },
+    { id: 'Special Forces & Commandos', label: 'Para Commandos & Special Ops' },
+    { id: 'Insignia & Regalia', label: 'Insignia & Crests' },
+    { id: 'Leadership & Heritage', label: 'Commanders & Academies' },
+    { id: 'Humanitarian & Peacekeeping', label: 'Humanitarian Missions' },
+  ];
+
+  const forces = [
+    { id: 'all', label: 'All Wings' },
+    { id: 'Bangladesh Army', label: 'Army' },
+    { id: 'Bangladesh Navy', label: 'Navy' },
+    { id: 'Bangladesh Air Force', label: 'Air Force' },
+    { id: 'Joint Armed Forces', label: 'Joint / Humanitarian' },
+  ];
+
+  const eras = [
+    { id: 'all', label: 'All Eras' },
+    { id: '1971 Liberation War', label: '1971 Liberation War' },
+    { id: 'Post-Independence & 1970s', label: '1970s Post-Independence' },
+    { id: '2000-Present Forces Goal 2030', label: 'Modern Forces Goal 2030' },
+  ];
+
+  const filteredExhibits = useMemo(() => {
+    return archivalExhibits.filter((item) => {
+      // Force filter
+      if (selectedForce !== 'all' && item.force !== selectedForce) {
+        return false;
+      }
+      // Category filter
+      if (selectedCategory !== 'all' && item.category !== selectedCategory) {
+        return false;
+      }
+      // Era filter
+      if (selectedEra !== 'all' && item.era !== selectedEra) {
+        return false;
+      }
+      // Search query
+      if (searchQuery.trim()) {
+        const query = searchQuery.toLowerCase();
+        const matchesTitle = item.title.toLowerCase().includes(query);
+        const matchesNative = item.nativeTitle?.toLowerCase().includes(query);
+        const matchesAcc = item.accessionNumber.toLowerCase().includes(query);
+        const matchesStory = item.storyBehindTheImage.toLowerCase().includes(query);
+        const matchesTags = item.tags.some((t) => t.toLowerCase().includes(query));
+        return matchesTitle || matchesNative || matchesAcc || matchesStory || matchesTags;
+      }
+      return true;
+    });
+  }, [archivalExhibits, selectedForce, selectedCategory, selectedEra, searchQuery]);
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+      {/* 1. Artistic Museum Hero Header */}
+      <div className="relative rounded-3xl overflow-hidden border border-[#c5a059]/40 bg-gradient-to-b from-[#09150e] via-[#060a08] to-[#040705] p-6 sm:p-10 shadow-2xl">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 max-w-3xl space-y-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/40 font-mono text-xs font-bold text-[#c5a059] uppercase tracking-widest">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Bangabandhu Military Museum & Historical Archive</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-100 font-display tracking-tight text-balance">
+            Archival Photographic Exhibition & Dossiers
+          </h1>
+
+          <p className="text-sm sm:text-base text-stone-300 leading-relaxed text-balance">
+            Explore 28 verified historical photographs capturing the identity, warships, aircraft, elite commandos, and leadership of Bangladesh’s Armed Forces. Each card is interactive—flip the card to uncover the rich historical narrative, tactical context, and verified provenance behind the photograph.
+          </p>
+
+          {/* Quick Statistics Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+            <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+              <div className="font-mono text-xl font-bold text-[#c5a059]">28 Exhibits</div>
+              <div className="text-[11px] text-stone-400">Authentic Photographic Records</div>
+            </div>
+            <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+              <div className="font-mono text-xl font-bold text-emerald-400">3D Flip Cards</div>
+              <div className="text-[11px] text-stone-400">Interactive Stories Behind Images</div>
+            </div>
+            <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+              <div className="font-mono text-xl font-bold text-sky-400">1971 — 2026</div>
+              <div className="text-[11px] text-stone-400">Liberation to Forces Goal 2030</div>
+            </div>
+            <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
+              <div className="font-mono text-xl font-bold text-stone-200">Museum Curated</div>
+              <div className="text-[11px] text-stone-400">Verified Public Specifications</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Search & Filter Control Center */}
+      <div className="p-5 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-4">
+        {/* Search bar and view mode */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="relative flex-1">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by photo title, hardware (e.g. MiG-29, SWADS, BMA, Cheetahs), accession code, or unit..."
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700/80 text-stone-200 placeholder:text-stone-500 text-xs sm:text-sm focus:outline-none focus:border-[#c5a059] transition-colors"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200 text-xs"
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+            <div className="flex rounded-lg bg-stone-900 p-1 border border-stone-800">
+              <button
+                onClick={() => setViewMode('grid')}
+                className={`p-1.5 rounded-md text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  viewMode === 'grid'
+                    ? 'bg-[#c5a059] text-stone-950 font-bold'
+                    : 'text-stone-400 hover:text-stone-200'
+                }`}
+                title="3D Flip Cards Grid"
+              >
+                <Grid3X3 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Flip Grid</span>
+              </button>
+              <button
+                onClick={() => setViewMode('curator')}
+                className={`p-1.5 rounded-md text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  viewMode === 'curator'
+                    ? 'bg-[#c5a059] text-stone-950 font-bold'
+                    : 'text-stone-400 hover:text-stone-200'
+                }`}
+                title="Curatorial Exhibition Feed"
+              >
+                <List className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Curator Feed</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Force branch buttons */}
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-stone-800/80">
+          <span className="text-[11px] font-mono uppercase text-stone-500 mr-1 flex items-center gap-1">
+            <Filter className="w-3 h-3 text-[#c5a059]" />
+            <span>Wing:</span>
+          </span>
+          {forces.map((f) => (
+            <button
+              key={f.id}
+              onClick={() => {
+                soundEngine.playClick();
+                setSelectedForce(f.id);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                selectedForce === f.id
+                  ? 'bg-[#c5a059] text-stone-950 font-bold shadow-md'
+                  : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Categories scrollable pill tabs */}
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <span className="text-[11px] font-mono uppercase text-stone-500 mr-1 shrink-0">
+            Category:
+          </span>
+          {categories.map((c) => (
+            <button
+              key={c.id}
+              onClick={() => {
+                soundEngine.playClick();
+                setSelectedCategory(c.id);
+              }}
+              className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+                selectedCategory === c.id
+                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/70 font-semibold'
+                  : 'bg-stone-900/80 text-stone-400 hover:text-stone-200 border border-stone-800/80'
+              }`}
+            >
+              {c.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Era selector strip */}
+        <div className="flex items-center gap-2 overflow-x-auto pt-1 border-t border-stone-800/80 scrollbar-none">
+          <span className="text-[11px] font-mono uppercase text-stone-500 mr-1 shrink-0">
+            Timeline Era:
+          </span>
+          {eras.map((era) => (
+            <button
+              key={era.id}
+              onClick={() => {
+                soundEngine.playClick();
+                setSelectedEra(era.id);
+              }}
+              className={`px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap transition-colors cursor-pointer shrink-0 font-mono ${
+                selectedEra === era.id
+                  ? 'bg-amber-950 text-amber-300 border border-amber-700/70 font-bold'
+                  : 'text-stone-400 hover:text-stone-200'
+              }`}
+            >
+              {era.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Exhibition Gallery Display */}
+      <div>
+        <div className="flex items-center justify-between pb-3 mb-4 border-b border-stone-800">
+          <div className="text-xs font-mono text-stone-400">
+            Showing <span className="text-[#c5a059] font-bold">{filteredExhibits.length}</span> of {archivalExhibits.length} Archival Exhibits
+          </div>
+          {(selectedForce !== 'all' || selectedCategory !== 'all' || selectedEra !== 'all' || searchQuery) && (
+            <button
+              onClick={() => {
+                setSelectedForce('all');
+                setSelectedCategory('all');
+                setSelectedEra('all');
+                setSearchQuery('');
+              }}
+              className="text-xs text-[#c5a059] hover:underline cursor-pointer"
+            >
+              Reset All Filters
+            </button>
+          )}
+        </div>
+
+        {filteredExhibits.length === 0 ? (
+          <div className="text-center py-16 p-8 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-3">
+            <Camera className="w-10 h-10 text-stone-600 mx-auto" />
+            <h3 className="text-lg font-bold text-stone-200 font-display">No Archival Records Found</h3>
+            <p className="text-xs text-stone-400 max-w-md mx-auto">
+              No photographic exhibits matched your search and filter parameters. Try clearing your search query or selecting "All Exhibits".
+            </p>
+            <button
+              onClick={() => {
+                setSelectedForce('all');
+                setSelectedCategory('all');
+                setSelectedEra('all');
+                setSearchQuery('');
+              }}
+              className="px-4 py-2 rounded-xl bg-[#c5a059] text-stone-950 font-bold text-xs"
+            >
+              Show All 28 Exhibits
+            </button>
+          </div>
+        ) : viewMode === 'grid' ? (
+          /* 3D Flip Cards Grid */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {filteredExhibits.map((item) => (
+              <ArchivalFlipCard
+                key={item.id}
+                exhibit={item}
+                onExamine={(ex) => setSelectedExhibit(ex)}
+              />
+            ))}
+          </div>
+        ) : (
+          /* Curatorial Narrative Feed (Side-by-Side Detailed Rows) */
+          <div className="space-y-6">
+            {filteredExhibits.map((item) => (
+              <div
+                key={item.id}
+                onClick={() => setSelectedExhibit(item)}
+                className="group rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-[#c5a059]/60 p-5 sm:p-6 transition-all duration-300 shadow-xl cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
+              >
+                {/* Photo frame */}
+                <div className="lg:col-span-5 relative rounded-xl overflow-hidden bg-black aspect-video max-h-64 flex items-center justify-center border border-stone-800">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/80 font-mono text-[10px] text-[#c5a059] border border-[#c5a059]/40">
+                    {item.accessionNumber}
+                  </div>
+                </div>
+
+                {/* Dossier summary & story snippet */}
+                <div className="lg:col-span-7 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800/60">
+                      {item.force}
+                    </span>
+                    <span className="text-[11px] font-mono text-stone-400">
+                      {item.era}
+                    </span>
+                    <span className="text-[11px] font-mono text-stone-500">
+                      · {item.locationOrUnit}
+                    </span>
+                  </div>
+
+                  <div>
+                    {item.nativeTitle && (
+                      <div className="text-xs font-display text-stone-400">
+                        {item.nativeTitle}
+                      </div>
+                    )}
+                    <h3 className="text-lg sm:text-xl font-bold font-display text-stone-100 group-hover:text-[#c5a059] transition-colors">
+                      {item.title}
+                    </h3>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-stone-300 leading-relaxed line-clamp-3 font-serif">
+                    {item.storyBehindTheImage}
+                  </p>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-stone-800/80 text-xs">
+                    <span className="text-[#c5a059] font-medium flex items-center gap-1.5 group-hover:underline">
+                      <BookOpen className="w-3.5 h-3.5" />
+                      <span>Examine Curatorial Dossier</span>
+                    </span>
+                    <div className="flex gap-1.5">
+                      {item.tags.slice(0, 3).map((tag, i) => (
+                        <span key={i} className="text-[10px] font-mono text-stone-500">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};

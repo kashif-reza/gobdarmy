@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { ThreeRadarCanvas } from '../components/ThreeRadarCanvas';
 import { InsigniaView } from '../components/InsigniaView';
+import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
+import { soundEngine } from '../utils/audio';
 import {
   Shield,
   Award,
@@ -18,7 +20,20 @@ import {
   Search,
   Timer,
   Play,
+  Camera,
+  Sparkles,
+  UserCheck,
+  Radio,
+  SlidersHorizontal,
 } from 'lucide-react';
+
+// Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
+// so the dashboard stays fast on mobile; it loads when the section renders.
+const ArmyGuideCommander3D = lazy(() =>
+  import('../components/ArmyGuideCommander3D').then((m) => ({
+    default: m.ArmyGuideCommander3D,
+  }))
+);
 
 export const DashboardView: React.FC = () => {
   const {
@@ -27,6 +42,8 @@ export const DashboardView: React.FC = () => {
     equipment,
     uniforms,
     capabilities,
+    archivalExhibits,
+    setSelectedExhibit,
     navigateToForce,
     setActiveView,
     setIsSearchOpen,
@@ -34,8 +51,11 @@ export const DashboardView: React.FC = () => {
     setSelectedEquipment,
   } = useShowcase();
 
+  const [commanderSalutes, setCommanderSalutes] = useState<number>(0);
+
   const featuredRanks = ranks.filter((r) => [1, 5, 8].includes(r.hierarchyLevel)).slice(0, 3);
   const featuredEquipment = equipment.slice(0, 3);
+  const previewArchivalExhibits = archivalExhibits.slice(0, 4);
 
   return (
     <div className="space-y-16 py-6 pb-20">
@@ -67,6 +87,17 @@ export const DashboardView: React.FC = () => {
             </button>
 
             <button
+              onClick={() => {
+                const el = document.getElementById('army-guide-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <UserCheck className="w-4 h-4 text-[#c5a059]" />
+              <span>Meet 3D Army Guide</span>
+            </button>
+
+            <button
               onClick={() => setIsSearchOpen(true)}
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm transition-colors cursor-pointer"
             >
@@ -80,6 +111,147 @@ export const DashboardView: React.FC = () => {
         {/* 3D Tactical Radar Canvas */}
         <div className="max-w-6xl mx-auto px-4">
           <ThreeRadarCanvas />
+        </div>
+      </section>
+
+      {/* 2. Interactive 3D Army Guide Commander Feature */}
+      <section id="army-guide-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 p-6 lg:p-8 shadow-2xl relative overflow-hidden">
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-3xl pointer-events-none" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left 7 Cols: Interactive 3D Commander Model */}
+            <div className="lg:col-span-7 space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#c5a059]">
+                    Interactive 3D Virtual Operator
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-stone-500">
+                  Mouse Drag to Rotate 360° · Head Tracking Active
+                </span>
+              </div>
+
+              <Suspense
+                fallback={
+                  <div className="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
+                    Loading 3D Army Guide…
+                  </div>
+                }
+              >
+                <ArmyGuideCommander3D
+                  initialStance="at-ease"
+                  initialHeadgear="beret"
+                  heightClass="h-[460px] sm:h-[480px]"
+                  showControls={true}
+                  onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
+                />
+              </Suspense>
+            </div>
+
+            {/* Right 5 Cols: Tactical Intelligence Briefing & Actions */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="space-y-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-800 text-[11px] font-mono text-emerald-300">
+                  <Shield className="w-3.5 h-3.5 text-[#c5a059]" />
+                  <span>OFFICER IN FOCUS // BMA COMMISSION</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display">
+                  ARMY GUIDE <span className="text-[#c5a059]">//</span> COMMANDER TANVIR
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
+                  Your tactical digital mentor throughout the TACTICAL // BD showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.
+                </p>
+              </div>
+
+              {/* Commander Speech Bubble with Audio */}
+              <div className="p-4 rounded-2xl bg-[#09110c] border border-emerald-900/80 space-y-2 shadow-inner">
+                <div className="flex items-center justify-between text-xs font-mono text-[#c5a059]">
+                  <div className="flex items-center gap-2">
+                    <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
+                    <span className="font-bold">TACTICAL COMMS DISPATCH</span>
+                  </div>
+                  <button
+                    onClick={() => soundEngine.playRadioChirp()}
+                    className="p-1 rounded bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer text-[10px]"
+                    title="Play Comms Transmission Squelch"
+                  >
+                    Audio Squelch
+                  </button>
+                </div>
+                <p className="text-xs text-stone-300 italic leading-relaxed">
+                  "Stand firm, be disciplined, and remain ever vigilant in service of the Motherland. Whether serving in the riverine delta, coastal EEZ, or deployed under the UN flag, our commitment is absolute."
+                </p>
+                <div className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-800/80 flex items-center justify-between">
+                  <span>Duty Station: AHQ Dhaka Cantonment</span>
+                  <span className="text-emerald-400">Salutes Exchanged: {commanderSalutes}</span>
+                </div>
+              </div>
+
+              {/* Quick Launch Action Cards */}
+              <div className="space-y-2">
+                <div className="text-[10px] font-mono uppercase tracking-wider text-stone-500">
+                  Direct Field Actions
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    onClick={() => setActiveView('simulator')}
+                    className="p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-rose-800 text-left transition-all cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-2 text-rose-400 font-bold text-xs mb-1">
+                      <Timer className="w-4 h-4" />
+                      <span>ISSB Simulator</span>
+                    </div>
+                    <div className="text-[11px] text-stone-400 leading-snug">
+                      120s real-time officer cadet screening battery.
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveView('archive')}
+                    className="p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-amber-700 text-left transition-all cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-2 text-[#c5a059] font-bold text-xs mb-1">
+                      <Camera className="w-4 h-4" />
+                      <span>Museum Archive</span>
+                    </div>
+                    <div className="text-[11px] text-stone-400 leading-snug">
+                      28 authentic photos with 3D flip inspection.
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveView('ranks')}
+                    className="p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-emerald-700 text-left transition-all cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs mb-1">
+                      <Award className="w-4 h-4" />
+                      <span>Rank Hierarchy</span>
+                    </div>
+                    <div className="text-[11px] text-stone-400 leading-snug">
+                      Commissioned, JCO, and NCO shoulder boards.
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => setActiveView('compare')}
+                    className="p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-sky-700 text-left transition-all cursor-pointer group"
+                  >
+                    <div className="flex items-center gap-2 text-sky-400 font-bold text-xs mb-1">
+                      <SlidersHorizontal className="w-4 h-4" />
+                      <span>Compare Matrix</span>
+                    </div>
+                    <div className="text-[11px] text-stone-400 leading-snug">
+                      Side-by-side technical evaluation.
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -171,6 +343,11 @@ export const DashboardView: React.FC = () => {
                   <p className="text-xs text-stone-400 mt-3 line-clamp-3 leading-relaxed">
                     {force.overview}
                   </p>
+
+                  {/* Vector Color Palette Preview */}
+                  <div className="pt-3">
+                    <ForceVectorPaletteViewer forceId={force.id} compact={true} />
+                  </div>
                 </div>
 
                 <div className="pt-3 border-t border-stone-800/80 flex items-center justify-between text-xs">
@@ -188,15 +365,95 @@ export const DashboardView: React.FC = () => {
         </div>
       </section>
 
+      {/* Featured Museum & Historical Archive Exhibition Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0a1810] via-[#09120c] to-[#070e0a] border border-[#c5a059]/50 p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl text-center md:text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/40 text-xs font-mono font-bold text-[#c5a059] uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Bangabandhu Military Museum & Historical Archive</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display">
+              28 Curated Historical Photographs & Interactive 3D Dossiers
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              Explore authentic archival captures of Bangladesh Navy missile warships, MiG-29 supersonic fighters, 1st Para Commando "The Cheetahs" operators, heroic flood rescue operations, and historic commanders. Click to flip each card and read the verified historical narrative and curatorial context behind the photograph.
+            </p>
+          </div>
+
+          <button
+            onClick={() => setActiveView('archive')}
+            className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-xs transition-all shadow-xl hover:shadow-[#c5a059]/30 shrink-0 cursor-pointer"
+          >
+            <Camera className="w-4 h-4" />
+            <span>Open Historical Museum Gallery</span>
+          </button>
+        </div>
+
+        {/* 4 Preview Exhibition Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {previewArchivalExhibits.map((item) => (
+            <div
+              key={item.id}
+              onClick={() => setSelectedExhibit(item)}
+              className="group rounded-xl bg-[#090f0c] border border-stone-800 hover:border-[#c5a059]/70 overflow-hidden shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between"
+            >
+              <div className="relative aspect-video overflow-hidden bg-black">
+                <img
+                  loading="lazy"
+                  src={item.image}
+                  alt={item.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 font-mono text-[9px] text-[#c5a059] border border-[#c5a059]/40">
+                  {item.accessionNumber}
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-transparent to-transparent" />
+              </div>
+
+              <div className="p-3.5 space-y-2 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="text-[10px] font-mono text-emerald-400 uppercase">
+                    {item.force}
+                  </div>
+                  <h4 className="text-xs font-bold text-stone-100 group-hover:text-[#c5a059] transition-colors line-clamp-1 font-display">
+                    {item.title}
+                  </h4>
+                  <p className="text-[11px] text-stone-400 line-clamp-2 mt-1 leading-relaxed">
+                    {item.curatorialSummary}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between text-[11px]">
+                  <span className="text-stone-500 font-mono">{item.era}</span>
+                  <span className="text-[#c5a059] font-medium flex items-center gap-1 group-hover:underline">
+                    <span>Read Dossier</span>
+                    <ChevronRight className="w-3 h-3" />
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* 4. Quick Jump Navigation Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="border-b border-stone-800 pb-3">
           <h2 className="text-2xl font-bold text-stone-100 font-display">Showcase Modules</h2>
-          <p className="text-xs text-stone-400 mt-0.5">Direct access to the seven specialized digital wings</p>
+          <p className="text-xs text-stone-400 mt-0.5">Direct access to the eight specialized digital wings and historical archive</p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-3.5">
           {[
+            {
+              title: 'Historical Archive',
+              desc: '28 photos & flip dossiers',
+              icon: Camera,
+              view: 'archive' as const,
+              color: 'text-[#c5a059]',
+            },
             {
               title: 'Rank Hierarchy',
               desc: 'Official insignia & equivalence',

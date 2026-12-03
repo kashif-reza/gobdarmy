@@ -17,6 +17,7 @@ import { UniformViewerModal } from './components/modals/UniformViewerModal';
 import { BadgeDetailModal } from './components/modals/BadgeDetailModal';
 import { EquipmentDetailModal } from './components/modals/EquipmentDetailModal';
 import { CareerDetailModal } from './components/modals/CareerDetailModal';
+import { ArchivalExhibitModal } from './components/modals/ArchivalExhibitModal';
 
 // Views
 import { DashboardView } from './views/DashboardView';
@@ -35,6 +36,8 @@ import { AdminView } from './views/AdminView';
 import { AptitudeSimulator } from './components/AptitudeSimulator';
 import { AboutView } from './views/AboutView';
 import { HistoryView } from './views/HistoryView';
+import { MuseumArchiveGallery } from './components/MuseumArchiveGallery';
+import { VirtualGuidePanel } from './components/VirtualGuidePanel';
 
 const MainContent: React.FC = () => {
   const { activeView, setActiveView } = useShowcase();
@@ -53,6 +56,7 @@ const MainContent: React.FC = () => {
         {/* Viewport Content */}
         <main className="flex-1 overflow-y-auto">
           {activeView === 'dashboard' && <DashboardView />}
+          {activeView === 'archive' && <MuseumArchiveGallery />}
           {activeView === 'forces' && <ForcesView />}
           {activeView === 'force-detail' && <ForceDetailView />}
           {activeView === 'ranks' && <RanksView />}
@@ -86,6 +90,12 @@ const MainContent: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center justify-center gap-6 text-stone-400">
+                <button
+                  onClick={() => setActiveView('archive')}
+                  className="hover:text-stone-200 cursor-pointer text-[#c5a059]"
+                >
+                  Museum & Archive
+                </button>
                 <button
                   onClick={() => setActiveView('forces')}
                   className="hover:text-stone-200 cursor-pointer"
@@ -151,7 +161,11 @@ const MainContent: React.FC = () => {
       <BadgeDetailModal />
       <EquipmentDetailModal />
       <CareerDetailModal />
+      <ArchivalExhibitModal />
       <GlobalSearchModal />
+
+      {/* 3D Army Guide Commander Virtual Assistant */}
+      <VirtualGuidePanel />
 
       {/* Floating Notifications */}
       <ToastContainer />

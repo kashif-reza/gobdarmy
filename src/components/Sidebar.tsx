@@ -18,6 +18,8 @@ import {
   Info,
   Anchor,
   Timer,
+  Camera,
+  UserCheck,
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -76,6 +78,55 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         >
           <LayoutDashboard className="w-4 h-4 text-emerald-400 shrink-0" />
           {!isCollapsed && <span>Dashboard</span>}
+        </button>
+
+        {/* 3D Army Guide Commander */}
+        <button
+          onClick={() => {
+            if (activeView !== 'dashboard') {
+              setActiveView('dashboard');
+              setTimeout(() => {
+                const el = document.getElementById('army-guide-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }, 120);
+            } else {
+              const el = document.getElementById('army-guide-section');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }
+          }}
+          className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-stone-300 hover:bg-stone-900 hover:text-white"
+          title="3D Army Guide — Commander Tanvir"
+        >
+          <div className="flex items-center gap-3">
+            <UserCheck className="w-4 h-4 text-emerald-400 shrink-0" />
+            {!isCollapsed && <span>Army Guide 3D</span>}
+          </div>
+          {!isCollapsed && (
+            <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-800/60 font-bold">
+              3D
+            </span>
+          )}
+        </button>
+
+        {/* Historical Archive & Museum Gallery */}
+        <button
+          onClick={() => setActiveView('archive')}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+            activeView === 'archive'
+              ? 'bg-[#c5a059]/20 text-[#c5a059] border border-[#c5a059]/60 font-semibold'
+              : 'text-stone-300 hover:bg-stone-900 hover:text-white'
+          }`}
+          title="Bangabandhu Military Museum & Historical Archive"
+        >
+          <div className="flex items-center gap-3">
+            <Camera className="w-4 h-4 text-[#c5a059] shrink-0" />
+            {!isCollapsed && <span>Museum & Archive</span>}
+          </div>
+          {!isCollapsed && (
+            <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-950 text-[#c5a059] font-mono border border-amber-800/60 font-bold">
+              28 PICS
+            </span>
+          )}
         </button>
 
         {/* Forces Group */}

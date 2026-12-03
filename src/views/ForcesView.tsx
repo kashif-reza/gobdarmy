@@ -1,5 +1,6 @@
 import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
+import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
 import { Shield, ArrowRight, MapPin, Users, Calendar, Flag } from 'lucide-react';
 
 export const ForcesView: React.FC = () => {
@@ -78,6 +79,11 @@ export const ForcesView: React.FC = () => {
                     <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="truncate">{force.headquarters}</span>
                   </div>
+                </div>
+
+                {/* Vector Color Palette Preview */}
+                <div className="pt-2">
+                  <ForceVectorPaletteViewer forceId={force.id} compact={true} />
                 </div>
               </div>
 

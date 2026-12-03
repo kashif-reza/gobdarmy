@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
+import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
 import {
   ArrowLeft,
   Award,
@@ -111,6 +112,9 @@ export const ForceDetailView: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Official Vector Color Palette Section */}
+      <ForceVectorPaletteViewer forceId={force.id} />
 
       {/* Force Detailed Overview & Historical Foundation */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

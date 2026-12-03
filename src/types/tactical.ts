@@ -174,6 +174,24 @@ export interface CareerPathway {
   source: string;
 }
 
+export interface ArchivalExhibitItem {
+  id: string;
+  accessionNumber: string;
+  title: string;
+  nativeTitle?: string;
+  force: ForceType | 'Joint Armed Forces' | 'National Defense Heritage';
+  era: '1971 Liberation War' | 'Post-Independence & 1970s' | '1980-2000 Modernization' | '2000-Present Forces Goal 2030';
+  category: 'Museum Showcase' | 'Fleet & Warships' | 'Aviation & Pilots' | 'Special Forces & Commandos' | 'Insignia & Regalia' | 'Leadership & Heritage' | 'Humanitarian & Peacekeeping';
+  image: string;
+  curatorialSummary: string;
+  storyBehindTheImage: string;
+  technicalContext?: string;
+  locationOrUnit?: string;
+  dateOrPeriod?: string;
+  significance: string;
+  tags: string[];
+}
+
 export interface ComparisonItem {
   id: string;
   type: 'rank' | 'uniform' | 'equipment' | 'career';

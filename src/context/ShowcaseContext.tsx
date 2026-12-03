@@ -7,7 +7,8 @@ import {
   BADGES_DATA,
   EQUIPMENT_DATA,
   CAPABILITIES_DATA,
-  CAREER_DATA
+  CAREER_DATA,
+  ARCHIVAL_EXHIBITS
 } from '../data/defenseData';
 import {
   DefenseForce,
@@ -18,7 +19,8 @@ import {
   EquipmentItem,
   CapabilityItem,
   CareerPathway,
-  ComparisonItem
+  ComparisonItem,
+  ArchivalExhibitItem
 } from '../types/tactical';
 import { validateComparisonAddition } from '../utils/tacticalLogic';
 
@@ -33,6 +35,7 @@ export type ViewSection =
   | 'equipment'
   | 'capabilities'
   | 'history'
+  | 'archive'
   | 'careers'
   | 'simulator'
   | 'compare'
@@ -74,6 +77,8 @@ interface ShowcaseContextType {
   setSelectedEquipment: (equip: EquipmentItem | null) => void;
   selectedCareer: CareerPathway | null;
   setSelectedCareer: (career: CareerPathway | null) => void;
+  selectedExhibit: ArchivalExhibitItem | null;
+  setSelectedExhibit: (exhibit: ArchivalExhibitItem | null) => void;
 
   // Global Search
   isSearchOpen: boolean;
@@ -106,6 +111,7 @@ interface ShowcaseContextType {
   equipment: EquipmentItem[];
   capabilities: CapabilityItem[];
   careers: CareerPathway[];
+  archivalExhibits: ArchivalExhibitItem[];
 
   // Admin mutation helpers
   addItem: (collection: 'equipment' | 'uniforms' | 'posts' | 'ranks', item: any) => void;
@@ -132,6 +138,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [selectedBadge, setSelectedBadge] = useState<BadgeItem | null>(null);
   const [selectedEquipment, setSelectedEquipment] = useState<EquipmentItem | null>(null);
   const [selectedCareer, setSelectedCareer] = useState<CareerPathway | null>(null);
+  const [selectedExhibit, setSelectedExhibit] = useState<ArchivalExhibitItem | null>(null);
 
   // Search
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -361,6 +368,8 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setSelectedEquipment,
         selectedCareer,
         setSelectedCareer,
+        selectedExhibit,
+        setSelectedExhibit,
 
         isSearchOpen,
         setIsSearchOpen,
@@ -388,6 +397,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         equipment: equipmentList,
         capabilities: CAPABILITIES_DATA,
         careers: CAREER_DATA,
+        archivalExhibits: ARCHIVAL_EXHIBITS,
 
         addItem,
         updateItem,

@@ -10,6 +10,8 @@ import {
   HistoryTimelineEvent,
 } from '../types/tactical';
 
+export { ARCHIVAL_EXHIBITS } from './archivalData';
+
 export const DEFENSE_FORCES: DefenseForce[] = [
   {
     id: 'army',
