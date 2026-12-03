@@ -117,6 +117,11 @@ const ShowcaseContext = createContext<ShowcaseContextType | undefined>(undefined
 
 export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [activeView, setActiveView] = useState<ViewSection>('dashboard');
+
+  // Return to the top of the page whenever the section changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [activeView]);
   const [selectedForceId, setSelectedForceId] = useState<string>('army');
 
   // Modals

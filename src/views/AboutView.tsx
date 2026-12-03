@@ -25,7 +25,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'Why do some photos not match the item shown?',
-    a: 'Some images are illustrative photos of the relevant service rather than the exact item. Where a photo is only illustrative, the item text is what matters — and mismatched photos are being corrected over time.',
+    a: 'Most photos now show the actual item, from Wikimedia Commons — see Photo credits below. A few items still use an illustrative photo where no freely licensed photo of the exact item exists, such as the Air Force flight suit and the Navy working blue dress. Where a photo is only illustrative, the item text is what matters.',
   },
 ];
 
@@ -122,6 +122,25 @@ export const AboutView: React.FC = () => {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Photo credits */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
+        <h2 className="text-xl font-bold text-stone-100 font-display">Photo credits</h2>
+        <p className="text-sm text-stone-400 leading-relaxed">
+          Photographs on this site come from Wikimedia Commons, the free media library. Public-domain photos need no credit; Creative Commons photos are credited here as their licences require. Photos are served from Commons so they always stay with their licence.
+        </p>
+        <ul className="text-sm text-stone-400 leading-relaxed space-y-1.5 list-disc list-inside">
+          <li>Shadman Samee, CC BY-SA 2.0 — Type 59G Durjoy tank, BD-08 rifle, FM-90 missile system, Bangladesh Navy ships.</li>
+          <li>Md Shaifuzzaman Ayon, CC BY-SA 4.0 / CC BY 4.0 — MiG-29B, F-7BGI, C-130J Hercules, MiG-29 taxiing.</li>
+          <li>Dutch Ministry of Defence (Defensie), CC BY-SA 4.0 — Otokar Cobra II. Note: a display vehicle, not a Bangladesh Army vehicle.</li>
+          <li>U.S. Navy, public domain — BNS Somudra Joy at Pearl Harbor; Rear Admiral M. Farid Habib in white service dress.</li>
+          <li>Indian Navy, CC BY 2.5 India — BNS Dhaleshwari at Port Blair (an Indian Navy tug is visible at the edge of the frame).</li>
+          <li>Commander, U.S. 7th Fleet, CC BY-SA 2.0 — BNS Bangabandhu.</li>
+          <li>Press Information Department, Government of Bangladesh, public domain — Army service dress; BMA commissioning parade.</li>
+          <li>U.S. Army (Spc. Arianna Cox), public domain — Bangladesh Army soldiers on exercise.</li>
+          <li>Sqr.Ld Zaman, CC BY-SA 4.0 — Bangladesh UN peacekeeper in DR Congo.</li>
+        </ul>
       </section>
 
       {/* Privacy */}
