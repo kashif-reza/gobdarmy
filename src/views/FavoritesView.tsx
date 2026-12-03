@@ -85,7 +85,7 @@ export const FavoritesView: React.FC = () => {
       </div>
 
       {/* Filter Ribbon */}
-      <div className="flex items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 overflow-x-auto text-xs">
+      <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
         {['all', 'rank', 'post', 'uniform', 'badge', 'equipment', 'career'].map((type) => (
           <button
             key={type}

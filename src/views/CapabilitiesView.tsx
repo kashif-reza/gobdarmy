@@ -75,8 +75,8 @@ export const CapabilitiesView: React.FC = () => {
               className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 sm:p-8 space-y-6 shadow-xl"
             >
               {/* Card Header */}
-              <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 border-b border-stone-800/80 pb-5">
-                <div className="flex items-start gap-4">
+              <div className="flex flex-col sm:flex-row flex-wrap sm:items-start justify-between gap-4 border-b border-stone-800/80 pb-5">
+                <div className="flex items-start gap-4 min-w-0">
                   <div className="p-3 rounded-xl bg-emerald-950/70 border border-emerald-800/60 text-[#c5a059]">
                     <Icon className="w-6 h-6 text-emerald-400" />
                   </div>

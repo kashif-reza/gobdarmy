@@ -78,7 +78,7 @@ export const UniformsView: React.FC = () => {
 
         {/* Filter Rows */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
-          <div className="flex items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 overflow-x-auto text-xs">
+          <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
             {['all', 'Bangladesh Army', 'Bangladesh Navy', 'Bangladesh Air Force'].map((f) => (
               <button
                 key={f}
@@ -94,7 +94,7 @@ export const UniformsView: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto text-xs w-full md:w-auto scrollbar-none">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs w-full md:w-auto">
             <button
               onClick={() => setSelectedCategory('all')}
               className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
