@@ -7,6 +7,7 @@ import {
   EquipmentItem,
   CapabilityItem,
   CareerPathway,
+  HistoryTimelineEvent,
 } from '../types/tactical';
 
 export const DEFENSE_FORCES: DefenseForce[] = [
@@ -461,6 +462,235 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Dress',
     source: 'Bangladesh Navy Official Structure (Public Domain)'
   },
+  {
+    id: 'navy-lieutenant',
+    name: 'Lieutenant',
+    nativeName: 'লেফটেন্যান্ট',
+    force: 'Bangladesh Navy',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 8,
+    insigniaDescription: 'Two medium gold lace rings on shoulder boards and sleeves.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Department head aboard ship; junior officer.',
+      'Stands watches and leads a ship department such as navigation or operations.',
+      'Timescale promotion from Sub Lieutenant.',
+    ],
+    careerLevel: 'Junior Officer',
+    equivalentArmy: 'Captain',
+    equivalentNavy: 'Lieutenant',
+    equivalentAirForce: 'Flight Lieutenant',
+    associatedUniform: 'Naval Working Blue / White Service Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-sub-lieutenant',
+    name: 'Sub Lieutenant',
+    nativeName: 'সাব-লেফটেন্যান্ট',
+    force: 'Bangladesh Navy',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 9,
+    insigniaDescription: 'One medium gold lace ring on shoulder boards and sleeves.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Junior commissioned officer on first sea appointment.',
+      'Learns shipboard duties under senior officers.',
+      'First commissioned rank after training at the Bangladesh Naval Academy.',
+    ],
+    careerLevel: 'Junior Officer',
+    equivalentArmy: 'Lieutenant',
+    equivalentNavy: 'Sub Lieutenant',
+    equivalentAirForce: 'Flying Officer',
+    associatedUniform: 'Naval Working Blue / White Service Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-acting-sub-lieutenant',
+    name: 'Acting Sub Lieutenant',
+    nativeName: 'এ্যাক্টিং সাব-লেফটেন্যান্ট',
+    force: 'Bangladesh Navy',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 10,
+    insigniaDescription: 'One medium gold lace ring on shoulder boards and sleeves.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Newly commissioned officer under training and on probation.',
+      'Undertakes initial sea training before confirmation as Sub Lieutenant.',
+      'Entry commissioned rank for Naval Academy graduates.',
+    ],
+    careerLevel: 'Officer Under Training',
+    equivalentArmy: 'Lieutenant',
+    equivalentNavy: 'Acting Sub Lieutenant',
+    equivalentAirForce: 'Flying Officer',
+    associatedUniform: 'Naval Working Blue / White Service Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-midshipman',
+    name: 'Midshipman',
+    nativeName: 'মিডশিপম্যান',
+    force: 'Bangladesh Navy',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 11,
+    insigniaDescription: 'Plain white shoulder boards with a single gold button.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Officer under training at the Bangladesh Naval Academy.',
+      'Learns seamanship, navigation and naval leadership before commissioning.',
+      'Not yet a commissioned officer.',
+    ],
+    careerLevel: 'Officer Cadet',
+    equivalentArmy: 'Second Lieutenant',
+    equivalentNavy: 'Midshipman',
+    equivalentAirForce: 'Pilot Officer',
+    associatedUniform: 'Naval Working Blue / White Service Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-master-chief-petty-officer',
+    name: 'Master Chief Petty Officer',
+    nativeName: 'মাস্টার চীফ পেটি অফিসার',
+    force: 'Bangladesh Navy',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 12,
+    insigniaDescription: 'Senior sailor sleeve insignia — national emblem above a fouled anchor — worn on the upper arm.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Senior-most sailor in the service; requires a minimum of 15 years of unblemished service.',
+      'Advises commanding officers on sailors’ welfare, discipline and training.',
+      'May be granted an honorary commission for especially meritorious service.',
+    ],
+    careerLevel: 'Senior Sailor',
+    equivalentArmy: 'Master Warrant Officer',
+    equivalentNavy: 'Master Chief Petty Officer',
+    equivalentAirForce: 'Master Warrant Officer',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-senior-chief-petty-officer',
+    name: 'Senior Chief Petty Officer',
+    nativeName: 'সিনিয়র চীফ পেটি অফিসার',
+    force: 'Bangladesh Navy',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 13,
+    insigniaDescription: 'Fouled anchor within a laurel wreath, worn on the upper arm.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Senior technical leader in a department.',
+      'Supervises chief petty officers and senior sailors.',
+      'Advises officers on technical and personnel matters.',
+    ],
+    careerLevel: 'Senior Sailor',
+    equivalentArmy: 'Senior Warrant Officer',
+    equivalentNavy: 'Senior Chief Petty Officer',
+    equivalentAirForce: 'Senior Warrant Officer',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-chief-petty-officer',
+    name: 'Chief Petty Officer',
+    nativeName: 'চীফ পেটি অফিসার',
+    force: 'Bangladesh Navy',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 14,
+    insigniaDescription: 'Fouled anchor beneath a crown, worn on the upper arm.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Department technical leader.',
+      'Leads a work centre and mentors petty officers.',
+      'Senior non-commissioned leader aboard ship and ashore.',
+    ],
+    careerLevel: 'Senior Sailor',
+    equivalentArmy: 'Warrant Officer',
+    equivalentNavy: 'Chief Petty Officer',
+    equivalentAirForce: 'Warrant Officer',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-petty-officer',
+    name: 'Petty Officer',
+    nativeName: 'পেটি অফিসার',
+    force: 'Bangladesh Navy',
+    category: 'Non-Commissioned Officer',
+    hierarchyLevel: 15,
+    insigniaDescription: 'Crossed anchors with a crown above, worn on the upper arm.',
+    insigniaType: 'nco',
+    generalResponsibilities: [
+      'Work-centre supervisor.',
+      'Leads a team of sailors in a department.',
+      'Responsible for maintenance, training and discipline in the work centre.',
+    ],
+    careerLevel: 'Petty Officer',
+    equivalentArmy: 'Sergeant',
+    equivalentNavy: 'Petty Officer',
+    equivalentAirForce: 'Sergeant',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-leading-seaman',
+    name: 'Leading Seaman',
+    nativeName: 'লিডিং সীম্যান',
+    force: 'Bangladesh Navy',
+    category: 'Non-Commissioned Officer',
+    hierarchyLevel: 16,
+    insigniaDescription: 'Single fouled-anchor badge on the upper arm.',
+    insigniaType: 'nco',
+    generalResponsibilities: [
+      'First leadership grade at sea.',
+      'Leads a small team of sailors on deck and in a department.',
+      'Assists the petty officer in daily work.',
+    ],
+    careerLevel: 'Junior NCO',
+    equivalentArmy: 'Corporal',
+    equivalentNavy: 'Leading Seaman',
+    equivalentAirForce: 'Corporal',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-able-seaman',
+    name: 'Able Seaman',
+    nativeName: 'এ্যাবল সীম্যান',
+    force: 'Bangladesh Navy',
+    category: 'Other Rank',
+    hierarchyLevel: 17,
+    insigniaDescription: 'No rank badge — trained sailor.',
+    insigniaType: 'soldier',
+    generalResponsibilities: [
+      'Trained sailor, qualified in a branch.',
+      'Works as a fully trained member of a ship’s company.',
+    ],
+    careerLevel: 'Trained Sailor',
+    equivalentArmy: 'Lance Corporal',
+    equivalentNavy: 'Able Seaman',
+    equivalentAirForce: 'Leading Aircraftman',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
+  {
+    id: 'navy-ordinary-seaman',
+    name: 'Ordinary Seaman',
+    nativeName: 'অর্ডিনারী সিম্যান',
+    force: 'Bangladesh Navy',
+    category: 'Other Rank',
+    hierarchyLevel: 18,
+    insigniaDescription: 'No rank badge — entry rank.',
+    insigniaType: 'soldier',
+    generalResponsibilities: [
+      'Entry rank for new sailors.',
+      'Undergoes basic training before branch qualification.',
+    ],
+    careerLevel: 'Entry Sailor',
+    equivalentArmy: 'Sainik',
+    equivalentNavy: 'Ordinary Seaman',
+    equivalentAirForce: 'Aircraftman (AC)',
+    associatedUniform: 'Naval Working Blue Dress',
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+  },
 
   // AIR FORCE RANKS
   {
@@ -618,6 +848,235 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Nomex Flight Suit / Office Dress',
     source: 'Bangladesh Air Force Official Structure (Public Domain)'
   },
+  {
+    id: 'air-force-flight-lieutenant',
+    name: 'Flight Lieutenant',
+    nativeName: 'ফ্লাইট লেফটেন্যান্ট',
+    force: 'Bangladesh Air Force',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 8,
+    insigniaDescription: 'Two narrow sky-blue bands on the sleeve.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Junior officer; operational flying and branch duties.',
+      'Leads a flight or serves as a senior staff officer.',
+      'Timescale promotion from Flying Officer.',
+    ],
+    careerLevel: 'Junior Officer',
+    equivalentArmy: 'Captain',
+    equivalentNavy: 'Lieutenant',
+    equivalentAirForce: 'Flight Lieutenant',
+    associatedUniform: 'BAF Service Dress Blue / Flight Suit',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-flying-officer',
+    name: 'Flying Officer',
+    nativeName: 'ফ্লাইং অফিসার',
+    force: 'Bangladesh Air Force',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 9,
+    insigniaDescription: 'One medium sky-blue band on the sleeve.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Junior commissioned officer.',
+      'Flies operational sorties or serves in a branch appointment.',
+      'First flying appointment after training.',
+    ],
+    careerLevel: 'Junior Officer',
+    equivalentArmy: 'Lieutenant',
+    equivalentNavy: 'Sub Lieutenant',
+    equivalentAirForce: 'Flying Officer',
+    associatedUniform: 'BAF Service Dress Blue / Flight Suit',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-pilot-officer',
+    name: 'Pilot Officer',
+    nativeName: 'পাইলট অফিসার',
+    force: 'Bangladesh Air Force',
+    category: 'Commissioned Officer',
+    hierarchyLevel: 10,
+    insigniaDescription: 'One thin sky-blue band on the sleeve.',
+    insigniaType: 'officer',
+    generalResponsibilities: [
+      'Entry commissioned rank for Air Force Academy graduates.',
+      'Undertakes initial flying or branch training.',
+      'Most junior commissioned officer.',
+    ],
+    careerLevel: 'Entry Officer',
+    equivalentArmy: 'Second Lieutenant',
+    equivalentNavy: 'Midshipman',
+    equivalentAirForce: 'Pilot Officer',
+    associatedUniform: 'BAF Service Dress Blue / Flight Suit',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-master-warrant-officer',
+    name: 'Master Warrant Officer',
+    nativeName: 'মাস্টার ওয়ারেন্ট অফিসার',
+    force: 'Bangladesh Air Force',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 11,
+    insigniaDescription: 'National Emblem (Shapla) within a golden laurel wreath.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Senior-most airman in the service.',
+      'Advises senior officers on airmen’s welfare, discipline and training.',
+      'Senior technical and leadership appointment.',
+    ],
+    careerLevel: 'Senior Airman',
+    equivalentArmy: 'Master Warrant Officer',
+    equivalentNavy: 'Master Chief Petty Officer',
+    equivalentAirForce: 'Master Warrant Officer',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-senior-warrant-officer',
+    name: 'Senior Warrant Officer',
+    nativeName: 'সিনিয়র ওয়ারেন্ট অফিসার',
+    force: 'Bangladesh Air Force',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 12,
+    insigniaDescription: 'National Emblem (Shapla) with a laurel wreath.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Senior technical leader.',
+      'Leads a technical section and mentors warrant officers.',
+      'Senior airman appointment at base and unit level.',
+    ],
+    careerLevel: 'Senior Airman',
+    equivalentArmy: 'Senior Warrant Officer',
+    equivalentNavy: 'Senior Chief Petty Officer',
+    equivalentAirForce: 'Senior Warrant Officer',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-warrant-officer',
+    name: 'Warrant Officer',
+    nativeName: 'ওয়ারেন্ট অফিসার',
+    force: 'Bangladesh Air Force',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 13,
+    insigniaDescription: 'National Emblem (Shapla).',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Technical section leader.',
+      'Supervises maintenance crews and technical work.',
+      'Entry warrant officer grade.',
+    ],
+    careerLevel: 'Airman JCO',
+    equivalentArmy: 'Warrant Officer',
+    equivalentNavy: 'Chief Petty Officer',
+    equivalentAirForce: 'Warrant Officer',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-sergeant',
+    name: 'Sergeant',
+    nativeName: 'সার্জেন্ট',
+    force: 'Bangladesh Air Force',
+    category: 'Non-Commissioned Officer',
+    hierarchyLevel: 14,
+    insigniaDescription: 'Three downward-pointing chevrons worn on the sleeve.',
+    insigniaType: 'nco',
+    generalResponsibilities: [
+      'Maintenance crew supervisor.',
+      'Leads a team of technicians and airmen.',
+      'Senior non-commissioned airman.',
+    ],
+    careerLevel: 'Senior NCO',
+    equivalentArmy: 'Sergeant',
+    equivalentNavy: 'Petty Officer',
+    equivalentAirForce: 'Sergeant',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-corporal',
+    name: 'Corporal',
+    nativeName: 'কর্পোর‍্যাল',
+    force: 'Bangladesh Air Force',
+    category: 'Non-Commissioned Officer',
+    hierarchyLevel: 15,
+    insigniaDescription: 'Two downward-pointing chevrons worn on the sleeve.',
+    insigniaType: 'nco',
+    generalResponsibilities: [
+      'Small team leader.',
+      'Supervises a small team of airmen in a section.',
+      'Junior non-commissioned airman.',
+    ],
+    careerLevel: 'Junior NCO',
+    equivalentArmy: 'Corporal',
+    equivalentNavy: 'Leading Seaman',
+    equivalentAirForce: 'Corporal',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-leading-aircraftman',
+    name: 'Leading Aircraftman',
+    nativeName: 'লীডিং এয়ারক্র্যাফটম্যান',
+    force: 'Bangladesh Air Force',
+    category: 'Other Rank',
+    hierarchyLevel: 16,
+    insigniaDescription: 'Single-bladed propeller badge worn on the sleeve.',
+    insigniaType: 'soldier',
+    generalResponsibilities: [
+      'Trusted trained airman.',
+      'Works independently on aircraft and equipment.',
+      'First leadership grade among airmen.',
+    ],
+    careerLevel: 'Trained Airman',
+    equivalentArmy: 'Lance Corporal',
+    equivalentNavy: 'Able Seaman',
+    equivalentAirForce: 'Leading Aircraftman',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-aircraftman-1',
+    name: 'Aircraftman 1',
+    nativeName: 'এয়ারক্র্যাফটম্যান-১',
+    force: 'Bangladesh Air Force',
+    category: 'Other Rank',
+    hierarchyLevel: 17,
+    insigniaDescription: 'No rank badge — trained airman, first class.',
+    insigniaType: 'soldier',
+    generalResponsibilities: [
+      'Trained airman, first class.',
+      'Qualified in a trade after basic training.',
+    ],
+    careerLevel: 'Trained Airman',
+    equivalentArmy: 'Sainik',
+    equivalentNavy: 'Able Seaman',
+    equivalentAirForce: 'Aircraftman 1',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
+  {
+    id: 'air-force-aircraftman-2',
+    name: 'Aircraftman 2',
+    nativeName: 'এয়ারক্র্যাফটম্যান-২',
+    force: 'Bangladesh Air Force',
+    category: 'Other Rank',
+    hierarchyLevel: 18,
+    insigniaDescription: 'No rank badge — entry rank.',
+    insigniaType: 'soldier',
+    generalResponsibilities: [
+      'Entry rank; most junior airman.',
+      'Undergoes basic training before trade qualification.',
+    ],
+    careerLevel: 'Entry Airman',
+    equivalentArmy: 'Sainik',
+    equivalentNavy: 'Ordinary Seaman',
+    equivalentAirForce: 'Aircraftman 2',
+    associatedUniform: 'BAF Service Dress Blue / Working Dress',
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+  },
 
   // JCO / NCO / OTHER RANKS SAMPLES (VERIFIED EQUIVALENTS)
   {
@@ -642,6 +1101,48 @@ export const RANKS_DATA: RankItem[] = [
     source: 'Bangladesh Armed Forces Gazette (Public Domain)'
   },
   {
+    id: 'army-senior-warrant-officer',
+    name: 'Senior Warrant Officer',
+    nativeName: 'সিনিয়র ওয়ারেন্ট অফিসার',
+    force: 'Bangladesh Army',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 12,
+    insigniaDescription: 'National Emblem (Shapla) with a laurel wreath.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Company-level junior commissioned officer with expanded leadership duties.',
+      'Advises the company commander and supervises junior JCOs and NCOs.',
+      'Senior enlisted leader for training, discipline and administration at company level.',
+    ],
+    careerLevel: 'Senior JCO',
+    equivalentArmy: 'Senior Warrant Officer',
+    equivalentNavy: 'Senior Chief Petty Officer',
+    equivalentAirForce: 'Senior Warrant Officer',
+    associatedUniform: 'Combat Digital Camo / Office Dress',
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+  },
+  {
+    id: 'army-warrant-officer',
+    name: 'Warrant Officer',
+    nativeName: 'ওয়ারেন্ট অফিসার',
+    force: 'Bangladesh Army',
+    category: 'Junior Commissioned Officer',
+    hierarchyLevel: 13,
+    insigniaDescription: 'National Emblem (Shapla) worn on the shoulder.',
+    insigniaType: 'jco',
+    generalResponsibilities: [
+      'Entry junior commissioned officer grade, typically after 15–20 years of service.',
+      'Key appointment holder and platoon leader, bridging officers and the ranks.',
+      'Supervises training and administration at platoon and company level.',
+    ],
+    careerLevel: 'Junior Commissioned Officer',
+    equivalentArmy: 'Warrant Officer',
+    equivalentNavy: 'Chief Petty Officer',
+    equivalentAirForce: 'Warrant Officer',
+    associatedUniform: 'Combat Digital Camo / Office Dress',
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+  },
+  {
     id: 'army-sergeant',
     name: 'Sergeant',
     nativeName: 'সার্জেন্ট',
@@ -661,6 +1162,48 @@ export const RANKS_DATA: RankItem[] = [
     equivalentAirForce: 'Sergeant',
     associatedUniform: 'Combat Dress / Daily Service Dress',
     source: 'Bangladesh Armed Forces Gazette (Public Domain)'
+  },
+  {
+    id: 'army-corporal',
+    name: 'Corporal',
+    nativeName: 'কর্পোর‍্যাল',
+    force: 'Bangladesh Army',
+    category: 'Non-Commissioned Officer',
+    hierarchyLevel: 15,
+    insigniaDescription: 'Two downward-pointing chevrons worn on the sleeve.',
+    insigniaType: 'nco',
+    generalResponsibilities: [
+      'Section commander — leads the smallest Army unit.',
+      'Second-in-command of a section, supporting the Sergeant.',
+      'Trains and mentors junior soldiers in fieldcraft and discipline.',
+    ],
+    careerLevel: 'Junior NCO',
+    equivalentArmy: 'Corporal',
+    equivalentNavy: 'Leading Seaman',
+    equivalentAirForce: 'Corporal',
+    associatedUniform: 'Combat Dress / Daily Service Dress',
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+  },
+  {
+    id: 'army-lance-corporal',
+    name: 'Lance Corporal',
+    nativeName: 'ল্যান্স কর্পোর‍্যাল',
+    force: 'Bangladesh Army',
+    category: 'Non-Commissioned Officer',
+    hierarchyLevel: 16,
+    insigniaDescription: 'One downward-pointing chevron worn on the sleeve.',
+    insigniaType: 'nco',
+    generalResponsibilities: [
+      'First leadership grade in the Army, promoted after about one year of service.',
+      'Assists the Corporal in leading a section.',
+      'Takes charge of small details and guards.',
+    ],
+    careerLevel: 'Junior NCO',
+    equivalentArmy: 'Lance Corporal',
+    equivalentNavy: 'Able Seaman',
+    equivalentAirForce: 'Leading Aircraftman',
+    associatedUniform: 'Combat Dress / Daily Service Dress',
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
   },
   {
     id: 'army-sainik',
@@ -1530,5 +2073,148 @@ export const RADAR_TELEMETRY_NODES = [
     forces: ['Bangladesh Joint UN Contingents', 'Field Hospitals', 'Riverine Units'],
     status: '#1 Global Contributor Legacy',
     position: [-0.6, 0.2, 0.5] as [number, number, number]
+  }
+];
+
+export const HISTORY_TIMELINE: HistoryTimelineEvent[] = [
+  {
+    id: 'hist-operation-searchlight',
+    date: '25–26 Mar 1971',
+    title: 'Operation Searchlight — the war begins',
+    description: 'On the night of 25 March, the Pakistan Army launched Operation Searchlight, a crackdown on Dhaka and across East Pakistan targeting civilians, students, police and Bengali members of the armed forces. The resistance that followed became the Liberation War.',
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-declaration-independence',
+    date: '26 Mar 1971',
+    title: 'Declaration of Independence',
+    description: 'Sheikh Mujibur Rahman declared the independence of Bangladesh shortly before his arrest in the early hours of 26 March. The date is observed as Independence Day.',
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-teliapara',
+    date: '4 Apr 1971',
+    title: 'Teliapara conference — a command is chosen',
+    description: 'Senior officers of the liberation forces met at Teliapara and unanimously called on Col. M. A. G. Osmani to command the liberation force, giving the scattered resistance its first unified command structure.',
+    source: 'Financial Express'
+  },
+  {
+    id: 'hist-provisional-government',
+    date: '10 Apr 1971',
+    title: 'Provisional government formed',
+    description: 'A provisional Bangladesh government-in-exile was formed, giving the liberation struggle political leadership.',
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-osmani-command',
+    date: '12 Apr 1971',
+    title: 'Osmani takes command',
+    description: 'M. A. G. Osmani took up command of the Bangladesh Armed Forces.',
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-mujibnagar',
+    date: '17 Apr 1971',
+    title: 'Mujibnagar government sworn in',
+    description: 'The provisional government took its oath at Baidyanathtala (Mujibnagar), Meherpur, with Syed Nazrul Islam as Acting President and Tajuddin Ahmad as Prime Minister.',
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-sectors',
+    date: '7–17 Jul 1971',
+    title: 'Regular brigades raised; eleven sectors',
+    description: 'Z Force was raised on 7 July under Lt. Col. Ziaur Rahman; the Sector Commanders’ Conference (11–17 July) divided the country into eleven military sectors. K Force followed in September and S Force in October.',
+    source: 'Wikipedia — Armed Forces Day (Bangladesh)'
+  },
+  {
+    id: 'hist-operation-jackpot',
+    date: '15 Aug 1971',
+    title: 'Operation Jackpot — the Navy strikes',
+    description: 'About 500 naval commandos, trained in India, simultaneously mined and attacked ports and shipping at Chittagong, Mongla, Chandpur and Narayanganj, sinking or disabling dozens of vessels. The gunboats Padma and Palash became the first Bangladeshi vessels.',
+    source: 'Wikipedia — Armed Forces Day (Bangladesh)'
+  },
+  {
+    id: 'hist-matiur-rahman',
+    date: '20 Aug 1971',
+    title: 'Flight Lieutenant Matiur Rahman',
+    description: 'Bengali instructor Flt. Lt. Matiur Rahman attempted to fly a T-33 trainer from PAF Base Masroor to India to join the liberation forces; the aircraft crashed in Thatta and both men aboard died. He was later awarded the Bir Sreshtho.',
+    source: 'Wikipedia — Bir Sreshtho'
+  },
+  {
+    id: 'hist-kilo-flight',
+    date: '28 Sep 1971',
+    title: 'Kilo Flight — the Air Force is born',
+    description: 'At Dimapur in Nagaland, a small unit called Kilo Flight was formed with Bengali pilots and technicians and an Otter aircraft, an Alouette helicopter and a Caribou transport lent by India — the beginning of the Bangladesh Air Force.',
+    source: 'Daily Sun'
+  },
+  {
+    id: 'hist-three-services',
+    date: '21 Nov 1971',
+    title: 'The Armed Forces are formed',
+    description: 'The Bangladesh Forces were divided into three separate services — Army, Navy and Air Force — and launched joint operations against the Pakistan Armed Forces. Observed ever since as Armed Forces Day.',
+    source: 'Wikipedia — Armed Forces Day (Bangladesh)'
+  },
+  {
+    id: 'hist-india-joins',
+    date: '3 Dec 1971',
+    title: 'India joins the war; Kilo Flight’s first raids',
+    description: 'After Pakistan’s pre-emptive air strikes on northern India, India entered the war. On 3–4 December Kilo Flight flew its first raids, the Otter against Chittagong’s fuel tanks and the Alouette against the Godnail depot near Narayanganj.',
+    source: 'Wikipedia — Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-victory-day',
+    date: '16 Dec 1971',
+    title: 'Victory Day — surrender at Dhaka',
+    description: 'Lt. Gen. A. A. K. Niazi, commander of Pakistan’s Eastern Command, signed the instrument of surrender in Dhaka before India’s Lt. Gen. Jagjit Singh Aurora. About 93,000 Pakistani troops surrendered, ending the nine-month war.',
+    source: 'Wikipedia — Bangladesh Liberation War'
+  },
+  {
+    id: 'hist-bir-sreshtho',
+    date: '15 Dec 1973',
+    title: 'Bir Sreshtho gazetted',
+    description: 'The Bangladesh Gazette published the seven Bir Sreshtho awards — the highest military honour, all posthumous: Capt. Mohiuddin Jahangir, Sepoy Hamidur Rahman and Sepoy Mostafa Kamal (Army); Engine Room Artificer Mohammad Ruhul Amin (Navy); Flt. Lt. Matiur Rahman (Air Force); and Lance Naik Munshi Abdur Rouf and Lance Naik Noor Mohammad Sheikh (then Bangladesh Rifles).',
+    source: 'Wikipedia — Bir Sreshtho'
+  },
+  {
+    id: 'hist-bma-founded',
+    date: '11 Jan 1974',
+    title: 'Bangladesh Military Academy founded',
+    description: 'The Bangladesh Military Academy was established at Comilla for training Army officers; it moved to Bhatiary, Chattogram, in March 1976, and has trained Navy and Air Force officers since 1983.',
+    source: 'Wikipedia — Bangladesh Military Academy'
+  },
+  {
+    id: 'hist-first-peacekeeping',
+    date: '1988',
+    title: 'First UN peacekeeping deployment',
+    description: 'Bangladesh sent its first peacekeepers — 15 military observers to UNIIMOG, monitoring the Iran–Iraq ceasefire — and also took part in UNTAG in Namibia. Bangladesh went on to become one of the world’s largest troop contributors.',
+    source: 'Wikipedia — Bangladesh in UN peacekeeping'
+  },
+  {
+    id: 'hist-mig29-arrive',
+    date: 'Dec 1999 – Mar 2000',
+    title: 'MiG-29s arrive',
+    description: 'Bangladesh’s eight MiG-29s (six single-seat and two UB trainers) were delivered from Russia — the first four in December 1999, the rest in February 2000 — and entered service in March 2000. They remain the Air Force’s most capable fighters.',
+    source: 'Wikipedia — Mikoyan MiG-29'
+  },
+  {
+    id: 'hist-unifil',
+    date: '2010',
+    title: 'Navy ships join UNIFIL in Lebanon',
+    description: 'Bangladesh Navy ships deployed as part of the UN maritime task force off Lebanon — the Navy’s first deployment of ships on a UN mission.',
+    source: 'Daily Star'
+  },
+  {
+    id: 'hist-female-peacekeepers',
+    date: '2015',
+    title: 'First all-female peacekeeping unit',
+    description: 'Bangladesh deployed the first all-female peacekeeping unit in Haiti — 160 women troops — later the subject of the documentary Journey of a Thousand Miles: Peacekeepers.',
+    source: 'Wikipedia — Bangladesh in UN peacekeeping'
+  },
+  {
+    id: 'hist-first-submarines',
+    date: '12 Mar 2017',
+    title: 'Bangladesh’s first submarines',
+    description: 'BNS Nabajatra (S161) and BNS Joyjatra (S162), two Type 035G (Ming-class) diesel-electric submarines bought from China, were commissioned at Chattogram — making the Navy a three-dimensional force.',
+    source: 'Wikipedia — Type 035 submarine'
   }
 ];
