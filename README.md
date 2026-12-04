@@ -1,6 +1,6 @@
-# GoBDArmy — Bangladesh Defense Forces Showcase
+# gobdarmy — Go BD Army
 
-GoBDArmy is an interactive digital showcase and educational reference project focused on exploring Bangladesh's defense forces. The application is organized as a dashboard with dedicated views and detail panels for force information and related showcase content.
+gobdarmy is your guide to the Bangladesh Armed Forces: Army, Navy & Air Force ranks, uniforms, equipment, careers and ISSB prep, all in one free place. An interactive digital showcase and educational reference project focused on exploring Bangladesh's defense forces. The application is organized as a dashboard with dedicated views and detail panels for force information and related showcase content.
 
 ## Areas of the Showcase
 Based on the current application structure, the project includes views for:
@@ -25,8 +25,6 @@ The interface also includes global search and detail modals for ranks, posts, un
 - Lucide React
 - Motion
 - Three.js
-- Express
-- Google GenAI SDK
 
 ## Getting Started
 Prerequisite: a recent Node.js runtime and a package manager.

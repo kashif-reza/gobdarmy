@@ -148,7 +148,7 @@ const MainContent: React.FC = () => {
             </div>
 
             <div className="max-w-7xl mx-auto pt-6 mt-6 border-t border-stone-900 text-center text-stone-600 text-[11px] font-mono">
-              TACTICAL // BD · gobdarmy · Educational Defense Encyclopedia · Built for Bangladesh Armed Forces Showcase
+              gobdarmy — Go BD Army · Bangladesh Armed Forces Guide · Educational showcase, not an official source
             </div>
           </footer>
         </main>

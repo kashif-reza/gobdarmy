@@ -1,6 +1,1 @@
-{
-  "name": "TACTICAL // BD — Interactive Defense Showcase",
-  "description": "A digital showcase platform exploring Bangladesh's defense forces, ranks, uniforms, insignia, equipment, roles, and capabilities.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
+{"description":"gobdarmy — your guide to the Bangladesh Armed Forces: Army, Navy & Air Force ranks, uniforms, equipment, careers and ISSB prep, all in one free place.","majorCapabilities":[],"name":"gobdarmy","requestFramePermissions":[]}

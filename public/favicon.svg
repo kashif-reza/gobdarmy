@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#070b09"/>
-  <path d="M32 8 L52 16 V32 C52 46 44 55 32 58 C20 55 12 46 12 32 V16 Z" fill="none" stroke="#c5a059" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M32 18 L32 46 M22 28 L42 28" stroke="#c5a059" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="32" cy="32" r="3" fill="#c5a059"/>
+  <!-- gobdarmy favicon — own design: Bangladesh green, red disc from the flag, white G for gobdarmy, gold rank bar -->
+  <rect width="64" height="64" rx="14" fill="#006A4E"/>
+  <circle cx="49" cy="15" r="8" fill="#F42A41"/>
+  <text x="32" y="45" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" text-anchor="middle">G</text>
+  <rect x="14" y="50" width="36" height="3" rx="1.5" fill="#C5A059"/>
 </svg>
