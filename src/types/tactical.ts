@@ -205,3 +205,77 @@ export interface HistoryTimelineEvent {
   description: string;
   source: string;
 }
+
+export interface ServiceGuideInventoryItem {
+  name: string;
+  role: string;
+  service: ForceType;
+  image: string;
+  photoNote?: string;
+  photoCredit: string;
+  source: string;
+}
+
+export interface ServiceGuideInventoryGroup {
+  id: string;
+  title: string;
+  summary: string;
+  items: ServiceGuideInventoryItem[];
+}
+
+export interface ServiceGuideOrgLevel {
+  tier: number;
+  levelName: string;
+  oneLineRole: string;
+  examples: string[];
+  source: string;
+}
+
+export interface ServiceGuideImpactCard {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  highlightStat?: string;
+  image: string;
+  photoCredit: string;
+  source: string;
+}
+
+export interface ServiceGuideFuturePlan {
+  title: string;
+  category: string;
+  statusLabel: string;
+  summary: string;
+  source: string;
+}
+
+export interface ServiceGuide {
+  forceId: 'army' | 'navy' | 'air-force';
+  name: ForceType;
+  nativeName: string;
+  tagline: string;
+  atAGlance: {
+    founded: string;
+    foundedSource: string;
+    size: string;
+    sizeSource: string;
+    headquarters: string;
+    motto: string;
+    nativeMotto: string;
+    chiefTitle: string;
+    mainBases: string[];
+    officialPortal: string;
+  };
+  whatWeHave: ServiceGuideInventoryGroup[];
+  howItIsOrganised: {
+    intro: string;
+    levels: ServiceGuideOrgLevel[];
+  };
+  whatWeGain: ServiceGuideImpactCard[];
+  whatWeWillDo: {
+    intro: string;
+    plans: ServiceGuideFuturePlan[];
+  };
+  sources: { label: string; url?: string }[];
+}

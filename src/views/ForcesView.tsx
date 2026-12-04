@@ -9,17 +9,31 @@ export const ForcesView: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Header */}
-      <div className="border-b border-stone-800 pb-5">
-        <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Sovereignty & National Security
+      <div className="border-b border-stone-800 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
+            Sovereignty & National Security
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
+            Bangladesh Defense Forces
+          </h1>
+          <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
+            Explore complete guides to the three service branches of the Bangladesh Armed Forces:
+            what each service has, how it is organised, what it does for Bangladesh, and its Forces Goal 2030 plans.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Bangladesh Defense Forces
-        </h1>
-        <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
-          Comprehensive exploration of the three service branches of the Bangladesh Armed Forces:
-          the Army, the Navy, and the Air Force, safeguarding the homeland across land, sea, and air.
-        </p>
+
+        <div className="flex flex-wrap gap-2 shrink-0">
+          {forces.map((f) => (
+            <button
+              key={f.id}
+              onClick={() => navigateToForce(f.id)}
+              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-emerald-950 border border-stone-800 hover:border-emerald-700/60 text-xs font-semibold text-stone-200 hover:text-[#c5a059] transition-colors cursor-pointer"
+            >
+              {f.name.replace('Bangladesh ', '')} Guide
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Force Showcase Cards */}
@@ -81,14 +95,19 @@ export const ForcesView: React.FC = () => {
                   </div>
                 </div>
 
+                {/* 5-Section Guide Preview */}
+                <div className="text-[11px] font-mono text-stone-400 bg-stone-950/60 border border-stone-800/80 rounded-xl px-3.5 py-2">
+                  Guide includes: At a Glance · What We Have · How It Is Organised · What We Gain · Forces Goal 2030
+                </div>
+
                 {/* Vector Color Palette Preview */}
-                <div className="pt-2">
+                <div className="pt-1">
                   <ForceVectorPaletteViewer forceId={force.id} compact={true} />
                 </div>
               </div>
 
               {/* Action Button */}
-              <div className="pt-4 border-t border-stone-800/80 flex items-center justify-between">
+              <div className="pt-4 border-t border-stone-800/80 flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs font-mono text-stone-400">
                   {force.personnelEstimate.split('(')[0]}
                 </span>
@@ -96,7 +115,7 @@ export const ForcesView: React.FC = () => {
                   onClick={() => navigateToForce(force.id)}
                   className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition-all cursor-pointer"
                 >
-                  <span>Open Service Explorer</span>
+                  <span>Open Full Service Guide</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>

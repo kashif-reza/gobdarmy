@@ -294,18 +294,31 @@ export const DashboardView: React.FC = () => {
 
       {/* 3. Featured Defense Forces Cards */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex items-center justify-between border-b border-stone-800 pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-800 pb-3">
           <div>
-            <h2 className="text-2xl font-bold text-stone-100 font-display">Bangladesh Armed Forces</h2>
-            <p className="text-xs text-stone-400 mt-0.5">Explore each service branch in deep detail</p>
+            <h2 className="text-2xl font-bold text-stone-100 font-display">Bangladesh Armed Forces — Service Guides</h2>
+            <p className="text-xs text-stone-400 mt-0.5">
+              Complete 5-part guides: what we have, how each service is organised, what we gain, and Forces Goal 2030
+            </p>
           </div>
-          <button
-            onClick={() => setActiveView('forces')}
-            className="flex items-center gap-1 text-xs text-[#c5a059] hover:underline font-medium"
-          >
-            <span>View All Details</span>
-            <ChevronRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {forces.map((f) => (
+              <button
+                key={f.id}
+                onClick={() => navigateToForce(f.id)}
+                className="px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-emerald-950 border border-stone-800 hover:border-emerald-700/60 text-xs font-medium text-stone-200 hover:text-[#c5a059] transition-colors cursor-pointer"
+              >
+                {f.name.replace('Bangladesh ', '')} Guide
+              </button>
+            ))}
+            <button
+              onClick={() => setActiveView('forces')}
+              className="flex items-center gap-1 text-xs text-[#c5a059] hover:underline font-medium pl-1 cursor-pointer"
+            >
+              <span>All Forces</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -351,11 +364,11 @@ export const DashboardView: React.FC = () => {
                 </div>
 
                 <div className="pt-3 border-t border-stone-800/80 flex items-center justify-between text-xs">
-                  <span className="text-stone-400 font-mono text-[11px]">
-                    Commander: <span className="text-stone-200">{force.commanderTitle}</span>
+                  <span className="text-stone-400 font-mono text-[11px] truncate pr-2">
+                    {force.commanderTitle}
                   </span>
-                  <span className="text-emerald-400 font-medium group-hover:translate-x-1 transition-transform flex items-center gap-1">
-                    <span>Explore</span>
+                  <span className="text-emerald-400 font-semibold group-hover:translate-x-1 transition-transform flex items-center gap-1 shrink-0">
+                    <span>Open Service Guide</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>

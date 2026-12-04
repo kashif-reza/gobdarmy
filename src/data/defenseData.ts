@@ -1758,7 +1758,7 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — BNS Somudra Joy)',
     source: 'Wikipedia — BNS Somudra Joy; globalsecurity.org'
-  },,
+  },
   {
     id: 'equip-bns-dhaleshwari',
     name: 'BNS Dhaleshwari (Castle-class Corvette)',
