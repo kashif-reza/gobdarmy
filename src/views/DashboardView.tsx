@@ -69,7 +69,7 @@ export const DashboardView: React.FC = () => {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-100 tracking-tight font-display text-balance">
-            TACTICAL <span className="text-[#c5a059]">//</span> BD
+            GO BD <span className="text-[#c5a059]">ARMY</span>
           </h1>
 
           <p className="text-base sm:text-lg text-stone-400 max-w-2xl mx-auto leading-relaxed text-balance">
@@ -163,7 +163,7 @@ export const DashboardView: React.FC = () => {
                   ARMY GUIDE <span className="text-[#c5a059]">//</span> COMMANDER TANVIR
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
-                  Your tactical digital mentor throughout the TACTICAL // BD showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.
+                  Your tactical digital mentor throughout the Go BD Army showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.
                 </p>
               </div>
 
@@ -678,7 +678,7 @@ export const DashboardView: React.FC = () => {
         <div className="p-4 rounded-xl bg-stone-900/30 border border-stone-800/60 text-center text-xs text-stone-400 space-y-1">
           <div className="font-semibold text-stone-300">Public Information & Transparency Policy</div>
           <p className="max-w-3xl mx-auto leading-relaxed">
-            TACTICAL // BD displays verified, publicly accessible educational information regarding the structure, history, insignia, and openly documented capabilities of the Bangladesh Armed Forces. No sensitive operational deployments, real-time tactical positions, or classified materials are hosted.
+            Go BD Army displays verified, publicly accessible educational information regarding the structure, history, insignia, and openly documented capabilities of the Bangladesh Armed Forces. No sensitive operational deployments, real-time tactical positions, or classified materials are hosted.
           </p>
         </div>
       </section>

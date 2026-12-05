@@ -5,7 +5,7 @@ import { Info, HelpCircle, ShieldCheck, BookOpen, Search, Bookmark, Timer, Exter
 const faqs: { q: string; a: string }[] = [
   {
     q: 'Is this an official Bangladesh Armed Forces website?',
-    a: 'No. TACTICAL // BD is an educational showcase, not an official government or military website. Verify any factual defence-related information against reliable official sources before relying on it.',
+    a: 'No. Go BD Army is an educational showcase, not an official government or military website. Verify any factual defence-related information against reliable official sources before relying on it.',
   },
   {
     q: 'Do I need an account to use it?',

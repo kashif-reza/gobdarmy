@@ -30,13 +30,13 @@ export const Navbar: React.FC = () => {
           <button
             onClick={() => handleNavClick('dashboard')}
             className="flex items-center gap-2.5 text-left focus:outline-none group shrink-0"
-            aria-label="TACTICAL // BD — go to dashboard"
+            aria-label="Go BD Army — go to dashboard"
           >
             <div className="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
               <Shield className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="text-xl font-bold tracking-wider text-stone-100 font-display whitespace-nowrap">
-              TACTICAL <span className="text-[#c5a059] font-normal">//</span> BD
+              GO BD <span className="text-[#c5a059] font-normal">ARMY</span>
             </div>
           </button>
 

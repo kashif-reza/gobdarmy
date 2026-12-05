@@ -47,7 +47,7 @@ export const ArchivalExhibitModal: React.FC = () => {
     soundEngine.playClick();
     if (navigator.clipboard) {
       navigator.clipboard.writeText(
-        `${selectedExhibit.title} (${selectedExhibit.accessionNumber}) - TACTICAL // BD Military Museum`
+        `${selectedExhibit.title} (${selectedExhibit.accessionNumber}) - Go BD Army Military Museum`
       );
       showToast('Archival accession dossier copied to clipboard', 'success');
     }
