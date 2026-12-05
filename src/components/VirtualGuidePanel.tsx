@@ -55,12 +55,14 @@ export const VirtualGuidePanel: React.FC = () => {
   } = useShowcase();
 
   const [isOpen, setIsOpen] = useState<boolean>(() => {
-    // Read from localStorage if user had minimized it previously
+    // Start minimised for new visitors so the panel never covers page
+    // content. Only re-open automatically if this visitor explicitly
+    // opened it before (saved 'false' = not minimised).
     try {
       const saved = localStorage.getItem('gobdarmy_guide_minimized');
-      return saved !== 'true';
+      return saved === 'false';
     } catch {
-      return true;
+      return false;
     }
   });
 
