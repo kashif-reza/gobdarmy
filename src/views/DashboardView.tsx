@@ -566,6 +566,28 @@ export const DashboardView: React.FC = () => {
         </div>
       </section>
 
+      {/* Sister project: ISSB Bro — officer preparation companion */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0a1810] via-[#09120c] to-[#070e0a] border border-emerald-800/60 p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
+          <div className="space-y-3 max-w-2xl text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#c5a059] uppercase tracking-wider">
+              <Compass className="w-4 h-4" />
+              <span>Sister Project · Prepare to Serve</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-stone-100 font-display">
+              Want to become an officer? Prepare with ISSB Bro
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+              ISSB Bro is the complete preparation companion from the same maker — eligibility checker, preliminary written mocks for Army, Navy and Air Force, medical self-check, PAT fitness plan and the 4-day ISSB. A separate, independent prep site — not an official ISSB or Armed Forces website.
+            </p>
+          </div>
+          <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-xs transition-all shadow-xl hover:shadow-[#c5a059]/30 shrink-0 cursor-pointer">
+            <span>Open ISSB Bro</span>
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+      </section>
+
       {/* 5. Spotlight: Featured Ranks & Equipment */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

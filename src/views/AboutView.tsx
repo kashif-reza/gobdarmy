@@ -1,6 +1,6 @@
 import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
-import { Info, HelpCircle, ShieldCheck, BookOpen, Search, Bookmark, Timer } from 'lucide-react';
+import { Info, HelpCircle, ShieldCheck, BookOpen, Search, Bookmark, Timer, ExternalLink } from 'lucide-react';
 
 const faqs: { q: string; a: string }[] = [
   {
@@ -22,6 +22,10 @@ const faqs: { q: string; a: string }[] = [
   {
     q: 'Where do the official recruitment links go?',
     a: 'To the official joining portals of the Bangladesh Army, Navy and Air Force, listed in the Careers & ISSB view. Those sites are run by the services themselves, not by this showcase.',
+  },
+  {
+    q: 'I want to become an officer — where can I prepare for the ISSB?',
+    a: 'Try ISSB Bro (issbbro-three.vercel.app), the sister preparation site from the same maker: eligibility checker, preliminary written mocks, medical self-check, PAT fitness plan and the 4-day ISSB. It is an independent prep site, not an official ISSB or Armed Forces website.',
   },
   {
     q: 'Why do some photos not match the item shown?',
@@ -90,6 +94,20 @@ export const AboutView: React.FC = () => {
           official sources before relying on them, especially for anything related to recruitment,
           eligibility or service conditions.
         </p>
+      </section>
+
+      {/* Sister project: ISSB Bro */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
+        <h2 className="text-xl font-bold text-stone-100 font-display">Prepare with ISSB Bro</h2>
+        <p className="text-sm text-stone-300 leading-relaxed">
+          Want to become a commissioned officer? ISSB Bro — the sister site to this guide — is a complete, free preparation companion: eligibility checker, preliminary written mocks for Army, Navy and Air Force, medical self-check, PAT fitness plan, and the 4-day ISSB, in English and Bangla.
+        </p>
+        <p className="text-sm text-stone-400 leading-relaxed">
+          Like this site, ISSB Bro is an independent project, not an official ISSB or Armed Forces website.
+        </p>
+        <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer">
+          Open ISSB Bro <ExternalLink className="w-4 h-4" />
+        </a>
       </section>
 
       {/* How to use */}
