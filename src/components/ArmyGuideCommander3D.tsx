@@ -101,10 +101,12 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // "Saluting…", note, counter) only proved triggerAnimation ran;
     // it proved nothing about the render loop holding the pose. The
     // pose angles themselves were verified correct in isolation with
-    // the project's own Three.js (salute glove at (0.13, 2.00, 0.15),
-    // the right temple) — so the angles are NOT the bug and are left
-    // unchanged. The latch below owns the right arm for the full hold
-    // on its own wall clock, independent of that shared channel.
+    // the project's own Three.js — but on the WRONG side: the glove
+    // landed at (0.13, 2.00, 0.15), which is the character's LEFT
+    // temple (viewer's right), because the arm groups are named
+    // mirrored (see SALUTE_POSE). The latch below owns the
+    // character's right arm for the full hold on its own wall clock,
+    // independent of that shared channel.
     saluteActive: false,
     saluteStartedAt: 0, // performance.now() ms at trigger
     saluteWeight: 0, // 0 = arm free, 1 = full salute pose
@@ -750,6 +752,13 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     commanderRoot.add(torsoGroup);
 
     // 3. Left Arm Group (Bangladesh Flag Shoulder Patch + Tactical Watch)
+    // MIRROR WARNING: the face is at +Z toward the camera, so in
+    // screen space -X is the viewer's left — which is the CHARACTER'S
+    // RIGHT side. This group at x=-0.39 is therefore the character's
+    // right arm (the saluting arm); the "rightArmGroup" at x=+0.39
+    // is the character's left arm. The names are viewer-side labels
+    // from the original build; do not "fix" them by swapping the
+    // variables — every pose below is written against these names.
     const leftArmGroup = new THREE.Group();
     leftArmGroup.position.set(-0.39, 1.51, 0);
 
@@ -822,7 +831,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     rightUpperArm.position.y = -0.18;
     rightArmGroup.add(rightUpperArm);
 
-    // Right Forearm Group (Rotates during salute)
+    // Right Forearm Group (character's left forearm; no longer the
+    // salute arm — the salute now drives the -0.39 group, see
+    // SALUTE_POSE)
     const rightForearmGroup = new THREE.Group();
     rightForearmGroup.position.y = -0.34;
 
@@ -1120,10 +1131,15 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // vest), which is why screenshots showed "arms at sides" even though
     // the state machine was running. The new poses put the hand where
     // the gesture reads from the front camera:
-    // salute hand (0.13, 2.00) at the temple, wave hand (0.91, 1.92)
-    // raised out to the side, point hand (1.07, 1.56) straight out,
-    // think hand (0.13, 1.71) at the chin, explain hands (±0.52, 1.34)
-    // forward at chest height.
+    // wave hand (0.91, 1.92) raised out to the side, point hand
+    // (1.07, 1.56) straight out, think hand (0.13, 1.71) at the chin,
+    // explain hands (±0.52, 1.34) forward at chest height. (The
+    // salute hand is NOT in this list: it lives in SALUTE_POSE and
+    // the latch, at the character's RIGHT temple (-0.21, 2.00) —
+    // the old (0.13, 2.00) salute was the LEFT temple. Note the arm
+    // groups are named mirrored: rArm fields drive the +0.39 group,
+    // the character's left arm, so welcome/point/think wave with the
+    // left hand; that renders fine and is left as-is.)
     const ANIMATION_POSES: Record<Exclude<GuideAnimation, 'idle' | 'salute'>, Pose> = {
       welcome: {
         rArmX: -0.92, rArmZ: 1.75, rArmY: -0.48, rForeX: 0.28, rForeZ: 0.63, rForeY: -1.32,
@@ -1151,9 +1167,24 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         headX: 0.14, headY: 0, torsoLean: 0.1,
       },
     };
+    // SALUTE — character's RIGHT arm (see the mirror note on the arm
+    // groups above: the face is at +Z toward the camera, so the group
+    // at x=-0.39 — named leftArmGroup — is the character's right arm,
+    // on the viewer's left; the group at x=+0.39 is the left arm).
+    // The previous SALUTE_POSE drove the rArm fields, i.e. the +0.39
+    // group: rendered screenshots proved it — the arm raised on the
+    // viewer's right, glove at (+0.13, 2.00, 0.15), the character's
+    // LEFT temple. The angles below are the mirror of that pose
+    // (Y/Z negated, X kept), verified numerically with the project's
+    // own Three.js: glove at (-0.21, 2.00, 0.17), the character's
+    // RIGHT temple. The outward offset (glove centre x -0.21, not
+    // -0.13) puts the glove clear of the head/beret silhouette
+    // (face half-width 0.15, beret half-width 0.22), so the glove is
+    // seen flat beside the temple instead of peeking from behind the
+    // beret. The other arm stays at attention during the salute.
     const SALUTE_POSE: Pose = {
-      rArmX: 1.15, rArmZ: -1.72, rArmY: -0.65, rForeX: 1.14, rForeZ: -0.97, rForeY: 0.26,
-      lArmX: 0.02, lArmZ: -0.06, lArmY: 0, lForeX: 0.05, lForeZ: 0, lForeY: 0,
+      rArmX: 0.02, rArmZ: 0.06, rArmY: 0, rForeX: 0.05, rForeZ: 0, rForeY: 0,
+      lArmX: 0.9, lArmZ: 1.92, lArmY: 0.65, lForeX: 1.35, lForeZ: 1.17, lForeY: -0.26,
       headX: 0, headY: 0, torsoLean: 0,
     };
 
@@ -1332,12 +1363,17 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         };
       }
 
-      // Salute override: blend the RIGHT arm toward the salute pose by
-      // saluteWeight, AFTER the generic pose is chosen. At full weight
-      // the arm is unambiguously at the temple whatever else the state
-      // machine is doing (welcome / explain / point included) — this
-      // is what the previous fix lacked: its pose was correct, but
-      // nothing protected it from being overwritten before render.
+      // Salute override: blend the character's RIGHT arm toward the
+      // salute pose by saluteWeight, AFTER the generic pose is chosen.
+      // That arm is the group at x=-0.39, driven by the lArm/lFore
+      // fields (see the mirror note on SALUTE_POSE); the other arm is
+      // blended back to its at-attention rest pose, so no competing
+      // gesture can raise the wrong arm mid-salute. At full weight
+      // the arm is unambiguously at the right temple whatever else
+      // the state machine is doing (welcome / explain / point
+      // included) — this is what the previous fix lacked: its pose
+      // was correct, but nothing protected it from being overwritten
+      // before render. Latch timing/weight logic is unchanged.
       if (a.saluteWeight > 0) {
         const w = a.saluteWeight;
         target = {
@@ -1348,6 +1384,12 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
           rForeX: THREE.MathUtils.lerp(target.rForeX, SALUTE_POSE.rForeX, w),
           rForeZ: THREE.MathUtils.lerp(target.rForeZ, SALUTE_POSE.rForeZ, w),
           rForeY: THREE.MathUtils.lerp(target.rForeY, SALUTE_POSE.rForeY, w),
+          lArmX: THREE.MathUtils.lerp(target.lArmX, SALUTE_POSE.lArmX, w),
+          lArmZ: THREE.MathUtils.lerp(target.lArmZ, SALUTE_POSE.lArmZ, w),
+          lArmY: THREE.MathUtils.lerp(target.lArmY, SALUTE_POSE.lArmY, w),
+          lForeX: THREE.MathUtils.lerp(target.lForeX, SALUTE_POSE.lForeX, w),
+          lForeZ: THREE.MathUtils.lerp(target.lForeZ, SALUTE_POSE.lForeZ, w),
+          lForeY: THREE.MathUtils.lerp(target.lForeY, SALUTE_POSE.lForeY, w),
         };
       }
 
