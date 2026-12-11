@@ -102,7 +102,7 @@ export const PostsView: React.FC = () => {
             >
               All Departments
             </button>
-            {departments.slice(0, 4).map((dept) => (
+            {departments.map((dept) => (
               <button
                 key={dept}
                 onClick={() => setSelectedDept(dept)}

@@ -128,6 +128,19 @@ export const CareerDetailModal: React.FC = () => {
             </div>
           </div>
 
+          {/* Public Source Citation */}
+          <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800/80 pt-3 space-y-1">
+            <div>Source: {selectedCareer.source}</div>
+            {selectedCareer.lastVerified && <div>Verified: {selectedCareer.lastVerified}</div>}
+            {selectedCareer.sourceUrl && (
+              <div>
+                <a href={selectedCareer.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
+                  Open source ↗
+                </a>
+              </div>
+            )}
+          </div>
+
           {/* Official Recruitment Disclaimer */}
           <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/40 text-xs text-amber-200/90 flex items-start gap-3">
             <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />

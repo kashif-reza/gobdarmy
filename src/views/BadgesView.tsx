@@ -51,6 +51,9 @@ export const BadgesView: React.FC = () => {
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Explore the highest national military awards, airborne wings, naval dolphin pins, pilot brevets, and service insignia earned through extraordinary valor and rigorous qualification.
         </p>
+        <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
+          The four gallantry medals show real photographs. Other badges are shown as schematic illustrations — not the official insignia.
+        </p>
       </div>
 
       {/* Search & Filter Bar */}

@@ -77,7 +77,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                toggleFavorite(exhibit.id, 'equipment', exhibit);
+                toggleFavorite(exhibit.id, 'exhibit', exhibit);
               }}
               className={`p-1.5 rounded-lg border transition-colors ${
                 isFavorite(exhibit.id)

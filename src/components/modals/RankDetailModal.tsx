@@ -134,8 +134,16 @@ export const RankDetailModal: React.FC = () => {
           </div>
 
           {/* Public Source Citation */}
-          <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800/80 pt-3">
-            Source: {selectedRank.source}
+          <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800/80 pt-3 space-y-1">
+            <div>Source: {selectedRank.source}</div>
+            {selectedRank.lastVerified && <div>Verified: {selectedRank.lastVerified}</div>}
+            {selectedRank.sourceUrl && (
+              <div>
+                <a href={selectedRank.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
+                  Open source ↗
+                </a>
+              </div>
+            )}
           </div>
         </div>
 

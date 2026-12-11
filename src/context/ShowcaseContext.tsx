@@ -51,9 +51,49 @@ export interface ToastMessage {
 
 interface FavoriteEntry {
   id: string;
-  type: 'rank' | 'post' | 'uniform' | 'badge' | 'equipment' | 'career';
+  type: 'rank' | 'post' | 'uniform' | 'badge' | 'equipment' | 'career' | 'exhibit';
   data: any;
   savedAt: string;
+}
+
+// Hash deep-links: every view is shareable and survives a refresh, with no
+// router dependency. '#/forces/army' opens the Army service guide, etc.
+const VIEW_HASHES: Record<ViewSection, string> = {
+  dashboard: '#/',
+  forces: '#/forces',
+  'force-detail': '#/forces',
+  ranks: '#/ranks',
+  posts: '#/posts',
+  uniforms: '#/uniforms',
+  badges: '#/badges',
+  equipment: '#/equipment',
+  capabilities: '#/capabilities',
+  history: '#/history',
+  archive: '#/archive',
+  careers: '#/careers',
+  simulator: '#/simulator',
+  compare: '#/compare',
+  favorites: '#/favorites',
+  admin: '#/admin',
+  about: '#/about',
+};
+
+function parseHash(): { view: ViewSection; forceId?: string } {
+  const raw = window.location.hash.replace(/^#\/?/, '');
+  const [seg, param] = raw.split('/');
+  if (!seg) return { view: 'dashboard' };
+  if (seg === 'forces' && param && ['army', 'navy', 'air-force'].includes(param)) {
+    return { view: 'force-detail', forceId: param };
+  }
+  if ((Object.keys(VIEW_HASHES) as ViewSection[]).includes(seg as ViewSection)) {
+    return { view: seg as ViewSection };
+  }
+  return { view: 'dashboard' };
+}
+
+function hashFor(view: ViewSection, forceId: string): string {
+  if (view === 'force-detail') return `#/forces/${forceId}`;
+  return VIEW_HASHES[view];
 }
 
 interface ShowcaseContextType {
@@ -123,13 +163,34 @@ interface ShowcaseContextType {
 const ShowcaseContext = createContext<ShowcaseContextType | undefined>(undefined);
 
 export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [activeView, setActiveView] = useState<ViewSection>('dashboard');
+  // Start on the view named by the URL hash, so a shared link or a refresh
+  // lands on the same view instead of always resetting to the Dashboard.
+  const [initialHash] = useState(parseHash);
+  const [activeView, setActiveViewState] = useState<ViewSection>(initialHash.view);
+  const [selectedForceId, setSelectedForceId] = useState<string>(initialHash.forceId ?? 'army');
+
+  // Keep the URL hash in step with the view (pushState: no hashchange loop),
+  // and honour the browser back/forward buttons via the hashchange event.
+  const setActiveView = (view: ViewSection) => {
+    setActiveViewState(view);
+    const hash = hashFor(view, selectedForceId);
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+  };
+
+  useEffect(() => {
+    const onHashChange = () => {
+      const parsed = parseHash();
+      setActiveViewState(parsed.view);
+      if (parsed.forceId) setSelectedForceId(parsed.forceId);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   // Return to the top of the page whenever the section changes
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [activeView]);
-  const [selectedForceId, setSelectedForceId] = useState<string>('army');
 
   // Modals
   const [selectedRank, setSelectedRank] = useState<RankItem | null>(null);
@@ -344,7 +405,8 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const navigateToForce = (forceId: string) => {
     setSelectedForceId(forceId);
-    setActiveView('force-detail');
+    setActiveViewState('force-detail');
+    window.history.pushState(null, '', `#/forces/${forceId}`);
   };
 
   return (

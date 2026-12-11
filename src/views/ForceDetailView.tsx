@@ -619,6 +619,10 @@ export const ForceDetailView: React.FC = () => {
 
         {/* Tab 1: Ranks */}
         {activeTab === 'ranks' && (
+          <>
+          <p className="text-[11px] text-stone-500 mb-4">
+            Rank insignia shown here are schematic illustrations — not the official insignia.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {forceRanks.map((r) => (
               <div
@@ -640,6 +644,7 @@ export const ForceDetailView: React.FC = () => {
               </div>
             ))}
           </div>
+          </>
         )}
 
         {/* Tab 2: Equipment */}
@@ -745,6 +750,10 @@ export const ForceDetailView: React.FC = () => {
 
         {/* Tab 5: Badges */}
         {activeTab === 'badges' && (
+          <>
+          <p className="text-[11px] text-stone-500 mb-4">
+            Gallantry medals show real photographs. Other badges are schematic illustrations — not the official insignia.
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {forceBadges.map((badge) => (
               <div
@@ -761,6 +770,7 @@ export const ForceDetailView: React.FC = () => {
               </div>
             ))}
           </div>
+          </>
         )}
 
         {/* Tab 6: Bases */}

@@ -24,6 +24,7 @@ export const FavoritesView: React.FC = () => {
     setSelectedBadge,
     setSelectedEquipment,
     setSelectedCareer,
+    setSelectedExhibit,
     setActiveView,
   } = useShowcase();
 
@@ -54,6 +55,15 @@ export const FavoritesView: React.FC = () => {
       case 'career':
         setSelectedCareer(fav.data);
         break;
+      case 'exhibit':
+        setSelectedExhibit(fav.data);
+        break;
+    }
+  };
+
+  const handleClearAll = () => {
+    if (window.confirm(`Remove all ${favorites.length} saved favorites? This cannot be undone.`)) {
+      clearFavorites();
     }
   };
 
@@ -75,7 +85,7 @@ export const FavoritesView: React.FC = () => {
 
         {favorites.length > 0 && (
           <button
-            onClick={clearFavorites}
+            onClick={handleClearAll}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-rose-400 hover:text-rose-300 transition-colors w-fit"
           >
             <Trash2 className="w-4 h-4" />
@@ -86,7 +96,7 @@ export const FavoritesView: React.FC = () => {
 
       {/* Filter Ribbon */}
       <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
-        {['all', 'rank', 'post', 'uniform', 'badge', 'equipment', 'career'].map((type) => (
+        {['all', 'rank', 'post', 'uniform', 'badge', 'equipment', 'career', 'exhibit'].map((type) => (
           <button
             key={type}
             onClick={() => setActiveCategoryFilter(type)}
@@ -116,11 +126,11 @@ export const FavoritesView: React.FC = () => {
                 >
                   {fav.type === 'rank' && <InsigniaView rank={fav.data} size="md" />}
                   {fav.type === 'badge' && <InsigniaView badge={fav.data} size="md" />}
-                  {(fav.type === 'equipment' || fav.type === 'uniform') && (
+                  {(fav.type === 'equipment' || fav.type === 'uniform' || fav.type === 'exhibit') && (
                     <img
                 loading="lazy"
                       src={fav.data.image}
-                      alt={fav.data.name}
+                      alt={fav.data.name || fav.data.title}
                       referrerPolicy="no-referrer"
                       className="w-14 h-14 object-cover rounded-xl bg-black border border-stone-800"
                     />

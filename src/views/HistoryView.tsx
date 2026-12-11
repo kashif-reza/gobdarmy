@@ -50,6 +50,16 @@ export const HistoryView: React.FC = () => {
                 <h3 className="text-lg font-bold text-stone-100 font-display">{event.title}</h3>
                 <p className="text-sm text-stone-400 leading-relaxed">{event.description}</p>
                 <p className="text-[11px] text-stone-500 font-mono">Source: {event.source}</p>
+                {event.lastVerified && (
+                  <p className="text-[11px] text-stone-500 font-mono">Verified: {event.lastVerified}</p>
+                )}
+                {event.sourceUrl && (
+                  <p className="text-[11px] font-mono">
+                    <a href={event.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
+                      Open source ↗
+                    </a>
+                  </p>
+                )}
               </div>
             </div>
           ))}

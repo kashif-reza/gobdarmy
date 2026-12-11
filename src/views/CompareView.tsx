@@ -25,6 +25,11 @@ export const CompareView: React.FC = () => {
           <p className="text-sm text-stone-400 mt-1 max-w-2xl">
             Compare two defense assets, military ranks, uniform specifications, or career pipelines with structured side-by-side attribute diffing.
           </p>
+          {compareType === 'rank' && (
+            <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
+              Rank insignia shown here are schematic illustrations — not the official insignia.
+            </p>
+          )}
         </div>
 
         {compareItems.length > 0 && (

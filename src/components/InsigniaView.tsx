@@ -6,6 +6,9 @@ interface InsigniaViewProps {
   badge?: BadgeItem;
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
+  /** Show the "schematic — not the official insignia" caption. Card grids
+   *  pass false and carry one legend line instead, so thumbnails stay compact. */
+  showLabel?: boolean;
 }
 
 export const InsigniaView: React.FC<InsigniaViewProps> = ({
@@ -13,7 +16,13 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
   badge,
   className = '',
   size = 'md',
+  showLabel = true,
 }) => {
+  const schematicLabel = (
+    <span className="block text-center text-[9px] leading-tight font-mono text-stone-500">
+      Schematic illustration — not the official insignia
+    </span>
+  );
   const sizeMap = {
     sm: 'w-10 h-10',
     md: 'w-16 h-16',
@@ -23,8 +32,9 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
 
   if (badge) {
     return (
+      <div className={`flex flex-col items-center gap-1 ${className}`}>
       <div
-        className={`flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-2 shadow-inner ${sizeMap[size]} ${className}`}
+        className={`flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-2 shadow-inner ${sizeMap[size]}`}
       >
         {badge.iconType === 'star' && (
           <svg viewBox="0 0 100 100" className="w-full h-full text-[#d4af37]">
@@ -93,19 +103,44 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
             <path d="M105 32 Q 95 20 85 28 Q 92 36 105 32 Z" fill="#d4af37" />
           </svg>
         )}
-        {(badge.iconType === 'cross' || badge.iconType === 'crest' || badge.iconType === 'shield' || badge.iconType === 'swords') && (
-          <svg viewBox="0 0 100 100" className="w-full h-full text-[#c5a059]">
-            <polygon
-              points="50,10 85,25 75,75 50,90 25,75 15,25"
-              fill="#13271d"
-              stroke="#d4af37"
-              strokeWidth="2.5"
-            />
-            <line x1="28" y1="28" x2="72" y2="72" stroke="#c5a059" strokeWidth="3" />
-            <line x1="72" y1="28" x2="28" y2="72" stroke="#c5a059" strokeWidth="3" />
-            <circle cx="50" cy="50" r="10" fill="#991b1b" stroke="#ffffff" strokeWidth="1.5" />
+        {badge.iconType === 'cross' && (
+          <svg viewBox="0 0 100 100" className="w-full h-full text-[#c5a059]" role="img" aria-label="Schematic cross badge illustration">
+            {/* Cross pattée — schematic only */}
+            <path d="M42 12 h16 v22 h22 v16 h-22 v38 h-16 v-38 h-22 v-16 h22 z" fill="#13271d" stroke="#d4af37" strokeWidth="2.5" />
+            <circle cx="50" cy="42" r="8" fill="#991b1b" stroke="#ffffff" strokeWidth="1.5" />
           </svg>
         )}
+        {badge.iconType === 'crest' && (
+          <svg viewBox="0 0 100 100" className="w-full h-full text-[#c5a059]" role="img" aria-label="Schematic crest badge illustration">
+            {/* Crest: shield under an open book — schematic only */}
+            <path d="M25 22 q25 -10 50 0 v8 q-25 -10 -50 0 z" fill="#d4af37" />
+            <polygon points="50,34 84,46 76,84 50,96 24,84 16,46" fill="#13271d" stroke="#d4af37" strokeWidth="2.5" />
+            <line x1="30" y1="58" x2="70" y2="58" stroke="#c5a059" strokeWidth="3" />
+            <polygon points="50,62 53,69 60,70 54,75 56,82 50,78 44,82 46,75 40,70 47,69" fill="#d4af37" />
+          </svg>
+        )}
+        {badge.iconType === 'shield' && (
+          <svg viewBox="0 0 100 100" className="w-full h-full text-[#c5a059]" role="img" aria-label="Schematic shield badge illustration">
+            {/* Shield with vertical bands — schematic only */}
+            <polygon points="50,8 86,24 78,78 50,94 22,78 14,24" fill="#13271d" stroke="#d4af37" strokeWidth="2.5" />
+            <line x1="38" y1="22" x2="38" y2="80" stroke="#c5a059" strokeWidth="2" />
+            <line x1="50" y1="18" x2="50" y2="86" stroke="#c5a059" strokeWidth="2" />
+            <line x1="62" y1="22" x2="62" y2="80" stroke="#c5a059" strokeWidth="2" />
+            <polygon points="50,40 53,47 60,48 54,53 56,60 50,56 44,60 46,53 40,48 47,47" fill="#d4af37" />
+          </svg>
+        )}
+        {badge.iconType === 'swords' && (
+          <svg viewBox="0 0 100 100" className="w-full h-full text-[#c5a059]" role="img" aria-label="Schematic crossed swords badge illustration">
+            {/* Crossed swords with hilts, no shield — schematic only */}
+            <line x1="24" y1="20" x2="70" y2="76" stroke="#d4af37" strokeWidth="4" strokeLinecap="round" />
+            <line x1="76" y1="20" x2="30" y2="76" stroke="#d4af37" strokeWidth="4" strokeLinecap="round" />
+            <line x1="18" y1="26" x2="32" y2="12" stroke="#c5a059" strokeWidth="4" strokeLinecap="round" />
+            <line x1="82" y1="26" x2="68" y2="12" stroke="#c5a059" strokeWidth="4" strokeLinecap="round" />
+            <circle cx="50" cy="48" r="7" fill="#991b1b" stroke="#ffffff" strokeWidth="1.5" />
+          </svg>
+        )}
+      </div>
+      {showLabel && (size === 'lg' || size === 'xl') && schematicLabel}
       </div>
     );
   }
@@ -117,9 +152,10 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
   const isAirForce = rank.force === 'Bangladesh Air Force';
 
   return (
+    <div className={`flex flex-col items-center gap-1 ${className}`}>
     <div
-      className={`relative flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#111c16] to-[#0a110d] border border-stone-800 p-2.5 shadow-md ${sizeMap[size]} ${className}`}
-      title={`${rank.name} insignia`}
+      className={`relative flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#111c16] to-[#0a110d] border border-stone-800 p-2.5 shadow-md ${sizeMap[size]}`}
+      title={`${rank.name} insignia (schematic illustration)`}
     >
       {/* Insignia Epaulette / Gorget Styling */}
       <svg viewBox="0 0 80 120" className="w-full h-full">
@@ -298,6 +334,8 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
           </g>
         )}
       </svg>
+    </div>
+    {showLabel && (size === 'lg' || size === 'xl') && schematicLabel}
     </div>
   );
 };

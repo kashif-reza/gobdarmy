@@ -9,19 +9,27 @@ export const EquipmentView: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'name' | 'force' | 'category'>('name');
 
   const categories: EquipmentCategory[] = [
     'Aviation & Combat Aircraft',
     'Naval Fleet & Surface Vessels',
     'Armored Vehicles & Tanks',
+    'Artillery & Rocket Systems',
     'Air Defense & Missiles',
     'Infantry & Small Arms',
     'Sensors, Radar & Comms',
     'Protective & Tactical Gear',
   ];
 
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const eq of equipment) counts.set(eq.category, (counts.get(eq.category) ?? 0) + 1);
+    return counts;
+  }, [equipment]);
+
   const filteredEquipment = useMemo(() => {
-    return equipment.filter((eq) => {
+    const list = equipment.filter((eq) => {
       const matchesSearch =
         eq.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -33,12 +41,20 @@ export const EquipmentView: React.FC = () => {
 
       return matchesSearch && matchesForce && matchesCategory;
     });
-  }, [equipment, searchQuery, selectedForce, selectedCategory]);
+    return [...list].sort((a, b) =>
+      sortBy === 'name'
+        ? a.name.localeCompare(b.name)
+        : sortBy === 'force'
+          ? a.force.localeCompare(b.force) || a.name.localeCompare(b.name)
+          : a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
+    );
+  }, [equipment, searchQuery, selectedForce, selectedCategory, sortBy]);
 
   const handleReset = () => {
     setSearchQuery('');
     setSelectedForce('all');
     setSelectedCategory('all');
+    setSortBy('name');
   };
 
   return (
@@ -70,14 +86,35 @@ export const EquipmentView: React.FC = () => {
             />
           </div>
 
-          <button
-            onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-400 hover:text-stone-200 transition-colors cursor-pointer self-start sm:self-auto"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Reset</span>
-          </button>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <label htmlFor="equipment-sort" className="text-[11px] font-mono text-stone-500 uppercase">
+              Sort
+            </label>
+            <select
+              id="equipment-sort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as 'name' | 'force' | 'category')}
+              className="px-2.5 py-2 rounded-xl bg-stone-900 border border-stone-700 text-xs text-stone-200 focus:outline-none focus:border-[#c5a059] cursor-pointer"
+            >
+              <option value="name">Name (A–Z)</option>
+              <option value="force">Service</option>
+              <option value="category">Category</option>
+            </select>
+            <button
+              onClick={handleReset}
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset</span>
+            </button>
+          </div>
         </div>
+
+        <p className="text-[11px] font-mono text-stone-500 pt-1" aria-live="polite">
+          Showing {filteredEquipment.length} of {equipment.length} equipment items
+          {selectedCategory !== 'all' ? ` · ${selectedCategory}` : ''}
+          {selectedForce !== 'all' ? ` · ${selectedForce}` : ''}
+        </p>
 
         {/* Filters */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
@@ -106,7 +143,7 @@ export const EquipmentView: React.FC = () => {
             >
               All Types
             </button>
-            {categories.slice(0, 4).map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
@@ -114,7 +151,7 @@ export const EquipmentView: React.FC = () => {
                   selectedCategory === cat ? 'bg-stone-800 text-[#c5a059] font-medium' : 'text-stone-400 hover:text-stone-300'
                 }`}
               >
-                {cat.split('&')[0]}
+                {cat.split('&')[0]} ({categoryCounts.get(cat) ?? 0})
               </button>
             ))}
           </div>
@@ -122,6 +159,23 @@ export const EquipmentView: React.FC = () => {
       </div>
 
       {/* Equipment Grid */}
+      {filteredEquipment.length === 0 ? (
+        <div className="py-20 text-center text-stone-500 bg-[#090f0c] border border-stone-800 rounded-2xl p-8 space-y-3">
+          <Shield className="w-10 h-10 mx-auto text-stone-600 opacity-60" />
+          <h3 className="text-lg font-bold text-stone-200">No equipment matches these filters</h3>
+          <p className="text-xs text-stone-400 max-w-md mx-auto leading-relaxed">
+            {selectedCategory === 'Sensors, Radar & Comms' || selectedCategory === 'Protective & Tactical Gear'
+              ? `The ${selectedCategory} category has no catalogued items yet — it is a planned category, not a missing page.`
+              : 'Try a different search term, service, or category.'}
+          </p>
+          <button
+            onClick={handleReset}
+            className="mt-1 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 cursor-pointer"
+          >
+            Clear all filters
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredEquipment.map((eq) => {
           const comparing = isComparing(eq.id);
@@ -212,6 +266,7 @@ export const EquipmentView: React.FC = () => {
           );
         })}
       </div>
+      )}
     </div>
   );
 };

@@ -1,5 +1,10 @@
 /**
- * Tactical // BD Data Models and Types
+ * Go BD Army Data Models and Types
+ *
+ * Trust fields: `lastVerified` is the date (ISO, e.g. '2026-12-12') a record's
+ * facts were last checked against a source, or the marker
+ * 'pre-2026-12 — recheck pending' where the check date is genuinely unknown.
+ * `sourceUrl` is an optional link to the source (only when a real URL is known).
  */
 
 export type ForceType = 'Bangladesh Army' | 'Bangladesh Navy' | 'Bangladesh Air Force';
@@ -12,6 +17,8 @@ export interface ServiceChief {
   since: string;
   bio?: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
   portrait?: string;
   portraitCredit?: string;
 }
@@ -48,7 +55,7 @@ export interface RankItem {
   nativeName: string;
   force: ForceType;
   category: RankCategory;
-  hierarchyLevel: number; // 1 (Highest) to 15 (Entry level)
+  hierarchyLevel: number; // 1 (Highest) to 18 (Entry level)
   insigniaDescription: string;
   insigniaType: 'general' | 'officer' | 'jco' | 'nco' | 'soldier';
   starsCount?: number;
@@ -64,6 +71,8 @@ export interface RankItem {
   equivalentAirForce: string;
   associatedUniform: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface PostRole {
@@ -79,6 +88,8 @@ export interface PostRole {
   relatedEquipment: string[];
   relatedBadges: string[];
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export type UniformCategory = 
@@ -103,6 +114,8 @@ export interface UniformItem {
   insigniaAndAccessories: string[];
   description: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export type BadgeCategory = 
@@ -128,6 +141,8 @@ export interface BadgeItem {
   relatedRank?: string;
   relatedRole?: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export type EquipmentCategory = 
@@ -135,7 +150,8 @@ export type EquipmentCategory =
   | 'Naval Fleet & Surface Vessels' 
   | 'Armored Vehicles & Tanks' 
   | 'Air Defense & Missiles' 
-  | 'Infantry & Small Arms' 
+  | 'Infantry & Small Arms'
+  | 'Artillery & Rocket Systems'
   | 'Sensors, Radar & Comms' 
   | 'Protective & Tactical Gear';
 
@@ -145,6 +161,7 @@ export interface EquipmentItem {
   category: EquipmentCategory;
   force: ForceType;
   image: string;
+  photoCredit?: string;
   description: string;
   generalPurpose: string;
   manufacturerOrigin: string;
@@ -152,6 +169,8 @@ export interface EquipmentItem {
   relatedRole: string;
   publicVerificationStatus: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface CapabilityItem {
@@ -169,6 +188,8 @@ export interface CapabilityItem {
   };
   operationalHighlights: string[];
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface CareerPathway {
@@ -191,6 +212,8 @@ export interface CareerPathway {
   circularLabel?: string;
   relatedRank: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface ArchivalExhibitItem {
@@ -223,6 +246,8 @@ export interface HistoryTimelineEvent {
   title: string;
   description: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface ServiceGuideInventoryItem {
@@ -233,6 +258,8 @@ export interface ServiceGuideInventoryItem {
   photoNote?: string;
   photoCredit: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface ServiceGuideInventoryGroup {
@@ -248,6 +275,8 @@ export interface ServiceGuideOrgLevel {
   oneLineRole: string;
   examples: string[];
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface ServiceGuideImpactCard {
@@ -259,6 +288,8 @@ export interface ServiceGuideImpactCard {
   image: string;
   photoCredit: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface ServiceGuideFuturePlan {
@@ -267,6 +298,8 @@ export interface ServiceGuideFuturePlan {
   statusLabel: string;
   summary: string;
   source: string;
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 export interface ServiceGuide {

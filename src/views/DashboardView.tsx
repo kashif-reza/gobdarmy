@@ -53,7 +53,10 @@ export const DashboardView: React.FC = () => {
 
   const [commanderSalutes, setCommanderSalutes] = useState<number>(0);
 
-  const featuredRanks = ranks.filter((r) => [1, 5, 8].includes(r.hierarchyLevel)).slice(0, 3);
+  // One featured rank per force — the previous level filter picked Army ranks only.
+  const featuredRanks = ['army-general', 'navy-admiral', 'air-chief-marshal']
+    .map((id) => ranks.find((r) => r.id === id))
+    .filter((r): r is NonNullable<typeof r> => Boolean(r));
   const featuredEquipment = equipment.slice(0, 3);
   const previewArchivalExhibits = archivalExhibits.slice(0, 4);
 
@@ -75,6 +78,11 @@ export const DashboardView: React.FC = () => {
           <p className="text-base sm:text-lg text-stone-400 max-w-2xl mx-auto leading-relaxed text-balance">
             Explore the Structure, Strength, and Identity of Bangladesh's Defense Forces.
             An interactive catalog of ranks, uniforms, insignia, equipment, and verified strategic capabilities.
+          </p>
+
+          <p className="text-xs text-stone-500 max-w-xl mx-auto leading-relaxed">
+            Go BD Army is an independent educational project. It is not an official
+            website and is not affiliated with or endorsed by the Bangladesh Armed Forces.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -597,6 +605,7 @@ export const DashboardView: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-stone-100 font-display">Featured Rank Insignias</h3>
                 <div className="text-xs text-stone-400">Commissioned hierarchy across the forces</div>
+                <div className="text-[10px] text-stone-500">Schematic illustrations — not the official insignia</div>
               </div>
               <button
                 onClick={() => setActiveView('ranks')}

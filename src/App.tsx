@@ -82,7 +82,7 @@ const MainContent: React.FC = () => {
             <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="space-y-1 text-center md:text-left">
                 <div className="text-sm font-bold text-stone-200 font-display">
-                  TACTICAL <span className="text-[#c5a059]">//</span> BD
+                  GO BD <span className="text-[#c5a059]">ARMY</span>
                 </div>
                 <p className="text-stone-500">
                   Interactive Defense Forces Digital Showcase & Encyclopedia. Verified Public Information.

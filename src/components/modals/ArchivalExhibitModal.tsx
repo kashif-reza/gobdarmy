@@ -90,7 +90,7 @@ export const ArchivalExhibitModal: React.FC = () => {
             </button>
 
             <button
-              onClick={() => toggleFavorite(selectedExhibit.id, 'equipment', selectedExhibit)}
+              onClick={() => toggleFavorite(selectedExhibit.id, 'exhibit', selectedExhibit)}
               className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                 isFavorite(selectedExhibit.id)
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'

@@ -106,8 +106,17 @@ export const EquipmentDetailModal: React.FC = () => {
           </div>
 
           {/* Public Source Citation */}
-          <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800 pt-3">
-            Source: {selectedEquipment.source}
+          <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800 pt-3 space-y-1">
+            <div>Source: {selectedEquipment.source}</div>
+            {selectedEquipment.photoCredit && <div>Photo: {selectedEquipment.photoCredit}</div>}
+            {selectedEquipment.lastVerified && <div>Verified: {selectedEquipment.lastVerified}</div>}
+            {selectedEquipment.sourceUrl && (
+              <div>
+                <a href={selectedEquipment.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
+                  Open source ↗
+                </a>
+              </div>
+            )}
           </div>
         </div>
 

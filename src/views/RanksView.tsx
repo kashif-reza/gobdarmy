@@ -74,6 +74,9 @@ export const RanksView: React.FC = () => {
           <p className="text-sm text-stone-400 mt-1 max-w-2xl">
             Explore the official ranks, shoulder insignia devices, general command responsibilities, and verified three-service rank equivalencies.
           </p>
+          <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
+            Rank insignia shown here are schematic illustrations drawn from the rank description — not photographs of the official insignia.
+          </p>
         </div>
 
         <button

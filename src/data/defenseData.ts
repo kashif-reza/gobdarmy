@@ -30,6 +30,8 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       since: '23 June 2024',
       bio: 'Commissioned in the East Bengal Regiment; former Chief of General Staff and General Officer Commanding of the 9th Infantry Division; born 16 September 1966.',
       source: 'Bangladesh Army (army.mil.bd) / ISPR',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://www.army.mil.bd/',
       portrait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Waker-Uz-Zaman_on_Armed_Forces_Day_2024_%28PID-0005071%29%28cropped%29.jpg?width=1024',
       portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons',
     },
@@ -59,6 +61,8 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       since: '23 July 2026 (promoted Admiral 23 August 2026)',
       bio: 'Joined the Navy on 1 January 1987 and commissioned in the Executive Branch on 1 July 1989, first in batch 87A after training with the Royal Malaysian Navy. Holds a PhD in Contemporary Maritime Governance from Bangladesh University of Professionals, an MPhil and three master’s degrees; completed the DSCSC staff course and the Armed Forces War Course at the National Defence College with distinction. Has commanded ships and held pioneer appointments in hydrography, operational planning and maritime cooperation; served on UN missions in Lebanon and South Sudan. The NBP is the Navy’s highest peacetime award.',
       source: 'Bangladesh Navy bio (navy.mil.bd); appointment dates per ISPR',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://www.navy.mil.bd/About/cns.html',
       portrait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tarique_Rahman_adorning_Khondkar_Misbah-ul-Azim_with_Vice_Admiral_rank_badge_at_Armed_Forces_Division%2C_2026-07-23_%28cropped%29.jpg?width=1024',
       portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons. Photo taken 23 July 2026 as he was adorned with the Vice Admiral rank badge on taking command.',
     },
@@ -88,6 +92,8 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       since: '11 June 2024',
       bio: 'Commissioned in the General Duties (Pilot) branch on 15 June 1986; born in Dhaka on 20 June 1966.',
       source: 'ISPR / Bangladesh Air Force (baf.mil.bd)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://ispr.gov.bd/en/new-air-chief-air-marshal-hasan-mahmood-khan-takes-over-baf-command/',
       portrait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chief_of_Air_Staff_Hasan_Mahmood_Khan_2024-07-07_%28PID-0007388%29_%28cropped%29.jpg?width=1024',
       portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons',
     },
@@ -126,7 +132,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Admiral',
     equivalentAirForce: 'Air Chief Marshal',
     associatedUniform: 'Service Dress Khaki / Full Ceremonial Dress with Gold Aiguillettes',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-lieutenant-general',
@@ -149,7 +156,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Vice Admiral',
     equivalentAirForce: 'Air Marshal',
     associatedUniform: 'Service Dress Khaki / Combat Dress with General Officer Gorget Patches',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-major-general',
@@ -172,7 +180,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Rear Admiral',
     equivalentAirForce: 'Air Vice Marshal',
     associatedUniform: 'Service Dress / Digital Woodland Camouflage',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-brigadier-general',
@@ -195,7 +204,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Commodore',
     equivalentAirForce: 'Air Commodore',
     associatedUniform: 'Service Dress / Camouflage BD-PAT',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-colonel',
@@ -218,7 +228,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Captain (Navy)',
     equivalentAirForce: 'Group Captain',
     associatedUniform: 'Service Dress Khaki / Combat Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-lieutenant-colonel',
@@ -241,7 +252,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Commander',
     equivalentAirForce: 'Wing Commander',
     associatedUniform: 'Combat Digital Camo / Office Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-major',
@@ -264,7 +276,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Lieutenant Commander',
     equivalentAirForce: 'Squadron Leader',
     associatedUniform: 'Combat Dress / Office Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-captain',
@@ -284,10 +297,11 @@ export const RANKS_DATA: RankItem[] = [
     ],
     careerLevel: 'Senior Subaltern / Junior Officer',
     equivalentArmy: 'Captain',
-    equivalentNavy: 'Lieutenant (Navy)',
+    equivalentNavy: 'Lieutenant',
     equivalentAirForce: 'Flight Lieutenant',
     associatedUniform: 'Combat Dress / Service Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-lieutenant',
@@ -310,7 +324,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Sub Lieutenant',
     equivalentAirForce: 'Flying Officer',
     associatedUniform: 'Combat Digital Camo / Office Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-second-lieutenant',
@@ -333,7 +348,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Acting Sub Lieutenant',
     equivalentAirForce: 'Pilot Officer',
     associatedUniform: 'Combat Dress / Ceremonial Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
 
   // NAVY RANKS
@@ -360,7 +376,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Admiral',
     equivalentAirForce: 'Air Chief Marshal',
     associatedUniform: 'Naval White Service Dress / Blue Mess Dress',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-vice-admiral',
@@ -384,7 +401,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Vice Admiral',
     equivalentAirForce: 'Air Marshal',
     associatedUniform: 'Naval White Service Dress',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-rear-admiral',
@@ -408,7 +426,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Rear Admiral',
     equivalentAirForce: 'Air Vice Marshal',
     associatedUniform: 'Naval White Service Dress / Working Blue',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-commodore',
@@ -432,7 +451,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Commodore',
     equivalentAirForce: 'Air Commodore',
     associatedUniform: 'Naval White Service Dress',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-captain',
@@ -453,7 +473,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Captain (Navy)',
     equivalentAirForce: 'Group Captain',
     associatedUniform: 'Naval White Service Dress / Working Blue',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-commander',
@@ -474,7 +495,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Commander',
     equivalentAirForce: 'Wing Commander',
     associatedUniform: 'Naval Working Blue / White Service Dress',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-lieutenant-commander',
@@ -495,7 +517,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Lieutenant Commander',
     equivalentAirForce: 'Squadron Leader',
     associatedUniform: 'Naval Working Blue / White Dress',
-    source: 'Bangladesh Navy Official Structure (Public Domain)'
+    source: 'Bangladesh Navy Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-lieutenant',
@@ -516,7 +539,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Lieutenant',
     equivalentAirForce: 'Flight Lieutenant',
     associatedUniform: 'Naval Working Blue / White Service Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-sub-lieutenant',
@@ -537,7 +561,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Sub Lieutenant',
     equivalentAirForce: 'Flying Officer',
     associatedUniform: 'Naval Working Blue / White Service Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-acting-sub-lieutenant',
@@ -558,7 +583,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Acting Sub Lieutenant',
     equivalentAirForce: 'Flying Officer',
     associatedUniform: 'Naval Working Blue / White Service Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-midshipman',
@@ -579,7 +605,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Midshipman',
     equivalentAirForce: 'Pilot Officer',
     associatedUniform: 'Naval Working Blue / White Service Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-master-chief-petty-officer',
@@ -600,7 +627,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Master Chief Petty Officer',
     equivalentAirForce: 'Master Warrant Officer',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-senior-chief-petty-officer',
@@ -621,7 +649,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Senior Chief Petty Officer',
     equivalentAirForce: 'Senior Warrant Officer',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-chief-petty-officer',
@@ -642,7 +671,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Chief Petty Officer',
     equivalentAirForce: 'Warrant Officer',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-petty-officer',
@@ -663,7 +693,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Petty Officer',
     equivalentAirForce: 'Sergeant',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-leading-seaman',
@@ -684,7 +715,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Leading Seaman',
     equivalentAirForce: 'Corporal',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-able-seaman',
@@ -704,7 +736,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Able Seaman',
     equivalentAirForce: 'Leading Aircraftman',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'navy-ordinary-seaman',
@@ -720,11 +753,12 @@ export const RANKS_DATA: RankItem[] = [
       'Undergoes basic training before branch qualification.',
     ],
     careerLevel: 'Entry Sailor',
-    equivalentArmy: 'Sainik',
+    equivalentArmy: 'Sainik (Soldier)',
     equivalentNavy: 'Ordinary Seaman',
-    equivalentAirForce: 'Aircraftman (AC)',
+    equivalentAirForce: 'Aircraftman 1',
     associatedUniform: 'Naval Working Blue Dress',
-    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)'
+    source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
 
   // AIR FORCE RANKS
@@ -749,7 +783,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Admiral',
     equivalentAirForce: 'Air Chief Marshal',
     associatedUniform: 'BAF Service Dress Blue / Ceremonial Tunic',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-marshal',
@@ -772,7 +807,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Vice Admiral',
     equivalentAirForce: 'Air Marshal',
     associatedUniform: 'BAF Service Dress Blue',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-vice-marshal',
@@ -795,7 +831,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Rear Admiral',
     equivalentAirForce: 'Air Vice Marshal',
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-commodore',
@@ -818,7 +855,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Commodore',
     equivalentAirForce: 'Air Commodore',
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'group-captain',
@@ -839,7 +877,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Captain (Navy)',
     equivalentAirForce: 'Group Captain',
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'wing-commander',
@@ -860,7 +899,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Commander',
     equivalentAirForce: 'Wing Commander',
     associatedUniform: 'Nomex Flight Suit / BAF Service Dress Blue',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'squadron-leader',
@@ -881,7 +921,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Lieutenant Commander',
     equivalentAirForce: 'Squadron Leader',
     associatedUniform: 'Nomex Flight Suit / Office Dress',
-    source: 'Bangladesh Air Force Official Structure (Public Domain)'
+    source: 'Bangladesh Air Force Official Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-flight-lieutenant',
@@ -902,7 +943,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Lieutenant',
     equivalentAirForce: 'Flight Lieutenant',
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-flying-officer',
@@ -923,7 +965,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Sub Lieutenant',
     equivalentAirForce: 'Flying Officer',
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-pilot-officer',
@@ -944,7 +987,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Midshipman',
     equivalentAirForce: 'Pilot Officer',
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-master-warrant-officer',
@@ -965,7 +1009,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Master Chief Petty Officer',
     equivalentAirForce: 'Master Warrant Officer',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-senior-warrant-officer',
@@ -986,7 +1031,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Senior Chief Petty Officer',
     equivalentAirForce: 'Senior Warrant Officer',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-warrant-officer',
@@ -1007,7 +1053,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Chief Petty Officer',
     equivalentAirForce: 'Warrant Officer',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-sergeant',
@@ -1028,7 +1075,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Petty Officer',
     equivalentAirForce: 'Sergeant',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-corporal',
@@ -1049,7 +1097,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Leading Seaman',
     equivalentAirForce: 'Corporal',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-leading-aircraftman',
@@ -1070,7 +1119,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Able Seaman',
     equivalentAirForce: 'Leading Aircraftman',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-aircraftman-1',
@@ -1086,11 +1136,12 @@ export const RANKS_DATA: RankItem[] = [
       'Qualified in a trade after basic training.',
     ],
     careerLevel: 'Trained Airman',
-    equivalentArmy: 'Sainik',
+    equivalentArmy: 'Sainik (Soldier)',
     equivalentNavy: 'Able Seaman',
     equivalentAirForce: 'Aircraftman 1',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'air-force-aircraftman-2',
@@ -1106,11 +1157,12 @@ export const RANKS_DATA: RankItem[] = [
       'Undergoes basic training before trade qualification.',
     ],
     careerLevel: 'Entry Airman',
-    equivalentArmy: 'Sainik',
+    equivalentArmy: 'Sainik (Soldier)',
     equivalentNavy: 'Ordinary Seaman',
     equivalentAirForce: 'Aircraftman 2',
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
-    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)'
+    source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
 
   // JCO / NCO / OTHER RANKS SAMPLES (VERIFIED EQUIVALENTS)
@@ -1133,7 +1185,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Master Chief Petty Officer',
     equivalentAirForce: 'Master Warrant Officer',
     associatedUniform: 'Combat Digital Camo / Office Dress',
-    source: 'Bangladesh Armed Forces Gazette (Public Domain)'
+    source: 'Bangladesh Armed Forces Gazette (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-senior-warrant-officer',
@@ -1154,7 +1207,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Senior Chief Petty Officer',
     equivalentAirForce: 'Senior Warrant Officer',
     associatedUniform: 'Combat Digital Camo / Office Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-warrant-officer',
@@ -1175,7 +1229,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Chief Petty Officer',
     equivalentAirForce: 'Warrant Officer',
     associatedUniform: 'Combat Digital Camo / Office Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-sergeant',
@@ -1196,7 +1251,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Petty Officer',
     equivalentAirForce: 'Sergeant',
     associatedUniform: 'Combat Dress / Daily Service Dress',
-    source: 'Bangladesh Armed Forces Gazette (Public Domain)'
+    source: 'Bangladesh Armed Forces Gazette (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-corporal',
@@ -1217,7 +1273,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Leading Seaman',
     equivalentAirForce: 'Corporal',
     associatedUniform: 'Combat Dress / Daily Service Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-lance-corporal',
@@ -1238,7 +1295,8 @@ export const RANKS_DATA: RankItem[] = [
     equivalentNavy: 'Able Seaman',
     equivalentAirForce: 'Leading Aircraftman',
     associatedUniform: 'Combat Dress / Daily Service Dress',
-    source: 'Bangladesh Army Official Rank Structure (Public Domain)'
+    source: 'Bangladesh Army Official Rank Structure (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'army-sainik',
@@ -1254,11 +1312,12 @@ export const RANKS_DATA: RankItem[] = [
       'Executes tactical fire and movement, border defense patrols, and humanitarian mission tasks.'
     ],
     careerLevel: 'Soldier / Private Equivalent',
-    equivalentArmy: 'Sainik',
+    equivalentArmy: 'Sainik (Soldier)',
     equivalentNavy: 'Ordinary Seaman',
-    equivalentAirForce: 'Aircraftman (AC)',
+    equivalentAirForce: 'Aircraftman 1',
     associatedUniform: 'Combat Digital Woodland Camouflage (BD-PAT)',
-    source: 'Bangladesh Armed Forces Gazette (Public Domain)'
+    source: 'Bangladesh Armed Forces Gazette (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   }
 ];
 
@@ -1285,7 +1344,8 @@ export const POSTS_ROLES_DATA: PostRole[] = [
     relatedUniform: 'uniform-baf-flight-suit',
     relatedEquipment: ['equip-mig-29', 'equip-f7bgi'],
     relatedBadges: ['badge-baf-pilot-wings'],
-    source: 'Bangladesh Air Force Directorate of Air Training (Public Domain)'
+    source: 'Bangladesh Air Force Directorate of Air Training (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'post-frigate-commander',
@@ -1309,7 +1369,8 @@ export const POSTS_ROLES_DATA: PostRole[] = [
     relatedUniform: 'uniform-navy-working-blue',
     relatedEquipment: ['equip-bns-shadhinota', 'equip-bns-bangabandhu'],
     relatedBadges: ['badge-staff-college-psc'],
-    source: 'Bangladesh Navy Naval Operations Manual (Public Domain)'
+    source: 'Bangladesh Navy Naval Operations Manual (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'post-para-commando',
@@ -1333,7 +1394,8 @@ export const POSTS_ROLES_DATA: PostRole[] = [
     relatedUniform: 'uniform-army-combat-camo',
     relatedEquipment: ['equip-type56-rifle', 'equip-otokar-cobra'],
     relatedBadges: ['badge-army-paratrooper-wings'],
-    source: 'Bangladesh Army Special Forces Documentation (Public Domain)'
+    source: 'Bangladesh Army Special Forces Documentation (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'post-medical-officer',
@@ -1357,7 +1419,8 @@ export const POSTS_ROLES_DATA: PostRole[] = [
     relatedUniform: 'uniform-army-service-dress',
     relatedEquipment: ['equip-protective-gear'],
     relatedBadges: ['badge-service-medal'],
-    source: 'Armed Forces Medical College & DGMS Public Bulletins'
+    source: 'Armed Forces Medical College & DGMS Public Bulletins',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'post-signals-cyber',
@@ -1381,7 +1444,8 @@ export const POSTS_ROLES_DATA: PostRole[] = [
     relatedUniform: 'uniform-army-combat-camo',
     relatedEquipment: ['equip-radar-sensor'],
     relatedBadges: ['badge-service-medal'],
-    source: 'Bangladesh Army Corps of Signals Public Overview'
+    source: 'Bangladesh Army Corps of Signals Public Overview',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'post-swads-operator',
@@ -1405,7 +1469,8 @@ export const POSTS_ROLES_DATA: PostRole[] = [
     relatedUniform: 'uniform-navy-working-blue',
     relatedEquipment: ['equip-protective-gear', 'equip-type56-rifle'],
     relatedBadges: ['badge-swads-pin'],
-    source: 'Bangladesh Navy Special Forces Public Documentation'
+    source: 'Bangladesh Navy Special Forces Public Documentation',
+    lastVerified: 'pre-2026-12 — recheck pending',
   }
 ];
 
@@ -1432,7 +1497,8 @@ export const UNIFORMS_DATA: UniformItem[] = [
       'Tactical combat boots and digital camouflage cap or Kevlar ballistic helmet.'
     ],
     description: 'Constructed from ripstop poly-cotton fabric designed for high durability and breathability in tropical heat and humidity. Features slanted chest pockets, reinforced knee and elbow panels, and hook-and-loop closures.',
-    source: 'Bangladesh Army Dress Regulations (Public Domain)'
+    source: 'Bangladesh Army Dress Regulations (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'uniform-army-service-dress',
@@ -1456,7 +1522,8 @@ export const UNIFORMS_DATA: UniformItem[] = [
       'Bottle green beret with gold Army crest or peaked cap.'
     ],
     description: 'Classic tailored uniform featuring pressed khaki trousers and short-sleeved open-collar shirt in summer or long-sleeved shirt with tie and olive service tunic in winter months.',
-    source: 'Bangladesh Army Dress Regulations (Public Domain)'
+    source: 'Bangladesh Army Dress Regulations (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'uniform-navy-service-white',
@@ -1480,7 +1547,8 @@ export const UNIFORMS_DATA: UniformItem[] = [
       'White dress shoes and white trousers.'
     ],
     description: 'Iconic naval service attire renowned worldwide for elegance. Features a high mandarin collar on white tunic for ceremonial dress, or open collar white shirt with hard shoulder boards for summer working dress.',
-    source: 'Bangladesh Navy Uniform Regulations (Public Domain)'
+    source: 'Bangladesh Navy Uniform Regulations (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'uniform-navy-working-blue',
@@ -1502,7 +1570,8 @@ export const UNIFORMS_DATA: UniformItem[] = [
       'Slip-resistant steel-toed naval deck boots.'
     ],
     description: 'Heavy-duty cotton-blend uniform in navy blue with flame-retardant properties suitable for shipboard fire and damage control scenarios.',
-    source: 'Bangladesh Navy Uniform Regulations (Public Domain)'
+    source: 'Bangladesh Navy Uniform Regulations (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'uniform-baf-flight-suit',
@@ -1525,7 +1594,8 @@ export const UNIFORMS_DATA: UniformItem[] = [
       'Subdued rank slides on shoulders, anti-G suit over lower body, and flight helmet with oxygen mask.'
     ],
     description: 'Constructed from heat and flame-resistant Nomex aramid fiber with zippered utility pockets on calves, thighs, and sleeves configured for tight cockpit clearances.',
-    source: 'Bangladesh Air Force Flight Operations Standard (Public Domain)'
+    source: 'Bangladesh Air Force Flight Operations Standard (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   }
 ];
 
@@ -1543,7 +1613,8 @@ export const BADGES_DATA: BadgeItem[] = [
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Sreshtho_Medal_with_Ribbon.png?width=1024',
     imageCredit: 'VelvetPen, CC BY 4.0 — via Wikimedia Commons',
     description: 'Cast in silver and gold, depicting an eight-pointed radiant star with the National Emblem Shapla surrounded by ears of rice.',
-    source: 'Bangladesh Gallantry Awards Official Roll (Public Domain)'
+    source: 'Bangladesh Gallantry Awards Official Roll (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'badge-bir-uttom',
@@ -1557,7 +1628,9 @@ export const BADGES_DATA: BadgeItem[] = [
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Uttom.png?width=1024',
     imageCredit: 'Wikimedia Commons, CC BY 4.0',
     description: 'The second tier of the four gallantry decorations, below Bir Sreshtho and above Bir Bikrom; the title is carried as part of the recipient’s name for life.',
-    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
+    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.banglapedia.org/index.php?title=Gallantry_Awards',
   },
   {
     id: 'badge-bir-bikrom',
@@ -1571,7 +1644,9 @@ export const BADGES_DATA: BadgeItem[] = [
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Bikrom.png?width=1024',
     imageCredit: 'Shuvo K C, CC BY-SA 4.0 — via Wikimedia Commons',
     description: 'The third tier of the four gallantry decorations, below Bir Uttom and above Bir Protik; the title is carried as part of the recipient’s name for life.',
-    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
+    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.banglapedia.org/index.php?title=Gallantry_Awards',
   },
   {
     id: 'badge-bir-protik',
@@ -1585,7 +1660,9 @@ export const BADGES_DATA: BadgeItem[] = [
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Protik.png?width=1024',
     imageCredit: 'Shuvo K C, CC BY-SA 4.0 — via Wikimedia Commons (small file, 72 × 151 px)',
     description: 'The fourth tier of the four gallantry decorations, below Bir Bikrom. Together the four awards total 676: Bir Sreshtho 7, Bir Uttom 68, Bir Bikrom 175, Bir Protik 426.',
-    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
+    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.banglapedia.org/index.php?title=Gallantry_Awards',
   },
   {
     id: 'badge-army-paratrooper-wings',
@@ -1597,7 +1674,8 @@ export const BADGES_DATA: BadgeItem[] = [
     iconType: 'parachute',
     description: 'An open white parachute canopy flanked by two stylized golden wings on a dark olive or black backing, worn above the right breast pocket.',
     relatedRole: 'post-para-commando',
-    source: 'School of Infantry and Tactics (SI&T) Special Warfare Wing (Public Domain)'
+    source: 'School of Infantry and Tactics (SI&T) Special Warfare Wing (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'badge-baf-pilot-wings',
@@ -1609,7 +1687,8 @@ export const BADGES_DATA: BadgeItem[] = [
     iconType: 'wings',
     description: 'Features a central circular national red-and-green roundel topped by the National Shapla, flanked by expansive outstretched golden wings, worn above left pocket.',
     relatedRole: 'post-fighter-pilot',
-    source: 'Bangladesh Air Force Flying Training School (Public Domain)'
+    source: 'Bangladesh Air Force Flying Training School (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'badge-navy-dolphin',
@@ -1620,7 +1699,8 @@ export const BADGES_DATA: BadgeItem[] = [
     eligibility: 'Successful completion of submarine school curriculum and sea qualification aboard BNS Nabajatra or BNS Joyjatra.',
     iconType: 'submarine',
     description: 'Depicts a submarine silhouette flanked by two stylized dolphins facing inward, representing maritime vigilance in the underwater domain.',
-    source: 'Bangladesh Navy Submarine Command (Public Domain)'
+    source: 'Bangladesh Navy Submarine Command (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'badge-swads-pin',
@@ -1632,7 +1712,8 @@ export const BADGES_DATA: BadgeItem[] = [
     iconType: 'cross',
     description: 'Features crossed combat daggers, an anchor, and a diving mask silhouette against a golden shield.',
     relatedRole: 'post-swads-operator',
-    source: 'Bangladesh Navy Special Forces Wing (Public Domain)'
+    source: 'Bangladesh Navy Special Forces Wing (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'badge-staff-college-psc',
@@ -1643,7 +1724,8 @@ export const BADGES_DATA: BadgeItem[] = [
     eligibility: 'Graduation from the one-year Joint Services Command and Staff Course covering operational planning, campaign design, and strategic defense policy.',
     iconType: 'crest',
     description: 'A joint service emblem featuring crossed swords, anchor, and eagle wings beneath an open book of wisdom.',
-    source: 'Defence Services Command and Staff College (DSCSC) Mirpur'
+    source: 'Defence Services Command and Staff College (DSCSC) Mirpur',
+    lastVerified: 'pre-2026-12 — recheck pending',
   }
 ];
 
@@ -1667,7 +1749,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-para-commando',
     publicVerificationStatus: 'In active service across Bangladesh Army armored regiments (IISS Military Balance documented)',
-    source: 'IISS The Military Balance & Bangladesh Army Armoured Corps Review'
+    source: 'IISS The Military Balance & Bangladesh Army Armoured Corps Review',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-bns-shadhinota',
@@ -1690,7 +1773,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'Commissioned on 19 March 2016; active frontline surface combatant',
-    source: 'Bangladesh Navy Commissioning Records & Jane\'s Fighting Ships'
+    source: 'Bangladesh Navy Commissioning Records & Jane\'s Fighting Ships',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-mig-29',
@@ -1711,7 +1795,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-fighter-pilot',
     publicVerificationStatus: 'Active in No. 8 Squadron BAF (Publicly documented in World Air Forces and official parades)',
-    source: 'World Air Forces Directory & FlightGlobal Fleet Data'
+    source: 'World Air Forces Directory & FlightGlobal Fleet Data',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-f7bgi',
@@ -1731,7 +1816,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-fighter-pilot',
     publicVerificationStatus: 'Active across multiple BAF fighter squadrons (Dhaka and Chattogram)',
-    source: 'BAF Air Defense Records & Military Balance'
+    source: 'BAF Air Defense Records & Military Balance',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-otokar-cobra',
@@ -1751,7 +1837,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-para-commando',
     publicVerificationStatus: 'In active service with Bangladesh Army UN contingents and quick reaction brigades',
-    source: 'UN Register of Conventional Arms & Army Technology'
+    source: 'UN Register of Conventional Arms & Army Technology',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-c130j',
@@ -1771,7 +1858,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-fighter-pilot',
     publicVerificationStatus: 'All 5 procured aircraft inducted into active BAF operational service',
-    source: 'Bangladesh Air Force Public Induction Records'
+    source: 'Bangladesh Air Force Public Induction Records',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-type56-rifle',
@@ -1792,7 +1880,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-para-commando',
     publicVerificationStatus: 'Standard issue across Army, Navy, and Air Force ground security elements',
-    source: 'Bangladesh Ordnance Factories (BOF) Catalog'
+    source: 'Bangladesh Ordnance Factories (BOF) Catalog',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-fm90-missile',
@@ -1812,7 +1901,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-signals-cyber',
     publicVerificationStatus: 'Inducted in Bangladesh Army Air Defense Regiments and Naval Frigates',
-    source: 'Army Air Defense Training Command Bulletins'
+    source: 'Army Air Defense Training Command Bulletins',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-bns-somudra-joy',
@@ -1834,7 +1924,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — BNS Somudra Joy)',
-    source: 'Wikipedia — BNS Somudra Joy; globalsecurity.org'
+    source: 'Wikipedia — BNS Somudra Joy; globalsecurity.org',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-bns-dhaleshwari',
@@ -1855,7 +1946,8 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — BNS Dhaleshwari)',
-    source: 'Wikipedia — BNS Dhaleshwari; Castle-class patrol vessel'
+    source: 'Wikipedia — BNS Dhaleshwari; Castle-class patrol vessel',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'equip-bns-bangabandhu',
@@ -1876,7 +1968,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
-    source: 'Wikipedia — List of active Bangladesh Navy ships'
+    source: 'Wikipedia — List of active Bangladesh Navy ships',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-bns-abu-bakr',
@@ -1897,7 +1991,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
-    source: 'Wikipedia — List of active Bangladesh Navy ships'
+    source: 'Wikipedia — List of active Bangladesh Navy ships',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-bns-prottoy',
@@ -1919,7 +2015,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — BNS Prottoy)',
-    source: 'Wikipedia — BNS Prottoy; Jane’s Fighting Ships'
+    source: 'Wikipedia — BNS Prottoy; Jane’s Fighting Ships',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-bns-shongram',
@@ -1941,7 +2039,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
-    source: 'Wikipedia — List of active Bangladesh Navy ships'
+    source: 'Wikipedia — List of active Bangladesh Navy ships',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-bns-prottasha',
@@ -1963,7 +2063,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
-    source: 'Wikipedia — List of active Bangladesh Navy ships'
+    source: 'Wikipedia — List of active Bangladesh Navy ships',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-bns-bijoy',
@@ -1983,7 +2085,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
-    source: 'Wikipedia — List of active Bangladesh Navy ships'
+    source: 'Wikipedia — List of active Bangladesh Navy ships',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-bns-submarines',
@@ -2003,7 +2107,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — Type 035 submarine)',
-    source: 'Wikipedia — Type 035 submarine; Bangladesh Navy'
+    source: 'Wikipedia — Type 035 submarine; Bangladesh Navy',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
   },
   {
     id: 'equip-yak-130',
@@ -2023,7 +2129,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-fighter-pilot',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh military aircraft)',
-    source: 'Wikipedia — List of active Bangladesh military aircraft'
+    source: 'Wikipedia — List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
   },
   {
     id: 'equip-k8w',
@@ -2043,7 +2151,9 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-fighter-pilot',
     publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh military aircraft)',
-    source: 'Wikipedia — List of active Bangladesh military aircraft'
+    source: 'Wikipedia — List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
   },
   {
     id: 'equip-mi-171sh',
@@ -2063,7 +2173,184 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     },
     relatedRole: 'post-fighter-pilot',
     publicVerificationStatus: 'In active service (Wikipedia — Bangladesh Air Force / List of active Bangladesh military aircraft)',
-    source: 'Wikipedia — Bangladesh Air Force; List of active Bangladesh military aircraft'
+    source: 'Wikipedia — Bangladesh Air Force; List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
+  },
+  {
+    id: 'equip-btr-80',
+    name: 'BTR-80 Armoured Personnel Carrier',
+    category: 'Armored Vehicles & Tanks',
+    force: 'Bangladesh Army',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Army_BTR-80_%2824412822511%29.jpg?width=1024',
+    photoCredit: 'Shadman Samee (CC BY-SA 2.0)',
+    description: 'Amphibious 8×8 wheeled armoured personnel carrier widely used at home and on UN peacekeeping patrols.',
+    generalPurpose: 'Protected troop transport, reconnaissance, and UN peacekeeping patrols.',
+    manufacturerOrigin: 'Russia (BTR-80, Soviet design)',
+    specifications: {
+      'Configuration': '8×8 wheeled, amphibious',
+      'Crew': '3 + 7 troops',
+      'Main armament': '14.5 mm KPVT heavy machine gun',
+      'Secondary armament': '7.62 mm PKT machine gun',
+      'Engine': 'KamAZ-7403 260 hp diesel',
+      'Top speed': '80 km/h (road)',
+      'Weight': '~13.6 tonnes',
+      'In service': 'Bangladesh Army (UN peacekeeping use)'
+    },
+    relatedRole: 'post-para-commando',
+    publicVerificationStatus: 'In active service (Wikipedia — List of equipment of the Bangladesh Army)',
+    source: 'Wikipedia — List of equipment of the Bangladesh Army',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Army',
+  },
+  {
+    id: 'equip-nora-b52',
+    name: 'Nora B-52 155mm Self-Propelled Howitzer',
+    category: 'Artillery & Rocket Systems',
+    force: 'Bangladesh Army',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Army_Nora_B-52_155mm_SPG_%2831586399521%29.jpg?width=1024',
+    photoCredit: 'Shadman Samee (CC BY-SA 2.0)',
+    description: 'Truck-mounted 155mm self-propelled gun-howitzer that fires long-range shells and moves quickly to avoid counter-fire.',
+    generalPurpose: 'Long-range indirect fire support for ground troops.',
+    manufacturerOrigin: 'Yugoimport SDPR, Serbia',
+    specifications: {
+      'Main armament': '155 mm/52-calibre gun-howitzer',
+      'Max firing range': '20–41 km (rocket-assisted projectile)',
+      'Rate of fire': '6 rounds per minute',
+      'Crew': '3–5',
+      'Chassis': '8×8 truck',
+      'Engine': '410 hp turbo diesel',
+      'Top speed': '80–90 km/h',
+      'In service (Bangladesh)': '36 reported'
+    },
+    relatedRole: 'post-para-commando',
+    publicVerificationStatus: 'In active service (Wikipedia — Nora B-52; Army Recognition)',
+    source: 'Wikipedia — Nora B-52; List of equipment of the Bangladesh Army',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Army',
+  },
+  {
+    id: 'equip-ws-22',
+    name: 'WS-22 Guided Multiple Rocket Launcher',
+    category: 'Artillery & Rocket Systems',
+    force: 'Bangladesh Army',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Army_WS-22_MLRS._%2833659597465%29.jpg?width=1024',
+    photoCredit: 'Shadman Samee (CC BY-SA 2.0)',
+    description: 'Truck-launched 122mm precision rocket artillery — a guided version of the 122mm PR50 multiple rocket launcher.',
+    generalPurpose: 'Long-range precision area and point fire support.',
+    manufacturerOrigin: 'China (Weishi / Norinco family)',
+    specifications: {
+      'Calibre': '122 mm guided rockets',
+      'Guidance': 'Simple cascade inertial terminal guidance',
+      'Standard range': '45 km',
+      'Rockets per vehicle': '40 ready + 40 reload',
+      'Warhead': '14.5 kg blast-fragmentation',
+      'Accuracy': 'CEP ~30 m (public reports)',
+      'Chassis': '6×6 wheeled truck'
+    },
+    relatedRole: 'post-para-commando',
+    publicVerificationStatus: 'In active service (Wikipedia — Weishi rockets)',
+    source: 'Wikipedia — Weishi rockets; List of equipment of the Bangladesh Army',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Army',
+  },
+  {
+    id: 'equip-an-32',
+    name: 'Antonov An-32 Cline Transport Aircraft',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Air Force',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/An-32B%28Bangladesh%29.jpg?width=1024',
+    photoCredit: 'SGT Benn Barr, U.S. Air Force (Public Domain)',
+    description: 'Twin-turboprop medium tactical transport aircraft suited for short regional airstrips and cargo airlifts.',
+    generalPurpose: 'Tactical airlift, paratroop drops, and cargo transport.',
+    manufacturerOrigin: 'Antonov, Ukraine (Soviet design)',
+    specifications: {
+      'Engines': '2 × ZMKB Progress AI-20DM turboprops (5,112 hp each)',
+      'Max speed': '530 km/h',
+      'Cruise speed': '470 km/h',
+      'Range': '2,500 km',
+      'Payload': '6,700 kg / 50 troops / 42 paratroopers',
+      'Crew': '4',
+      'Service ceiling': '9,500 m'
+    },
+    relatedRole: 'post-fighter-pilot',
+    publicVerificationStatus: 'In active service (Wikipedia — Antonov An-32; List of active Bangladesh military aircraft)',
+    source: 'Wikipedia — Antonov An-32; List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
+  },
+  {
+    id: 'equip-bell-212',
+    name: 'Bell 212 Twin-Engine Helicopter',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Air Force',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bell_212_Helicopter._Bangladesh_Air_Force.jpg?width=1024',
+    photoCredit: 'Md Shaifuzzaman Ayon (CC BY-SA 4.0)',
+    description: 'Versatile medium utility helicopter used for search and rescue, VIP transport, and disaster supply drops.',
+    generalPurpose: 'Search and rescue, utility transport, and disaster relief.',
+    manufacturerOrigin: 'Bell Helicopter, United States',
+    specifications: {
+      'Engines': 'Pratt & Whitney Canada PT6T-3 Twin-Pac (1,800 shp)',
+      'Max speed': '~220 km/h',
+      'Cruise speed': '190 km/h',
+      'Range': '439 km',
+      'Capacity': '14 passengers',
+      'Crew': '1–2',
+      'Service ceiling': '5,300 m'
+    },
+    relatedRole: 'post-fighter-pilot',
+    publicVerificationStatus: 'In active service (Wikipedia — Bell 212; List of active Bangladesh military aircraft)',
+    source: 'Wikipedia — Bell 212; List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
+  },
+  {
+    id: 'equip-do-228ng',
+    name: 'Dornier Do-228NG Maritime Patrol Aircraft',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/S3-VHR_-_Bangladesh_Navy_-_Dornier_Do-228NG_-_VGHS.jpg?width=1024',
+    photoCredit: 'Md Shaifuzzaman Ayon (CC BY-SA 4.0)',
+    description: 'Twin-turboprop surveillance aircraft used for maritime patrol, search and rescue, and monitoring the Exclusive Economic Zone.',
+    generalPurpose: 'Maritime patrol, search and rescue, and EEZ surveillance.',
+    manufacturerOrigin: 'RUAG, Switzerland/Germany (Dornier design)',
+    specifications: {
+      'Engines': '2 × Honeywell TPE331-10 turboprops',
+      'Max speed': '~428 km/h',
+      'Range': '~1,779 km',
+      'Service ceiling': '~7,620 m',
+      'Crew': '2 + mission crew',
+      'Role': 'Maritime patrol / SAR'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — Bangladesh Naval Aviation)',
+    source: 'Wikipedia — Bangladesh Naval Aviation; List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
+  },
+  {
+    id: 'equip-aw109',
+    name: 'AgustaWestland AW109 Power Naval Helicopter',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_AW109_Powers._%2838870375922%29.jpg?width=1024',
+    photoCredit: 'Shadman Samee (CC BY-SA 2.0)',
+    description: 'Twin-engine shipborne helicopter used for maritime patrol, casualty evacuation, and search and rescue.',
+    generalPurpose: 'Shipborne maritime patrol, casualty evacuation, and SAR.',
+    manufacturerOrigin: 'Leonardo (AgustaWestland), Italy',
+    specifications: {
+      'Engines': '2 × Pratt & Whitney Canada PW206C turboshafts',
+      'Max speed': '285 km/h',
+      'Range': '932 km',
+      'Capacity': '6–7 passengers',
+      'Crew': '1–2',
+      'Role': 'Shipborne naval helicopter'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — Bangladesh Naval Aviation)',
+    source: 'Wikipedia — Bangladesh Naval Aviation; List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft',
   }
 ];
 
@@ -2079,13 +2366,14 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     verifiedStatistic: {
       value: '4,003',
       label: 'Uniformed personnel deployed — ranked 4th of 114 contributors (UN, 31 July 2026); nearly 190,000 served in 54 missions since 1988',
-      source: 'UN Peacekeeping Data Hub (DPO-UCLATEST, 31 July 2026) & Dhaka Tribune'
+      source: 'UN Peacekeeping Data Hub (DPO-UCLATEST, 31 July 2026) & Dhaka Tribune',
     },
     operationalHighlights: [
       'Fourth-largest troop contributor as of 31 July 2026, with prominent missions in UNMISS (South Sudan), MINUSCA (Central African Republic), MONUSCO (DR Congo), and UNIFIL (Maritime Lebanon).',
       'Recognized for exceptional discipline, community trust building, civil-military cooperation, and active deployment of female peacekeepers.'
     ],
-    source: 'United Nations Peacekeeping Contributor Rankings & AFD Peacekeeping Directory'
+    source: 'United Nations Peacekeeping Contributor Rankings & AFD Peacekeeping Directory',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'cap-maritime-defense',
@@ -2098,13 +2386,14 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     verifiedStatistic: {
       value: '118,813 km²',
       label: 'Sovereign maritime economic area defended in the Bay of Bengal',
-      source: 'ITLOS Maritime Boundary Verdicts & Bangladesh Navy Hydrographic Department'
+      source: 'ITLOS Maritime Boundary Verdicts & Bangladesh Navy Hydrographic Department',
     },
     operationalHighlights: [
       'Regular anti-piracy deterrence and armed escort through Chittagong and Mongla port approaches.',
       'Bilateral coordinated patrols (CORPAT) with neighboring littoral navies to ensure open sea lanes.'
     ],
-    source: 'Bangladesh Navy Maritime Strategy Publication (Public Domain)'
+    source: 'Bangladesh Navy Maritime Strategy Publication (Public Domain)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'cap-air-sovereignty',
@@ -2117,13 +2406,14 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     verifiedStatistic: {
       value: '24 / 7',
       label: 'Quick Reaction Alert (QRA) interceptor posture from frontline airbases',
-      source: 'Bangladesh Air Force Air Defense Command (Public Domain)'
+      source: 'Bangladesh Air Force Air Defense Command (Public Domain)',
     },
     operationalHighlights: [
       'Integrated military-civil radar coverage coordinating with Civil Aviation Authority of Bangladesh (CAAB).',
       'High-altitude electronic reconnaissance and low-level tactical air intercept drills.'
     ],
-    source: 'Bangladesh Air Force Golden Jubilee Commemorative Monograph'
+    source: 'Bangladesh Air Force Golden Jubilee Commemorative Monograph',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'cap-disaster-relief',
@@ -2136,13 +2426,14 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     verifiedStatistic: {
       value: '48 Hours',
       label: 'National mobilization window to deploy relief supply chains across affected coastal belts',
-      source: 'Ministry of Disaster Management and Relief & Armed Forces Disaster Plan'
+      source: 'Ministry of Disaster Management and Relief & Armed Forces Disaster Plan',
     },
     operationalHighlights: [
       'Massive relief operations during Cyclone Sidr, Aila, Amphan, and 2024 regional flash floods in Feni and Sylhet.',
       'Deployment of water purification plants, temporary pontoon bridges, and aeromedical evacuations.'
     ],
-    source: 'Armed Forces Division Disaster Management Directive'
+    source: 'Armed Forces Division Disaster Management Directive',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'cap-military-engineering',
@@ -2155,7 +2446,7 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     verifiedStatistic: {
       value: '1,000+ km',
       label: 'Strategic border roads and mountain highways engineered in the Chittagong Hill Tracts',
-      source: 'Special Works Organization (SWO) Project Releases (Public Domain)'
+      source: 'Special Works Organization (SWO) Project Releases (Public Domain)',
     },
     operationalHighlights: [
       'Construction of the scenic Marine Drive Cox\'s Bazar–Teknaf and the Sajek Valley mountain roadway.',
@@ -2197,7 +2488,8 @@ export const CAREER_DATA: CareerPathway[] = [
     additionalPortalUrl: 'https://join.army.mil.bd',
     additionalPortalLabel: 'Join Army portal (join.army.mil.bd)',
     relatedRank: 'army-second-lieutenant',
-    source: 'Bangladesh Army Official Recruitment Portal & ISSB Official Rules'
+    source: 'Bangladesh Army Official Recruitment Portal & ISSB Official Rules',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'career-bna-officer-cadet',
@@ -2230,7 +2522,8 @@ export const CAREER_DATA: CareerPathway[] = [
     additionalPortalUrl: 'https://joinnavy.navy.mil.bd',
     additionalPortalLabel: 'Join Navy portal (joinnavy.navy.mil.bd)',
     relatedRank: 'navy-captain',
-    source: 'Bangladesh Navy Official Recruitment Portal'
+    source: 'Bangladesh Navy Official Recruitment Portal',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'career-bafa-officer-cadet',
@@ -2262,7 +2555,8 @@ export const CAREER_DATA: CareerPathway[] = [
     circularUrl: 'https://joinairforce.baf.mil.bd/job-circular/officer',
     circularLabel: '96 BAFA Course circular (official)',
     relatedRank: 'air-chief-marshal',
-    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)'
+    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'career-baf-airmen',
@@ -2289,7 +2583,9 @@ export const CAREER_DATA: CareerPathway[] = [
     circularUrl: 'https://joinairforce.baf.mil.bd/storage/pdf/Airmen%20Circular-55.pdf',
     circularLabel: 'Airmen Entry No-55 circular (PDF, official)',
     relatedRank: 'air-force-aircraftman-2',
-    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)'
+    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://joinairforce.baf.mil.bd/',
   },
   {
     id: 'career-baf-modc',
@@ -2313,7 +2609,9 @@ export const CAREER_DATA: CareerPathway[] = [
     trainingDuration: '2 training phases at RTS Shamshernagar',
     officialPortalUrl: 'https://joinairforce.baf.mil.bd',
     relatedRank: 'air-force-corporal',
-    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)'
+    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://joinairforce.baf.mil.bd/',
   },
   {
     id: 'career-navy-sailor-modc',
@@ -2339,7 +2637,8 @@ export const CAREER_DATA: CareerPathway[] = [
     additionalPortalUrl: 'https://joinnavy.navy.mil.bd',
     additionalPortalLabel: 'Join Navy portal (joinnavy.navy.mil.bd)',
     relatedRank: 'navy-ordinary-seaman',
-    source: 'Bangladesh Navy — navy.mil.bd recruitment notices (official)'
+    source: 'Bangladesh Navy — navy.mil.bd recruitment notices (official)',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'career-navy-direct-entry-officer',
@@ -2366,7 +2665,8 @@ export const CAREER_DATA: CareerPathway[] = [
     additionalPortalUrl: 'https://joinnavy.navy.mil.bd',
     additionalPortalLabel: 'Join Navy portal (joinnavy.navy.mil.bd)',
     relatedRank: 'navy-sub-lieutenant',
-    source: 'Bangladesh Navy — navy.mil.bd recruitment notices (official)'
+    source: 'Bangladesh Navy — navy.mil.bd recruitment notices (official)',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'career-army-sainik',
@@ -2394,7 +2694,8 @@ export const CAREER_DATA: CareerPathway[] = [
     additionalPortalUrl: 'https://join.army.mil.bd',
     additionalPortalLabel: 'Join Army portal (join.army.mil.bd)',
     relatedRank: 'army-sainik',
-    source: 'Join Bangladesh Army — join.army.mil.bd (official)'
+    source: 'Join Bangladesh Army — join.army.mil.bd (official)',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'career-short-service-specialist',
@@ -2424,7 +2725,8 @@ export const CAREER_DATA: CareerPathway[] = [
     additionalPortalUrl: 'https://join.army.mil.bd',
     additionalPortalLabel: 'Join Army portal (join.army.mil.bd)',
     relatedRank: 'army-captain',
-    source: 'Armed Forces Specialist Commission Guidelines'
+    source: 'Armed Forces Specialist Commission Guidelines',
+    lastVerified: 'pre-2026-12 — recheck pending',
   }
 ];
 
@@ -2507,174 +2809,201 @@ export const HISTORY_TIMELINE: HistoryTimelineEvent[] = [
     date: '25–26 Mar 1971',
     title: 'Operation Searchlight — the war begins',
     description: 'On the night of 25 March, the Pakistan Army launched Operation Searchlight, a crackdown on Dhaka and across East Pakistan targeting civilians, students, police and Bengali members of the armed forces. The resistance that followed became the Liberation War.',
-    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-declaration-independence',
     date: '26 Mar 1971',
     title: 'Declaration of Independence',
     description: 'Sheikh Mujibur Rahman declared the independence of Bangladesh shortly before his arrest in the early hours of 26 March. The date is observed as Independence Day.',
-    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-teliapara',
     date: '4 Apr 1971',
     title: 'Teliapara conference — a command is chosen',
     description: 'Senior officers of the liberation forces met at Teliapara and unanimously called on Col. M. A. G. Osmani to command the liberation force, giving the scattered resistance its first unified command structure.',
-    source: 'Financial Express'
+    source: 'Financial Express',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-provisional-government',
     date: '10 Apr 1971',
     title: 'Provisional government formed',
     description: 'A provisional Bangladesh government-in-exile was formed, giving the liberation struggle political leadership.',
-    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-osmani-command',
     date: '12 Apr 1971',
     title: 'Osmani takes command',
     description: 'M. A. G. Osmani took up command of the Bangladesh Armed Forces.',
-    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-mujibnagar',
     date: '17 Apr 1971',
     title: 'Mujibnagar government sworn in',
     description: 'The provisional government took its oath at Baidyanathtala (Mujibnagar), Meherpur, with Syed Nazrul Islam as Acting President and Tajuddin Ahmad as Prime Minister.',
-    source: 'Wikipedia — Timeline of the Bangladesh Liberation War'
+    source: 'Wikipedia — Timeline of the Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-sectors',
     date: '7–17 Jul 1971',
     title: 'Regular brigades raised; eleven sectors',
     description: 'Z Force was raised on 7 July under Lt. Col. Ziaur Rahman; the Sector Commanders’ Conference (11–17 July) divided the country into eleven military sectors. K Force followed in September and S Force in October.',
-    source: 'Wikipedia — Armed Forces Day (Bangladesh)'
+    source: 'Wikipedia — Armed Forces Day (Bangladesh)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-operation-jackpot',
     date: '15 Aug 1971',
     title: 'Operation Jackpot — the Navy strikes',
     description: 'About 500 naval commandos, trained in India, simultaneously mined and attacked ports and shipping at Chittagong, Mongla, Chandpur and Narayanganj, sinking or disabling dozens of vessels. The gunboats Padma and Palash became the first Bangladeshi vessels.',
-    source: 'Wikipedia — Armed Forces Day (Bangladesh)'
+    source: 'Wikipedia — Armed Forces Day (Bangladesh)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-matiur-rahman',
     date: '20 Aug 1971',
     title: 'Flight Lieutenant Matiur Rahman',
     description: 'Bengali instructor Flt. Lt. Matiur Rahman attempted to fly a T-33 trainer from PAF Base Masroor to India to join the liberation forces; the aircraft crashed in Thatta and both men aboard died. He was later awarded the Bir Sreshtho.',
-    source: 'Wikipedia — Bir Sreshtho'
+    source: 'Wikipedia — Bir Sreshtho',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-kilo-flight',
     date: '28 Sep 1971',
     title: 'Kilo Flight — the Air Force is born',
     description: 'At Dimapur in Nagaland, a small unit called Kilo Flight was formed with Bengali pilots and technicians under Squadron Leader Sultan Mahmud, with an Otter aircraft, an Alouette III helicopter and a Dakota (DC-3) transport lent by India — the beginning of the Bangladesh Air Force.',
-    source: 'Daily Sun'
+    source: 'Daily Sun',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-three-services',
     date: '21 Nov 1971',
     title: 'The Armed Forces are formed',
     description: 'The Bangladesh Forces were divided into three separate services — Army, Navy and Air Force — and launched joint operations against the Pakistan Armed Forces. Observed ever since as Armed Forces Day.',
-    source: 'Wikipedia — Armed Forces Day (Bangladesh)'
+    source: 'Wikipedia — Armed Forces Day (Bangladesh)',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-india-joins',
     date: '3 Dec 1971',
     title: 'India joins the war; Kilo Flight’s first raids',
     description: 'After Pakistan’s pre-emptive air strikes on northern India, India entered the war. On 3–4 December Kilo Flight flew its first raids, the Otter against Chittagong’s fuel tanks and the Alouette against the Godnail depot near Narayanganj.',
-    source: 'Wikipedia — Bangladesh Liberation War'
+    source: 'Wikipedia — Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-victory-day',
     date: '16 Dec 1971',
     title: 'Victory Day — surrender at Dhaka',
     description: 'Lt. Gen. A. A. K. Niazi, commander of Pakistan’s Eastern Command, signed the instrument of surrender in Dhaka before India’s Lt. Gen. Jagjit Singh Aurora. About 93,000 Pakistani troops surrendered, ending the nine-month war.',
-    source: 'Wikipedia — Bangladesh Liberation War'
+    source: 'Wikipedia — Bangladesh Liberation War',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-bir-sreshtho',
     date: '15 Dec 1973',
     title: 'Bir Sreshtho gazetted',
     description: 'The Bangladesh Gazette published the seven Bir Sreshtho awards — the highest military honour, all posthumous: Capt. Mohiuddin Jahangir, Sepoy Hamidur Rahman and Sepoy Mostafa Kamal (Army); Engine Room Artificer Mohammad Ruhul Amin (Navy); Flt. Lt. Matiur Rahman (Air Force); and Lance Naik Munshi Abdur Rouf and Lance Naik Noor Mohammad Sheikh (then Bangladesh Rifles).',
-    source: 'Wikipedia — Bir Sreshtho'
+    source: 'Wikipedia — Bir Sreshtho',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-bma-founded',
     date: '11 Jan 1974',
     title: 'Bangladesh Military Academy founded',
     description: 'The Bangladesh Military Academy was established at Comilla for training Army officers; it moved to Bhatiary, Chattogram, in March 1976, and has trained Navy and Air Force officers since 1983.',
-    source: 'Wikipedia — Bangladesh Military Academy'
+    source: 'Wikipedia — Bangladesh Military Academy',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-first-peacekeeping',
     date: '1988',
     title: 'First UN peacekeeping deployment',
     description: 'Bangladesh sent its first peacekeepers — 15 military observers to UNIIMOG, monitoring the Iran–Iraq ceasefire — and also took part in UNTAG in Namibia. Bangladesh went on to become one of the world’s largest troop contributors.',
-    source: 'Wikipedia — Bangladesh in UN peacekeeping'
+    source: 'Wikipedia — Bangladesh in UN peacekeeping',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-mig29-arrive',
     date: 'Dec 1999 – Mar 2000',
     title: 'MiG-29s arrive',
     description: 'Bangladesh’s eight MiG-29s (six single-seat and two UB trainers) were delivered from Russia — the first four in December 1999, the rest in February 2000 — and entered service in March 2000. They remain the Air Force’s most capable fighters.',
-    source: 'Wikipedia — Mikoyan MiG-29'
+    source: 'Wikipedia — Mikoyan MiG-29',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-unifil',
     date: '2010',
     title: 'Navy ships join UNIFIL in Lebanon',
     description: 'Bangladesh Navy ships deployed as part of the UN maritime task force off Lebanon — the Navy’s first deployment of ships on a UN mission.',
-    source: 'Daily Star'
+    source: 'Daily Star',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-female-peacekeepers',
     date: '2015',
     title: 'First all-female peacekeeping unit',
     description: 'Bangladesh deployed the first all-female peacekeeping unit in Haiti — 160 women troops — later the subject of the documentary Journey of a Thousand Miles: Peacekeepers.',
-    source: 'Wikipedia — Bangladesh in UN peacekeeping'
+    source: 'Wikipedia — Bangladesh in UN peacekeeping',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-first-submarines',
     date: '12 Mar 2017',
     title: 'Bangladesh’s first submarines',
     description: 'BNS Nabajatra (S161) and BNS Joyjatra (S162), two Type 035G (Ming-class) diesel-electric submarines bought from China, were commissioned at Chattogram — making the Navy a three-dimensional force.',
-    source: 'Wikipedia — Type 035 submarine'
+    source: 'Wikipedia — Type 035 submarine',
+    lastVerified: 'pre-2026-12 — recheck pending',
   },
   {
     id: 'hist-pekua-submarine-base',
     date: '20 Mar 2023',
     title: 'First full-fledged submarine base opens at Pekua',
     description: 'Bangladesh’s first full-fledged submarine base was commissioned at Pekua, Cox’s Bazar, as BNS Sheikh Hasina — built at a reported cost of US$1.21 billion, able to berth six submarines and eight warships. It was renamed BNS Pekua in March 2025.',
-    source: 'Wikipedia — BNS Pekua; TBS News'
+    source: 'Wikipedia — BNS Pekua; TBS News',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'hist-baf-chief-2024',
     date: '11 Jun 2024',
     title: 'New Air Force chief takes command',
     description: 'Air Marshal Hasan Mahmood Khan, BBP, OSP, GUP, nswc, psc, took over command of the Bangladesh Air Force as the 17th Chief of Air Staff, succeeding Air Chief Marshal Shaikh Abdul Hannan.',
-    source: 'ISPR'
+    source: 'ISPR',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://ispr.gov.bd/en/new-air-chief-air-marshal-hasan-mahmood-khan-takes-over-baf-command/',
   },
   {
     id: 'hist-army-chief-2024',
     date: '23 Jun 2024',
     title: 'New Army chief takes command',
     description: 'General Waqar-Uz-Zaman, SBP, OSP, SGP, psc, assumed the duties of Chief of Army Staff as the 18th Army chief, succeeding General S. M. Shafiuddin Ahmed.',
-    source: 'ISPR / Bangladesh Army (army.mil.bd)'
+    source: 'ISPR / Bangladesh Army (army.mil.bd)',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'hist-eurofighter-loi',
     date: '9 Dec 2025',
     title: 'Air Force signs Eurofighter Typhoon letter of intent',
     description: 'Under Forces Goal 2030, the Bangladesh Air Force signed a letter of intent with Leonardo of Italy for Eurofighter Typhoon multi-role combat aircraft — a step towards replacing its ageing F-7 interceptors. No contract or number had been announced.',
-    source: 'Wikipedia — List of active Bangladesh military aircraft'
+    source: 'Wikipedia — List of active Bangladesh military aircraft',
+    lastVerified: '2026-12-12',
   },
   {
     id: 'hist-navy-chief-2026',
     date: '23 Jul 2026',
     title: 'New Navy chief takes command',
     description: 'Admiral Khondkar Misbah-ul-Azim, NBP, NPP, ndu, afwc, psc, assumed office as the 18th Chief of Naval Staff, succeeding Admiral M. Nazmul Hassan; he was promoted to Admiral on 23 August 2026.',
-    source: 'ISPR / Bangladesh Navy (navy.mil.bd)'
+    source: 'ISPR / Bangladesh Navy (navy.mil.bd)',
+    lastVerified: '2026-12-12',
+    sourceUrl: 'https://ispr.gov.bd/en/rear-admiral-khondkar-misbah-ul-azim-appointed-as-the-18th-chief-of-naval-staff-of-bangladesh-navy/',
   }
 ];
