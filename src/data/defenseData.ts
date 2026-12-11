@@ -22,11 +22,20 @@ export const DEFENSE_FORCES: DefenseForce[] = [
     nativeMotto: 'সমরে আমরা শান্তিতে আমরা সর্বত্র আমরা দেশের তরে',
     headquarters: 'Army Headquarters, Dhaka Cantonment, Dhaka',
     commanderTitle: 'Chief of Army Staff (CAS)',
+    chief: {
+      rank: 'General',
+      name: 'Waqar-Uz-Zaman',
+      honours: 'SBP, OSP, SGP, psc',
+      title: '18th Chief of Army Staff',
+      since: '23 June 2024',
+      bio: 'Commissioned in the East Bengal Regiment; former Chief of General Staff and General Officer Commanding of the 9th Infantry Division; born 16 September 1966.',
+      source: 'Bangladesh Army (army.mil.bd) / ISPR',
+    },
     officialColors: ['#164e31', '#991b1b', '#d4af37'],
     bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024',
     overview: 'The Bangladesh Army is the land warfare branch of the Bangladesh Armed Forces. Founded during the 1971 Bangladesh Liberation War from patriotic Bengali officers and soldiers of the Mukti Bahini, it maintains sovereignty over national land borders and has been a leading contributor to United Nations peacekeeping operations globally.',
     role: 'Defense of territorial integrity, internal security support, national strategic infrastructure development, and international UN peacekeeping operations.',
-    keyBases: ['Dhaka Cantonment', 'Bogura Cantonment', 'Cumilla Cantonment', 'Chattogram Cantonment', 'Jashore Cantonment'],
+    keyBases: ['Dhaka Cantonment', 'Bogura Cantonment', 'Cumilla Cantonment', 'Chattogram Cantonment', 'Jashore Cantonment', 'Savar Cantonment (9th Division)', 'Ramu Cantonment (10th Division)', 'Sylhet Cantonment (17th Division)', 'Rangpur Cantonment (66th Division)', 'Ghatail Cantonment (19th Division)'],
     personnelEstimate: '~175,000 active service personnel (IISS Military Balance public estimates)',
     historicalFoundation: 'Formed in July 1971 during the historic Liberation War Sector Commanders Conference under Commander-in-Chief General M. A. G. Osmani.',
     officialPortal: 'https://army.mil.bd'
@@ -36,15 +45,24 @@ export const DEFENSE_FORCES: DefenseForce[] = [
     name: 'Bangladesh Navy',
     nativeName: 'বাংলাদেশ নৌবাহিনী',
     established: '1971 (Liberation War)',
-    motto: 'In Peace and War, Invincible at Sea',
+    motto: 'In War and Peace Invincible at Sea',
     nativeMotto: 'শান্তিতে সংগ্রামে সমুদ্রে দুর্জয়',
-    headquarters: 'Naval Headquarters, Banani, Dhaka',
+    headquarters: 'Naval Headquarters, Banani, Dhaka 1213',
     commanderTitle: 'Chief of Naval Staff (CNS)',
+    chief: {
+      rank: 'Admiral',
+      name: 'Khondkar Misbah-ul-Azim',
+      honours: 'NBP, NPP, ndu, afwc, psc, MPhil, PhD',
+      title: '18th Chief of Naval Staff',
+      since: '23 July 2026 (promoted Admiral 23 August 2026)',
+      bio: 'Joined the Navy on 1 January 1987 and commissioned in the Executive Branch on 1 July 1989, first in batch 87A after training with the Royal Malaysian Navy. Holds a PhD in Contemporary Maritime Governance from Bangladesh University of Professionals, an MPhil and three master’s degrees; completed the DSCSC staff course and the Armed Forces War Course at the National Defence College with distinction. Has commanded ships and held pioneer appointments in hydrography, operational planning and maritime cooperation; served on UN missions in Lebanon and South Sudan. The NBP is the Navy’s highest peacetime award.',
+      source: 'Bangladesh Navy bio (navy.mil.bd); appointment dates per ISPR',
+    },
     officialColors: ['#0f2942', '#ffffff', '#c5a059'],
     bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
-    overview: 'The Bangladesh Navy is responsible for safeguarding Bangladesh\'s 118,813 square kilometers of maritime economic zone and territorial waters in the Bay of Bengal. Established during Operation Jackpot in 1971, it has transformed into a capable three-dimensional naval force with surface combatants, naval aviation, and conventional submarines.',
-    role: 'Maritime sovereignty, Exclusive Economic Zone (EEZ) protection, anti-piracy, search and rescue, disaster response, and maritime UN task force deployments.',
-    keyBases: ['BNS Issa Khan (Chattogram)', 'BNS Titumir (Khulna)', 'BNS Haji Mohsin (Dhaka)', 'BNS Sher-e-Bangla (Patuakhali)', 'BNS Sheikh Hasina Submarine Base (Pekua)'],
+    overview: 'The Bangladesh Navy is responsible for safeguarding Bangladesh\'s 118,813 square kilometers of maritime economic zone and territorial waters in the Bay of Bengal. Established during Operation Jackpot in 1971, it has transformed into a capable three-dimensional naval force with surface combatants, naval aviation, and conventional submarines. Its vision is a credible three-dimensional navy able to operate across the full spectrum of conflict at sea, while also carrying out constabulary and benign tasks that keep good order at sea.',
+    role: 'The mission of Bangladesh Navy is to defend the country from threats emanating on, above and under the sea; promote and protect our maritime interest, assist maritime governance and contribute to the diplomatic objective of our nation. (Verbatim from navy.mil.bd)',
+    keyBases: ['BNS Issa Khan (Chattogram)', 'BNS Titumir (Khulna)', 'BNS Haji Mohsin (Dhaka)', 'BNS Sher-e-Bangla (Patuakhali)', 'BNS Pekua Submarine Base (Pekua, Cox\'s Bazar)'],
     personnelEstimate: '~25,000 active service personnel (IISS Military Balance public estimates)',
     historicalFoundation: 'Originated with two seaward patrol gunboats (BNS Padma and BNS Palash) and forty-five brave naval commandos who executed Operation Jackpot in 1971.',
     officialPortal: 'https://navy.mil.bd'
@@ -58,11 +76,20 @@ export const DEFENSE_FORCES: DefenseForce[] = [
     nativeMotto: 'বাংলার আকাশ রাখিব মুক্ত',
     headquarters: 'Air Headquarters, Dhaka Cantonment, Dhaka',
     commanderTitle: 'Chief of Air Staff (COAS)',
+    chief: {
+      rank: 'Air Chief Marshal',
+      name: 'Hasan Mahmood Khan',
+      honours: 'BBP, OSP, GUP, nswc, psc, GD(P)',
+      title: '17th Chief of Air Staff',
+      since: '11 June 2024',
+      bio: 'Commissioned in the General Duties (Pilot) branch on 15 June 1986; born in Dhaka on 20 June 1966.',
+      source: 'ISPR / Bangladesh Air Force (baf.mil.bd)',
+    },
     officialColors: ['#1e3a8a', '#60a5fa', '#94a3b8'],
     bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Air_Force_-_Lockheed_C-130J_Hercules_-_S3-AGE_-_VGHS.jpg?width=1024',
     overview: 'The Bangladesh Air Force is the aviation warfare branch charged with sovereign air defense, tactical airlift, close air support, and search and rescue. Established with the legendary "Kilo Flight" in Dimapur during the 1971 War of Liberation, the modern BAF operates multirole combat interceptors, transport aircraft, attack helicopters, and comprehensive radar air defense grids.',
     role: 'Air superiority, aerial interception, strategic and tactical airlift, disaster rescue, maritime air reconnaissance, and UN peacekeeping aviation contingents.',
-    keyBases: ['BAF Base Bangabandhu (Dhaka)', 'BAF Base Bashar (Dhaka)', 'BAF Base Zahurul Haque (Chattogram)', 'BAF Base Matiur Rahman (Jashore)', 'BAF Base Cox\'s Bazar'],
+    keyBases: ['BAF Base Bir Uttom A. K. Khandker (Kurmitola, Dhaka)', 'BAF Base Khademul Bashar (Tejgaon, Dhaka)', 'BAF Base Zahurul Haque (Chattogram)', 'BAF Base Birshreshtho Matiur Rahman (Jashore)', 'BAF Base Cox\'s Bazar', 'BAF Base Bir Uttam Sultan Mahmud (Tangail)', 'BAF Base Shamshernagar (Maulvibazar)', 'BAF Station Bogura', 'BAF Station Barishal'],
     personnelEstimate: '~14,000 active service personnel (IISS Military Balance public estimates)',
     historicalFoundation: 'Officially formed on September 28, 1971 in Dimapur, Nagaland with one Otter, one Dakota, and one Alouette III helicopter, initiating sorties against occupying forces.',
     officialPortal: 'https://baf.mil.bd'
@@ -1511,6 +1538,42 @@ export const BADGES_DATA: BadgeItem[] = [
     source: 'Bangladesh Gallantry Awards Official Roll (Public Domain)'
   },
   {
+    id: 'badge-bir-uttom',
+    name: 'Bir Uttom (The Great Valiant Hero)',
+    nativeName: 'বীর উত্তম',
+    force: 'Joint / Armed Forces',
+    category: 'National Gallantry Decoration',
+    meaning: 'The second-highest gallantry award of Bangladesh, for acts of valour, courage or devotion to duty in the face of the enemy during the 1971 Liberation War. Conferred on 68 freedom fighters in the gazette of 15 December 1973 — the highest gallantry honour a living fighter could receive.',
+    eligibility: 'Gallantry in the presence of the enemy during the Liberation War; 68 recipients gazetted 15 December 1973 (of 676 gallantry awards in total).',
+    iconType: 'star',
+    description: 'The second tier of the four gallantry decorations, below Bir Sreshtho and above Bir Bikrom; the title is carried as part of the recipient’s name for life.',
+    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
+  },
+  {
+    id: 'badge-bir-bikrom',
+    name: 'Bir Bikrom (The Valiant Hero)',
+    nativeName: 'বীর বিক্রম',
+    force: 'Joint / Armed Forces',
+    category: 'National Gallantry Decoration',
+    meaning: 'The third gallantry award of Bangladesh, for heroic acts in the face of the enemy during the 1971 Liberation War. Conferred on 175 freedom fighters in the gazette of 15 December 1973.',
+    eligibility: 'Gallantry in the presence of the enemy during the Liberation War; 175 recipients gazetted 15 December 1973 (of 676 gallantry awards in total).',
+    iconType: 'swords',
+    description: 'The third tier of the four gallantry decorations, below Bir Uttom and above Bir Protik; the title is carried as part of the recipient’s name for life.',
+    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
+  },
+  {
+    id: 'badge-bir-protik',
+    name: 'Bir Protik (The Symbol of Courage)',
+    nativeName: 'বীর প্রতীক',
+    force: 'Joint / Armed Forces',
+    category: 'National Gallantry Decoration',
+    meaning: 'The fourth gallantry award of Bangladesh, a certificate of commendation for courage in the face of the enemy during the 1971 Liberation War. Conferred on 426 freedom fighters in the gazette of 15 December 1973 — the most widely given of the four awards.',
+    eligibility: 'Courage in the presence of the enemy during the Liberation War; 426 recipients gazetted 15 December 1973 (of 676 gallantry awards in total).',
+    iconType: 'shield',
+    description: 'The fourth tier of the four gallantry decorations, below Bir Bikrom. Together the four awards total 676: Bir Sreshtho 7, Bir Uttom 68, Bir Bikrom 175, Bir Protik 426.',
+    source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
+  },
+  {
     id: 'badge-army-paratrooper-wings',
     name: 'Army Airborne / Paratrooper Wings',
     force: 'Bangladesh Army',
@@ -1682,7 +1745,7 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     category: 'Aviation & Combat Aircraft',
     force: 'Bangladesh Air Force',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Air_Force_-_Lockheed_C-130J_Hercules_-_S3-AGE_-_VGHS.jpg?width=1024',
-    description: 'Modern four-engine turboprop tactical airlifter operated by No. 101 Special Flying Unit at BAF Base Bangabandhu for long-range tactical airlift, airborne paratroop drops, and emergency disaster relief.',
+    description: 'Modern four-engine turboprop tactical airlifter operated by No. 101 Special Flying Unit at BAF Base Bir Uttom A. K. Khandker (Kurmitola, Dhaka) for long-range tactical airlift, airborne paratroop drops, and emergency disaster relief.',
     generalPurpose: 'Strategic airlift, UN mission troop transport, aero-medical evacuation, and humanitarian airdrop.',
     manufacturerOrigin: 'Lockheed Martin (USA / UK RAF surplus acquisition program)',
     specifications: {
@@ -1779,6 +1842,214 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     relatedRole: 'post-frigate-commander',
     publicVerificationStatus: 'In active service (Wikipedia — BNS Dhaleshwari)',
     source: 'Wikipedia — BNS Dhaleshwari; Castle-class patrol vessel'
+  },
+  {
+    id: 'equip-bns-bangabandhu',
+    name: 'BNS Bangabandhu (Modified Ulsan-class Frigate)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_Ship_Bangabandhu_%28F-25%29.jpg?width=1024',
+    description: 'Guided-missile frigate (Pennant F-25), a modified South Korean Ulsan-class (DW 2000H) design built by Daewoo and commissioned in 2001. The fleet’s flagship surface combatant for exercises and maritime defence in the Bay of Bengal.',
+    generalPurpose: 'Anti-surface warfare, fleet air defence, maritime sovereignty patrols, and flagship duties.',
+    manufacturerOrigin: 'Daewoo Shipbuilding, South Korea (commissioned 2001)',
+    specifications: {
+      'Displacement': '~2,400 tons',
+      'Length': '103.7 meters',
+      'Top Speed': '26 knots',
+      'Main Gun': '76 mm dual-purpose naval gun',
+      'Missiles': 'C-802A anti-ship missiles',
+      'Aviation Facility': 'Helicopter deck'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
+    source: 'Wikipedia — List of active Bangladesh Navy ships'
+  },
+  {
+    id: 'equip-bns-abu-bakr',
+    name: 'BNS Abu Bakr (Type 053H3 Guided-Missile Frigate)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/BNS_Abu_Bakr_during_Bongosagar_exercise_with_Indian_Navy.jpg?width=1024',
+    description: 'Guided-missile frigate of the Chinese Type 053H3 (Jiangwei II) class, armed with anti-ship missiles, surface-to-air missiles and a shipborne helicopter deck.',
+    generalPurpose: 'Anti-surface warfare, fleet air defence, and long-range maritime patrol.',
+    manufacturerOrigin: 'China (Type 053H3 Jiangwei II class)',
+    specifications: {
+      'Displacement': '~2,400 tons',
+      'Length': '112 meters',
+      'Top Speed': '28 knots',
+      'Main Gun': '100 mm dual-purpose naval gun',
+      'Missiles': '8 × C-802A anti-ship missiles',
+      'Air Defence': 'HQ-7 surface-to-air missiles'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
+    source: 'Wikipedia — List of active Bangladesh Navy ships'
+  },
+  {
+    id: 'equip-bns-prottoy',
+    name: 'BNS Prottoy (Type 056 Corvette)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/BNS_Prottoy_during_Bongosagar_exercise_with_Indian_Navy.jpg?width=1024',
+    description: 'Stealth guided-missile corvette (Pennant F112), the second ship of the Shadhinota class (Type 056 / C13B variant) built at Wuchang Shipyard, China, and handed over in December 2015.',
+    generalPurpose: 'Anti-surface warfare (ASuW), naval air defense, maritime interdiction, and EEZ resource enforcement.',
+    manufacturerOrigin: 'Wuchang Shipyard, China (Type 056 / C13B)',
+    specifications: {
+      'Displacement': '1,330 metric tons full load',
+      'Length': '90 meters',
+      'Top Speed': '25 knots (~46 km/h)',
+      'Primary Missiles': '4 × C-802A Subsonic Anti-Ship Missiles',
+      'Air Defense': '8-cell FL-3000N surface-to-air missile launcher',
+      'Main Gun': '76mm H/PJ-26 dual-purpose naval gun',
+      'Aviation Facility': 'Helicopter deck supporting Harbin Z-9C / AW109 naval helicopters'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — BNS Prottoy)',
+    source: 'Wikipedia — BNS Prottoy; Jane’s Fighting Ships'
+  },
+  {
+    id: 'equip-bns-shongram',
+    name: 'BNS Shongram (Type 056 Corvette)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
+    description: 'Stealth guided-missile corvette (Pennant F113), the third ship of the Shadhinota class (Type 056 / C13B variant), commissioned on 18 June 2020. Illustrative photo: Bangladesh Navy ships at sea — no freely licensed photo of BNS Shongram itself was available.',
+    generalPurpose: 'Anti-surface warfare (ASuW), naval air defense, maritime interdiction, and EEZ resource enforcement.',
+    manufacturerOrigin: 'Wuchang Shipyard, China (Type 056 / C13B)',
+    specifications: {
+      'Displacement': '1,330 metric tons full load',
+      'Length': '90 meters',
+      'Top Speed': '25 knots (~46 km/h)',
+      'Primary Missiles': '4 × C-802A Subsonic Anti-Ship Missiles',
+      'Air Defense': '8-cell FL-3000N surface-to-air missile launcher',
+      'Main Gun': '76mm H/PJ-26 dual-purpose naval gun',
+      'Aviation Facility': 'Helicopter deck supporting Harbin Z-9C / AW109 naval helicopters'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
+    source: 'Wikipedia — List of active Bangladesh Navy ships'
+  },
+  {
+    id: 'equip-bns-prottasha',
+    name: 'BNS Prottasha (Type 056 Corvette)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
+    description: 'Stealth guided-missile corvette (Pennant F114), the fourth ship of the Shadhinota class (Type 056 / C13B variant), commissioned on 5 November 2020. Illustrative photo: Bangladesh Navy ships at sea — no freely licensed photo of BNS Prottasha itself was available.',
+    generalPurpose: 'Anti-surface warfare (ASuW), naval air defense, maritime interdiction, and EEZ resource enforcement.',
+    manufacturerOrigin: 'Wuchang Shipyard, China (Type 056 / C13B)',
+    specifications: {
+      'Displacement': '1,330 metric tons full load',
+      'Length': '90 meters',
+      'Top Speed': '25 knots (~46 km/h)',
+      'Primary Missiles': '4 × C-802A Subsonic Anti-Ship Missiles',
+      'Air Defense': '8-cell FL-3000N surface-to-air missile launcher',
+      'Main Gun': '76mm H/PJ-26 dual-purpose naval gun',
+      'Aviation Facility': 'Helicopter deck supporting Harbin Z-9C / AW109 naval helicopters'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
+    source: 'Wikipedia — List of active Bangladesh Navy ships'
+  },
+  {
+    id: 'equip-bns-bijoy',
+    name: 'BNS Bijoy (Castle-class Corvette)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
+    description: 'A Castle-class guided-missile corvette (Pennant F35). Built as HMS Dumbarton Castle for the Royal Navy, she was sold to Bangladesh in 2010 and commissioned as BNS Bijoy in 2011. Illustrative photo: Bangladesh Navy ships at sea — no freely licensed photo of BNS Bijoy itself was available.',
+    generalPurpose: 'Coastal patrol, maritime security, anti-surface warfare, and helicopter operations in the Bay of Bengal.',
+    manufacturerOrigin: 'Built by Hall, Russell & Company, Aberdeen, Scotland (as HMS Dumbarton Castle)',
+    specifications: {
+      'Displacement': '1,430 tons (full load)',
+      'Length': '81 meters (266 ft)',
+      'Top Speed': '18 knots',
+      'Armament': '76 mm main gun, 4 × C-704 anti-ship missiles',
+      'Aviation Facility': 'Flight deck capable of supporting a Sea King helicopter'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
+    source: 'Wikipedia — List of active Bangladesh Navy ships'
+  },
+  {
+    id: 'equip-bns-submarines',
+    name: 'BNS Nabajatra & BNS Joyjatra (Type 035G Submarines)',
+    category: 'Naval Fleet & Surface Vessels',
+    force: 'Bangladesh Navy',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_submarine_mockup._%2830801518704%29.jpg?width=1024',
+    description: 'Two Type 035G (Ming-class) diesel-electric attack submarines — BNS Nabajatra (S161) and BNS Joyjatra (S162) — bought from China and commissioned on 12 March 2017, making the Navy a three-dimensional force. Photo: a public exhibition scale model representing Bangladesh Navy Type 035G submarines (Shadman Samee, CC BY-SA 2.0).',
+    generalPurpose: 'Underwater patrol, anti-surface and anti-submarine warfare training, and sea-lane deterrence.',
+    manufacturerOrigin: 'China (Type 035G Ming-class), refurbished before delivery',
+    specifications: {
+      'Displacement': '~2,100 tons submerged',
+      'Length': '76 meters',
+      'Top Speed': '18 knots submerged',
+      'Armament': '6 × 533 mm torpedo tubes',
+      'Commissioned': '12 March 2017, Chattogram'
+    },
+    relatedRole: 'post-frigate-commander',
+    publicVerificationStatus: 'In active service (Wikipedia — Type 035 submarine)',
+    source: 'Wikipedia — Type 035 submarine; Bangladesh Navy'
+  },
+  {
+    id: 'equip-yak-130',
+    name: 'Yakovlev Yak-130 Advanced Jet Trainer',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Air Force',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/15106_Bangladesh_Air_Force_Yak-130._%2843239406714%29.jpg?width=1024',
+    description: 'Twin-engine advanced lead-in fighter trainer (LIFT) with digital avionics and a secondary light-attack role, flown by the 105 Advanced Jet Training Unit. Twelve in service (sixteen delivered from 2015; four lost in training accidents).',
+    generalPurpose: 'Advanced jet training for fighter pilots and light attack / close air support.',
+    manufacturerOrigin: 'Yakovlev (Russia)',
+    specifications: {
+      'Engines': '2 × Ivchenko-Progress AI-222-25 turbofans',
+      'Top Speed': '~1,060 km/h',
+      'Crew': '2 (student + instructor)',
+      'Armament': 'Up to 3,000 kg on 9 hardpoints (bombs, rockets, gun pods, air-to-air missiles)',
+      'In Service': '12'
+    },
+    relatedRole: 'post-fighter-pilot',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh military aircraft)',
+    source: 'Wikipedia — List of active Bangladesh military aircraft'
+  },
+  {
+    id: 'equip-k8w',
+    name: 'Hongdu K-8W Karakorum Jet Trainer',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Air Force',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Hongdu_K-8_Karakorum_Light_Attack_and_Jet_Trainer_Aircraft_Bangladesh_Air_Force.jpg?width=1024',
+    description: 'Intermediate jet trainer bridging basic propeller training and frontline fighter squadrons, with a secondary light-attack capability. Fifteen in service.',
+    generalPurpose: 'Intermediate jet training and light attack.',
+    manufacturerOrigin: 'Hongdu Aviation Industry Group (China)',
+    specifications: {
+      'Engines': '1 × Honeywell TFE731 turbofan',
+      'Top Speed': '~800 km/h',
+      'Crew': '2 (student + instructor)',
+      'Armament': '23 mm cannon pod, rockets and bombs on 5 hardpoints',
+      'In Service': '15'
+    },
+    relatedRole: 'post-fighter-pilot',
+    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh military aircraft)',
+    source: 'Wikipedia — List of active Bangladesh military aircraft'
+  },
+  {
+    id: 'equip-mi-171sh',
+    name: 'Mil Mi-171Sh Combat Transport Helicopter',
+    category: 'Aviation & Combat Aircraft',
+    force: 'Bangladesh Air Force',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Air_Force_Mi-17_black_216._%2822996586843%29.jpg?width=1024',
+    description: 'Armed combat-transport helicopter of the Mi-17 family, flown by the Air Force and Army Aviation for troop airlift, disaster relief and UN peacekeeping aviation units (including MINUSCA in the Central African Republic). Twenty-one Mi-171Sh delivered since 2010.',
+    generalPurpose: 'Troop airlift, combat transport, medical evacuation, disaster relief, and UN peacekeeping aviation.',
+    manufacturerOrigin: 'Mil / Kazan Helicopters (Russia)',
+    specifications: {
+      'Engines': '2 × Klimov TV3-117VM turboshafts',
+      'Top Speed': '250 km/h',
+      'Capacity': 'Up to 36 troops or 4,000 kg cargo',
+      'Armament': 'Door guns and rocket / gun pods for the armed Sh variant',
+      'In Service': '21 Mi-171Sh delivered since 2010'
+    },
+    relatedRole: 'post-fighter-pilot',
+    publicVerificationStatus: 'In active service (Wikipedia — Bangladesh Air Force / List of active Bangladesh military aircraft)',
+    source: 'Wikipedia — Bangladesh Air Force; List of active Bangladesh military aircraft'
   }
 ];
 
@@ -1789,15 +2060,15 @@ export const CAPABILITIES_DATA: CapabilityItem[] = [
     force: 'Joint Armed Forces',
     domain: 'Global Peace & Stability',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_UN_Peacekeeping_Force.jpg?width=1024',
-    description: 'Bangladesh is one of the world\'s leading top Troop and Police Contributing Countries (T/PCC) to United Nations peacekeeping operations, with an illustrious legacy of service spanning over three decades across Africa, Europe, and Asia.',
+    description: 'Bangladesh is the world\'s fourth-largest contributor of uniformed personnel to United Nations peacekeeping operations (UN Peacekeeping Data Hub, 31 July 2026), with an illustrious legacy of service spanning over three decades across Africa, Europe, and Asia. Nearly 190,000 Bangladeshi peacekeepers have served in 54 missions across 40 countries since 1988.',
     keyAssets: ['Mechanized Infantry Contingents', 'Armed Forces Field Hospitals (Level II & III)', 'Aviation Units (Mi-171Sh & Bell)', 'Riverine Naval Units', 'Military Engineers & EOD Teams'],
     verifiedStatistic: {
-      value: '180,000+',
-      label: 'Peacekeepers deployed across 54+ missions in 40+ countries since 1988',
-      source: 'UN Department of Peace Operations (DPO) & Armed Forces Division Official Statistics'
+      value: '4,003',
+      label: 'Uniformed personnel deployed — ranked 4th of 114 contributors (UN, 31 July 2026); nearly 190,000 served in 54 missions since 1988',
+      source: 'UN Peacekeeping Data Hub (DPO-UCLATEST, 31 July 2026) & Dhaka Tribune'
     },
     operationalHighlights: [
-      'Top historic troop contributor with prominent missions in UNMISS (South Sudan), MINUSCA (Central African Republic), MONUSCO (DR Congo), and UNIFIL (Maritime Lebanon).',
+      'Fourth-largest troop contributor as of 31 July 2026, with prominent missions in UNMISS (South Sudan), MINUSCA (Central African Republic), MONUSCO (DR Congo), and UNIFIL (Maritime Lebanon).',
       'Recognized for exceptional discipline, community trust building, civil-military cooperation, and active deployment of female peacekeepers.'
     ],
     source: 'United Nations Peacekeeping Contributor Rankings & AFD Peacekeeping Directory'
@@ -1891,12 +2162,12 @@ export const CAREER_DATA: CareerPathway[] = [
     overview: 'The premier entry route to receive a permanent regular commission as an officer in the Bangladesh Army. Cadets undergo rigorous military leadership, tactical discipline, academic undergraduate degrees (BSc/BSS under Bangladesh University of Professionals), and physical endurance training at BMA Bhatiary, Chattogram.',
     eligibilityEducation: [
       'HSC / A-Level (Science, Humanities, or Business Studies)',
-      'Minimum GPA 5.0 in SSC and GPA 4.5 in HSC (or equivalent GCE grades)',
+      'Minimum GPA 4.50 in SSC and GPA 4.50 in HSC (or equivalent GCE grades)',
       'Unmarried Bangladeshi citizen, Age 16.5 to 21 years at date of entry'
     ],
     physicalStandards: [
-      'Male Height: Minimum 5 ft 4 in (163 cm) · Weight: 50 kg (proportionate to age & height)',
-      'Female Height: Minimum 5 ft 2 in (157 cm) · Weight: 46 kg (proportionate)',
+      'Male Height: Minimum 5 ft 4 in (163 cm) · Weight: 54 kg (proportionate to age & height)',
+      'Female Height: Minimum 1.55 m (5 ft 1 in) · Weight: 46 kg (proportionate)',
       'Eye Vision: 6/6 or permissible corrected standards according to branch requirements'
     ],
     selectionSteps: [
@@ -1909,6 +2180,8 @@ export const CAREER_DATA: CareerPathway[] = [
     trainingAcademy: 'Bangladesh Military Academy (BMA), Bhatiary, Chattogram',
     trainingDuration: '3 Years (includes academic degree & tactical commissioning)',
     officialPortalUrl: 'https://joinbangladesharmy.army.mil.bd',
+    additionalPortalUrl: 'https://join.army.mil.bd',
+    additionalPortalLabel: 'Join Army portal (join.army.mil.bd)',
     relatedRank: 'army-second-lieutenant',
     source: 'Bangladesh Army Official Recruitment Portal & ISSB Official Rules'
   },
@@ -1940,6 +2213,8 @@ export const CAREER_DATA: CareerPathway[] = [
     trainingAcademy: 'Bangladesh Naval Academy (BNA), Patenga, Chattogram',
     trainingDuration: '3 Years at BNA + Sea Training aboard training vessels',
     officialPortalUrl: 'https://joinbangladeshnavy.navy.mil.bd',
+    additionalPortalUrl: 'https://joinnavy.navy.mil.bd',
+    additionalPortalLabel: 'Join Navy portal (joinnavy.navy.mil.bd)',
     relatedRank: 'navy-captain',
     source: 'Bangladesh Navy Official Recruitment Portal'
   },
@@ -1950,30 +2225,162 @@ export const CAREER_DATA: CareerPathway[] = [
     category: 'Commissioned Officer',
     image: '/src/assets/images/baf_cockpit_simulator_1793861251680.jpg',
     entryRoute: 'Direct Cadet Entry via ISSB',
-    overview: 'Entry into the General Duties Pilot (GD(P)), Aeronautical Engineering, Air Defense Weapon Controller, Logistics, and Admin branches of the Bangladesh Air Force. Aviation cadets receive solo flight training and BUP aeronautical degrees.',
+    overview: 'Commissioned-officer entry to the Bangladesh Air Force in 12 branches: GD(P), Engineering, Logistics, Admin, ATC, ADWC, Education, Medical, Accounts, Finance, Legal and Met. GD(P) cadets receive solo flight training at BAFA Jashore; all branches train in 3 phases at the academy. Exact age, education, GPA and physical requirements are fixed in the official course circular for each intake — they are not reproduced here.',
     eligibilityEducation: [
-      'HSC with Physics and Mathematics (for GD(P) and Engineering)',
-      'Minimum GPA 4.5 in SSC and HSC with strong scores in Math & Physics',
-      'Unmarried Bangladeshi citizen, Age 16.5 to 22 years'
+      '12 branches: GD(P), Engineering, Logistics, Admin, ATC, ADWC, Education, Medical, Accounts, Finance, Legal, Met',
+      'HSC with Physics and Mathematics is required for GD(P) and Engineering branches (per the official circular)',
+      'Exact age, education, GPA, height and marital requirements are set in the current official circular — see the 96 BAFA Course circular via the link below'
     ],
     physicalStandards: [
-      'Male Height: Minimum 5 ft 4 in (5 ft 6 in for GD(P) pilot stream)',
-      'Female Height: Minimum 5 ft 2 in (5 ft 4 in for GD(P) pilot stream)',
-      'Vision: 6/6 standard color vision mandatory for GD(P) Pilots (no color blindness)',
-      'Pilot Aptitude Battery Test (PABT) qualification is mandatory for GD(P) candidates'
+      'Physical and medical standards (including vision and colour vision for GD(P)) are published in the official course circular — see the link below; no figures are reproduced here'
     ],
     selectionSteps: [
-      'Preliminary Intelligence, English & Physics/Math Written Test',
-      'Preliminary Medical Screening',
-      '4-Day ISSB Evaluation with specialized Pilot Aptitude Testing (PABT)',
-      'Central Medical Board (CMB) Aviation Medical Evaluation in Dhaka',
-      'Final Induction to BAFA'
+      'Online registration on the Join Air Force portal',
+      'Preliminary test (intelligence, English and physics/math as applicable)',
+      '4-day ISSB evaluation (with Pilot Aptitude Battery Test for GD(P) candidates)',
+      'Final medical board and induction to BAFA Jashore for 3 phases of training'
     ],
     trainingAcademy: 'Bangladesh Air Force Academy (BAFA), Jashore',
-    trainingDuration: '3 Years combined academic and flight training',
+    trainingDuration: '3 training phases at BAFA, Jashore (see official circular for course length)',
     officialPortalUrl: 'https://joinbangladeshairforce.baf.mil.bd',
+    additionalPortalUrl: 'https://joinairforce.baf.mil.bd',
+    additionalPortalLabel: 'Join Air Force portal (joinairforce.baf.mil.bd)',
+    circularUrl: 'https://joinairforce.baf.mil.bd/job-circular/officer',
+    circularLabel: '96 BAFA Course circular (official)',
     relatedRank: 'air-chief-marshal',
-    source: 'Bangladesh Air Force Recruitment Command'
+    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)'
+  },
+  {
+    id: 'career-baf-airmen',
+    title: 'Airmen — 25 Trades (Bangladesh Air Force)',
+    force: 'Bangladesh Air Force',
+    category: 'Soldier / Sailor / Airman',
+    entryRoute: 'Direct Airman Entry via official circular',
+    overview: 'Airmen are the technical and support backbone of the Air Force, serving in 25 trades: Airframe Fitter, Engine Fitter, Electrical/Instrument, Radio, Armament, General Engineering, Ground Signaling, IT, Radar Operator, Life Saving Equipment, ATC Assistant, Met Assistant, MTOF, PF&DI, Ground Combaters, Provost, Logistic Assistant, Secretarial GD/Accounts, Medical Assistant, Admin Assistant, Musician, Cypher Assistant, Education Instructor and Aircrew. Airmen are promoted from Aircraftman up to Master Warrant Officer and may earn a commission as an officer. Exact age, education and physical requirements are fixed in the official circular for each intake — they are not reproduced here.',
+    eligibilityEducation: [
+      '25 trades — see the official Airmen Entry circular for the full trade list and the education required for each trade',
+      'Exact age, education and physical requirements are set in the current official circular — Airmen Entry No-55 / Education Instructor 38 / Cypher Assistant 24'
+    ],
+    physicalStandards: [
+      'Physical and medical standards are published in the official Airmen circular — see the link below; no figures are reproduced here'
+    ],
+    selectionSteps: [
+      'Apply via the Join Air Force portal when an Airmen Entry circular is open',
+      'Selection tests and medical examination as set out in the official circular',
+      'Recruit training at Recruits Training School (RTS), Shamshernagar — 4 training phases'
+    ],
+    trainingAcademy: 'Recruits Training School (RTS), Shamshernagar',
+    trainingDuration: '4 training phases at RTS Shamshernagar',
+    officialPortalUrl: 'https://joinairforce.baf.mil.bd',
+    circularUrl: 'https://joinairforce.baf.mil.bd/storage/pdf/Airmen%20Circular-55.pdf',
+    circularLabel: 'Airmen Entry No-55 circular (PDF, official)',
+    relatedRank: 'air-force-aircraftman-2',
+    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)'
+  },
+  {
+    id: 'career-baf-modc',
+    title: 'MODC (Air) — Ministry of Defence Constabulary, Air Force',
+    force: 'Bangladesh Air Force',
+    category: 'Soldier / Sailor / Airman',
+    entryRoute: 'Direct MODC (Air) Entry via official circular',
+    overview: 'Members of the Ministry of Defence Constabulary (Air) protect Air Force bases, installations and assets. MODC (Air) ranks are Corporal, Lance Corporal, MODC (Air) and Trainee. Training runs in 2 phases at the Recruits Training School (RTS), Shamshernagar. Exact age, education and physical requirements are fixed in the official circular for each intake — they are not reproduced here.',
+    eligibilityEducation: [
+      'Exact age, education and physical requirements are set in the current official MODC (Air) circular — check the Join Air Force portal'
+    ],
+    physicalStandards: [
+      'Physical and medical standards are published in the official MODC (Air) circular — see the Join Air Force portal; no figures are reproduced here'
+    ],
+    selectionSteps: [
+      'Apply via the Join Air Force portal when an MODC (Air) circular is open',
+      'Selection tests and medical examination as set out in the official circular',
+      'Training at Recruits Training School (RTS), Shamshernagar — 2 training phases'
+    ],
+    trainingAcademy: 'Recruits Training School (RTS), Shamshernagar',
+    trainingDuration: '2 training phases at RTS Shamshernagar',
+    officialPortalUrl: 'https://joinairforce.baf.mil.bd',
+    relatedRank: 'air-force-corporal',
+    source: 'Join Bangladesh Air Force — joinairforce.baf.mil.bd (official)'
+  },
+  {
+    id: 'career-navy-sailor-modc',
+    title: 'Sailor & MODC (Navy) — Bangladesh Navy',
+    force: 'Bangladesh Navy',
+    category: 'Soldier / Sailor / Airman',
+    entryRoute: 'Direct Sailor / MODC Entry via official circular',
+    overview: 'Sailors serve in trades aboard ships, submarines and shore bases across the fleet, while MODC (Navy) personnel guard naval bases and installations. Sailors train at the New Entry Training School (NETS). Recruitment runs in batches (for example Sailor and MODC (Navy) Summer B-2025) advertised on the Navy portal. Exact age, education and physical requirements are fixed in the official circular for each batch — they are not reproduced here. The Navy also recruits civilians for shore posts; see the notices on navy.mil.bd.',
+    eligibilityEducation: [
+      'Exact age, education and physical requirements are set in the current official Sailor/MODC circular — see the recruitment notices on navy.mil.bd'
+    ],
+    physicalStandards: [
+      'Physical and medical standards are published in the official Sailor/MODC circular — see the Navy portal; no figures are reproduced here'
+    ],
+    selectionSteps: [
+      'Apply via the Join Navy portal when a Sailor/MODC circular is open',
+      'Preliminary test, medical and physical screening',
+      'Final selection and recruit training at a naval training establishment'
+    ],
+    trainingAcademy: 'Bangladesh Navy training establishments (see official circular)',
+    trainingDuration: 'As set out in the official Sailor/MODC circular',
+    officialPortalUrl: 'https://joinbangladeshnavy.navy.mil.bd',
+    additionalPortalUrl: 'https://joinnavy.navy.mil.bd',
+    additionalPortalLabel: 'Join Navy portal (joinnavy.navy.mil.bd)',
+    relatedRank: 'navy-ordinary-seaman',
+    source: 'Bangladesh Navy — navy.mil.bd recruitment notices (official)'
+  },
+  {
+    id: 'career-navy-direct-entry-officer',
+    title: 'Direct Entry Officer — Bangladesh Navy',
+    force: 'Bangladesh Navy',
+    category: 'Specialist Entry',
+    entryRoute: 'Graduate Direct Entry via official circular',
+    overview: 'Direct commission as a Navy officer for fresh graduates and postgraduates — for example in engineering, medical, education, supply and other specialist branches. Batches (for example Direct Entry Officer 2025-B) are advertised on the Navy portal. Exact qualifications, age limits and branch requirements are fixed in the official circular for each batch — they are not reproduced here.',
+    eligibilityEducation: [
+      'A recognised degree in the advertised branch (engineering, medical, education, supply or as listed in the circular)',
+      'Exact qualifications, age limits and branch requirements are set in the current official Direct Entry Officer circular — see the Navy portal'
+    ],
+    physicalStandards: [
+      'Physical and medical standards are published in the official Direct Entry Officer circular — see the Navy portal; no figures are reproduced here'
+    ],
+    selectionSteps: [
+      'Apply via the Join Navy portal when a Direct Entry Officer circular is open',
+      'Written / technical screening and interview as set out in the circular',
+      'Final medical examination and officer training at Bangladesh Naval Academy (BNA), Patenga'
+    ],
+    trainingAcademy: 'Bangladesh Naval Academy (BNA), Patenga, Chattogram',
+    trainingDuration: 'As set out in the official Direct Entry Officer circular',
+    officialPortalUrl: 'https://joinbangladeshnavy.navy.mil.bd',
+    additionalPortalUrl: 'https://joinnavy.navy.mil.bd',
+    additionalPortalLabel: 'Join Navy portal (joinnavy.navy.mil.bd)',
+    relatedRank: 'navy-sub-lieutenant',
+    source: 'Bangladesh Navy — navy.mil.bd recruitment notices (official)'
+  },
+  {
+    id: 'career-army-sainik',
+    title: 'Sainik (Soldier) — Bangladesh Army',
+    force: 'Bangladesh Army',
+    category: 'Soldier / Sailor / Airman',
+    entryRoute: 'Direct Soldier Entry via official circular',
+    overview: 'Sainik is the general-duty soldier entry of the Bangladesh Army — the backbone of infantry battalions and supporting arms. Recruitment runs through district-wise circulars on the Join Army portal. Exact physical standards and trade requirements are fixed in the official circular for each intake.',
+    eligibilityEducation: [
+      'SSC or equivalent with minimum GPA 3.00',
+      'Age 17–23 years (per the official circular)'
+    ],
+    physicalStandards: [
+      'Physical and medical standards are set in the official Sainik circular — see the Join Army portal; no figures are reproduced here'
+    ],
+    selectionSteps: [
+      'Apply via the Join Army portal when a Sainik circular is open',
+      'Preliminary medical and physical screening',
+      'Written test and final medical board',
+      'Recruit training at an Army training centre'
+    ],
+    trainingAcademy: 'Army recruit training centres (see official circular)',
+    trainingDuration: 'As set out in the official Sainik circular',
+    officialPortalUrl: 'https://joinbangladesharmy.army.mil.bd',
+    additionalPortalUrl: 'https://join.army.mil.bd',
+    additionalPortalLabel: 'Join Army portal (join.army.mil.bd)',
+    relatedRank: 'army-sainik',
+    source: 'Join Bangladesh Army — join.army.mil.bd (official)'
   },
   {
     id: 'career-short-service-specialist',
@@ -2000,6 +2407,8 @@ export const CAREER_DATA: CareerPathway[] = [
     trainingAcademy: 'Bangladesh Military Academy (Short Course Wing), Bhatiary',
     trainingDuration: '24 Weeks Basic Military & Leadership Orientation',
     officialPortalUrl: 'https://joinbangladesharmy.army.mil.bd',
+    additionalPortalUrl: 'https://join.army.mil.bd',
+    additionalPortalLabel: 'Join Army portal (join.army.mil.bd)',
     relatedRank: 'army-captain',
     source: 'Armed Forces Specialist Commission Guidelines'
   }
@@ -2073,7 +2482,7 @@ export const RADAR_TELEMETRY_NODES = [
     coordinates: 'Global (UNMISS, MINUSCA, MONUSCO)',
     type: 'International Operations',
     forces: ['Bangladesh Joint UN Contingents', 'Field Hospitals', 'Riverine Units'],
-    status: '#1 Global Contributor Legacy',
+    status: '4th-largest contributor (UN, Jul 2026)',
     position: [-0.6, 0.2, 0.5] as [number, number, number]
   }
 ];
@@ -2146,7 +2555,7 @@ export const HISTORY_TIMELINE: HistoryTimelineEvent[] = [
     id: 'hist-kilo-flight',
     date: '28 Sep 1971',
     title: 'Kilo Flight — the Air Force is born',
-    description: 'At Dimapur in Nagaland, a small unit called Kilo Flight was formed with Bengali pilots and technicians and an Otter aircraft, an Alouette helicopter and a Caribou transport lent by India — the beginning of the Bangladesh Air Force.',
+    description: 'At Dimapur in Nagaland, a small unit called Kilo Flight was formed with Bengali pilots and technicians under Squadron Leader Sultan Mahmud, with an Otter aircraft, an Alouette III helicopter and a Dakota (DC-3) transport lent by India — the beginning of the Bangladesh Air Force.',
     source: 'Daily Sun'
   },
   {
@@ -2218,5 +2627,40 @@ export const HISTORY_TIMELINE: HistoryTimelineEvent[] = [
     title: 'Bangladesh’s first submarines',
     description: 'BNS Nabajatra (S161) and BNS Joyjatra (S162), two Type 035G (Ming-class) diesel-electric submarines bought from China, were commissioned at Chattogram — making the Navy a three-dimensional force.',
     source: 'Wikipedia — Type 035 submarine'
+  },
+  {
+    id: 'hist-pekua-submarine-base',
+    date: '20 Mar 2023',
+    title: 'First full-fledged submarine base opens at Pekua',
+    description: 'Bangladesh’s first full-fledged submarine base was commissioned at Pekua, Cox’s Bazar, as BNS Sheikh Hasina — built at a reported cost of US$1.21 billion, able to berth six submarines and eight warships. It was renamed BNS Pekua in March 2025.',
+    source: 'Wikipedia — BNS Pekua; TBS News'
+  },
+  {
+    id: 'hist-baf-chief-2024',
+    date: '11 Jun 2024',
+    title: 'New Air Force chief takes command',
+    description: 'Air Marshal Hasan Mahmood Khan, BBP, OSP, GUP, nswc, psc, took over command of the Bangladesh Air Force as the 17th Chief of Air Staff, succeeding Air Chief Marshal Shaikh Abdul Hannan.',
+    source: 'ISPR'
+  },
+  {
+    id: 'hist-army-chief-2024',
+    date: '23 Jun 2024',
+    title: 'New Army chief takes command',
+    description: 'General Waqar-Uz-Zaman, SBP, OSP, SGP, psc, assumed the duties of Chief of Army Staff as the 18th Army chief, succeeding General S. M. Shafiuddin Ahmed.',
+    source: 'ISPR / Bangladesh Army (army.mil.bd)'
+  },
+  {
+    id: 'hist-eurofighter-loi',
+    date: '9 Dec 2025',
+    title: 'Air Force signs Eurofighter Typhoon letter of intent',
+    description: 'Under Forces Goal 2030, the Bangladesh Air Force signed a letter of intent with Leonardo of Italy for Eurofighter Typhoon multi-role combat aircraft — a step towards replacing its ageing F-7 interceptors. No contract or number had been announced.',
+    source: 'Wikipedia — List of active Bangladesh military aircraft'
+  },
+  {
+    id: 'hist-navy-chief-2026',
+    date: '23 Jul 2026',
+    title: 'New Navy chief takes command',
+    description: 'Admiral Khondkar Misbah-ul-Azim, NBP, NPP, ndu, afwc, psc, assumed office as the 18th Chief of Naval Staff, succeeding Admiral M. Nazmul Hassan; he was promoted to Admiral on 23 August 2026.',
+    source: 'ISPR / Bangladesh Navy (navy.mil.bd)'
   }
 ];

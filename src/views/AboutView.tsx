@@ -142,6 +142,48 @@ export const AboutView: React.FC = () => {
         </div>
       </section>
 
+      {/* Official sources & contacts */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
+        <h2 className="text-xl font-bold text-stone-100 font-display">Official sources & contacts</h2>
+        <p className="text-sm text-stone-400 leading-relaxed">
+          This showcase is not an official site. For recruitment, circulars and current facts, use the services&apos; own portals below — they run the selection process, not this site.
+        </p>
+        <ul className="text-sm text-stone-400 leading-relaxed space-y-2 list-disc list-inside">
+          <li>
+            <span className="text-stone-200 font-semibold">Bangladesh Army</span> —{' '}
+            <a href="https://army.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">army.mil.bd</a>
+            {' '}· Join Army —{' '}
+            <a href="https://join.army.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">join.army.mil.bd</a>
+            {' '}(also{' '}
+            <a href="https://joinbangladesharmy.army.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">joinbangladesharmy.army.mil.bd</a>)
+          </li>
+          <li>
+            <span className="text-stone-200 font-semibold">Bangladesh Navy</span> —{' '}
+            <a href="https://navy.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">navy.mil.bd</a>
+            {' '}· Join Navy —{' '}
+            <a href="https://joinnavy.navy.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">joinnavy.navy.mil.bd</a>
+            {' '}(also{' '}
+            <a href="https://joinbangladeshnavy.navy.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">joinbangladeshnavy.navy.mil.bd</a>)
+            <br />
+            <span className="text-stone-400">Naval Headquarters, Banani, Dhaka 1213 · +88 02 983 6141-9 · info@navy.mil.bd</span>
+          </li>
+          <li>
+            <span className="text-stone-200 font-semibold">Bangladesh Air Force</span> —{' '}
+            <a href="https://baf.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">baf.mil.bd</a>
+            {' '}· Join Air Force —{' '}
+            <a href="https://joinairforce.baf.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">joinairforce.baf.mil.bd</a>
+            {' '}· BAFA —{' '}
+            <a href="https://bafa.baf.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">bafa.baf.mil.bd</a>
+            <br />
+            <span className="text-stone-400">Directorate of Recruitment, Air HQ, Dhaka Cantonment 1206 · BAF I&amp;SC, Old Airport, Tejgaon · helpdesk@baf.mil.bd · 01769 990 880 (8am–2:30pm except holidays)</span>
+          </li>
+          <li>
+            <span className="text-stone-200 font-semibold">ISPR — Inter Services Public Relations</span> —{' '}
+            <a href="https://ispr.gov.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">ispr.gov.bd</a>
+          </li>
+        </ul>
+      </section>
+
       {/* Photo & source credits */}
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
         <h2 className="text-xl font-bold text-stone-100 font-display">Photo & source credits</h2>

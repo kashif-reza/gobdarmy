@@ -211,6 +211,25 @@ export const ForceDetailView: React.FC = () => {
               Chief: {guide.atAGlance.chiefTitle}
             </div>
           </div>
+
+          {force.chief && (
+            <div className="p-5 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-1.5">
+              <div className="text-[11px] font-mono uppercase text-stone-500">Service Chief</div>
+              <div className="text-sm font-semibold text-stone-100">
+                {force.chief.rank} {force.chief.name}
+              </div>
+              <div className="text-[11px] text-[#c5a059] font-mono">{force.chief.honours}</div>
+              <div className="text-xs text-stone-300">
+                {force.chief.title} — since {force.chief.since}
+              </div>
+              {force.chief.bio && (
+                <p className="text-[11px] text-stone-400 leading-relaxed">{force.chief.bio}</p>
+              )}
+              <div className="text-[11px] text-stone-500 font-mono">
+                Source: {force.chief.source}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">

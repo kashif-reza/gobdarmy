@@ -139,7 +139,7 @@ export const CareerDetailModal: React.FC = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between p-4 border-t border-stone-800 bg-[#0d1712]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedCareer.id, 'career', selectedCareer)}
             className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
@@ -152,7 +152,7 @@ export const CareerDetailModal: React.FC = () => {
             <span>{favorited ? 'Saved in Favorites' : 'Save Pathway'}</span>
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => addToCompare(selectedCareer, 'career')}
               disabled={comparing}
@@ -165,6 +165,30 @@ export const CareerDetailModal: React.FC = () => {
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>{comparing ? 'In Comparison' : 'Compare'}</span>
             </button>
+
+            {selectedCareer.additionalPortalUrl && (
+              <a
+                href={selectedCareer.additionalPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-stone-900 text-stone-200 font-semibold border border-stone-700 hover:bg-stone-800 transition-colors"
+              >
+                <span>{selectedCareer.additionalPortalLabel || 'Join Portal'}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+
+            {selectedCareer.circularUrl && (
+              <a
+                href={selectedCareer.circularUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-emerald-950 text-emerald-300 font-semibold border border-emerald-700 hover:bg-emerald-900 transition-colors"
+              >
+                <span>{selectedCareer.circularLabel || 'Official Circular'}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
 
             <a
               href={selectedCareer.officialPortalUrl}

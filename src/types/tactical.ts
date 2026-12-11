@@ -4,6 +4,16 @@
 
 export type ForceType = 'Bangladesh Army' | 'Bangladesh Navy' | 'Bangladesh Air Force';
 
+export interface ServiceChief {
+  rank: string;
+  name: string;
+  honours: string;
+  title: string;
+  since: string;
+  bio?: string;
+  source: string;
+}
+
 export interface DefenseForce {
   id: string;
   name: ForceType;
@@ -13,6 +23,7 @@ export interface DefenseForce {
   nativeMotto: string;
   headquarters: string;
   commanderTitle: string;
+  chief?: ServiceChief;
   officialColors: string[];
   bannerImage: string;
   overview: string;
@@ -170,6 +181,10 @@ export interface CareerPathway {
   trainingAcademy: string;
   trainingDuration: string;
   officialPortalUrl: string;
+  additionalPortalUrl?: string;
+  additionalPortalLabel?: string;
+  circularUrl?: string;
+  circularLabel?: string;
   relatedRank: string;
   source: string;
 }

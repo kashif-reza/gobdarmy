@@ -134,44 +134,74 @@ export const CareersView: React.FC = () => {
 
           {/* Official Recruitment Portals Ribbon */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-[#0a140e] border border-emerald-800/60">
-            <a
-              href="https://joinbangladesharmy.army.mil.bd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-stone-900/80 hover:bg-emerald-950/60 border border-stone-800 text-xs text-stone-200 transition-colors"
-            >
-              <div>
-                <div className="text-[10px] font-mono text-emerald-400">Bangladesh Army</div>
-                <div className="font-semibold text-stone-100 mt-0.5">Join Army Portal</div>
-              </div>
-              <ExternalLink className="w-4 h-4 text-[#c5a059]" />
-            </a>
+            <div className="flex flex-col p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-xs text-stone-200">
+              <a
+                href="https://join.army.mil.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between hover:bg-emerald-950/60 rounded-lg transition-colors"
+              >
+                <div>
+                  <div className="text-[10px] font-mono text-emerald-400">Bangladesh Army</div>
+                  <div className="font-semibold text-stone-100 mt-0.5">Join Army Portal</div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-[#c5a059]" />
+              </a>
+              <a
+                href="https://joinbangladesharmy.army.mil.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 text-[11px] text-stone-400 hover:text-[#c5a059] truncate"
+              >
+                Also: joinbangladesharmy.army.mil.bd
+              </a>
+            </div>
 
-            <a
-              href="https://joinbangladeshnavy.navy.mil.bd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-stone-900/80 hover:bg-sky-950/60 border border-stone-800 text-xs text-stone-200 transition-colors"
-            >
-              <div>
-                <div className="text-[10px] font-mono text-sky-400">Bangladesh Navy</div>
-                <div className="font-semibold text-stone-100 mt-0.5">Join Navy Portal</div>
-              </div>
-              <ExternalLink className="w-4 h-4 text-[#c5a059]" />
-            </a>
+            <div className="flex flex-col p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-xs text-stone-200">
+              <a
+                href="https://joinnavy.navy.mil.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between hover:bg-sky-950/60 rounded-lg transition-colors"
+              >
+                <div>
+                  <div className="text-[10px] font-mono text-sky-400">Bangladesh Navy</div>
+                  <div className="font-semibold text-stone-100 mt-0.5">Join Navy Portal</div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-[#c5a059]" />
+              </a>
+              <a
+                href="https://joinbangladeshnavy.navy.mil.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 text-[11px] text-stone-400 hover:text-[#c5a059] truncate"
+              >
+                Also: joinbangladeshnavy.navy.mil.bd
+              </a>
+            </div>
 
-            <a
-              href="https://joinbangladeshairforce.baf.mil.bd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between p-3 rounded-xl bg-stone-900/80 hover:bg-indigo-950/60 border border-stone-800 text-xs text-stone-200 transition-colors"
-            >
-              <div>
-                <div className="text-[10px] font-mono text-indigo-400">Bangladesh Air Force</div>
-                <div className="font-semibold text-stone-100 mt-0.5">Join Air Force Portal</div>
-              </div>
-              <ExternalLink className="w-4 h-4 text-[#c5a059]" />
-            </a>
+            <div className="flex flex-col p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-xs text-stone-200">
+              <a
+                href="https://joinairforce.baf.mil.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between hover:bg-indigo-950/60 rounded-lg transition-colors"
+              >
+                <div>
+                  <div className="text-[10px] font-mono text-indigo-400">Bangladesh Air Force</div>
+                  <div className="font-semibold text-stone-100 mt-0.5">Join Air Force Portal</div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-[#c5a059]" />
+              </a>
+              <a
+                href="https://joinbangladeshairforce.baf.mil.bd"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 text-[11px] text-stone-400 hover:text-[#c5a059] truncate"
+              >
+                Also: joinbangladeshairforce.baf.mil.bd
+              </a>
+            </div>
           </div>
 
           {/* Search & Filter Bar */}

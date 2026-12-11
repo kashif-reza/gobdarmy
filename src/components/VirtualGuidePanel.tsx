@@ -122,7 +122,7 @@ export const VirtualGuidePanel: React.FC = () => {
             }
           ],
           intelTips: [
-            'Bangladesh is the #1 leading troop contributor to UN Peacekeeping operations worldwide.',
+            'Bangladesh is the 4th-largest contributor of uniformed personnel to UN Peacekeeping operations worldwide (UN, 31 July 2026), with nearly 190,000 peacekeepers having served in 54 missions since 1988.',
             'The armed forces trace their institutional heritage to the 1971 Liberation War (Mukti Bahini).'
           ]
         };

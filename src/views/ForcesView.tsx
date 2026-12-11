@@ -1,7 +1,7 @@
 import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
-import { Shield, ArrowRight, MapPin, Users, Calendar, Flag } from 'lucide-react';
+import { Shield, ArrowRight, MapPin, Users, Calendar, Flag, Award } from 'lucide-react';
 
 export const ForcesView: React.FC = () => {
   const { forces, navigateToForce } = useShowcase();
@@ -89,6 +89,14 @@ export const ForcesView: React.FC = () => {
                     <Users className="w-4 h-4 text-[#c5a059] shrink-0" />
                     <span className="truncate">{force.commanderTitle}</span>
                   </div>
+                  {force.chief && (
+                    <div className="flex items-center gap-2 text-stone-300">
+                      <Award className="w-4 h-4 text-[#c5a059] shrink-0" />
+                      <span className="truncate">
+                        {force.chief.rank} {force.chief.name} · since {force.chief.since}
+                      </span>
+                    </div>
+                  )}
                   <div className="flex items-center gap-2 text-stone-300 sm:col-span-2">
                     <MapPin className="w-4 h-4 text-sky-400 shrink-0" />
                     <span className="truncate">{force.headquarters}</span>

@@ -25,6 +25,7 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         'Sylhet Cantonment (Jalalabad)',
         'Rangpur & Ghatail Cantonments',
         'Ramu Cantonment (Cox’s Bazar)',
+        'Patuakhali Cantonment (7th Division)',
       ],
       officialPortal: 'https://army.mil.bd',
     },
@@ -185,8 +186,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
           tier: 2,
           levelName: 'Divisions & Area Commands',
           oneLineRole:
-            'Regional divisions and area commands across Bangladesh, each led by a Major General (GOC), responsible for defending a geographic zone.',
-          examples: ['Savar, Bogura, Cumilla, Chattogram, Jashore, Sylhet, Rangpur, Ghatail, Ramu & Barishal Areas'],
+            'Ten infantry divisions and area commands across Bangladesh, each led by a Major General (GOC), responsible for defending a geographic zone.',
+          examples: ['7th Division — Patuakhali', '9th Division — Savar', '10th Division — Ramu', '11th Division — Bogura', '17th Division — Sylhet', '19th Division — Ghatail', '24th Division — Chattogram', '33rd Division — Cumilla', '55th Division — Jashore', '66th Division — Rangpur'],
           source: 'Wikipedia — Bangladesh Army',
         },
         {
@@ -194,7 +195,7 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
           levelName: 'Brigades',
           oneLineRole:
             'Self-contained fighting and support groups (infantry, armour, artillery, air defence, engineers, signals, and Para Commandos) commanded by a Brigadier General.',
-          examples: ['Infantry & Armoured Brigades', 'Independent Air Defence & Engineer Brigades', 'Para Commando Brigade'],
+          examples: ['Infantry & Armoured Brigades', 'Independent Air Defence & Engineer Brigades', 'Para Commando Brigade', 'Army Training and Doctrine Command (ARTDOC)', 'Army Aviation Group'],
           source: 'Wikipedia — Bangladesh Army',
         },
         {
@@ -214,11 +215,11 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         category: 'International Peace',
         summary:
           'Bangladesh Army infantry, engineers, signals, and medical teams protect civilians and rebuild roads in UN missions across Africa and the Middle East.',
-        highlightStat: '180,000+ Bangladeshi peacekeepers deployed since 1988 (across all services)',
+        highlightStat: 'Nearly 190,000 peacekeepers served in 54 missions since 1988; 4,003 deployed — 4th in the world (UN, Jul 2026)',
         image:
           'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_UN_Peacekeeping_Force.jpg?width=1024',
         photoCredit: 'Sqr.Ld Zaman (CC BY-SA 4.0)',
-        source: 'UN Peacekeeping / Wikipedia — Bangladesh in UN peacekeeping',
+        source: 'UN Peacekeeping Data Hub (31 Jul 2026) / Wikipedia — Bangladesh in UN peacekeeping',
       },
       {
         id: 'gain-army-disaster',
@@ -287,6 +288,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
     },
     sources: [
       { label: 'Official Bangladesh Army Portal (army.mil.bd)', url: 'https://army.mil.bd' },
+      { label: 'Join Bangladesh Army (join.army.mil.bd)', url: 'https://join.army.mil.bd' },
+      { label: 'ISPR — Inter Services Public Relations (ispr.gov.bd)', url: 'https://ispr.gov.bd' },
       { label: 'Wikipedia — Bangladesh Army', url: 'https://en.wikipedia.org/wiki/Bangladesh_Army' },
       { label: 'Wikipedia — Forces Goal 2030', url: 'https://en.wikipedia.org/wiki/Forces_Goal_2030' },
       { label: 'IISS The Military Balance (Public Personnel Estimates)' },
@@ -304,8 +307,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
       foundedSource: 'Wikipedia — Bangladesh Navy',
       size: '~25,000 active personnel (public estimate; exact figures are not officially published)',
       sizeSource: 'IISS The Military Balance / Wikipedia',
-      headquarters: 'Naval Headquarters (NHQ), Banani, Dhaka',
-      motto: 'In Peace and War, Invincible at Sea',
+      headquarters: 'Naval Headquarters (NHQ), Banani, Dhaka 1213',
+      motto: 'In War and Peace Invincible at Sea',
       nativeMotto: 'শান্তিতে সংগ্রামে সমুদ্রে দুর্জয়',
       chiefTitle: 'Chief of Naval Staff (CNS)',
       mainBases: [
@@ -456,24 +459,24 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
           tier: 1,
           levelName: 'Naval Headquarters (NHQ)',
           oneLineRole:
-            'Led by the Chief of Naval Staff in Banani, Dhaka; directs fleet strategy, shipbuilding, personnel, and maritime security.',
-          examples: ['Operations, Personnel, Material & Logistics Directorates'],
-          source: 'Wikipedia — Bangladesh Navy',
+            'Led by the Chief of Naval Staff (4-star) in Banani, Dhaka, assisted by four 2-star Assistant Chiefs of Naval Staff — Operations, Personnel, Material and Logistics; directs fleet strategy, shipbuilding, personnel, and maritime security.',
+          examples: ['ACNS (Operations)', 'ACNS (Personnel)', 'ACNS (Material)', 'ACNS (Logistics)'],
+          source: 'navy.mil.bd — organogram',
         },
         {
           tier: 2,
           levelName: 'Fleets, Flotillas & Area Commands',
           oneLineRole:
-            'Regional commands (Chattogram, Khulna, Dhaka) and operational commands (Fleet, Submarine, Naval Aviation, SWADS) led by senior flag officers and commodores.',
-          examples: ['Commander Bangladesh Navy Fleet (COMBAN)', 'Submarine Command (COMSUB)', 'Chattogram, Khulna & Dhaka Naval Areas'],
-          source: 'Wikipedia — Bangladesh Navy / navy.mil.bd',
+            'Administrative authorities led by senior flag officers and commodores: three naval areas plus the fleet, submarine, naval aviation and special warfare commands.',
+          examples: ['COMCHIT (Chattogram)', 'COMKHUL (Khulna)', 'COMDHAKA (Dhaka)', 'COMBAN (Fleet)', 'COMSUB (Submarines)', 'COMNAV (Naval Aviation)', 'COMSWADS (Special Warfare)', 'COMFLOT WEST', 'Chief Hydrographer'],
+          source: 'navy.mil.bd — organogram',
         },
         {
           tier: 3,
           levelName: 'Ships, Submarines & Bases',
           oneLineRole:
             'Individual warships, submarines, air squadrons, and shore bases (BNS establishments) carrying out daily sea patrols and crew training.',
-          examples: ['Frigates & Corvettes', 'Submarines at BNS Pekua', 'Shore Bases like BNS Issa Khan & BNS Titumir'],
+          examples: ['Frigates & Corvettes', 'Submarines at BNS Pekua (commissioned 2023 as BNS Sheikh Hasina)', 'Shore Bases like BNS Issa Khan & BNS Titumir'],
           source: 'Wikipedia — Bangladesh Navy',
         },
       ],
@@ -495,12 +498,24 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         title: 'UN Maritime Peacekeeping (UNIFIL)',
         category: 'International Peace',
         summary:
-          'Bangladesh Navy warships have deployed to the Mediterranean with the UN Interim Force in Lebanon (UNIFIL) Maritime Task Force.',
-        highlightStat: 'Continuous naval frigate/corvette rotations since 2010',
+          'Bangladesh Navy warships have deployed to the Mediterranean with the UN Interim Force in Lebanon (UNIFIL) Maritime Task Force. The Navy has served in UN peacekeeping since 1993; current units include BANCON-15 / BANCON-13 (UNIFIL, Lebanon) and BANMARU-14 / BANCON-9 (UNMISS, South Sudan).',
+        highlightStat: 'Navy in UN peacekeeping since 1993; continuous naval frigate/corvette rotations since 2010',
         image:
           'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
         photoCredit: 'Shadman Samee (CC BY-SA 2.0)',
-        source: 'Wikipedia — Bangladesh in UN peacekeeping',
+        source: 'navy.mil.bd / Wikipedia — Bangladesh in UN peacekeeping',
+      },
+      {
+        id: 'gain-navy-roles',
+        title: 'Fourteen Roles of the Navy',
+        category: 'Mandate & Duties',
+        summary:
+          'The Navy’s fourteen roles, set by a Ministry of Defence letter of 25 November 1975, cover: defending against external threats; protecting sea resources and sea lines; safeguarding maritime interests including fishing and trade; hydrographic and oceanographic survey; safety of navigation and search & rescue; helping stop smuggling, drug and human trafficking; protecting the marine environment; disaster and emergency support; maritime security and UN peacekeeping; and supporting shipbuilding, ports and the blue economy, plus naval diplomacy.',
+        highlightStat: '14 roles — MoD letter No 1/1/72/D-VI/684, 25 Nov 1975',
+        image:
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
+        photoCredit: 'Shadman Samee (CC BY-SA 2.0)',
+        source: 'navy.mil.bd — Role of the Navy',
       },
       {
         id: 'gain-navy-relief',
@@ -518,8 +533,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         title: 'Training Officers at Bangladesh Naval Academy (BNA)',
         category: 'Leadership Academy',
         summary:
-          'Located at Patenga, Chattogram, BNA prepares naval officer cadets in navigation, seamanship, marine engineering, and naval warfare.',
-        highlightStat: 'BNA Patenga, Chattogram',
+          'Located at Patenga, Chattogram, BNA prepares naval officer cadets in navigation, seamanship, marine engineering, and naval warfare. Training is a high priority across the Navy, centred on ships: NHQ/DNT, the administrative authorities, training ships and establishments, with OSTG and SMWT auditors. Specialist routes run through the School of Maritime Warfare & Tactics and the School of Logistics & Management; sailors train at the New Entry Training School (NETS).',
+        highlightStat: 'BNA Patenga, Chattogram · Sailors train at NETS',
         image: '/src/assets/images/navy_bridge_command_1793861251418.jpg',
         photoCredit: 'Showcase Archive Asset',
         source: 'Bangladesh Naval Academy / navy.mil.bd',
@@ -557,6 +572,9 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
     },
     sources: [
       { label: 'Official Bangladesh Navy Portal (navy.mil.bd)', url: 'https://navy.mil.bd' },
+      { label: 'Join Bangladesh Navy (joinnavy.navy.mil.bd)', url: 'https://joinnavy.navy.mil.bd' },
+      { label: 'Role of the Navy (navy.mil.bd)', url: 'https://navy.mil.bd/role-of-bn/role.html' },
+      { label: 'ISPR — Inter Services Public Relations (ispr.gov.bd)', url: 'https://ispr.gov.bd' },
       { label: 'Wikipedia — Bangladesh Navy', url: 'https://en.wikipedia.org/wiki/Bangladesh_Navy' },
       { label: 'Wikipedia — List of active ships of the Bangladesh Navy', url: 'https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Bangladesh_Navy' },
       { label: 'Wikipedia — Forces Goal 2030', url: 'https://en.wikipedia.org/wiki/Forces_Goal_2030' },
@@ -584,7 +602,9 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         'BAF Base Zahurul Haq (Chattogram)',
         'BAF Base Birshreshto Matiur Rahman & BAFA (Jashore)',
         'BAF Base Bir Uttam Sultan Mahmud (Tangail)',
-        'BAF Base Cox’s Bazar & BAF Station Bogura',
+        'BAF Base Cox’s Bazar',
+        'BAF Base Shamshernagar (Maulvibazar)',
+        'BAF Station Bogura & BAF Station Barishal',
       ],
       officialPortal: 'https://baf.mil.bd',
     },
@@ -736,8 +756,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
           tier: 2,
           levelName: 'Air Bases & Stations',
           oneLineRole:
-            'Regional airbases and radar stations across Dhaka, Chattogram, Jashore, Tangail, Cox’s Bazar, and Bogura housing runways, hangars, and air-defence units.',
-          examples: ['BAF Base Kurmitola / Bangabandhu', 'BAF Base Khademul Bashar', 'BAF Base Zahurul Haq', 'BAF Base Matiur Rahman'],
+            'Nine bases and stations across Dhaka, Chattogram, Jashore, Tangail, Cox’s Bazar, Maulvibazar, Bogura and Barishal housing runways, hangars, and air-defence units.',
+          examples: ['BAF Base Khademul Bashar (Tejgaon)', 'BAF Base Bir Uttom A. K. Khandker (Kurmitola)', 'BAF Base Zahurul Haque (Chattogram)', 'BAF Base Birshreshtho Matiur Rahman (Jashore)', "BAF Base Cox's Bazar", 'BAF Base Bir Uttam Sultan Mahmud (Tangail)', 'BAF Base Shamshernagar (Maulvibazar)', 'BAF Station Bogura', 'BAF Station Barishal'],
           source: 'Wikipedia — Bangladesh Air Force',
         },
         {
@@ -830,6 +850,9 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
     },
     sources: [
       { label: 'Official Bangladesh Air Force Portal (baf.mil.bd)', url: 'https://baf.mil.bd' },
+      { label: 'Join Bangladesh Air Force (joinairforce.baf.mil.bd)', url: 'https://joinairforce.baf.mil.bd' },
+      { label: 'Bangladesh Air Force Academy (bafa.baf.mil.bd)', url: 'https://bafa.baf.mil.bd' },
+      { label: 'ISPR — Inter Services Public Relations (ispr.gov.bd)', url: 'https://ispr.gov.bd' },
       { label: 'Wikipedia — Bangladesh Air Force', url: 'https://en.wikipedia.org/wiki/Bangladesh_Air_Force' },
       { label: 'Wikipedia — List of active Bangladesh military aircraft', url: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_military_aircraft' },
       { label: 'Wikipedia — Forces Goal 2030', url: 'https://en.wikipedia.org/wiki/Forces_Goal_2030' },

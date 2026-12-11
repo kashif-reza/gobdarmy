@@ -260,10 +260,10 @@ export const DashboardView: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-[#090f0c] border border-stone-800">
           <div className="space-y-1">
             <div className="text-2xl sm:text-3xl font-bold font-mono text-[#c5a059] tabular-nums">
-              #1 Top Contributor
+              4th Largest
             </div>
-            <div className="text-xs text-stone-400 font-medium">UN Peacekeeping Missions Worldwide</div>
-            <div className="text-[11px] text-stone-500 font-mono">UN DPO Official Records</div>
+            <div className="text-xs text-stone-400 font-medium">UN Peacekeeping Contributor Worldwide</div>
+            <div className="text-[11px] text-stone-500 font-mono">4,003 personnel · UN Data Hub, 31 Jul 2026</div>
           </div>
 
           <div className="space-y-1">
