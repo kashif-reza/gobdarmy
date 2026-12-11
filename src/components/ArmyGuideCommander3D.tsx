@@ -91,6 +91,23 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     saluteProgress: 0, // 0 = idle, 1 = full salute
     isSaluting: false,
     saluteTimer: 0,
+    // Dedicated salute latch. ROOT CAUSE of the rendered failure: the
+    // salute used to live only in the shared animation channel
+    // (animRef.animation + animTime). That channel is overwritten by
+    // ANY later contextual animation — VirtualGuidePanel fires
+    // playGuideAnimation(animationForView(activeView)) on every view /
+    // panel-open change — and by the panel's paused/mount lifecycle
+    // (lazy chunk, conditional render). The React state (button
+    // "Saluting…", note, counter) only proved triggerAnimation ran;
+    // it proved nothing about the render loop holding the pose. The
+    // pose angles themselves were verified correct in isolation with
+    // the project's own Three.js (salute glove at (0.13, 2.00, 0.15),
+    // the right temple) — so the angles are NOT the bug and are left
+    // unchanged. The latch below owns the right arm for the full hold
+    // on its own wall clock, independent of that shared channel.
+    saluteActive: false,
+    saluteStartedAt: 0, // performance.now() ms at trigger
+    saluteWeight: 0, // 0 = arm free, 1 = full salute pose
     baseGroupRotY: 0,
     targetGroupRotY: 0,
     isDragging: false,
@@ -157,12 +174,22 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     if (name === 'salute') {
       animRef.current.isSaluting = true;
       animRef.current.saluteTimer = 0;
+      // Arm the dedicated latch: the salute now owns the right arm for
+      // its full 3.2s hold on its own clock. A later contextual
+      // animation (welcome/explain/point/…) must NOT clear this — it
+      // only changes the generic channel, and the loop's salute
+      // override (below) wins while saluteWeight > 0.
+      animRef.current.saluteActive = true;
+      animRef.current.saluteStartedAt = performance.now();
+      animRef.current.saluteWeight = 0;
       setIsSaluting(true);
       soundEngine.playSaluteAcknowledge();
       setTimeout(() => {
         if (onSaluteComplete) onSaluteComplete();
       }, 2000);
     } else {
+      // Deliberately do NOT clear the salute latch here: a competing
+      // gesture arriving mid-salute must not pull the arm down.
       setIsSaluting(false);
       if (name === 'welcome' || name === 'goodbye') soundEngine.playRadioChirp();
       else soundEngine.playClick();
@@ -1140,7 +1167,13 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
       // Hidden tab or paused panel: keep the loop alive but skip work
       if (tabHidden || pausedRef.current) {
-        clock.getDelta();
+        // Freeze the salute clock while paused, so a salute triggered
+        // just before the panel is minimised or the tab switched does
+        // not expire unseen while the loop is skipped.
+        const pausedDelta = clock.getDelta();
+        if (animRef.current.saluteActive) {
+          animRef.current.saluteStartedAt += pausedDelta * 1000;
+        }
         return;
       }
 
@@ -1250,6 +1283,36 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         blend = 1;
       }
 
+      // Dedicated salute latch (see animRef): re-arm if the generic
+      // channel says 'salute' but the latch was never set — e.g. the
+      // trigger fired before this scene existed (lazy chunk still
+      // loading when the panel's Salute button was pressed).
+      if (a.animation === 'salute' && !a.saluteActive) {
+        a.saluteActive = true;
+        a.saluteStartedAt = performance.now();
+      }
+      // Salute hold driven by wall clock, not by the shared animTime,
+      // so it survives any later contextual animation. Ramp in 0.35s,
+      // hold at full pose, ramp out in the last 0.4s of the 3.2s —
+      // full pose is therefore held for ~2.45s.
+      const SALUTE_DURATION_S = 3.2;
+      if (a.saluteActive) {
+        const saluteElapsed = (performance.now() - a.saluteStartedAt) / 1000;
+        if (saluteElapsed >= SALUTE_DURATION_S) {
+          a.saluteActive = false;
+          a.saluteWeight = 0;
+          a.isSaluting = false;
+          setIsSaluting(false);
+        } else {
+          a.saluteWeight = Math.min(
+            smoothstep(saluteElapsed / 0.35),
+            smoothstep((SALUTE_DURATION_S - saluteElapsed) / 0.4)
+          );
+        }
+      } else {
+        a.saluteWeight = 0;
+      }
+
       // Gesture oscillation layered on top of the pose (wave / explain).
       // Wave moves the forearm about its Z axis: measured on the new
       // wave pose, ±0.45 on rForeZ swings the hand ±0.23 sideways — the
@@ -1266,6 +1329,25 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
           ...pose,
           rForeX: pose.rForeX + gesture * blend,
           lForeX: pose.lForeX - gesture * 0.7 * blend,
+        };
+      }
+
+      // Salute override: blend the RIGHT arm toward the salute pose by
+      // saluteWeight, AFTER the generic pose is chosen. At full weight
+      // the arm is unambiguously at the temple whatever else the state
+      // machine is doing (welcome / explain / point included) — this
+      // is what the previous fix lacked: its pose was correct, but
+      // nothing protected it from being overwritten before render.
+      if (a.saluteWeight > 0) {
+        const w = a.saluteWeight;
+        target = {
+          ...target,
+          rArmX: THREE.MathUtils.lerp(target.rArmX, SALUTE_POSE.rArmX, w),
+          rArmZ: THREE.MathUtils.lerp(target.rArmZ, SALUTE_POSE.rArmZ, w),
+          rArmY: THREE.MathUtils.lerp(target.rArmY, SALUTE_POSE.rArmY, w),
+          rForeX: THREE.MathUtils.lerp(target.rForeX, SALUTE_POSE.rForeX, w),
+          rForeZ: THREE.MathUtils.lerp(target.rForeZ, SALUTE_POSE.rForeZ, w),
+          rForeY: THREE.MathUtils.lerp(target.rForeY, SALUTE_POSE.rForeY, w),
         };
       }
 
