@@ -128,6 +128,23 @@ export const BadgesView: React.FC = () => {
               className="group rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 p-5 shadow-lg transition-all flex flex-col justify-between space-y-4"
             >
               <div>
+                {badge.image && (
+                  <div className="mb-4">
+                    <div className="rounded-xl bg-stone-100 p-3 flex items-center justify-center h-40 overflow-hidden">
+                      <img
+                        src={badge.image}
+                        alt={`${badge.name} medal`}
+                        loading="lazy"
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                    {badge.imageCredit && (
+                      <div className="text-[10px] text-stone-500 font-mono mt-1.5 leading-relaxed">
+                        Photo: {badge.imageCredit}
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="flex items-start justify-between gap-3">
                   <div
                     onClick={() => setSelectedBadge(badge)}

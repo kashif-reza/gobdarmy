@@ -48,6 +48,24 @@ export const BadgeDetailModal: React.FC = () => {
 
         {/* Content */}
         <div className="flex-1 overflow-y-auto p-6 space-y-5">
+          {/* Medal photo */}
+          {selectedBadge.image && (
+            <div>
+              <div className="rounded-xl bg-stone-100 p-4 flex items-center justify-center max-h-80 overflow-hidden">
+                <img
+                  src={selectedBadge.image}
+                  alt={`${selectedBadge.name} medal`}
+                  className="max-h-72 max-w-full object-contain"
+                />
+              </div>
+              {selectedBadge.imageCredit && (
+                <div className="text-[10px] text-stone-500 font-mono mt-1.5 leading-relaxed">
+                  Photo: {selectedBadge.imageCredit}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* Meaning / Symbolism */}
           <div>
             <h4 className="text-xs uppercase tracking-wider font-mono text-emerald-400 mb-1.5 flex items-center gap-1.5">

@@ -30,6 +30,8 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       since: '23 June 2024',
       bio: 'Commissioned in the East Bengal Regiment; former Chief of General Staff and General Officer Commanding of the 9th Infantry Division; born 16 September 1966.',
       source: 'Bangladesh Army (army.mil.bd) / ISPR',
+      portrait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Waker-Uz-Zaman_on_Armed_Forces_Day_2024_%28PID-0005071%29%28cropped%29.jpg?width=1024',
+      portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons',
     },
     officialColors: ['#164e31', '#991b1b', '#d4af37'],
     bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024',
@@ -57,6 +59,8 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       since: '23 July 2026 (promoted Admiral 23 August 2026)',
       bio: 'Joined the Navy on 1 January 1987 and commissioned in the Executive Branch on 1 July 1989, first in batch 87A after training with the Royal Malaysian Navy. Holds a PhD in Contemporary Maritime Governance from Bangladesh University of Professionals, an MPhil and three master’s degrees; completed the DSCSC staff course and the Armed Forces War Course at the National Defence College with distinction. Has commanded ships and held pioneer appointments in hydrography, operational planning and maritime cooperation; served on UN missions in Lebanon and South Sudan. The NBP is the Navy’s highest peacetime award.',
       source: 'Bangladesh Navy bio (navy.mil.bd); appointment dates per ISPR',
+      portrait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tarique_Rahman_adorning_Khondkar_Misbah-ul-Azim_with_Vice_Admiral_rank_badge_at_Armed_Forces_Division%2C_2026-07-23_%28cropped%29.jpg?width=1024',
+      portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons. Photo taken 23 July 2026 as he was adorned with the Vice Admiral rank badge on taking command.',
     },
     officialColors: ['#0f2942', '#ffffff', '#c5a059'],
     bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_ships_%2827798620646%29.jpg?width=1024',
@@ -84,6 +88,8 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       since: '11 June 2024',
       bio: 'Commissioned in the General Duties (Pilot) branch on 15 June 1986; born in Dhaka on 20 June 1966.',
       source: 'ISPR / Bangladesh Air Force (baf.mil.bd)',
+      portrait: 'https://commons.wikimedia.org/wiki/Special:FilePath/Chief_of_Air_Staff_Hasan_Mahmood_Khan_2024-07-07_%28PID-0007388%29_%28cropped%29.jpg?width=1024',
+      portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons',
     },
     officialColors: ['#1e3a8a', '#60a5fa', '#94a3b8'],
     bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Air_Force_-_Lockheed_C-130J_Hercules_-_S3-AGE_-_VGHS.jpg?width=1024',
@@ -1534,6 +1540,8 @@ export const BADGES_DATA: BadgeItem[] = [
     eligibility: 'Supreme gallantry in the presence of the enemy (conferred to Captain Mohiuddin Jahangir, Lance Naik Munshi Abdur Rouf, Sepahi Hamidur Rahman, Sepahi Mostafa Kamal, BRSM Ruhul Amin, Flight Lieutenant Matiur Rahman, and Lance Naik Nur Mohammad Sheikh).',
     ribbonColors: ['#800020', '#228B22'], // Burgundy with green edges
     iconType: 'star',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Sreshtho_Medal_with_Ribbon.png?width=1024',
+    imageCredit: 'VelvetPen, CC BY 4.0 — via Wikimedia Commons',
     description: 'Cast in silver and gold, depicting an eight-pointed radiant star with the National Emblem Shapla surrounded by ears of rice.',
     source: 'Bangladesh Gallantry Awards Official Roll (Public Domain)'
   },
@@ -1546,6 +1554,8 @@ export const BADGES_DATA: BadgeItem[] = [
     meaning: 'The second-highest gallantry award of Bangladesh, for acts of valour, courage or devotion to duty in the face of the enemy during the 1971 Liberation War. Conferred on 68 freedom fighters in the gazette of 15 December 1973 — the highest gallantry honour a living fighter could receive.',
     eligibility: 'Gallantry in the presence of the enemy during the Liberation War; 68 recipients gazetted 15 December 1973 (of 676 gallantry awards in total).',
     iconType: 'star',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Uttom.png?width=1024',
+    imageCredit: 'Wikimedia Commons, CC BY 4.0',
     description: 'The second tier of the four gallantry decorations, below Bir Sreshtho and above Bir Bikrom; the title is carried as part of the recipient’s name for life.',
     source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
   },
@@ -1558,6 +1568,8 @@ export const BADGES_DATA: BadgeItem[] = [
     meaning: 'The third gallantry award of Bangladesh, for heroic acts in the face of the enemy during the 1971 Liberation War. Conferred on 175 freedom fighters in the gazette of 15 December 1973.',
     eligibility: 'Gallantry in the presence of the enemy during the Liberation War; 175 recipients gazetted 15 December 1973 (of 676 gallantry awards in total).',
     iconType: 'swords',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Bikrom.png?width=1024',
+    imageCredit: 'Shuvo K C, CC BY-SA 4.0 — via Wikimedia Commons',
     description: 'The third tier of the four gallantry decorations, below Bir Uttom and above Bir Protik; the title is carried as part of the recipient’s name for life.',
     source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
   },
@@ -1570,6 +1582,8 @@ export const BADGES_DATA: BadgeItem[] = [
     meaning: 'The fourth gallantry award of Bangladesh, a certificate of commendation for courage in the face of the enemy during the 1971 Liberation War. Conferred on 426 freedom fighters in the gazette of 15 December 1973 — the most widely given of the four awards.',
     eligibility: 'Courage in the presence of the enemy during the Liberation War; 426 recipients gazetted 15 December 1973 (of 676 gallantry awards in total).',
     iconType: 'shield',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bir_Protik.png?width=1024',
+    imageCredit: 'Shuvo K C, CC BY-SA 4.0 — via Wikimedia Commons (small file, 72 × 151 px)',
     description: 'The fourth tier of the four gallantry decorations, below Bir Bikrom. Together the four awards total 676: Bir Sreshtho 7, Bir Uttom 68, Bir Bikrom 175, Bir Protik 426.',
     source: 'Banglapedia — Gallantry Awards (gazette 15 Dec 1973)'
   },

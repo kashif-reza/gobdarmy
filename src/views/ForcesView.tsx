@@ -91,7 +91,16 @@ export const ForcesView: React.FC = () => {
                   </div>
                   {force.chief && (
                     <div className="flex items-center gap-2 text-stone-300">
-                      <Award className="w-4 h-4 text-[#c5a059] shrink-0" />
+                      {force.chief.portrait ? (
+                        <img
+                          src={force.chief.portrait}
+                          alt={`Portrait of ${force.chief.rank} ${force.chief.name}`}
+                          loading="lazy"
+                          className="w-8 h-8 rounded-full object-cover object-top border border-stone-700 shrink-0"
+                        />
+                      ) : (
+                        <Award className="w-4 h-4 text-[#c5a059] shrink-0" />
+                      )}
                       <span className="truncate">
                         {force.chief.rank} {force.chief.name} · since {force.chief.since}
                       </span>

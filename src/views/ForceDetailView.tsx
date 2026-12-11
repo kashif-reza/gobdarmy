@@ -215,12 +215,24 @@ export const ForceDetailView: React.FC = () => {
           {force.chief && (
             <div className="p-5 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-1.5">
               <div className="text-[11px] font-mono uppercase text-stone-500">Service Chief</div>
-              <div className="text-sm font-semibold text-stone-100">
-                {force.chief.rank} {force.chief.name}
-              </div>
-              <div className="text-[11px] text-[#c5a059] font-mono">{force.chief.honours}</div>
-              <div className="text-xs text-stone-300">
-                {force.chief.title} — since {force.chief.since}
+              <div className="flex items-start gap-3">
+                {force.chief.portrait && (
+                  <img
+                    src={force.chief.portrait}
+                    alt={`Portrait of ${force.chief.rank} ${force.chief.name}`}
+                    loading="lazy"
+                    className="w-20 h-24 object-cover object-top rounded-xl border border-stone-700 shrink-0"
+                  />
+                )}
+                <div className="space-y-1 min-w-0">
+                  <div className="text-sm font-semibold text-stone-100">
+                    {force.chief.rank} {force.chief.name}
+                  </div>
+                  <div className="text-[11px] text-[#c5a059] font-mono">{force.chief.honours}</div>
+                  <div className="text-xs text-stone-300">
+                    {force.chief.title} — since {force.chief.since}
+                  </div>
+                </div>
               </div>
               {force.chief.bio && (
                 <p className="text-[11px] text-stone-400 leading-relaxed">{force.chief.bio}</p>
@@ -228,6 +240,11 @@ export const ForceDetailView: React.FC = () => {
               <div className="text-[11px] text-stone-500 font-mono">
                 Source: {force.chief.source}
               </div>
+              {force.chief.portraitCredit && (
+                <div className="text-[10px] text-stone-500 font-mono leading-relaxed">
+                  Portrait: {force.chief.portraitCredit}
+                </div>
+              )}
             </div>
           )}
         </div>

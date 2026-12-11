@@ -12,6 +12,8 @@ export interface ServiceChief {
   since: string;
   bio?: string;
   source: string;
+  portrait?: string;
+  portraitCredit?: string;
 }
 
 export interface DefenseForce {
@@ -120,6 +122,8 @@ export interface BadgeItem {
   eligibility: string;
   ribbonColors?: string[];
   iconType: 'parachute' | 'wings' | 'submarine' | 'cross' | 'star' | 'crest' | 'shield' | 'swords';
+  image?: string;
+  imageCredit?: string;
   description: string;
   relatedRank?: string;
   relatedRole?: string;
