@@ -29,12 +29,16 @@ export const GUIDE_ANIMATIONS: { name: GuideAnimation; label: string; note: stri
   { name: 'goodbye', label: 'Goodbye', note: 'Farewell — until next time' },
 ];
 
+// Durations include a 0.4s ease-in and 0.4s ease-out, so the hold at
+// full pose is duration − 0.8s: salute/welcome/goodbye hold ≥ 2.4s and
+// point holds 2.8s — long enough to be caught in a screenshot. The old
+// 2.3s salute held full pose for only ~1.5s.
 export const GUIDE_ANIMATION_DURATIONS: Record<GuideAnimation, number> = {
   idle: Infinity,
-  welcome: 2.8,
-  salute: 2.3,
+  welcome: 3.4,
+  salute: 3.2,
   explain: 4.5,
-  point: 3.2,
+  point: 3.6,
   think: 3.6,
-  goodbye: 2.6,
+  goodbye: 3.2,
 };

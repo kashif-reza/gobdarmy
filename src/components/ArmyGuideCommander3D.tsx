@@ -39,6 +39,8 @@ interface ArmyGuideCommander3DProps {
   externalAnimation?: { name: GuideAnimation; nonce: number };
   /** Pause the render loop (e.g. panel minimised). */
   paused?: boolean;
+  /** Compact (floating-panel) instance: let the panel grow when expanded. */
+  onExpandChange?: (expanded: boolean) => void;
 }
 
 export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
@@ -51,8 +53,21 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   interactiveTracking = true,
   externalAnimation,
   paused = false,
+  onExpandChange,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+
+  // Camera framing (verified by projecting the figure into NDC with the
+  // project's own Three.js): the old framing (z 3.15, lookAt y 1.05) put
+  // the top of the beret at NDC y ≈ 1.05 — above the frame — so the head
+  // was clipped in every instance and hidden behind the HUD pill in the
+  // narrow floating panel. These values leave the beret ~8–10% below the
+  // top edge and the boots ~17–20% above the bottom edge.
+  const framingFor = (isCompact: boolean): { pos: [number, number, number]; lookY: number } =>
+    isCompact
+      ? { pos: [0, 1.48, 4.7], lookY: 0.95 }
+      : { pos: [0, 1.48, 4.4], lookY: 0.98 };
   const [stance, setStance] = useState<CommanderStance>(initialStance);
   const [headgear, setHeadgear] = useState<HeadgearType>(initialHeadgear);
   const [eyewear, setEyewear] = useState<boolean>(true);
@@ -354,12 +369,15 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Scene
     const scene = new THREE.Scene();
 
-    // Camera — slightly lower and closer than before so the face fills
-    // the frame; narrower fov (36) flattens the perspective a touch,
-    // which reads more like a portrait lens than a wide action cam.
+    // Camera — pulled back from the old (0, 1.52, 3.15) framing, which
+    // clipped the top of the beret out of frame. Narrower fov (36)
+    // flattens the perspective a touch, which reads more like a
+    // portrait lens than a wide action cam.
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
-    camera.position.set(0, 1.52, 3.15);
-    camera.lookAt(0, 1.05, 0);
+    const framing = framingFor(compact);
+    camera.position.set(...framing.pos);
+    camera.lookAt(0, framing.lookY, 0);
+    cameraRef.current = camera;
 
     // WebGL Renderer (guarded: no WebGL -> fallback panel, never a crash)
     let renderer: THREE.WebGLRenderer;
@@ -1019,7 +1037,10 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     container.addEventListener('touchstart', handleTouchStart, { passive: true });
     window.addEventListener('touchend', handlePointerUp);
 
-    // Resize Handler
+    // Resize Handler — window resize alone is NOT enough: toggling the
+    // Expand control changes the container height with no window resize,
+    // so the WebGL canvas kept its old pixel size and the view never
+    // visibly grew. A ResizeObserver catches container size changes too.
     const handleResize = () => {
       if (!container) return;
       const w = container.clientWidth || 400;
@@ -1029,6 +1050,8 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', handleResize);
+    const resizeObserver = new ResizeObserver(() => handleResize());
+    resizeObserver.observe(container);
 
     // Animation Loop
     let animationFrameId: number;
@@ -1048,42 +1071,63 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     interface Pose {
       rArmX: number; rArmZ: number; rArmY: number;
       rForeX: number; rForeZ: number; rForeY: number;
-      lArmX: number; lArmZ: number; lForeX: number;
+      lArmX: number; lArmZ: number; lArmY: number;
+      lForeX: number; lForeZ: number; lForeY: number;
       headX: number; headY: number; torsoLean: number;
     }
     const IDLE_POSE: Pose = {
       rArmX: -0.18, rArmZ: 0.12, rArmY: 0, rForeX: 0.25, rForeZ: 0, rForeY: 0,
-      lArmX: -0.18, lArmZ: -0.12, lForeX: 0.25, headX: 0, headY: 0, torsoLean: 0,
+      lArmX: -0.18, lArmZ: -0.12, lArmY: 0, lForeX: 0.25, lForeZ: 0, lForeY: 0,
+      headX: 0, headY: 0, torsoLean: 0,
     };
     const ATTENTION_POSE: Pose = {
       rArmX: 0.02, rArmZ: 0.06, rArmY: 0, rForeX: 0.05, rForeZ: 0, rForeY: 0,
-      lArmX: 0.02, lArmZ: -0.06, lForeX: 0.05, headX: 0, headY: 0, torsoLean: 0,
+      lArmX: 0.02, lArmZ: -0.06, lArmY: 0, lForeX: 0.05, lForeZ: 0, lForeY: 0,
+      headX: 0, headY: 0, torsoLean: 0,
     };
+    // Pose angles were verified numerically against the arm hierarchy
+    // (shoulder ±0.39, 1.51; upper arm 0.34; forearm 0.34) by projecting
+    // the glove position for each pose. The old poses were wrong: their
+    // negative rArmZ swung the RIGHT arm across the torso (salute hand
+    // ended at (-0.24, 1.50) — chest height, far side, hidden behind the
+    // vest), which is why screenshots showed "arms at sides" even though
+    // the state machine was running. The new poses put the hand where
+    // the gesture reads from the front camera:
+    // salute hand (0.13, 2.00) at the temple, wave hand (0.91, 1.92)
+    // raised out to the side, point hand (1.07, 1.56) straight out,
+    // think hand (0.13, 1.71) at the chin, explain hands (±0.52, 1.34)
+    // forward at chest height.
     const ANIMATION_POSES: Record<Exclude<GuideAnimation, 'idle' | 'salute'>, Pose> = {
       welcome: {
-        rArmX: 0.15, rArmZ: -1.0, rArmY: -0.2, rForeX: 0.3, rForeZ: -0.9, rForeY: 0,
-        lArmX: -0.15, lArmZ: -0.1, lForeX: 0.25, headX: -0.05, headY: 0.12, torsoLean: 0,
+        rArmX: -0.92, rArmZ: 1.75, rArmY: -0.48, rForeX: 0.28, rForeZ: 0.63, rForeY: -1.32,
+        lArmX: -0.15, lArmZ: -0.1, lArmY: 0, lForeX: 0.25, lForeZ: 0, lForeY: 0,
+        headX: -0.05, headY: 0.12, torsoLean: 0,
       },
       explain: {
-        rArmX: 0.55, rArmZ: -0.35, rArmY: 0, rForeX: 0.9, rForeZ: -0.1, rForeY: 0,
-        lArmX: 0.3, lArmZ: -0.25, lForeX: 0.6, headX: 0.05, headY: 0.15, torsoLean: 0.03,
+        rArmX: -0.48, rArmZ: 0.3, rArmY: 0.67, rForeX: -1.36, rForeZ: -0.62, rForeY: 0.57,
+        lArmX: -0.48, lArmZ: -0.3, lArmY: -0.67, lForeX: -1.36, lForeZ: 0.62, lForeY: -0.57,
+        headX: 0.05, headY: 0.15, torsoLean: 0.03,
       },
       point: {
-        rArmX: 1.45, rArmZ: -0.08, rArmY: 0, rForeX: 0.05, rForeZ: 0, rForeY: 0,
-        lArmX: -0.12, lArmZ: -0.1, lForeX: 0.3, headX: 0, headY: 0.35, torsoLean: 0.04,
+        rArmX: -0.44, rArmZ: 1.6, rArmY: -0.1, rForeX: 0.0, rForeZ: 0, rForeY: -1.2,
+        lArmX: -0.12, lArmZ: -0.1, lArmY: 0, lForeX: 0.3, lForeZ: 0, lForeY: 0,
+        headX: 0, headY: 0.35, torsoLean: 0.04,
       },
       think: {
-        rArmX: 0.25, rArmZ: -0.35, rArmY: 0, rForeX: 1.9, rForeZ: -0.3, rForeY: 0.4,
-        lArmX: -0.1, lArmZ: -0.15, lForeX: 0.9, headX: 0.12, headY: -0.2, torsoLean: 0.04,
+        rArmX: -0.04, rArmZ: -1.14, rArmY: 0.72, rForeX: 2.36, rForeZ: -1.26, rForeY: -0.24,
+        lArmX: -0.1, lArmZ: -0.15, lArmY: 0, lForeX: 0.9, lForeZ: 0, lForeY: 0,
+        headX: 0.12, headY: -0.2, torsoLean: 0.04,
       },
       goodbye: {
-        rArmX: 0.1, rArmZ: -1.1, rArmY: -0.15, rForeX: 0.25, rForeZ: -0.7, rForeY: 0,
-        lArmX: -0.15, lArmZ: -0.1, lForeX: 0.25, headX: 0.14, headY: 0, torsoLean: 0.1,
+        rArmX: -0.92, rArmZ: 1.9, rArmY: -0.48, rForeX: 0.28, rForeZ: 0.63, rForeY: -1.32,
+        lArmX: -0.15, lArmZ: -0.1, lArmY: 0, lForeX: 0.25, lForeZ: 0, lForeY: 0,
+        headX: 0.14, headY: 0, torsoLean: 0.1,
       },
     };
     const SALUTE_POSE: Pose = {
-      rArmX: 0.35, rArmZ: -1.35, rArmY: -0.4, rForeX: 0.95, rForeZ: -1.6, rForeY: 1.25,
-      lArmX: 0.02, lArmZ: -0.06, lForeX: 0.05, headX: 0, headY: 0, torsoLean: 0,
+      rArmX: 1.15, rArmZ: -1.72, rArmY: -0.65, rForeX: 1.14, rForeZ: -0.97, rForeY: 0.26,
+      lArmX: 0.02, lArmZ: -0.06, lArmY: 0, lForeX: 0.05, lForeZ: 0, lForeY: 0,
+      headX: 0, headY: 0, torsoLean: 0,
     };
 
     const smoothstep = (t: number) => {
@@ -1206,9 +1250,12 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         blend = 1;
       }
 
-      // Gesture oscillation layered on top of the pose (wave / explain)
+      // Gesture oscillation layered on top of the pose (wave / explain).
+      // Wave moves the forearm about its Z axis: measured on the new
+      // wave pose, ±0.45 on rForeZ swings the hand ±0.23 sideways — the
+      // largest lateral swing of the three forearm axes.
       const gesture = Math.sin(time * 2.4) * 0.12;
-      const wave = Math.sin(time * 5.5) * 0.35;
+      const wave = Math.sin(time * 5.5) * 0.45;
       let target: Pose = pose;
       if (blend > 0 && a.animation === 'welcome') {
         target = { ...pose, rForeZ: pose.rForeZ + wave * blend };
@@ -1251,8 +1298,17 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       leftArmGroup.rotation.z = THREE.MathUtils.lerp(
         leftArmGroup.rotation.z, mix(base.lArmZ, target.lArmZ), k
       );
+      leftArmGroup.rotation.y = THREE.MathUtils.lerp(
+        leftArmGroup.rotation.y, mix(base.lArmY, target.lArmY), k
+      );
       leftForearmGroup.rotation.x = THREE.MathUtils.lerp(
         leftForearmGroup.rotation.x, mix(base.lForeX, target.lForeX), k
+      );
+      leftForearmGroup.rotation.z = THREE.MathUtils.lerp(
+        leftForearmGroup.rotation.z, mix(base.lForeZ, target.lForeZ), k
+      );
+      leftForearmGroup.rotation.y = THREE.MathUtils.lerp(
+        leftForearmGroup.rotation.y, mix(base.lForeY, target.lForeY), k
       );
       // Head follows the pose on top of mouse tracking (set in §2 above)
       headMeshGroup.rotation.y += mix(0, target.headY);
@@ -1274,6 +1330,8 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Cleanup
     return () => {
       cancelAnimationFrame(animationFrameId);
+      resizeObserver.disconnect();
+      cameraRef.current = null;
       document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('mousemove', handlePointerMove);
@@ -1308,6 +1366,17 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     };
   }, [interactiveTracking]);
 
+  // Re-apply camera framing if the instance switches compact/full
+  // (declared after the scene effect so the camera exists already).
+  useEffect(() => {
+    const camera = cameraRef.current;
+    if (!camera) return;
+    const framing = framingFor(compact);
+    camera.position.set(...framing.pos);
+    camera.lookAt(0, framing.lookY, 0);
+    camera.updateProjectionMatrix();
+  }, [compact, isExpanded]);
+
   // Reset 360 rotation to front
   const handleResetRotation = () => {
     animRef.current.targetGroupRotY = 0;
@@ -1316,7 +1385,14 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     soundEngine.playClick();
   };
 
-  const effectiveHeightClass = isExpanded ? 'h-[560px] sm:h-[600px]' : heightClass;
+  // In the floating panel the component lives inside a scrollable body
+  // capped at 55–70vh, so the full 560px expanded height would just
+  // scroll. The compact expanded height fits the enlarged panel.
+  const effectiveHeightClass = isExpanded
+    ? compact
+      ? 'h-[440px] sm:h-[480px]'
+      : 'h-[560px] sm:h-[600px]'
+    : heightClass;
 
   // WebGL fallback — the guide text still works; only the 3D scene is gone
   if (webglError) {
@@ -1353,16 +1429,23 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         </div>
       )}
 
-      {/* Top Tactical Status HUD */}
-      <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
+      {/* Top Tactical Status HUD — in the narrow floating panel the full
+          label pill (~280px) reached past the centre of the ~388px canvas
+          and covered the character's head. In compact mode the pill is a
+          short left-aligned chip ("ARMY GUIDE" only) so the centred head
+          is never underneath it. */}
+      <div className={`absolute ${compact ? 'top-2 left-2 right-2' : 'top-3 left-3 right-3'} flex items-center justify-between pointer-events-none`}>
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070b09]/90 border border-emerald-900/60 backdrop-blur-md">
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <div className="text-[11px] font-mono tracking-wider text-stone-200">
-            <span className="text-[#c5a059] font-bold">ARMY GUIDE</span> // COMMANDER
+            <span className="text-[#c5a059] font-bold">ARMY GUIDE</span>
+            {!compact && ' // COMMANDER'}
           </div>
-          <span className="text-[10px] text-stone-500 font-mono hidden sm:inline">
-            · BANGLADESH ARMY
-          </span>
+          {!compact && (
+            <span className="text-[10px] text-stone-500 font-mono hidden sm:inline">
+              · BANGLADESH ARMY
+            </span>
+          )}
         </div>
 
         {/* Audio Mute & Reset View triggers */}
@@ -1488,10 +1571,15 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
               <Eye className="w-3.5 h-3.5" />
             </button>
 
-            {/* Expand / shrink the 3D view */}
+            {/* Expand / shrink the 3D view — in the floating panel this
+                also tells the panel to grow, otherwise the taller canvas
+                just scrolls inside the capped panel body and nothing
+                visibly changes. */}
             <button
               onClick={() => {
-                setIsExpanded(!isExpanded);
+                const next = !isExpanded;
+                setIsExpanded(next);
+                if (compact && onExpandChange) onExpandChange(next);
                 soundEngine.playClick();
               }}
               className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"

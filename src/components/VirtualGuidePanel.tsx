@@ -72,6 +72,10 @@ export const VirtualGuidePanel: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'briefing' | '3d-avatar' | 'faq'>('briefing');
   const [hasUnreadAlert, setHasUnreadAlert] = useState<boolean>(false);
   const [saluteTriggerCount, setSaluteTriggerCount] = useState<number>(0);
+  // Enlarged 3D view: the 3D component asks the panel to grow when its
+  // Expand control is used, otherwise the taller canvas just scrolls
+  // inside the capped panel body and nothing visibly changes.
+  const [avatarExpanded, setAvatarExpanded] = useState<boolean>(false);
 
   // Contextual animation for the 3D commander, driven by navigation.
   // `nonce` re-triggers the same animation when the visitor returns to
@@ -411,7 +415,7 @@ export const VirtualGuidePanel: React.FC = () => {
 
       {/* Expanded Tactical Guide Assistant Panel */}
       {isOpen && (
-        <aside aria-label="Tactical Guide Assistant" className="fixed bottom-4 right-4 sm:right-6 z-40 w-[92vw] sm:w-[420px] max-h-[82vh] flex flex-col rounded-2xl bg-[#070b09]/98 border border-emerald-900/80 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden transition-all duration-300">
+        <aside aria-label="Tactical Guide Assistant" className={`fixed bottom-4 right-4 sm:right-6 z-40 w-[92vw] ${avatarExpanded ? 'sm:w-[560px] max-h-[92vh]' : 'sm:w-[420px] max-h-[82vh]'} flex flex-col rounded-2xl bg-[#070b09]/98 border border-emerald-900/80 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden transition-all duration-300`}>
           {/* Header Bar */}
           <div className="flex items-center justify-between px-4 py-3 bg-[#0a120e] border-b border-stone-800/80">
             <div className="flex items-center gap-2.5">
@@ -496,8 +500,8 @@ export const VirtualGuidePanel: React.FC = () => {
             </button>
           </div>
 
-          {/* Panel Scrollable Body */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[55vh] scrollbar-thin">
+          {/* Panel Scrollable Body — grows with the expanded 3D view */}
+          <div className={`flex-1 overflow-y-auto p-4 space-y-4 ${avatarExpanded ? 'max-h-[70vh]' : 'max-h-[55vh]'} scrollbar-thin`}>
             {/* Tab 1: Contextual Briefing */}
             {activeTab === 'briefing' && (
               <div className="space-y-4">
@@ -646,6 +650,7 @@ export const VirtualGuidePanel: React.FC = () => {
                       interactiveTracking={true}
                       externalAnimation={guideAnim}
                       paused={activeTab !== '3d-avatar'}
+                      onExpandChange={setAvatarExpanded}
                     />
                   </Suspense>
                 </div>
@@ -684,7 +689,10 @@ export const VirtualGuidePanel: React.FC = () => {
             </div>
             <button
               onClick={() => {
+                // The old handler only opened the 3D tab and played a
+                // sound — it never triggered the salute animation.
                 setActiveTab('3d-avatar');
+                playGuideAnimation('salute');
                 soundEngine.playSaluteAcknowledge();
               }}
               className="text-[#c5a059] hover:underline cursor-pointer flex items-center gap-1"
