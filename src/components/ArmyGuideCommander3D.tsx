@@ -19,6 +19,14 @@ import { soundEngine } from '../utils/audio';
 export type CommanderStance = 'at-ease' | 'attention' | 'salute' | 'briefing';
 export type HeadgearType = 'beret' | 'commando-helmet';
 
+// Animation definitions live in ./guideAnimations (no Three.js import)
+// so the guide panel can list them without breaking lazy-loading.
+// Re-exported here for callers that import from this component.
+export type { GuideAnimation } from './guideAnimations';
+export { GUIDE_ANIMATIONS, GUIDE_ANIMATION_DURATIONS } from './guideAnimations';
+import type { GuideAnimation } from './guideAnimations';
+import { GUIDE_ANIMATIONS, GUIDE_ANIMATION_DURATIONS } from './guideAnimations';
+
 interface ArmyGuideCommander3DProps {
   initialStance?: CommanderStance;
   initialHeadgear?: HeadgearType;
@@ -27,6 +35,10 @@ interface ArmyGuideCommander3DProps {
   heightClass?: string;
   onSaluteComplete?: () => void;
   interactiveTracking?: boolean;
+  /** Driven by the guide panel: changing `nonce` re-triggers the animation. */
+  externalAnimation?: { name: GuideAnimation; nonce: number };
+  /** Pause the render loop (e.g. panel minimised). */
+  paused?: boolean;
 }
 
 export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
@@ -37,6 +49,8 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   heightClass = 'h-[460px]',
   onSaluteComplete,
   interactiveTracking = true,
+  externalAnimation,
+  paused = false,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [stance, setStance] = useState<CommanderStance>(initialStance);
@@ -44,6 +58,10 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   const [eyewear, setEyewear] = useState<boolean>(true);
   const [isAudioMuted, setIsAudioMuted] = useState<boolean>(!soundEngine.enabled);
   const [isSaluting, setIsSaluting] = useState<boolean>(false);
+  const [animation, setAnimation] = useState<GuideAnimation>('idle');
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [webglError, setWebglError] = useState<string | null>(null);
   const [activeGestureNote, setActiveGestureNote] = useState<string>('Commander standing at ease');
 
   // Mutable animation state references
@@ -64,7 +82,29 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     dragStartX: 0,
     dragStartY: 0,
     dragStartRotY: 0,
+    // Animation state machine (procedural — no skeleton / AnimationMixer)
+    animation: 'idle' as GuideAnimation,
+    animTime: 0,
+    animDuration: Infinity as number,
+    gesturePhase: 0,
+    // Blinking (eyes are hidden behind the sunglasses when eyewear is on)
+    nextBlinkAt: 2.5,
+    blinkProgress: -1, // -1 = eyes open
+    // Slow idle orbit — pauses for a while after the visitor drags
+    lastDragAt: -10,
+    orbitPhase: 0,
+    firstFrameRendered: false,
   });
+
+  const pausedRef = useRef(paused);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
+
+  // Keep the state machine in sync with React state
+  useEffect(() => {
+    animRef.current.animation = animation;
+  }, [animation]);
 
   // Keep animRef in sync with React state
   useEffect(() => {
@@ -89,56 +129,132 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     }
   };
 
-  // Trigger Salute
-  const triggerSalute = useCallback(() => {
-    if (animRef.current.isSaluting) return;
-    animRef.current.isSaluting = true;
-    animRef.current.saluteTimer = 0;
-    setIsSaluting(true);
-    setActiveGestureNote('Saluting in official Bangladesh Army protocol');
-    soundEngine.playSaluteAcknowledge();
-
-    setTimeout(() => {
-      if (onSaluteComplete) onSaluteComplete();
-    }, 2000);
+  // Trigger any guide animation through the state machine. Timed
+  // animations cross-fade back to idle when their duration ends.
+  const triggerAnimation = useCallback((name: GuideAnimation) => {
+    const meta = GUIDE_ANIMATIONS.find((a) => a.name === name);
+    animRef.current.animation = name;
+    animRef.current.animTime = 0;
+    animRef.current.animDuration = GUIDE_ANIMATION_DURATIONS[name];
+    animRef.current.gesturePhase = 0;
+    setAnimation(name);
+    setActiveGestureNote(meta ? meta.note : 'Commander standing at ease');
+    if (name === 'salute') {
+      animRef.current.isSaluting = true;
+      animRef.current.saluteTimer = 0;
+      setIsSaluting(true);
+      soundEngine.playSaluteAcknowledge();
+      setTimeout(() => {
+        if (onSaluteComplete) onSaluteComplete();
+      }, 2000);
+    } else {
+      setIsSaluting(false);
+      if (name === 'welcome' || name === 'goodbye') soundEngine.playRadioChirp();
+      else soundEngine.playClick();
+    }
   }, [onSaluteComplete]);
 
-  // Helper to generate procedural BD woodland camo texture
+  // Trigger Salute (kept for the Dashboard / footer callers)
+  const triggerSalute = useCallback(() => {
+    if (animRef.current.isSaluting) return;
+    triggerAnimation('salute');
+  }, [triggerAnimation]);
+
+  // External driver (guide panel): a new nonce re-triggers the animation
+  // even if it is the same one as before.
+  const lastExternalNonce = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!externalAnimation) return;
+    if (externalAnimation.nonce === lastExternalNonce.current) return;
+    lastExternalNonce.current = externalAnimation.nonce;
+    triggerAnimation(externalAnimation.name);
+  }, [externalAnimation, triggerAnimation]);
+
+  // Helper to generate procedural BD woodland camo texture.
+  // Seeded (deterministic) so the uniform looks identical on every load
+  // instead of re-rolling random blotches per visit.
   const createCamoTexture = (): THREE.CanvasTexture => {
     const canvas = document.createElement('canvas');
-    canvas.width = 256;
-    canvas.height = 256;
+    canvas.width = 512;
+    canvas.height = 512;
     const ctx = canvas.getContext('2d');
     if (ctx) {
-      // Vector 3 Army: Base MSU Green #18453B
+      // Seeded pseudo-random so the pattern is stable across renders
+      let seed = 20261212;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      // Base MSU Green #18453B
       ctx.fillStyle = '#18453B';
-      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillRect(0, 0, 512, 512);
 
-      // Vector 3 Army swatches: Camouflage Green #78866B, Davy Grey #555555, Onyx #0F0F0F, Platinum #E5E4E2
-      const colors = ['#78866B', '#18453B', '#555555', '#0F0F0F', '#E5E4E2'];
-      for (let i = 0; i < 90; i++) {
+      // Large woodland blotches (layered, soft-edged)
+      const colors = ['#78866B', '#5d6b52', '#18453B', '#555555', '#0F0F0F', '#3d4a38'];
+      for (let i = 0; i < 130; i++) {
         ctx.fillStyle = colors[i % colors.length];
-        const x = Math.random() * 256;
-        const y = Math.random() * 256;
-        const w = 20 + Math.random() * 55;
-        const h = 15 + Math.random() * 45;
+        ctx.globalAlpha = 0.55 + rand() * 0.4;
+        const x = rand() * 512;
+        const y = rand() * 512;
+        const w = 26 + rand() * 78;
+        const h = 20 + rand() * 62;
         ctx.beginPath();
-        ctx.ellipse(x, y, w / 2, h / 2, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.ellipse(x, y, w / 2, h / 2, rand() * Math.PI, 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.globalAlpha = 1;
 
-      // Digital pixel block camouflage details
-      for (let j = 0; j < 120; j++) {
+      // Smaller speckle blotches for close-up detail
+      for (let i = 0; i < 220; i++) {
+        ctx.fillStyle = colors[(i * 5 + 2) % colors.length];
+        ctx.globalAlpha = 0.5 + rand() * 0.4;
+        const x = rand() * 512;
+        const y = rand() * 512;
+        ctx.beginPath();
+        ctx.ellipse(x, y, 4 + rand() * 12, 3 + rand() * 9, rand() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Digital pixel blocks
+      for (let j = 0; j < 260; j++) {
         ctx.fillStyle = colors[(j * 3) % colors.length];
-        const px = Math.floor(Math.random() * 32) * 8;
-        const py = Math.floor(Math.random() * 32) * 8;
+        ctx.globalAlpha = 0.65;
+        const px = Math.floor(rand() * 64) * 8;
+        const py = Math.floor(rand() * 64) * 8;
         ctx.fillRect(px, py, 8, 8);
       }
+      ctx.globalAlpha = 1;
+
+      // Fabric weave — faint horizontal + vertical threads
+      ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+      ctx.lineWidth = 1;
+      for (let y = 0; y < 512; y += 4) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(512, y);
+        ctx.stroke();
+      }
+      for (let x = 0; x < 512; x += 4) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, 512);
+        ctx.stroke();
+      }
+      // Subtle shading variation so flat panels read as cloth, not plastic
+      const shade = ctx.createLinearGradient(0, 0, 512, 512);
+      shade.addColorStop(0, 'rgba(255,255,255,0.05)');
+      shade.addColorStop(0.5, 'rgba(0,0,0,0)');
+      shade.addColorStop(1, 'rgba(0,0,0,0.10)');
+      ctx.fillStyle = shade;
+      ctx.fillRect(0, 0, 512, 512);
     }
     const texture = new THREE.CanvasTexture(canvas);
     texture.wrapS = THREE.RepeatWrapping;
     texture.wrapT = THREE.RepeatWrapping;
     texture.repeat.set(2, 2);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 4;
     return texture;
   };
 
@@ -238,31 +354,51 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Scene
     const scene = new THREE.Scene();
 
-    // Camera
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 50);
-    camera.position.set(0, 1.45, 3.4);
+    // Camera — slightly lower and closer than before so the face fills
+    // the frame; narrower fov (36) flattens the perspective a touch,
+    // which reads more like a portrait lens than a wide action cam.
+    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
+    camera.position.set(0, 1.52, 3.15);
+    camera.lookAt(0, 1.05, 0);
 
-    // WebGL Renderer
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
+    // WebGL Renderer (guarded: no WebGL -> fallback panel, never a crash)
+    let renderer: THREE.WebGLRenderer;
+    let environmentTexture: THREE.Texture | null = null;
+    try {
+      if (!window.WebGLRenderingContext) throw new Error('WebGL is not available in this browser.');
+      renderer = new THREE.WebGLRenderer({
+        antialias: !isSoftwareGl,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (err) {
+      setWebglError(
+        err instanceof Error ? err.message : '3D could not start on this device.'
+      );
+      setIsLoading(false);
+      return;
+    }
+    // Cap pixel ratio: 2 on desktop, 1.5 on small screens (mobile GPUs)
+    const isSmallScreen = width < 640;
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(
+      isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, isSmallScreen ? 1.5 : 2)
+    );
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.2;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
     // Environment Lighting
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    environmentTexture = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = environmentTexture;
     pmremGenerator.dispose();
 
-    // Lights
+    // Lights — key + cool fill + gold rim as before, plus a warm face
+    // fill from the camera side so the eyes and moustache are readable.
     const ambientLight = new THREE.AmbientLight(0x1a2e22, 1.2);
     scene.add(ambientLight);
 
@@ -273,12 +409,17 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       keyLight.shadow.mapSize.width = 1024;
       keyLight.shadow.mapSize.height = 1024;
       keyLight.shadow.bias = -0.001;
+      keyLight.shadow.radius = 4;
     }
     scene.add(keyLight);
 
     const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.8);
     fillLight.position.set(-2.5, 2.0, 1.5);
     scene.add(fillLight);
+
+    const faceFillLight = new THREE.DirectionalLight(0xffe8c8, 0.9);
+    faceFillLight.position.set(0.6, 1.9, 3.5);
+    scene.add(faceFillLight);
 
     const goldRimLight = new THREE.DirectionalLight(0xd4af37, 1.6);
     goldRimLight.position.set(0, 3.0, -3.0);
@@ -358,6 +499,39 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       metalness: 0.4,
     });
 
+    // Polished combat boots — lower roughness + higher metalness so the
+    // toe catches a highlight, instead of reading as flat black boxes.
+    const bootMat = new THREE.MeshStandardMaterial({
+      color: 0x0d0d0d,
+      roughness: 0.32,
+      metalness: 0.55,
+    });
+
+    const bootSoleMat = new THREE.MeshStandardMaterial({
+      color: 0x1c1a17,
+      roughness: 0.9,
+      metalness: 0.1,
+    });
+
+    // Darker skin-tone shadow material for eyebrows / moustache
+    const hairMat = new THREE.MeshStandardMaterial({
+      color: 0x1a120c,
+      roughness: 0.9,
+      metalness: 0.0,
+    });
+
+    const eyeWhiteMat = new THREE.MeshStandardMaterial({
+      color: 0xe8e2d5,
+      roughness: 0.35,
+      metalness: 0.0,
+    });
+
+    const eyeIrisMat = new THREE.MeshStandardMaterial({
+      color: 0x2b1d12,
+      roughness: 0.25,
+      metalness: 0.1,
+    });
+
     const eyewearLensMat = new THREE.MeshStandardMaterial({
       color: 0x0f1712,
       roughness: 0.1,
@@ -372,53 +546,111 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     scene.add(commanderRoot);
 
     // 1. Lower Body (Legs & Tactical Combat Boots)
+    // Proportions: legs lengthened (0.72 -> 0.78) and boots polished, so
+    // the figure reads ~7.5 heads tall instead of stocky ~6.5.
     const lowerBodyGroup = new THREE.Group();
 
-    // Boots
-    const bootGeo = new THREE.BoxGeometry(0.18, 0.22, 0.32);
-    const leftBoot = new THREE.Mesh(bootGeo, blackGearMat);
-    leftBoot.position.set(-0.2, 0.11, 0.04);
-    leftBoot.castShadow = true;
-    lowerBodyGroup.add(leftBoot);
+    // Boots (polished leather + treaded sole + toe cap highlight)
+    const bootGeo = new THREE.BoxGeometry(0.18, 0.2, 0.32);
+    const soleGeo = new THREE.BoxGeometry(0.19, 0.045, 0.34);
+    const toeGeo = new THREE.SphereGeometry(0.09, 12, 8);
+    toeGeo.scale(1, 0.55, 1.1);
+    const makeBoot = (x: number) => {
+      const g = new THREE.Group();
+      const boot = new THREE.Mesh(bootGeo, bootMat);
+      boot.position.y = 0.12;
+      boot.castShadow = true;
+      g.add(boot);
+      const sole = new THREE.Mesh(soleGeo, bootSoleMat);
+      sole.position.set(0, 0.022, 0.01);
+      g.add(sole);
+      const toe = new THREE.Mesh(toeGeo, bootMat);
+      toe.position.set(0, 0.09, 0.14);
+      g.add(toe);
+      // Lace eyelets — two small dark dots on the boot front
+      const laceGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.012, 6);
+      for (let i = 0; i < 3; i++) {
+        const lace = new THREE.Mesh(laceGeo, bootSoleMat);
+        lace.rotation.x = Math.PI / 2;
+        lace.position.set(0, 0.14 + i * 0.035, 0.165);
+        g.add(lace);
+      }
+      g.position.set(x, 0, 0.04);
+      return g;
+    };
+    lowerBodyGroup.add(makeBoot(-0.19));
+    lowerBodyGroup.add(makeBoot(0.19));
 
-    const rightBoot = new THREE.Mesh(bootGeo, blackGearMat);
-    rightBoot.position.set(0.2, 0.11, 0.04);
-    rightBoot.castShadow = true;
-    lowerBodyGroup.add(rightBoot);
-
-    // Combat Trousers
-    const legGeo = new THREE.CylinderGeometry(0.11, 0.13, 0.72, 16);
+    // Combat Trousers (longer, slimmer taper)
+    const legGeo = new THREE.CylinderGeometry(0.105, 0.125, 0.78, 16);
     const leftLeg = new THREE.Mesh(legGeo, camoUniformMat);
-    leftLeg.position.set(-0.2, 0.56, 0);
+    leftLeg.position.set(-0.19, 0.6, 0);
     leftLeg.castShadow = true;
     lowerBodyGroup.add(leftLeg);
 
     const rightLeg = new THREE.Mesh(legGeo, camoUniformMat);
-    rightLeg.position.set(0.2, 0.56, 0);
+    rightLeg.position.set(0.19, 0.6, 0);
     rightLeg.castShadow = true;
     lowerBodyGroup.add(rightLeg);
 
     // Knee pads
     const padGeo = new THREE.BoxGeometry(0.14, 0.15, 0.08);
     const leftPad = new THREE.Mesh(padGeo, blackGearMat);
-    leftPad.position.set(-0.2, 0.52, 0.11);
+    leftPad.position.set(-0.19, 0.56, 0.11);
     lowerBodyGroup.add(leftPad);
 
     const rightPad = new THREE.Mesh(padGeo, blackGearMat);
-    rightPad.position.set(0.2, 0.52, 0.11);
+    rightPad.position.set(0.19, 0.56, 0.11);
     lowerBodyGroup.add(rightPad);
 
     commanderRoot.add(lowerBodyGroup);
 
-    // 2. Torso & Upper Body Group
+    // 2. Torso & Upper Body Group (raised 0.03 to match longer legs)
     const torsoGroup = new THREE.Group();
-    torsoGroup.position.set(0, 0.96, 0);
+    torsoGroup.position.set(0, 0.99, 0);
 
     // Duty Belt & Holster
     const beltGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.1, 24);
     const belt = new THREE.Mesh(beltGeo, blackGearMat);
     belt.position.y = 0.02;
     torsoGroup.add(belt);
+
+    // Belt buckle (gold, front centre)
+    const buckleGeo = new THREE.BoxGeometry(0.09, 0.06, 0.02);
+    const buckle = new THREE.Mesh(buckleGeo, goldAccentMat);
+    buckle.position.set(0, 0.02, 0.3);
+    torsoGroup.add(buckle);
+
+    // Shirt collar
+    const collarGeo = new THREE.CylinderGeometry(0.14, 0.17, 0.07, 16);
+    const collar = new THREE.Mesh(collarGeo, camoUniformMat);
+    collar.position.y = 0.64;
+    torsoGroup.add(collar);
+
+    // Shoulder boards (epaulettes) — plain green boards with one gold
+    // pip each; generic rank marking, no official insignia invented.
+    const boardGeo = new THREE.BoxGeometry(0.16, 0.025, 0.1);
+    const pipGeo = new THREE.CylinderGeometry(0.016, 0.016, 0.012, 8);
+    const makeBoard = (x: number) => {
+      const g = new THREE.Group();
+      const board = new THREE.Mesh(boardGeo, beretMat);
+      g.add(board);
+      const pip = new THREE.Mesh(pipGeo, goldAccentMat);
+      pip.position.y = 0.02;
+      g.add(pip);
+      g.position.set(x, 0.63, 0);
+      return g;
+    };
+    torsoGroup.add(makeBoard(-0.26));
+    torsoGroup.add(makeBoard(0.26));
+
+    // Chest pocket flaps under the vest line
+    const pocketGeo = new THREE.BoxGeometry(0.13, 0.1, 0.02);
+    for (const px of [-0.16, 0.16]) {
+      const pocket = new THREE.Mesh(pocketGeo, camoUniformMat);
+      pocket.position.set(px, 0.14, 0.19);
+      torsoGroup.add(pocket);
+    }
 
     const holsterGeo = new THREE.BoxGeometry(0.1, 0.18, 0.14);
     const holster = new THREE.Mesh(holsterGeo, blackGearMat);
@@ -474,7 +706,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
     // 3. Left Arm Group (Bangladesh Flag Shoulder Patch + Tactical Watch)
     const leftArmGroup = new THREE.Group();
-    leftArmGroup.position.set(-0.41, 1.48, 0);
+    leftArmGroup.position.set(-0.39, 1.51, 0);
 
     const leftShoulderGeo = new THREE.SphereGeometry(0.13, 16, 12);
     const leftShoulder = new THREE.Mesh(leftShoulderGeo, camoUniformMat);
@@ -523,7 +755,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
     // 4. Right Arm Group (Articulated for Salute & Tactical Briefing)
     const rightArmGroup = new THREE.Group();
-    rightArmGroup.position.set(0.41, 1.48, 0);
+    rightArmGroup.position.set(0.39, 1.51, 0);
 
     const rightShoulderGeo = new THREE.SphereGeometry(0.13, 16, 12);
     const rightShoulder = new THREE.Mesh(rightShoulderGeo, camoUniformMat);
@@ -562,7 +794,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
     // 5. Neck & Head Group (Rotates and tracks mouse)
     const headGroup = new THREE.Group();
-    headGroup.position.set(0, 1.62, 0);
+    headGroup.position.set(0, 1.65, 0);
 
     // Neck
     const neckGeo = new THREE.CylinderGeometry(0.1, 0.12, 0.16, 16);
@@ -570,28 +802,71 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     neck.position.y = 0.05;
     headGroup.add(neck);
 
-    // Head / Face
+    // Head / Face — slightly smaller head (0.16 -> 0.15 radius) for a
+    // more realistic ~7.5-heads-tall proportion.
     const headMeshGroup = new THREE.Group();
     headMeshGroup.position.y = 0.22;
 
-    const faceGeo = new THREE.SphereGeometry(0.16, 24, 20);
+    const faceGeo = new THREE.SphereGeometry(0.15, 24, 20);
     faceGeo.scale(1.0, 1.18, 1.05);
     const face = new THREE.Mesh(faceGeo, skinMat);
     face.castShadow = true;
     headMeshGroup.add(face);
 
     // Jaw / Chin
-    const jawGeo = new THREE.BoxGeometry(0.18, 0.12, 0.16);
+    const jawGeo = new THREE.BoxGeometry(0.17, 0.11, 0.15);
     const jaw = new THREE.Mesh(jawGeo, skinMat);
     jaw.position.set(0, -0.09, 0.08);
     headMeshGroup.add(jaw);
 
     // Nose bridge
-    const noseGeo = new THREE.ConeGeometry(0.03, 0.07, 8);
+    const noseGeo = new THREE.ConeGeometry(0.028, 0.07, 8);
     const nose = new THREE.Mesh(noseGeo, skinMat);
     nose.rotation.x = Math.PI / 2;
-    nose.position.set(0, 0.01, 0.18);
+    nose.position.set(0, 0.01, 0.17);
     headMeshGroup.add(nose);
+
+    // Eyes (visible when the ballistic sunglasses are toggled off).
+    // Each eye is a group so blinking can scale it vertically.
+    const makeEye = (x: number) => {
+      const g = new THREE.Group();
+      const sclera = new THREE.Mesh(new THREE.SphereGeometry(0.024, 12, 10), eyeWhiteMat);
+      sclera.scale.set(1, 1, 0.5);
+      g.add(sclera);
+      const iris = new THREE.Mesh(new THREE.SphereGeometry(0.013, 10, 8), eyeIrisMat);
+      iris.position.z = 0.014;
+      iris.scale.set(1, 1, 0.5);
+      g.add(iris);
+      g.position.set(x, 0.045, 0.135);
+      return g;
+    };
+    const leftEyeGroup = makeEye(-0.058);
+    const rightEyeGroup = makeEye(0.058);
+    headMeshGroup.add(leftEyeGroup);
+    headMeshGroup.add(rightEyeGroup);
+
+    // Eyebrows
+    const browGeo = new THREE.BoxGeometry(0.055, 0.012, 0.012);
+    const leftBrow = new THREE.Mesh(browGeo, hairMat);
+    leftBrow.position.set(-0.058, 0.085, 0.145);
+    leftBrow.rotation.z = 0.08;
+    headMeshGroup.add(leftBrow);
+    const rightBrow = new THREE.Mesh(browGeo, hairMat);
+    rightBrow.position.set(0.058, 0.085, 0.145);
+    rightBrow.rotation.z = -0.08;
+    headMeshGroup.add(rightBrow);
+
+    // Moustache (thin, under the nose)
+    const moustacheGeo = new THREE.BoxGeometry(0.09, 0.016, 0.02);
+    const moustache = new THREE.Mesh(moustacheGeo, hairMat);
+    moustache.position.set(0, -0.045, 0.15);
+    headMeshGroup.add(moustache);
+
+    // Mouth line
+    const mouthGeo = new THREE.BoxGeometry(0.05, 0.008, 0.01);
+    const mouth = new THREE.Mesh(mouthGeo, hairMat);
+    mouth.position.set(0, -0.085, 0.145);
+    headMeshGroup.add(mouth);
 
     // Tactical Headset Comms (Earcups + Boom mic)
     const headsetBandGeo = new THREE.TorusGeometry(0.18, 0.014, 8, 24, Math.PI);
@@ -699,6 +974,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
     const handlePointerDown = (e: MouseEvent) => {
       animRef.current.isDragging = true;
+      animRef.current.lastDragAt = Date.now() / 1000;
       animRef.current.dragStartX = e.clientX;
       animRef.current.dragStartY = e.clientY;
       animRef.current.dragStartRotY = animRef.current.targetGroupRotY;
@@ -732,6 +1008,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     const handleTouchStart = (e: TouchEvent) => {
       if (e.touches.length > 0) {
         animRef.current.isDragging = true;
+        animRef.current.lastDragAt = Date.now() / 1000;
         animRef.current.dragStartX = e.touches[0].clientX;
         animRef.current.dragStartY = e.touches[0].clientY;
         animRef.current.dragStartRotY = animRef.current.targetGroupRotY;
@@ -756,11 +1033,74 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Animation Loop
     let animationFrameId: number;
     let clock = new THREE.Clock();
+    let firstFrame = true;
+
+    // Pause rendering when the tab is hidden (saves battery + CPU)
+    let tabHidden = document.hidden;
+    const handleVisibility = () => {
+      tabHidden = document.hidden;
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    // --- Animation state machine -------------------------------------
+    // Base poses (radians). Idle uses the stance pose; timed animations
+    // blend in/out with a smoothstep envelope so nothing snaps.
+    interface Pose {
+      rArmX: number; rArmZ: number; rArmY: number;
+      rForeX: number; rForeZ: number; rForeY: number;
+      lArmX: number; lArmZ: number; lForeX: number;
+      headX: number; headY: number; torsoLean: number;
+    }
+    const IDLE_POSE: Pose = {
+      rArmX: -0.18, rArmZ: 0.12, rArmY: 0, rForeX: 0.25, rForeZ: 0, rForeY: 0,
+      lArmX: -0.18, lArmZ: -0.12, lForeX: 0.25, headX: 0, headY: 0, torsoLean: 0,
+    };
+    const ATTENTION_POSE: Pose = {
+      rArmX: 0.02, rArmZ: 0.06, rArmY: 0, rForeX: 0.05, rForeZ: 0, rForeY: 0,
+      lArmX: 0.02, lArmZ: -0.06, lForeX: 0.05, headX: 0, headY: 0, torsoLean: 0,
+    };
+    const ANIMATION_POSES: Record<Exclude<GuideAnimation, 'idle' | 'salute'>, Pose> = {
+      welcome: {
+        rArmX: 0.15, rArmZ: -1.0, rArmY: -0.2, rForeX: 0.3, rForeZ: -0.9, rForeY: 0,
+        lArmX: -0.15, lArmZ: -0.1, lForeX: 0.25, headX: -0.05, headY: 0.12, torsoLean: 0,
+      },
+      explain: {
+        rArmX: 0.55, rArmZ: -0.35, rArmY: 0, rForeX: 0.9, rForeZ: -0.1, rForeY: 0,
+        lArmX: 0.3, lArmZ: -0.25, lForeX: 0.6, headX: 0.05, headY: 0.15, torsoLean: 0.03,
+      },
+      point: {
+        rArmX: 1.45, rArmZ: -0.08, rArmY: 0, rForeX: 0.05, rForeZ: 0, rForeY: 0,
+        lArmX: -0.12, lArmZ: -0.1, lForeX: 0.3, headX: 0, headY: 0.35, torsoLean: 0.04,
+      },
+      think: {
+        rArmX: 0.25, rArmZ: -0.35, rArmY: 0, rForeX: 1.9, rForeZ: -0.3, rForeY: 0.4,
+        lArmX: -0.1, lArmZ: -0.15, lForeX: 0.9, headX: 0.12, headY: -0.2, torsoLean: 0.04,
+      },
+      goodbye: {
+        rArmX: 0.1, rArmZ: -1.1, rArmY: -0.15, rForeX: 0.25, rForeZ: -0.7, rForeY: 0,
+        lArmX: -0.15, lArmZ: -0.1, lForeX: 0.25, headX: 0.14, headY: 0, torsoLean: 0.1,
+      },
+    };
+    const SALUTE_POSE: Pose = {
+      rArmX: 0.35, rArmZ: -1.35, rArmY: -0.4, rForeX: 0.95, rForeZ: -1.6, rForeY: 1.25,
+      lArmX: 0.02, lArmZ: -0.06, lForeX: 0.05, headX: 0, headY: 0, torsoLean: 0,
+    };
+
+    const smoothstep = (t: number) => {
+      const x = THREE.MathUtils.clamp(t, 0, 1);
+      return x * x * (3 - 2 * x);
+    };
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
 
-      const delta = clock.getDelta();
+      // Hidden tab or paused panel: keep the loop alive but skip work
+      if (tabHidden || pausedRef.current) {
+        clock.getDelta();
+        return;
+      }
+
+      const delta = Math.min(clock.getDelta(), 0.05);
       const time = clock.getElapsedTime();
 
       // Visibility of headgear based on current state
@@ -768,14 +1108,31 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       helmetGroup.visible = animRef.current.headgear === 'commando-helmet';
       sunglassesGroup.visible = animRef.current.eyewear;
 
-      // 1. Natural Idle Breathing Animation (Sinusoidal chest expansion)
+      // 1. Natural Idle Breathing (sinusoidal chest expansion)
       const breath = Math.sin(time * 1.8) * 0.015;
-      torsoGroup.position.y = 0.96 + breath;
+      torsoGroup.position.y = 0.99 + breath;
       shirt.scale.set(1 + breath * 0.8, 1, 1 + breath * 1.2);
       vestFront.scale.set(1 + breath * 0.6, 1, 1 + breath * 0.8);
-      headGroup.position.y = 1.62 + breath * 0.6;
+      headGroup.position.y = 1.65 + breath * 0.6;
 
-      // 2. Smooth Head Tracking Lerp
+      // 1b. Blinking — every 2–5.5s the eyelids close for ~0.14s
+      if (animRef.current.blinkProgress < 0 && time >= animRef.current.nextBlinkAt) {
+        animRef.current.blinkProgress = 0;
+      }
+      let eyeScaleY = 1;
+      if (animRef.current.blinkProgress >= 0) {
+        animRef.current.blinkProgress += delta / 0.14;
+        if (animRef.current.blinkProgress >= 1) {
+          animRef.current.blinkProgress = -1;
+          animRef.current.nextBlinkAt = time + 2 + Math.random() * 3.5;
+        } else {
+          eyeScaleY = 1 - 0.85 * Math.sin(Math.PI * animRef.current.blinkProgress);
+        }
+      }
+      leftEyeGroup.scale.y = eyeScaleY;
+      rightEyeGroup.scale.y = eyeScaleY;
+
+      // 2. Smooth Head Tracking Lerp (+ gentle idle sway)
       animRef.current.currentHeadRotY = THREE.MathUtils.lerp(
         animRef.current.currentHeadRotY,
         animRef.current.targetHeadRotY,
@@ -786,86 +1143,130 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         animRef.current.targetHeadRotX,
         0.08
       );
-      headMeshGroup.rotation.y = animRef.current.currentHeadRotY;
-      headMeshGroup.rotation.x = animRef.current.currentHeadRotX;
+      const idleSwayY =
+        animRef.current.animation === 'idle' ? Math.sin(time * 0.5) * 0.04 : 0;
+      const idleSwayX =
+        animRef.current.animation === 'idle' ? Math.sin(time * 0.33) * 0.02 : 0;
+      headMeshGroup.rotation.y = animRef.current.currentHeadRotY + idleSwayY;
+      headMeshGroup.rotation.x = animRef.current.currentHeadRotX + idleSwayX;
 
-      // Base Y rotation lerp from dragging
+      // Base Y rotation lerp from dragging + slow idle orbit
       animRef.current.baseGroupRotY = THREE.MathUtils.lerp(
         animRef.current.baseGroupRotY,
         animRef.current.targetGroupRotY,
         0.1
       );
-      commanderRoot.rotation.y = animRef.current.baseGroupRotY;
+      const nowSec = Date.now() / 1000;
+      const orbitTarget =
+        animRef.current.animation === 'idle' && nowSec - animRef.current.lastDragAt > 4
+          ? Math.sin(time * 0.22) * 0.09
+          : 0;
+      animRef.current.orbitPhase = THREE.MathUtils.lerp(
+        animRef.current.orbitPhase,
+        orbitTarget,
+        0.03
+      );
+      commanderRoot.rotation.y =
+        animRef.current.baseGroupRotY + animRef.current.orbitPhase;
 
-      // 3. Stance & Salute Kinematics
-      if (animRef.current.isSaluting) {
-        animRef.current.saluteTimer += delta;
-
-        // Sequence: 0.0 - 0.5s snap up; 0.5s - 1.8s hold salute; 1.8s - 2.3s snap down
-        if (animRef.current.saluteTimer < 0.45) {
-          const t = animRef.current.saluteTimer / 0.45;
-          // Smooth snap up
-          animRef.current.saluteProgress = THREE.MathUtils.lerp(animRef.current.saluteProgress, 1.0, 0.25);
-        } else if (animRef.current.saluteTimer < 1.8) {
-          animRef.current.saluteProgress = 1.0;
-        } else if (animRef.current.saluteTimer < 2.3) {
-          animRef.current.saluteProgress = THREE.MathUtils.lerp(animRef.current.saluteProgress, 0.0, 0.2);
-        } else {
-          animRef.current.isSaluting = false;
-          animRef.current.saluteProgress = 0;
+      // 3. Animation state machine — advance timed animations, blend
+      // poses with a smoothstep envelope, then cross-fade back to idle.
+      const a = animRef.current;
+      let pose: Pose =
+        a.stance === 'attention' ? ATTENTION_POSE : IDLE_POSE;
+      let blend = 0;
+      if (a.animation !== 'idle') {
+        a.animTime += delta;
+        const dur = a.animDuration;
+        if (Number.isFinite(dur) && a.animTime >= dur) {
+          // Timed animation finished — return to idle
+          a.animation = 'idle';
+          a.animTime = 0;
+          a.isSaluting = false;
+          a.saluteProgress = 0;
           setIsSaluting(false);
-          setActiveGestureNote('Salute complete. Standing at attention.');
-        }
-      } else {
-        animRef.current.saluteProgress = THREE.MathUtils.lerp(animRef.current.saluteProgress, 0.0, 0.15);
-      }
-
-      // Arm positions driven by salute progress and stance
-      const sp = animRef.current.saluteProgress;
-
-      if (sp > 0.02) {
-        // Right shoulder swings up and slightly inward
-        rightArmGroup.rotation.x = THREE.MathUtils.lerp(0.05, 0.35, sp);
-        rightArmGroup.rotation.z = THREE.MathUtils.lerp(0.1, -1.35, sp);
-        rightArmGroup.rotation.y = THREE.MathUtils.lerp(0, -0.4, sp);
-
-        // Right elbow articulates sharply to bring hand to brow
-        rightForearmGroup.rotation.z = THREE.MathUtils.lerp(0, -1.6, sp);
-        rightForearmGroup.rotation.x = THREE.MathUtils.lerp(0, 0.95, sp);
-        rightForearmGroup.rotation.y = THREE.MathUtils.lerp(0, 1.25, sp);
-      } else {
-        // Stance specific resting positions
-        if (animRef.current.stance === 'at-ease') {
-          // Hands relaxed slightly back
-          leftArmGroup.rotation.x = THREE.MathUtils.lerp(leftArmGroup.rotation.x, -0.18, 0.1);
-          leftArmGroup.rotation.z = THREE.MathUtils.lerp(leftArmGroup.rotation.z, -0.12, 0.1);
-          leftForearmGroup.rotation.x = THREE.MathUtils.lerp(leftForearmGroup.rotation.x, 0.25, 0.1);
-
-          rightArmGroup.rotation.x = THREE.MathUtils.lerp(rightArmGroup.rotation.x, -0.18, 0.1);
-          rightArmGroup.rotation.z = THREE.MathUtils.lerp(rightArmGroup.rotation.z, 0.12, 0.1);
-          rightForearmGroup.rotation.x = THREE.MathUtils.lerp(rightForearmGroup.rotation.x, 0.25, 0.1);
-          rightForearmGroup.rotation.z = THREE.MathUtils.lerp(rightForearmGroup.rotation.z, 0, 0.1);
-        } else if (animRef.current.stance === 'attention') {
-          // Hands tight to sides
-          leftArmGroup.rotation.x = THREE.MathUtils.lerp(leftArmGroup.rotation.x, 0.02, 0.1);
-          leftArmGroup.rotation.z = THREE.MathUtils.lerp(leftArmGroup.rotation.z, -0.06, 0.1);
-          leftForearmGroup.rotation.x = THREE.MathUtils.lerp(leftForearmGroup.rotation.x, 0.05, 0.1);
-
-          rightArmGroup.rotation.x = THREE.MathUtils.lerp(rightArmGroup.rotation.x, 0.02, 0.1);
-          rightArmGroup.rotation.z = THREE.MathUtils.lerp(rightArmGroup.rotation.z, 0.06, 0.1);
-          rightForearmGroup.rotation.x = THREE.MathUtils.lerp(rightForearmGroup.rotation.x, 0.05, 0.1);
-          rightForearmGroup.rotation.z = THREE.MathUtils.lerp(rightForearmGroup.rotation.z, 0, 0.1);
-        } else if (animRef.current.stance === 'briefing') {
-          // Hand gesture explaining
-          const gesture = Math.sin(time * 2.2) * 0.1;
-          rightArmGroup.rotation.x = THREE.MathUtils.lerp(rightArmGroup.rotation.x, 0.5 + gesture, 0.1);
-          rightArmGroup.rotation.z = THREE.MathUtils.lerp(rightArmGroup.rotation.z, -0.3, 0.1);
-          rightForearmGroup.rotation.x = THREE.MathUtils.lerp(rightForearmGroup.rotation.x, 0.8 + gesture * 1.5, 0.1);
+          setAnimation('idle');
+          setActiveGestureNote('Commander standing at ease');
+        } else {
+          const envIn = smoothstep(a.animTime / 0.4);
+          const envOut = Number.isFinite(dur)
+            ? smoothstep((dur - a.animTime) / 0.4)
+            : 1;
+          blend = Math.min(envIn, envOut);
+          if (a.animation === 'salute') {
+            a.saluteProgress = blend;
+            pose = SALUTE_POSE;
+          } else {
+            pose = ANIMATION_POSES[a.animation as Exclude<GuideAnimation, 'idle' | 'salute'>];
+          }
         }
       }
+      if (a.stance === 'briefing' && a.animation === 'idle') {
+        pose = ANIMATION_POSES.explain;
+        blend = 1;
+      }
+
+      // Gesture oscillation layered on top of the pose (wave / explain)
+      const gesture = Math.sin(time * 2.4) * 0.12;
+      const wave = Math.sin(time * 5.5) * 0.35;
+      let target: Pose = pose;
+      if (blend > 0 && a.animation === 'welcome') {
+        target = { ...pose, rForeZ: pose.rForeZ + wave * blend };
+      } else if (blend > 0 && a.animation === 'goodbye') {
+        target = { ...pose, rForeZ: pose.rForeZ + wave * blend };
+      } else if (blend > 0 && a.animation === 'explain') {
+        target = {
+          ...pose,
+          rForeX: pose.rForeX + gesture * blend,
+          lForeX: pose.lForeX - gesture * 0.7 * blend,
+        };
+      }
+
+      // Eased cross-fade toward the target pose (frame-rate independent)
+      const k = 1 - Math.exp(-delta * 9);
+      const base = a.stance === 'attention' ? ATTENTION_POSE : IDLE_POSE;
+      const mix = (idleVal: number, targetVal: number) =>
+        THREE.MathUtils.lerp(idleVal, targetVal, blend);
+      rightArmGroup.rotation.x = THREE.MathUtils.lerp(
+        rightArmGroup.rotation.x, mix(base.rArmX, target.rArmX), k
+      );
+      rightArmGroup.rotation.z = THREE.MathUtils.lerp(
+        rightArmGroup.rotation.z, mix(base.rArmZ, target.rArmZ), k
+      );
+      rightArmGroup.rotation.y = THREE.MathUtils.lerp(
+        rightArmGroup.rotation.y, mix(base.rArmY, target.rArmY), k
+      );
+      rightForearmGroup.rotation.x = THREE.MathUtils.lerp(
+        rightForearmGroup.rotation.x, mix(base.rForeX, target.rForeX), k
+      );
+      rightForearmGroup.rotation.z = THREE.MathUtils.lerp(
+        rightForearmGroup.rotation.z, mix(base.rForeZ, target.rForeZ), k
+      );
+      rightForearmGroup.rotation.y = THREE.MathUtils.lerp(
+        rightForearmGroup.rotation.y, mix(base.rForeY, target.rForeY), k
+      );
+      leftArmGroup.rotation.x = THREE.MathUtils.lerp(
+        leftArmGroup.rotation.x, mix(base.lArmX, target.lArmX), k
+      );
+      leftArmGroup.rotation.z = THREE.MathUtils.lerp(
+        leftArmGroup.rotation.z, mix(base.lArmZ, target.lArmZ), k
+      );
+      leftForearmGroup.rotation.x = THREE.MathUtils.lerp(
+        leftForearmGroup.rotation.x, mix(base.lForeX, target.lForeX), k
+      );
+      // Head follows the pose on top of mouse tracking (set in §2 above)
+      headMeshGroup.rotation.y += mix(0, target.headY);
+      headMeshGroup.rotation.x += mix(0, target.headX);
+      torsoGroup.rotation.x = THREE.MathUtils.lerp(
+        torsoGroup.rotation.x, mix(0, target.torsoLean), k
+      );
 
       // Render
       renderer.render(scene, camera);
+      if (firstFrame) {
+        firstFrame = false;
+        setIsLoading(false);
+      }
     };
 
     animate();
@@ -873,6 +1274,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Cleanup
     return () => {
       cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', handleVisibility);
       window.removeEventListener('resize', handleResize);
       container.removeEventListener('mousemove', handlePointerMove);
       container.removeEventListener('mousedown', handlePointerDown);
@@ -897,6 +1299,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       camoTexture.dispose();
       flagTexture.dispose();
       cheetahBadgeTexture.dispose();
+      if (environmentTexture) environmentTexture.dispose();
       renderer.dispose();
 
       if (container.contains(renderer.domElement)) {
@@ -913,14 +1316,42 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     soundEngine.playClick();
   };
 
+  const effectiveHeightClass = isExpanded ? 'h-[560px] sm:h-[600px]' : heightClass;
+
+  // WebGL fallback — the guide text still works; only the 3D scene is gone
+  if (webglError) {
+    return (
+      <div className={`relative w-full ${heightClass} flex flex-col items-center justify-center gap-3 rounded-2xl bg-[#090f0c] border border-stone-800 p-6 text-center shadow-2xl`}>
+        <Shield className="w-10 h-10 text-[#c5a059]" />
+        <p className="text-sm font-semibold text-stone-100">3D Army Guide unavailable on this device</p>
+        <p className="text-xs text-stone-400 leading-relaxed max-w-sm">
+          {webglError} The guide&apos;s written briefings still work — open the
+          Intel Briefing tab. Try a desktop browser or enable hardware
+          acceleration for the 3D commander.
+        </p>
+        <p className="text-[11px] font-mono text-stone-500">
+          Commander Tanvir is a fictional guide character.
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <div className={`relative w-full ${heightClass} flex flex-col rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-2xl`}>
+    <div className={`relative w-full ${effectiveHeightClass} flex flex-col rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-2xl`}>
       {/* 3D Canvas Mount Point */}
       <div
         ref={mountRef}
         className="w-full flex-1 cursor-grab active:cursor-grabbing select-none"
         title="Click and drag to rotate Commander 360°"
       />
+
+      {/* Loading indicator while the Three.js scene initialises */}
+      {isLoading && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#090f0c]/90 pointer-events-none">
+          <div className="w-8 h-8 rounded-full border-2 border-stone-700 border-t-[#c5a059] animate-spin" />
+          <p className="text-xs text-stone-400 font-mono">Loading 3D Army Guide…</p>
+        </div>
+      )}
 
       {/* Top Tactical Status HUD */}
       <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
@@ -966,69 +1397,56 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         </div>
       </div>
 
-      {/* Interactive Stance & Gear Control Bar */}
+      {/* Animation & Gear Control Bar */}
       {showControls && (
-        <div className="p-2 sm:p-2.5 bg-[#060a08]/95 border-t border-stone-800/80 flex flex-wrap items-center justify-between gap-2 z-10">
-          {/* Stances */}
-          <div className="flex items-center gap-1.5">
-            <button
-              onClick={() => {
-                setStance('at-ease');
-                soundEngine.playClick();
-                setActiveGestureNote('Commander standing at ease');
-              }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
-                stance === 'at-ease' && !isSaluting
-                  ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
-                  : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
-              }`}
-            >
-              At Ease
-            </button>
-
+        <div className="p-2 sm:p-2.5 bg-[#060a08]/95 border-t border-stone-800/80 flex flex-col gap-2 z-10">
+          {/* Animation controls — the 7 procedural guide animations */}
+          <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Commander animations">
+            {GUIDE_ANIMATIONS.map((a) => (
+              <button
+                key={a.name}
+                onClick={() => {
+                  if (a.name === 'idle') {
+                    setStance('at-ease');
+                    triggerAnimation('idle');
+                  } else {
+                    triggerAnimation(a.name);
+                  }
+                }}
+                disabled={a.name === 'salute' && isSaluting}
+                className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                  animation === a.name && !isSaluting
+                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
+                    : a.name === 'salute' && isSaluting
+                      ? 'bg-[#c5a059] text-stone-950 shadow-md shadow-[#c5a059]/30 font-bold'
+                      : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
+                }`}
+              >
+                {a.name === 'salute' && isSaluting ? 'Saluting…' : a.label}
+              </button>
+            ))}
+            {/* Attention stance (kept from the original controls) */}
             <button
               onClick={() => {
                 setStance('attention');
-                soundEngine.playClick();
+                triggerAnimation('idle');
                 setActiveGestureNote('Commander standing at attention');
               }}
               className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
-                stance === 'attention' && !isSaluting
+                stance === 'attention'
                   ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
                   : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
               }`}
             >
               Attention
             </button>
-
-            <button
-              onClick={() => {
-                setStance('briefing');
-                soundEngine.playRadioChirp();
-                setActiveGestureNote('Tactical briefing in progress');
-              }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
-                stance === 'briefing' && !isSaluting
-                  ? 'bg-[#c5a059]/20 text-[#c5a059] border border-[#c5a059]/60 font-semibold'
-                  : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
-              }`}
-            >
-              Briefing
-            </button>
-
-            <button
-              onClick={triggerSalute}
-              disabled={isSaluting}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer font-bold ${
-                isSaluting
-                  ? 'bg-[#c5a059] text-stone-950 shadow-md shadow-[#c5a059]/30'
-                  : 'bg-emerald-900/60 hover:bg-emerald-800 text-emerald-200 border border-emerald-700/60'
-              }`}
-            >
-              <UserCheck className="w-3.5 h-3.5" />
-              <span>{isSaluting ? 'Saluting...' : 'Salute'}</span>
-            </button>
           </div>
+
+          <div className="flex items-center justify-between gap-2">
+          {/* Stance note */}
+          <span className="text-[10px] font-mono text-stone-500 hidden sm:inline">
+            Procedural 3D figure — no VRM model · drag to rotate
+          </span>
 
           {/* Gear Toggles */}
           <div className="flex items-center gap-1.5 ml-auto">
@@ -1069,6 +1487,19 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
             >
               <Eye className="w-3.5 h-3.5" />
             </button>
+
+            {/* Expand / shrink the 3D view */}
+            <button
+              onClick={() => {
+                setIsExpanded(!isExpanded);
+                soundEngine.playClick();
+              }}
+              className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              title={isExpanded ? 'Shrink 3D view' : 'Expand 3D view'}
+            >
+              {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            </button>
+          </div>
           </div>
         </div>
       )}

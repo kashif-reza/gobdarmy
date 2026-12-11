@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
 
 // Lazy-loaded: the Three.js commander chunk loads only when the 3D tab opens,
@@ -6,6 +6,8 @@ import { useShowcase, ViewSection } from '../context/ShowcaseContext';
 const ArmyGuideCommander3D = lazy(() =>
   import('./ArmyGuideCommander3D').then((m) => ({ default: m.ArmyGuideCommander3D }))
 );
+import type { GuideAnimation } from './guideAnimations';
+import { GUIDE_ANIMATIONS } from './guideAnimations';
 import {
   MessageSquare,
   Shield,
@@ -71,12 +73,62 @@ export const VirtualGuidePanel: React.FC = () => {
   const [hasUnreadAlert, setHasUnreadAlert] = useState<boolean>(false);
   const [saluteTriggerCount, setSaluteTriggerCount] = useState<number>(0);
 
-  // When activeView changes, play subtle tactical radio cue if open
+  // Contextual animation for the 3D commander, driven by navigation.
+  // `nonce` re-triggers the same animation when the visitor returns to
+  // a view they already visited.
+  const [guideAnim, setGuideAnim] = useState<{ name: GuideAnimation; nonce: number }>({
+    name: 'welcome',
+    nonce: 0,
+  });
+  const guideAnimNonce = useRef(0);
+  const playGuideAnimation = (name: GuideAnimation) => {
+    guideAnimNonce.current += 1;
+    setGuideAnim({ name, nonce: guideAnimNonce.current });
+  };
+
+  // Which animation fits the view the visitor just opened?
+  const animationForView = (view: ViewSection): GuideAnimation => {
+    switch (view) {
+      case 'dashboard':
+        return 'welcome';
+      case 'forces':
+      case 'force-detail':
+        return 'explain';
+      case 'ranks':
+        return 'explain';
+      case 'equipment':
+        return 'point';
+      case 'simulator':
+        return 'explain';
+      case 'careers':
+        return 'explain';
+      case 'history':
+        return 'think';
+      case 'badges':
+        return 'salute';
+      case 'uniforms':
+        return 'explain';
+      case 'compare':
+        return 'point';
+      case 'archive':
+        return 'think';
+      case 'about':
+        return 'goodbye';
+      default:
+        return 'idle';
+    }
+  };
+
+  // When activeView changes, the commander reacts: matching animation +
+  // subtle tactical radio cue if open. Never the same greeting twice —
+  // the briefing text below is already contextual per view.
   useEffect(() => {
     setHasUnreadAlert(true);
+    playGuideAnimation(animationForView(activeView));
     if (isOpen) {
       soundEngine.playRadioChirp();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeView, isOpen]);
 
   // Save minimize state to localStorage
@@ -374,7 +426,7 @@ export const VirtualGuidePanel: React.FC = () => {
                   </span>
                 </div>
                 <div className="text-[10px] text-stone-400 font-mono">
-                  Commander Tanvir · Bangladesh Army
+                  Commander Tanvir · Bangladesh Army · Fictional guide
                 </div>
               </div>
             </div>
@@ -386,6 +438,16 @@ export const VirtualGuidePanel: React.FC = () => {
                 title="Minimize Guide Assistant"
               >
                 <ChevronDown className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => {
+                  setActiveTab('briefing');
+                  handleToggleOpen();
+                }}
+                className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
+                title="Close Guide Assistant"
+              >
+                <X className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -453,6 +515,17 @@ export const VirtualGuidePanel: React.FC = () => {
                   </div>
                 </div>
 
+                {/* Service-specific introduction on force detail pages */}
+                {activeView === 'force-detail' && (
+                  <p className="text-xs text-emerald-200/90 leading-relaxed px-1">
+                    {selectedForceId === 'navy'
+                      ? 'This is the Bangladesh Navy — "In War and Peace Invincible at Sea". Ask me about its ships, submarines, and how to join as an officer cadet or sailor.'
+                      : selectedForceId === 'air-force'
+                        ? 'This is the Bangladesh Air Force — guarding the skies since Kilo Flight in 1971. Ask me about its fighters, trainers, and the BAFA officer route.'
+                        : 'This is the Bangladesh Army — the land force of the Liberation War, and the largest contributor to UN peacekeeping. Ask me about its divisions, ranks, and the BMA officer route.'}
+                  </p>
+                )}
+
                 {/* Recommended Direct Action Jumps */}
                 <div className="space-y-1.5">
                   <div className="text-[10px] font-mono uppercase tracking-wider text-stone-400">
@@ -473,6 +546,36 @@ export const VirtualGuidePanel: React.FC = () => {
                           <span className="font-medium">{rec.label}</span>
                         </div>
                         <ArrowRight className="w-3.5 h-3.5 text-stone-500 group-hover:text-[#c5a059] group-hover:translate-x-0.5 transition-all" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Quick navigation — jumps to a view and the commander reacts */}
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-mono uppercase tracking-wider text-stone-400">
+                    Quick Navigation
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        { label: 'Ranks', view: 'ranks' as ViewSection },
+                        { label: 'Equipment', view: 'equipment' as ViewSection },
+                        { label: 'Careers', view: 'careers' as ViewSection },
+                        { label: 'ISSB Simulator', view: 'simulator' as ViewSection },
+                        { label: 'Forces', view: 'forces' as ViewSection },
+                        { label: 'History', view: 'history' as ViewSection },
+                      ]
+                    ).map((chip) => (
+                      <button
+                        key={chip.view}
+                        onClick={() => {
+                          setActiveView(chip.view);
+                          soundEngine.playClick();
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800/70 text-[11px] font-mono text-emerald-200 transition-colors cursor-pointer"
+                      >
+                        {chip.label}
                       </button>
                     ))}
                   </div>
@@ -503,20 +606,46 @@ export const VirtualGuidePanel: React.FC = () => {
                 <div className="text-xs text-stone-400 leading-relaxed">
                   Interactive 3D Bangladesh Army Operator. Click and drag on the canvas to rotate 360°, toggle headgear between Service Green Beret and Para-Commando Helmet, and trigger the official salute.
                 </div>
+                <p className="text-[11px] font-mono text-stone-500">
+                  Commander Tanvir is a fictional guide character — a procedural
+                  3D figure, not a real officer and not an official insignia.
+                </p>
+
+                {/* Animation controls — also driven by navigation */}
+                <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Guide animations">
+                  {GUIDE_ANIMATIONS.map((a) => (
+                    <button
+                      key={a.name}
+                      onClick={() => {
+                        playGuideAnimation(a.name);
+                        soundEngine.playClick();
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                        guideAnim.name === a.name
+                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
+                          : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
+                      }`}
+                    >
+                      {a.label}
+                    </button>
+                  ))}
+                </div>
 
                 <div className="w-full">
                   <Suspense
                     fallback={
-                      <div className="h-[320px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
+                      <div className="h-[280px] sm:h-[320px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
                         Loading 3D Army Guide…
                       </div>
                     }
                   >
                     <ArmyGuideCommander3D
-                      heightClass="h-[320px]"
+                      heightClass="h-[280px] sm:h-[320px]"
                       compact={true}
                       showControls={true}
                       interactiveTracking={true}
+                      externalAnimation={guideAnim}
+                      paused={activeTab !== '3d-avatar'}
                     />
                   </Suspense>
                 </div>
