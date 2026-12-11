@@ -23,18 +23,49 @@ interface AptitudeSimulatorProps {
   onClose?: () => void;
 }
 
+interface SimulatorAttempt {
+  date: string;
+  score: number;
+  total: number;
+  percent: number;
+}
+
+const HISTORY_KEY = 'gobdarmy_simulator_history_v1';
+
+// Fisher–Yates shuffle so every attempt presents the questions in a new order.
+function shuffleQuestions(list: SimulatorQuestion[]): SimulatorQuestion[] {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose }) => {
+  const [questions, setQuestions] = useState<SimulatorQuestion[]>(() =>
+    shuffleQuestions(SIMULATOR_QUESTIONS)
+  );
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<number | null>(null);
   const [isAnswerSubmitted, setIsAnswerSubmitted] = useState(false);
-  const [timeLeft, setTimeLeft] = useState<number>(SIMULATOR_QUESTIONS[0].timeLimitSeconds);
+  const [timeLeft, setTimeLeft] = useState<number>(questions[0].timeLimitSeconds);
   const [isTimerRunning, setIsTimerRunning] = useState(true);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [userAnswers, setUserAnswers] = useState<Array<{ questionId: string; selected: number; correct: boolean }>>([]);
   const [isExamCompleted, setIsExamCompleted] = useState(false);
   const [enlargedImage, setEnlargedImage] = useState<string | null>(null);
+  const [history, setHistory] = useState<SimulatorAttempt[]>(() => {
+    try {
+      const saved = localStorage.getItem(HISTORY_KEY);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const savedAttemptRef = useRef(false);
 
-  const currentQ: SimulatorQuestion = SIMULATOR_QUESTIONS[currentQuestionIndex];
+  const currentQ: SimulatorQuestion = questions[currentQuestionIndex];
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Sync soundEngine enabled state
@@ -110,11 +141,11 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
   const handleNextQuestion = () => {
     soundEngine.playClick();
-    if (currentQuestionIndex + 1 < SIMULATOR_QUESTIONS.length) {
+    if (currentQuestionIndex + 1 < questions.length) {
       setCurrentQuestionIndex((prev) => prev + 1);
       setSelectedOption(null);
       setIsAnswerSubmitted(false);
-      setTimeLeft(SIMULATOR_QUESTIONS[currentQuestionIndex + 1].timeLimitSeconds);
+      setTimeLeft(questions[currentQuestionIndex + 1].timeLimitSeconds);
       setIsTimerRunning(true);
     } else {
       // Completed Exam
@@ -125,10 +156,13 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
   const handleRestart = () => {
     soundEngine.playClick();
+    const reshuffled = shuffleQuestions(SIMULATOR_QUESTIONS);
+    setQuestions(reshuffled);
+    savedAttemptRef.current = false;
     setCurrentQuestionIndex(0);
     setSelectedOption(null);
     setIsAnswerSubmitted(false);
-    setTimeLeft(SIMULATOR_QUESTIONS[0].timeLimitSeconds);
+    setTimeLeft(reshuffled[0].timeLimitSeconds);
     setIsTimerRunning(true);
     setUserAnswers([]);
     setIsExamCompleted(false);
@@ -136,8 +170,51 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
   const { totalScore, scorePercent, assessmentLabel, streamRecommendation } = evaluateSimulatorScore(
     userAnswers,
-    SIMULATOR_QUESTIONS.length
+    questions.length
   );
+
+  // Save this attempt once, when the exam completes.
+  useEffect(() => {
+    if (!isExamCompleted || savedAttemptRef.current) return;
+    savedAttemptRef.current = true;
+    const attempt: SimulatorAttempt = {
+      date: new Date().toISOString(),
+      score: totalScore,
+      total: questions.length,
+      percent: scorePercent,
+    };
+    setHistory((prev) => {
+      const next = [attempt, ...prev].slice(0, 10);
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage failures.
+      }
+      return next;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isExamCompleted]);
+
+  const bestPercent = Math.max(0, ...history.map((h) => h.percent), isExamCompleted ? scorePercent : 0);
+
+  // Per-category score breakdown for the scorecard.
+  const categoryStats = questions.map((q) => q.category).filter((c, i, arr) => arr.indexOf(c) === i).map((category) => {
+    const qs = questions.filter((q) => q.category === category);
+    const correct = userAnswers.filter((a) => {
+      const q = questions.find((qq) => qq.id === a.questionId);
+      return q && q.category === category && a.correct;
+    }).length;
+    return { category, correct, total: qs.length };
+  });
+
+  const clearHistory = () => {
+    setHistory([]);
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+    } catch {
+      // Ignore storage failures.
+    }
+  };
 
   return (
     <div className="rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-2xl relative">
@@ -202,7 +279,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs text-stone-400 font-mono">
               <span className="text-emerald-400 uppercase">
-                Challenge {currentQuestionIndex + 1} of {SIMULATOR_QUESTIONS.length}
+                Challenge {currentQuestionIndex + 1} of {questions.length}
               </span>
               <span>{currentQ.category}</span>
             </div>
@@ -210,10 +287,13 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
               <div
                 className="h-full bg-emerald-500 transition-all duration-300"
                 style={{
-                  width: `${((currentQuestionIndex + 1) / SIMULATOR_QUESTIONS.length) * 100}%`,
+                  width: `${((currentQuestionIndex + 1) / questions.length) * 100}%`,
                 }}
               />
             </div>
+            <p className="text-[11px] text-stone-500">
+              Practice only — this simulator is not an official ISSB test and does not predict selection. Question order is shuffled on every attempt.
+            </p>
           </div>
 
           {/* Question Scenario & Image Presentation */}
@@ -326,7 +406,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
                     className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer ml-auto"
                   >
                     <span>
-                      {currentQuestionIndex + 1 < SIMULATOR_QUESTIONS.length
+                      {currentQuestionIndex + 1 < questions.length
                         ? 'Next Challenge'
                         : 'Review Final Assessment'}
                     </span>
@@ -357,7 +437,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
             <div className="p-4 rounded-xl bg-stone-900/60 border border-stone-800">
               <div className="text-[11px] font-mono text-stone-500 uppercase">Total Score</div>
               <div className="text-3xl font-extrabold text-[#c5a059] font-mono mt-1">
-                {totalScore} / {SIMULATOR_QUESTIONS.length}
+                {totalScore} / {questions.length}
               </div>
             </div>
 
@@ -376,6 +456,24 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
             </div>
           </div>
 
+          {/* Per-category breakdown */}
+          <div className="max-w-2xl mx-auto text-left space-y-2">
+            <div className="text-xs font-mono uppercase text-[#c5a059]">Score by Category</div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {categoryStats.map((s) => (
+                <div key={s.category} className="flex items-center justify-between p-3 rounded-xl bg-stone-900/60 border border-stone-800 text-xs">
+                  <span className="text-stone-300">{s.category}</span>
+                  <span className="font-mono font-bold text-stone-100">
+                    {s.correct} / {s.total}
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-stone-400">
+              Best score across your attempts: <span className="text-emerald-400 font-semibold">{bestPercent}%</span>
+            </p>
+          </div>
+
           {/* Branch Aptitude Recommendation */}
           <div className="p-5 rounded-2xl bg-[#0d1611] border border-stone-800 max-w-2xl mx-auto text-left space-y-2">
             <div className="text-xs font-mono uppercase text-[#c5a059]">
@@ -387,7 +485,35 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
             <p className="text-xs text-stone-400 leading-relaxed">
               Official selection at ISSB (Dhaka Cantonment) includes extensive multi-day psychometric tests, physical obstacle testing, and interview boards.
             </p>
+            <p className="text-xs text-stone-500 leading-relaxed border-t border-stone-800 pt-2">
+              Independent practice tool — this simulator is not an official ISSB assessment and does not predict selection. For full ISSB preparation, see ISSB Bro.
+            </p>
           </div>
+
+          {/* Attempt history */}
+          {history.length > 0 && (
+            <div className="max-w-2xl mx-auto text-left space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="text-xs font-mono uppercase text-[#c5a059]">Attempt History (this browser)</div>
+                <button
+                  onClick={clearHistory}
+                  className="text-[11px] text-rose-400 hover:underline cursor-pointer"
+                >
+                  Clear history
+                </button>
+              </div>
+              <div className="space-y-1">
+                {history.slice(0, 5).map((h, i) => (
+                  <div key={`${h.date}-${i}`} className="flex items-center justify-between p-2.5 rounded-lg bg-stone-900/60 border border-stone-800 text-xs text-stone-300">
+                    <span>{new Date(h.date).toLocaleDateString()} {new Date(h.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    <span className="font-mono">
+                      {h.score} / {h.total} · {h.percent}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3">

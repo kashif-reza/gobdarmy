@@ -257,8 +257,31 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     showToast('All saved favorites cleared', 'info');
   };
 
-  // Compare System
-  const [compareItems, setCompareItems] = useState<ComparisonItem[]>([]);
+  // Compare System — persisted in localStorage so a reload keeps the table.
+  const [compareItems, setCompareItems] = useState<ComparisonItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('gobdarmy_compare_v1');
+      if (!saved) return [];
+      const parsed = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter(
+          (c: any) =>
+            c && typeof c.id === 'string' && ['rank', 'uniform', 'equipment', 'career'].includes(c.type) && c.data
+        )
+        .slice(0, 2);
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('gobdarmy_compare_v1', JSON.stringify(compareItems));
+    } catch {
+      // Ignore storage failures.
+    }
+  }, [compareItems]);
 
   const addToCompare = (item: any, type: ComparisonItem['type']): boolean => {
     const check = validateComparisonAddition(compareItems, item.id, type);

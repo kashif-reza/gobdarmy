@@ -55,6 +55,31 @@ export const CareerDetailModal: React.FC = () => {
             </div>
           )}
 
+          {/* Application status */}
+          {selectedCareer.status && (
+            <div
+              className={`p-3.5 rounded-xl border text-xs leading-relaxed ${
+                selectedCareer.status === 'open'
+                  ? 'bg-emerald-950/50 border-emerald-700/60 text-emerald-200'
+                  : selectedCareer.status === 'closed'
+                    ? 'bg-stone-900/80 border-stone-700 text-stone-300'
+                    : 'bg-amber-950/30 border-amber-800/50 text-amber-200/90'
+              }`}
+            >
+              <span className="font-semibold">
+                {selectedCareer.status === 'open'
+                  ? 'Applications open'
+                  : selectedCareer.status === 'closed'
+                    ? 'Applications closed'
+                    : 'Check the official portal'}
+              </span>
+              {selectedCareer.circularDate ? ` — circular dated ${selectedCareer.circularDate}.` : '.'}{' '}
+              {selectedCareer.status === 'closed'
+                ? 'Check the official portal for the next intake.'
+                : 'Eligibility changes with each circular — always read the official circular linked below.'}
+            </div>
+          )}
+
           {/* Overview */}
           <div>
             <h4 className="text-xs uppercase tracking-wider font-mono text-emerald-400 mb-1.5">Pathway Overview</h4>
@@ -146,7 +171,7 @@ export const CareerDetailModal: React.FC = () => {
             <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <div className="leading-relaxed">
               <span className="font-semibold text-amber-300">Official Disclaimer: </span>
-              Requirements and application dates are subject to periodic defense gazette updates. Always verify live recruitment circulars through official recruitment portals.
+              Requirements and application dates are subject to periodic defense gazette updates. Always verify live recruitment circulars through official recruitment portals. Go BD Army does not collect applications or personal data.
             </div>
           </div>
         </div>

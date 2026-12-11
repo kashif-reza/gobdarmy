@@ -4,12 +4,57 @@ import { InsigniaView } from '../components/InsigniaView';
 import { SlidersHorizontal, Trash2, ArrowRight, X, Shield, Award, Shirt, Plane, Compass } from 'lucide-react';
 
 export const CompareView: React.FC = () => {
-  const { compareItems, removeFromCompare, clearCompare, setActiveView } = useShowcase();
+  const { compareItems, removeFromCompare, clearCompare, setActiveView, forces, careers, equipment } = useShowcase();
 
   const item1 = compareItems[0];
   const item2 = compareItems[1];
 
   const compareType = item1 ? item1.type : null;
+
+  // Service-level comparison (Module E): Army vs Navy vs Air Force, built only
+  // from data already on the site — no new research, sources per record.
+  const serviceRows: { label: string; values: string[] }[] = [
+    { label: 'Primary role', values: forces.map((f) => f.role) },
+    { label: 'Headquarters', values: forces.map((f) => f.headquarters) },
+    {
+      label: 'Service chief',
+      values: forces.map((f) =>
+        f.chief ? `${f.chief.rank} ${f.chief.name} — ${f.chief.title}, since ${f.chief.since}` : '—'
+      ),
+    },
+    { label: 'Personnel (estimate)', values: forces.map((f) => f.personnelEstimate) },
+    {
+      label: 'Key bases',
+      values: forces.map(
+        (f) =>
+          f.keyBases.slice(0, 3).join('; ') + (f.keyBases.length > 3 ? ` (+${f.keyBases.length - 3} more)` : '')
+      ),
+    },
+    {
+      label: 'Officer entry routes',
+      values: forces.map(
+        (f) =>
+          careers
+            .filter((c) => c.force === f.name && c.category === 'Commissioned Officer')
+            .map((c) => c.title)
+            .join('; ') || '—'
+      ),
+    },
+    {
+      label: 'Other entry routes',
+      values: forces.map(
+        (f) =>
+          careers
+            .filter((c) => c.force === f.name && c.category !== 'Commissioned Officer')
+            .map((c) => c.title)
+            .join('; ') || '—'
+      ),
+    },
+    {
+      label: 'Equipment in catalogue',
+      values: forces.map((f) => String(equipment.filter((e) => e.force === f.name).length)),
+    },
+  ];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -41,6 +86,52 @@ export const CompareView: React.FC = () => {
             <span>Clear Comparison ({compareItems.length})</span>
           </button>
         )}
+      </div>
+
+      {/* Service-level comparison: Army vs Navy vs Air Force */}
+      <div className="rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-xl">
+        <div className="p-4 bg-[#0d1611] border-b border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="text-xs font-mono uppercase tracking-wider text-[#c5a059]">
+            Three-Service Comparison — Army · Navy · Air Force
+          </div>
+          <button
+            onClick={() => setActiveView('forces')}
+            className="flex items-center gap-1 text-xs text-[#c5a059] hover:underline cursor-pointer w-fit"
+          >
+            <span>Explore the services</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs min-w-[720px]">
+            <thead>
+              <tr className="border-b border-stone-800 text-left">
+                <th className="p-3 text-stone-500 font-mono uppercase w-40">Aspect</th>
+                {forces.map((f) => (
+                  <th key={f.id} className="p-3 text-stone-100 font-display text-sm">
+                    {f.name}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-800/80">
+              {serviceRows.map((row) => (
+                <tr key={row.label}>
+                  <td className="p-3 text-stone-500 font-mono align-top">{row.label}</td>
+                  {row.values.map((v, i) => (
+                    <td key={i} className="p-3 text-stone-300 leading-relaxed align-top">
+                      {v}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="p-3 border-t border-stone-800 text-[11px] text-stone-500 font-mono">
+          Sources: service records on this site (verified dates shown on each record). Personnel figures are IISS
+          public estimates. Career routes link to the official portals on the Careers page.
+        </div>
       </div>
 
       {/* Comparison Slot Status */}

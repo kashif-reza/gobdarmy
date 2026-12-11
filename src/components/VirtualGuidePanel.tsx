@@ -29,6 +29,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { soundEngine } from '../utils/audio';
+import { SIMULATOR_QUESTIONS } from '../data/simulatorData';
 
 interface GuideDialogueContext {
   title: string;
@@ -227,12 +228,13 @@ export const VirtualGuidePanel: React.FC = () => {
           ]
         };
 
-      case 'simulator':
+      case 'simulator': {
+        const simTotalSeconds = SIMULATOR_QUESTIONS.reduce((s, q) => s + q.timeLimitSeconds, 0);
         return {
           title: 'ISSB Aptitude Examination Simulator',
           salutation: 'Officer Cadet Selection Battery Activated.',
           briefing:
-            'Cadets face 120 seconds of rapid IQ, tactical deduction, spatial sequencing, and military general knowledge questions. Practice keeping your heart rate steady and reading every scenario thoroughly.',
+            `Cadets face a timed battery of ${SIMULATOR_QUESTIONS.length} rapid IQ, tactical deduction, spatial sequencing, and military general knowledge questions (${simTotalSeconds} seconds in total). Practice keeping your heart rate steady and reading every scenario thoroughly. This is an independent practice tool, not an official ISSB assessment.`,
           recommendedActions: [
             {
               label: 'Review Career & BMA Pathways',
@@ -242,9 +244,10 @@ export const VirtualGuidePanel: React.FC = () => {
           ],
           intelTips: [
             'In the actual ISSB, psychological tests and group tasks (PBO, GTO) accompany aptitude screenings.',
-            'Completing all 10 questions with >80% accuracy indicates High Officer Potential.'
+            `Completing all ${SIMULATOR_QUESTIONS.length} questions with >80% accuracy indicates High Officer Potential.`
           ]
         };
+      }
 
       case 'forces':
       case 'force-detail':
@@ -315,7 +318,7 @@ export const VirtualGuidePanel: React.FC = () => {
     },
     {
       q: 'Why does Bangladesh have such a high standing in UN Peacekeeping?',
-      a: 'Bangladesh has consistently been the top troop and police contributing country (TCC) to the United Nations across volatile theaters including Central African Republic, Mali, South Sudan, and DR Congo, earning international respect for neutrality and discipline.'
+      a: 'Bangladesh is the 4th-largest contributor of uniformed personnel to UN peacekeeping (UN, 31 July 2026), with nearly 190,000 peacekeepers having served in 54 missions since 1988, earning international respect for neutrality and discipline.'
     }
   ];
 

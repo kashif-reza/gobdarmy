@@ -210,6 +210,8 @@ export interface CareerPathway {
   additionalPortalLabel?: string;
   circularUrl?: string;
   circularLabel?: string;
+  circularDate?: string;
+  status?: 'open' | 'closed' | 'check-portal';
   relatedRank: string;
   source: string;
   lastVerified?: string;

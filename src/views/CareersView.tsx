@@ -32,6 +32,21 @@ export const CareersView: React.FC = () => {
     'Soldier / Sailor / Airman',
   ];
 
+  const STATUS_LABELS: Record<string, { label: string; className: string }> = {
+    open: {
+      label: 'Applications open',
+      className: 'bg-emerald-950 text-emerald-300 border-emerald-700',
+    },
+    closed: {
+      label: 'Applications closed — check portal for the next intake',
+      className: 'bg-stone-900 text-stone-400 border-stone-700',
+    },
+    'check-portal': {
+      label: 'Check the official portal for the current circular',
+      className: 'bg-amber-950/40 text-amber-300 border-amber-800/60',
+    },
+  };
+
   const filteredCareers = useMemo(() => {
     return careers.filter((c) => {
       const matchesSearch =
@@ -65,6 +80,9 @@ export const CareersView: React.FC = () => {
           </h1>
           <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
             Publicly documented officer commissioning streams, Inter Services Selection Board (ISSB) evaluation phases, academy training curricula, and direct technical commissions.
+          </p>
+          <p className="text-xs text-amber-200/90 mt-2 max-w-2xl leading-relaxed">
+            Eligibility changes with each circular — always check the official circular linked on each pathway. Go BD Army does not take applications or collect personal data; apply only on the official portal.
           </p>
         </div>
 
@@ -348,6 +366,15 @@ export const CareersView: React.FC = () => {
 
                       <div className="text-xs font-mono text-[#c5a059] mt-1.5">{career.entryRoute}</div>
 
+                      {career.status && STATUS_LABELS[career.status] && (
+                        <div className="mt-2">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-medium ${STATUS_LABELS[career.status].className}`}>
+                            {STATUS_LABELS[career.status].label}
+                            {career.circularDate ? ` · Circular ${career.circularDate}` : ''}
+                          </span>
+                        </div>
+                      )}
+
                       <p className="text-xs text-stone-300 line-clamp-3 leading-relaxed mt-2.5">
                         {career.overview}
                       </p>
@@ -399,7 +426,7 @@ export const CareersView: React.FC = () => {
             <AlertCircle className="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" />
             <div>
               <span className="text-stone-200 font-medium">Important Recruitment Notice: </span>
-              All military recruitments in Bangladesh are conducted solely through official Armed Forces selection boards (ISSB, Army Recruitment, Navy Recruitment, BAF Recruitment). Never pay any third-party agents. Direct your applications exclusively through the official government military portals linked above.
+              All military recruitments in Bangladesh are conducted solely through official Armed Forces selection boards (ISSB, Army Recruitment, Navy Recruitment, BAF Recruitment). Never pay any third-party agents. Direct your applications exclusively through the official government military portals linked above. Go BD Army does not collect applications or personal data.
             </div>
           </div>
         </div>
