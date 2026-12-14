@@ -1,5 +1,7 @@
 # gobdarmy — Go BD Army
 
+**Live site: https://gobdarmy.vercel.app** — Go BD Army: guide to the Bangladesh Army, Navy & Air Force (ranks, careers/circulars, equipment, ISSB prep). Independent educational project, not an official military website.
+
 gobdarmy is your guide to the Bangladesh Armed Forces: Army, Navy & Air Force ranks, uniforms, equipment, careers and ISSB prep, all in one free place. An interactive digital showcase and educational reference project focused on exploring Bangladesh's defense forces. The application is organized as a dashboard with dedicated views and detail panels for force information and related showcase content.
 
 ## Areas of the Showcase
