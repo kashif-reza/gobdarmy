@@ -617,34 +617,27 @@ export const ForceDetailView: React.FC = () => {
           })}
         </div>
 
-        {/* Tab 1: Ranks */}
+        {/* Tab 1: Ranks — summary + link only; the full list lives once in Ranks */}
         {activeTab === 'ranks' && (
-          <>
-          <p className="text-[11px] text-stone-500 mb-4">
-            Rank insignia shown here are schematic illustrations — not the official insignia.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {forceRanks.map((r) => (
-              <div
-                key={r.id}
-                onClick={() => setSelectedRank(r)}
-                className="group p-4 rounded-xl bg-[#090f0c] hover:bg-stone-900 border border-stone-800 hover:border-stone-700 cursor-pointer transition-all flex items-center justify-between"
-              >
-                <div className="flex items-center gap-3">
-                  <InsigniaView rank={r} size="md" />
-                  <div>
-                    <div className="text-sm font-bold text-stone-100 group-hover:text-[#c5a059] transition-colors">
-                      {r.name}
-                    </div>
-                    <div className="text-xs text-[#c5a059] font-display">{r.nativeName}</div>
-                    <div className="text-[11px] text-stone-400 font-mono mt-1">{r.careerLevel}</div>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-stone-500 group-hover:text-[#c5a059] group-hover:translate-x-1 transition-all" />
-              </div>
-            ))}
+          <div className="p-5 rounded-xl bg-[#090f0c] border border-stone-800 space-y-3">
+            <p className="text-sm text-stone-300 leading-relaxed">
+              {force.name} has {forceRanks.length} ranks, from {forceRanks[0]?.name} to{' '}
+              {forceRanks[forceRanks.length - 1]?.name}. The full list — with Army, Navy and Air Force
+              equivalents aligned senior-to-junior — is shown once in the Ranks section, so it is not
+              repeated here.
+            </p>
+            <p className="text-xs text-stone-400 leading-relaxed">
+              এই বাহিনীর সব পদমর্যাদা একটিমাত্র তালিকায় সাজানো আছে — এখানে আবার পুনরাবৃত্তি করা হয়নি।
+              Rank insignia there are schematic illustrations — not the official insignia.
+            </p>
+            <button
+              onClick={() => setActiveView('ranks')}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-xs text-[#c5a059] font-semibold cursor-pointer transition-colors"
+            >
+              <span>Open the full Rank List · পদমর্যাদার তালিকা দেখুন</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
           </div>
-          </>
         )}
 
         {/* Tab 2: Equipment */}
