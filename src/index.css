@@ -131,3 +131,35 @@ html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] .fon
   font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Rajdhani', sans-serif;
   letter-spacing: 0;
 }
+
+/* Light-mode QA fix (15 Dec 2026): text sitting on dark photo/gradient
+   overlays must stay light in light mode too — otherwise hero titles,
+   Bangla names, taglines and the motto box become dark-on-dark and
+   invisible. Scoped to absolute overlays and black/75 boxes only. */
+html.light .absolute [class*="text-stone-100"],
+html.light .absolute [class*="text-stone-200"],
+html.light .absolute [class*="text-stone-300"],
+html.light [class*="bg-black/75"] [class*="text-stone-100"],
+html.light [class*="bg-black/75"] [class*="text-stone-300"] { color: #f5f5f4; }
+html.light .absolute [class*="text-stone-400"],
+html.light [class*="bg-black/75"] [class*="text-stone-400"] { color: #d6d3d1; }
+html.light .absolute [class*="text-[#c5a059]"],
+html.light [class*="bg-black/75"] [class*="text-[#c5a059]"] { color: #e8c87a; }
+html.light .absolute [class*="text-emerald-300"],
+html.light .absolute [class*="text-emerald-400"] { color: #6ee7b7; }
+/* Radar HUD stays a dark panel in both modes (same theme, presentable):
+   its labels are light-on-dark by design, flipping the panel white made
+   them invisible. */
+html.light .radar-panel { background-color: #060a08 !important; }
+html.light .radar-panel [class*="bg-stone-900"] { background-color: rgba(28,25,23,0.92) !important; }
+html.light .radar-panel [class*="border-stone-700"],
+html.light .radar-panel [class*="border-stone-800"] { border-color: #44403c !important; }
+html.light .radar-panel [class*="bg-emerald-950"],
+html.light .radar-panel [class*="bg-[#090f0c]"],
+html.light .radar-panel [class*="bg-stone-800"] { background-color: rgba(6,40,28,0.92) !important; }
+html.light .radar-panel [class*="text-stone-300"],
+html.light .radar-panel [class*="text-stone-200"] { color: #e7e5e4 !important; }
+html.light .radar-panel [class*="text-stone-400"] { color: #d6d3d1 !important; }
+html.light .radar-panel [class*="text-emerald-300"],
+html.light .radar-panel [class*="text-emerald-400"] { color: #6ee7b7 !important; }
+html.light .radar-panel [class*="text-[#c5a059]"] { color: #e8c87a !important; }

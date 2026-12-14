@@ -426,7 +426,7 @@ export const ThreeRadarCanvas: React.FC = () => {
   };
 
   return (
-    <div className="relative w-full h-[480px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 overflow-hidden shadow-2xl">
+    <div className="radar-panel relative w-full h-[480px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 overflow-hidden shadow-2xl">
       {/* Three.js Canvas Mount */}
       <div ref={mountRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing" />
 
