@@ -396,7 +396,7 @@ export const DashboardView: React.FC = () => {
           <div className="space-y-3 max-w-2xl text-center md:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/40 text-xs font-mono font-bold text-[#c5a059] uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Bangabandhu Military Museum & Historical Archive</span>
+              <span>Bangladesh Military Museum & Historical Archive</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display">
               28 Curated Historical Photographs & Interactive 3D Dossiers

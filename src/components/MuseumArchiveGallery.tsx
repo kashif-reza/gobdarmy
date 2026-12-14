@@ -303,7 +303,7 @@ export const MuseumArchiveGallery: React.FC = () => {
         <div className="relative z-10 max-w-3xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c5a059]/15 border border-[#c5a059]/40 font-mono text-xs font-bold text-[#c5a059] uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Bangabandhu Military Museum & Historical Archive</span>
+            <span>Bangladesh Military Museum & Historical Archive</span>
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-100 font-display tracking-tight text-balance">
@@ -311,14 +311,14 @@ export const MuseumArchiveGallery: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-300 leading-relaxed text-balance">
-            Explore 28 verified historical photographs capturing the identity, warships, aircraft, elite commandos, and leadership of Bangladesh’s Armed Forces. Each card is interactive—flip the card to uncover the rich historical narrative, tactical context, and verified provenance behind the photograph.
+            Explore 28 historical photographs capturing the identity, warships, aircraft, elite commandos, and leadership of Bangladesh’s Armed Forces. Each card is interactive—flip the card to uncover the rich historical narrative, tactical context, and the story behind the photograph.
           </p>
 
           {/* Quick Statistics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
             <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
               <div className="font-mono text-xl font-bold text-[#c5a059]">28 Exhibits</div>
-              <div className="text-[11px] text-stone-400">Authentic Photographic Records</div>
+              <div className="text-[11px] text-stone-400">Photographic Records — credits on cards</div>
             </div>
             <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
               <div className="font-mono text-xl font-bold text-emerald-400">3D Flip Cards</div>
@@ -330,11 +330,63 @@ export const MuseumArchiveGallery: React.FC = () => {
             </div>
             <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
               <div className="font-mono text-xl font-bold text-stone-200">Museum Curated</div>
-              <div className="text-[11px] text-stone-400">Verified Public Specifications</div>
+              <div className="text-[11px] text-stone-400">Sources linked; check official museum site</div>
             </div>
           </div>
         </div>
       </div>
+
+      {/* Bangladesh Military Museum visitor guide — official site, verified 2026-12-15 */}
+      <section className="rounded-2xl bg-[#090f0c] border border-emerald-800/60 p-5 sm:p-6 shadow-lg space-y-4">
+        <div>
+          <h2 className="text-2xl font-bold text-stone-100 font-display">Bangladesh Military Museum — Visitor Guide</h2>
+          <p className="text-sm text-emerald-300 mt-1">বাংলাদেশ সামরিক জাদুঘর — বিজয় সরণি, ফার্মগেট, ঢাকা-১২১৫। তিন বাহিনীর গ্যালারি, তোষাখানা, ভিক্টরি এরিনা ও বাইরের প্রদর্শনী এক জায়গায়।</p>
+          <p className="text-xs text-stone-400 mt-2 leading-relaxed">
+            Began as the Army Museum at Mirpur in 1987, moved to Bijoy Sarani in 1999, Toshakhana Museum opened in 2018,
+            and the present museum was inaugurated on 6 January 2022. Formerly named Bangabandhu Military Museum.
+            Facts paraphrased from the official museum site and Wikipedia (CC BY-SA); official site wins where they differ.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-stone-100">Galleries by floor</h3>
+            <ul className="text-stone-300 space-y-1 list-disc pl-4">
+              <li>Basement: Navy gallery — maritime history, ship holograms, bridge simulator, submarine walk-through</li>
+              <li>Ground: Toshakhana + Victory Arena (glass dome, artefacts & models)</li>
+              <li>1st floor: Army Gallery — arms, Liberation War, women empowerment, interactive zone</li>
+              <li>2nd floor: Air Force Gallery — engines, aircraft models, flight simulator, VR</li>
+              <li>Mezzanine/3rd: UN & Chattogram Hill Tracts gallery</li>
+              <li>Outdoor: 7 tanks, 2 APCs, 2 cannons, 2 aircraft, naval gun; waterbody ship/submarine models</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-stone-100">Opening hours</h3>
+            <ul className="text-stone-300 space-y-1">
+              <li>Sun / Mon / Tue / Thu: 10:30–18:00</li>
+              <li>Friday: 15:00–19:00</li>
+              <li>Saturday: 10:30–19:00</li>
+              <li>Closed Wednesday & government holidays</li>
+              <li>Last entry 1 hour before close</li>
+            </ul>
+            <p className="text-stone-400">Verified on official site 2026-12-15 — check before visiting.</p>
+          </div>
+          <div className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-stone-100">Tickets & getting here</h3>
+            <ul className="text-stone-300 space-y-1">
+              <li>Bangladeshi (above 5 years): 150 TK</li>
+              <li>SAARC: 500 TK · Foreign: 800 TK</li>
+              <li>Free: freedom fighters, under-5s, persons with special needs</li>
+              <li>Bijoy Sarani, Farmgate — metro: Bijoy Sarani Station</li>
+              <li>Contact: +880-1769017770</li>
+            </ul>
+            <a href="https://bangladeshmilitarymuseum.org/visit" target="_blank" rel="noreferrer" className="text-emerald-400 font-semibold hover:underline">Official visit page ↗</a>
+          </div>
+        </div>
+        <p className="text-[11px] text-stone-500">
+          Archive photos below keep their own credits where verified; unsourced/representative images are labelled honestly and are never called “verified”.
+          Official museum photos are not copied here — visit the official site for its gallery.
+        </p>
+      </section>
 
       {/* 2. Search & Filter Control Center */}
       <div className="p-5 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-4">

@@ -101,14 +101,21 @@ export type UniformCategory =
   | 'Ceremonial / Full Dress' 
   | 'Mess Dress' 
   | 'Specialist / Flight Suit'
-  | 'Naval Working Dress';
+  | 'Naval Working Dress'
+  | 'Cadet / Training Dress'
+  | 'Peacekeeping Dress'
+  | 'Headgear & Insignia';
 
 export interface UniformItem {
   id: string;
   name: string;
-  force: ForceType;
+  nativeName?: string;
+  banglaSummary?: string;
+  force: ForceType | 'Joint / Armed Forces';
   category: UniformCategory;
   image: string;
+  imageCredit?: string;
+  headgear?: string;
   colors: string[];
   colorHexes: string[];
   purpose: string;

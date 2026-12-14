@@ -129,21 +129,24 @@ const GLOSSARY: [string, string, string][] = [
 ];
 
 const COVERAGE: [string, string][] = [
+  ['Wikipedia audit 15 Dec 2026: 95 sections itemised', 'Army 30 · Navy 27 · Air Force 38 · Military Museum 5 — each mapped on-site / partial / missing-later / excluded-with-reason'],
   ['Army: History (early, Pakistan period, 1971, post-1971, CHT, growth, Forces Goal 2030)', 'History timeline + Explore cards'],
-  ['Army: UN peacekeeping, Women in Army', 'Explore cards + Capabilities'],
-  ['Army: Coups / Controversies', 'Not showcased in detail — neutral history timeline only'],
-  ['Army: Organisation, structure, administrative branches', 'Explore + Posts & Roles + service guides'],
-  ['Army/Navy/BAF: Rank structure', 'Rank Explorer (schematic insignia labelled)'],
-  ['Army: Educational & training institutes, ARTDOC', 'Training directory below + Posts'],
-  ['Army/Navy/BAF: Equipment / vessels / aircraft / ordnance / radars', 'Equipment Explorer (expanded 15 Dec 2026)'],
-  ['Chiefs of Army/Naval/Air Staff', 'Posts & Roles with verified holders'],
-  ['Navy: Administration, area commanders, bases, training, Exercise Somudro Ghurni', 'Explore + Posts (official Navy definitions)'],
-  ['BAF: Organisation, branches, squadrons, bases & commands', 'Explore + Posts; squadron-by-squadron list = later'],
-  ['BAF: Accidents', 'Not included — not a showcase topic'],
-  ['Future modernisation plans', 'Explore card, labelled planned — not in-service equipment'],
-  ['Uniforms, awards, museum, careers, simulator', 'Existing Uniforms / Badges / Museum / Careers / Simulator views'],
+  ['Army: UN peacekeeping, Women in Army', 'Explore cards + Capabilities + Uniforms (women & optional hijab)'],
+  ['Army: Coups / Controversies', 'Excluded from showcase detail — neutral history timeline only, claims attributed if ever added'],
+  ['Army: Organisation, structure, administrative branches (26)', 'Explore + Posts & Roles + service guides'],
+  ['Army/Navy/BAF: Rank structure', 'Rank Explorer (schematic insignia labelled) + Uniforms insignia-placement guide'],
+  ['Army: Training institutes, medical colleges, universities, ARTDOC (20)', 'Training directory + Posts; full institute lists = partial'],
+  ['Army/Navy/BAF: Equipment / vessels / aircraft / ordnance / radars', 'Equipment Explorer (79 items, expanded 15 Dec 2026)'],
+  ['Chiefs of Army/Naval/Air Staff', 'Posts & Roles with verified holders; historical chiefs list = later'],
+  ['Navy: Administration, area commanders, bases (18), training, Exercise Somudro Ghurni', 'Explore + Posts; base roles/locations = partial'],
+  ['Navy: D&R branch/rank table (9 branches)', 'Uniforms working-dress entry + Posts branch roles'],
+  ['BAF: Organisation, branches (12), airmen trades, squadrons (20), bases & commands', 'Explore + Posts; squadron-by-squadron list = later'],
+  ['BAF: Accidents', 'Excluded — not a showcase topic; no speculation'],
+  ['Future modernisation / procurement delays', 'Explore card labelled planned/reported — never in-service equipment'],
+  ['Uniforms (no Wikipedia uniforms section on any service page)', 'Uniforms catalogue 5 → 18, researched from official/Commons sources, 15 Dec 2026'],
+  ['Bangladesh Military Museum (official site + Wikipedia, 5 sections)', 'Museum visitor guide, galleries by floor, hours/tickets verified 2026-12-15'],
   ['Glossary EN+BN, official updates hub', 'Below on this page'],
-  ['Sports, welfare & veterans, defence industry', 'Later — needs fresh verification (see report)'],
+  ['Still missing / later', 'Full Bangla long descriptions, squadrons, sports, welfare & veterans, defence industry, women-in-service page, museum photo provenance per-photo audit'],
 ];
 
 
@@ -173,7 +176,7 @@ const JOURNEY: { step: string; title: string; body: string; view?: ViewSection; 
 ];
 
 export const ExploreView: React.FC = () => {
-  const { setActiveView, equipment, badges, posts } = useShowcase();
+  const { setActiveView, equipment, badges, posts, uniforms } = useShowcase();
   const lang = useLang();
   const [q, setQ] = useState('');
   const [service, setService] = useState('all');
@@ -192,7 +195,7 @@ export const ExploreView: React.FC = () => {
         <p className="text-sm text-stone-400 mt-1 max-w-3xl leading-relaxed">
           The whole picture in showcase cards: organisation, corps and branches, bases, training, peacekeeping,
           disaster response, ranks, equipment, awards and future plans — for Army, Navy and Air Force.
-          Now catalogued: {equipment.length} equipment items, {badges.length} badges & medals, {posts.length} posts & roles.
+          Now catalogued: {equipment.length} equipment items, {badges.length} badges & medals, {posts.length} posts & roles, {uniforms.length} uniforms.
           Independent educational guide, not an official Armed Forces website. Facts paraphrased from open sources
           (Wikipedia CC BY-SA + official service sites), checked 15 Dec 2026.
         </p>

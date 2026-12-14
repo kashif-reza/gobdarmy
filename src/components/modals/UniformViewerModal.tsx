@@ -40,6 +40,7 @@ export const UniformViewerModal: React.FC = () => {
               <span className="text-stone-300">{selectedUniform.category}</span>
             </div>
             <h3 className="text-xl font-bold text-stone-100 font-display">{selectedUniform.name}</h3>
+            {selectedUniform.nativeName && <div className="text-sm text-emerald-300">{selectedUniform.nativeName}</div>}
           </div>
 
           <div className="flex items-center gap-2">
@@ -174,9 +175,29 @@ export const UniformViewerModal: React.FC = () => {
               </div>
             </div>
 
+            {selectedUniform.banglaSummary && (
+              <div>
+                <div className="text-xs font-mono uppercase text-emerald-400 mb-1">বাংলা সারসংক্ষেপ</div>
+                <p className="text-sm text-stone-200 leading-relaxed bg-stone-900/40 p-3 rounded-xl border border-stone-800">{selectedUniform.banglaSummary}</p>
+              </div>
+            )}
+            {selectedUniform.headgear && (
+              <div>
+                <div className="text-xs font-mono uppercase text-stone-400">Headgear</div>
+                <div className="text-xs text-stone-300 mt-1">{selectedUniform.headgear}</div>
+              </div>
+            )}
+            <div>
+              <div className="text-xs font-mono uppercase text-stone-400 mb-1">About this dress</div>
+              <p className="text-xs text-stone-300 leading-relaxed">{selectedUniform.description}</p>
+            </div>
             {/* Source */}
-            <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800 pt-3">
-              Source: {selectedUniform.source}
+            <div className="text-[11px] text-stone-500 border-t border-stone-800 pt-3 space-y-1">
+              <div>Source: {selectedUniform.source}{selectedUniform.lastVerified ? ` · Verified ${selectedUniform.lastVerified}` : ''}</div>
+              {selectedUniform.sourceUrl && (
+                <a href={selectedUniform.sourceUrl} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline break-all">{selectedUniform.sourceUrl}</a>
+              )}
+              {selectedUniform.imageCredit && <div>Photo: {selectedUniform.imageCredit}</div>}
             </div>
           </div>
         </div>
