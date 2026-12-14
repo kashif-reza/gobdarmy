@@ -90,6 +90,10 @@ const CARDS: Card[] = [
     body: 'Forces Goal 2030 drives modernisation across all three services. Open sources list several aircraft and systems as on order, in negotiation or planned — this site labels those as planned and does not add them to the in-service equipment catalogue.',
     bullets: ['In-service catalogue ≠ wish list', 'On-order / LOI / negotiation items excluded from Equipment', 'Check ISPR and official sites for induction news'],
     goTo: 'equipment', goLabel: 'See what is in service', source: 'Wikipedia service pages, Future modernisation (CC BY-SA)', sourceUrl: WIKI_ARMY },
+  { title: 'Bangladesh Military Museum', service: 'Joint', topic: 'Museum',
+    body: 'Visit the tri-service museum at Bijoy Sarani, Farmgate: Navy basement, Toshakhana and Victory Arena, Army and Air Force galleries, UN & CHT gallery, outdoor tanks/aircraft and waterbody models. Visitor guide with hours, tickets, facilities and institutional-visit rules.',
+    bullets: ['Closed Wednesday · Bangladeshi ticket 150 TK (verified 2026-12-15)', 'Photos allowed, no video in galleries', 'Official site: bangladeshmilitarymuseum.org'],
+    goTo: 'archive', goLabel: 'Open Museum & Archive', source: 'Official museum site; Wikipedia — Bangladesh Military Museum (CC BY-SA)', sourceUrl: 'https://bangladeshmilitarymuseum.org/visit' },
 ];
 
 const TRAINING = [
@@ -143,7 +147,7 @@ const COVERAGE: [string, string][] = [
   ['BAF: Organisation, branches (12), airmen trades, squadrons (20), bases & commands', 'Explore + Posts; squadron-by-squadron list = later'],
   ['BAF: Accidents', 'Excluded — not a showcase topic; no speculation'],
   ['Future modernisation / procurement delays', 'Explore card labelled planned/reported — never in-service equipment'],
-  ['Uniforms (no Wikipedia uniforms section on any service page)', 'Uniforms catalogue 5 → 18, researched from official/Commons sources, 15 Dec 2026'],
+  ['Uniforms (no Wikipedia uniforms section on any service page)', 'Uniforms catalogue 5 → 23, researched from official/Commons/DVIDS sources, 15 Dec 2026'],
   ['Bangladesh Military Museum (official site + Wikipedia, 5 sections)', 'Museum visitor guide, galleries by floor, hours/tickets verified 2026-12-15'],
   ['Glossary EN+BN, official updates hub', 'Below on this page'],
   ['Still missing / later', 'Full Bangla long descriptions, squadrons, sports, welfare & veterans, defence industry, women-in-service page, museum photo provenance per-photo audit'],
@@ -161,6 +165,7 @@ const BANGLA_SECTION: { title: string; body: string; view?: ViewSection; href?: 
   { title: 'পদ ও দায়িত্ব', body: 'সেনা, নৌ ও বিমান বাহিনী প্রধান, PSO, ডিভিশন কমান্ডার (GOC), নৌ অঞ্চল কমান্ডার, বিমান ঘাঁটি কমান্ডার (AOC) এবং বিভিন্ন কোর/শাখার অফিসারদের দায়িত্ব জানুন। যাঁদের বর্তমান দায়িত্ব অফিসিয়াল/ISPR সূত্রে যাচাই করা গেছে, শুধু তাঁদের নাম দেওয়া হয়েছে।', view: 'posts' },
   { title: 'প্রশিক্ষণ প্রতিষ্ঠান', body: 'বাংলাদেশ মিলিটারি একাডেমি (BMA, ভাটিয়ারি), নৌ একাডেমি (BNA, পতেঙ্গা), বিমান বাহিনী একাডেমি (BAFA, যশোর), DSCSC ও NDC (মিরপুর), MIST, সশস্ত্র বাহিনী মেডিকেল কলেজ এবং শান্তিরক্ষী প্রশিক্ষণের জন্য BIPSOT।', view: 'explore' },
   { title: 'শান্তিরক্ষা ও দুর্যোগ মোকাবিলা', body: 'বাংলাদেশ জাতিসংঘ শান্তিরক্ষা মিশনে দীর্ঘদিন ধরে বড় অবদান রাখছে। বন্যা, ঘূর্ণিঝড় ও ভূমিকম্পে ত্রাণ ও উদ্ধারকাজ সশস্ত্র বাহিনীর গুরুত্বপূর্ণ শান্তিকালীন দায়িত্ব — ১৯৮৮ ও ১৯৯৮ সালের বন্যা এবং ১৯৯১ সালের ঘূর্ণিঝড়ের পদক তার প্রমাণ।', view: 'capabilities' },
+  { title: 'বাংলাদেশ সামরিক জাদুঘর', body: 'বিজয় সরণি, ফার্মগেটে তিন বাহিনীর জাদুঘর: নৌ গ্যালারি, তোষাখানা, সেনা ও বিমান বাহিনীর গ্যালারি, জাতিসংঘ ও পার্বত্য চট্টগ্রাম গ্যালারি এবং বাইরে ট্যাংক ও বিমান প্রদর্শনী। বুধবার বন্ধ; বাংলাদেশি দর্শনার্থীর টিকিট ১৫০ টাকা (১৫ ডিসেম্বর ২০২৬ যাচাই)। যাওয়ার আগে অফিসিয়াল সাইট দেখুন।', view: 'archive' },
   { title: 'ক্যারিয়ার ও ISSB প্রস্তুতি', body: 'অফিসার হিসেবে যোগ দিতে চাইলে প্রথমে এই সাইটে বাহিনী, পদমর্যাদা, সরঞ্জাম ও দায়িত্ব সম্পর্কে জানুন। তারপর ISSB Bro-তে যোগ্যতা যাচাই, প্রিলিমিনারি, মনোবিজ্ঞান, GTO ও সাক্ষাৎকারের অনুশীলন করুন। দুটোই ফ্রি, সাইন-আপ লাগে না। সবসময় অফিসিয়াল বিজ্ঞপ্তি অনুসরণ করুন।', href: 'https://issbbro-three.vercel.app/' },
 ];
 
@@ -170,7 +175,7 @@ const JOURNEY: { step: string; title: string; body: string; view?: ViewSection; 
   { step: '3', title: 'Ranks, uniforms & badges', body: 'Who wears what, rank equivalence across services, medals and qualification badges.', view: 'ranks' },
   { step: '4', title: 'Equipment & fleet', body: 'Tanks to frigates to fighters and UAVs — filter by service and type.', view: 'equipment' },
   { step: '5', title: 'Posts & roles', body: 'Chiefs, commanders, corps and branch careers — what each job actually does.', view: 'posts' },
-  { step: '6', title: 'History & museum', body: '1971 to today, plus the museum archive. One shared timeline for all three services.', view: 'history' },
+  { step: '6', title: 'History & museum', body: '1971 to today, plus the Bangladesh Military Museum visitor guide and archive. One shared timeline for all three services.', view: 'archive' },
   { step: '7', title: 'Careers & joining', body: 'Officer and soldier/sailor/airman pathways with official portals and circular status.', view: 'careers' },
   { step: '8', title: 'Prepare with ISSB Bro', body: 'Go BD Army = know and understand. ISSB Bro = practise and prepare: eligibility, prelim, psychology, GTO, interview, roadmap. Free, no sign-up.', href: 'https://issbbro-three.vercel.app/' },
 ];

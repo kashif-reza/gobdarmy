@@ -19,7 +19,17 @@ export const PostsView: React.FC = () => {
   }, [posts]);
 
   const filteredPosts = useMemo(() => {
-    return posts.filter((p) => {
+    const forceOrder: Record<string, number> = { 'Joint / Armed Forces': 0, 'Bangladesh Army': 1, 'Bangladesh Navy': 2, 'Bangladesh Air Force': 3 };
+    const seniority = (p: PostRole) => {
+      const t = (p.title + ' ' + p.rankEligibility).toLowerCase();
+      if (/chief of|principal staff/.test(t)) return 0;
+      if (/lieutenant general|vice admiral|air marshal/.test(t)) return 1;
+      if (/major general|rear admiral|air vice marshal/.test(t)) return 2;
+      if (/brigadier|commodore|air commodore/.test(t)) return 3;
+      if (/colonel|captain|group captain/.test(t)) return 4;
+      return 5;
+    };
+    return [...posts].sort((a, b) => (forceOrder[a.force] ?? 9) - (forceOrder[b.force] ?? 9) || seniority(a) - seniority(b) || a.title.localeCompare(b.title)).filter((p) => {
       const matchesSearch =
         p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||

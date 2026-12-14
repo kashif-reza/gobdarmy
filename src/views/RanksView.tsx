@@ -184,6 +184,50 @@ export const RanksView: React.FC = () => {
         </div>
       </div>
 
+
+      {/* Beautiful rank list — Wikipedia-style equivalence table, senior to junior */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg overflow-x-auto">
+        <h2 className="text-xl font-bold text-stone-100 font-display">Rank List — Army · Navy · Air Force · পদমর্যাদার তালিকা</h2>
+        <p className="text-xs text-stone-400 mt-1 max-w-3xl">Arranged senior-to-junior like the Wikipedia rank tables: general/flag/air officers, senior officers, junior officers, junior commissioned/warrant officers, NCOs and other ranks. Each row aligns the three services by equivalence. Click a rank for details. Insignia are schematic and labelled. Sources: Military ranks of Bangladesh (Wikipedia, CC BY-SA, paraphrased) + official service rank pages, checked 2026-12-15.</p>
+        {([
+          ['General / Flag / Air Officers', 'Commissioned Officer', 0, 4],
+          ['Senior Officers', 'Commissioned Officer', 4, 7],
+          ['Junior Officers', 'Commissioned Officer', 7, 11],
+          ['Junior Commissioned / Warrant Officers', 'Junior Commissioned Officer', 0, 3],
+          ['Non-Commissioned Officers', 'Non-Commissioned Officer', 0, 3],
+          ['Other Ranks', 'Other Rank', 0, 3],
+        ] as [string, RankCategory, number, number][]).map(([group, cat, from, to]) => {
+          const byForce = (force: string) => ranks.filter((r) => r.force === force && r.category === cat).sort((a, b) => a.hierarchyLevel - b.hierarchyLevel).slice(from, to);
+          const army = byForce('Bangladesh Army'); const navy = byForce('Bangladesh Navy'); const baf = byForce('Bangladesh Air Force');
+          const rows = Math.max(army.length, navy.length, baf.length);
+          if (!rows) return null;
+          const cell = (r: typeof army[number] | undefined) => r ? (
+            <button onClick={() => setSelectedRank(r)} className="flex items-center gap-2 text-left hover:text-[#c5a059] cursor-pointer">
+              <InsigniaView rank={r} size="sm" />
+              <span><span className="block font-semibold text-stone-100">{r.name}</span><span className="block text-[11px] text-[#c5a059]">{r.nativeName}</span></span>
+            </button>
+          ) : <span className="text-stone-600">—</span>;
+          return (
+            <div key={group} className="mt-5">
+              <h3 className="text-sm font-bold text-emerald-400 font-display">{group}</h3>
+              <table className="w-full text-xs mt-2 min-w-[680px]">
+                <thead><tr className="text-left text-stone-400 border-b border-stone-800"><th className="py-2 pr-3 w-1/3">Bangladesh Army · সেনাবাহিনী</th><th className="py-2 pr-3 w-1/3">Bangladesh Navy · নৌবাহিনী</th><th className="py-2 w-1/3">Bangladesh Air Force · বিমান বাহিনী</th></tr></thead>
+                <tbody>
+                  {Array.from({ length: rows }).map((_, i) => (
+                    <tr key={i} className="border-b border-stone-800/60 align-middle">
+                      <td className="py-2.5 pr-3">{cell(army[i])}</td>
+                      <td className="py-2.5 pr-3">{cell(navy[i])}</td>
+                      <td className="py-2.5">{cell(baf[i])}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        })}
+        <p className="text-[11px] text-stone-500 mt-4">Navy has one extra junior-officer step (Midshipman → Acting Sub Lieutenant → Sub Lieutenant), so junior-officer rows align by equivalence, not by identical count. NATO OF/OR codes are not shown where official Bangladeshi sources do not state them.</p>
+      </section>
+
       {/* Ranks Catalog Grid */}
       {filteredRanks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

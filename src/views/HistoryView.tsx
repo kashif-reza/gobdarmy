@@ -1,10 +1,12 @@
 import React from 'react';
 import { HISTORY_TIMELINE } from '../data/defenseData';
+import { useShowcase } from '../context/ShowcaseContext';
 
 const HERO_IMAGE =
   'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024';
 
 export const HistoryView: React.FC = () => {
+  const { setActiveView } = useShowcase();
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Header */}
@@ -36,6 +38,11 @@ export const HistoryView: React.FC = () => {
         </p>
       </div>
 
+      <button onClick={() => setActiveView('archive')} className="w-full text-left rounded-2xl bg-[#090f0c] border border-emerald-800/60 p-5 hover:border-[#c5a059]/60 transition-colors cursor-pointer">
+        <div className="text-xs font-mono uppercase text-emerald-400 tracking-widest">Visit in person · বাংলাদেশ সামরিক জাদুঘর</div>
+        <div className="text-lg font-bold text-stone-100 font-display mt-1">Bangladesh Military Museum & Archive →</div>
+        <p className="text-xs text-stone-400 mt-1">Galleries by floor, outdoor exhibits, opening hours, tickets and visitor rules — Bijoy Sarani, Farmgate.</p>
+      </button>
       {/* Timeline */}
       <section className="space-y-6">
         <h2 className="text-xl font-bold text-stone-100 font-display">Timeline</h2>

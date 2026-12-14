@@ -30,6 +30,7 @@ export const Navbar: React.FC = () => {
     { label: t(lang, 'Careers', 'ক্যারিয়ার'), view: 'careers' },
     { label: t(lang, 'Simulator', 'সিমুলেটর'), view: 'simulator' },
     { label: t(lang, 'Explore', 'ঘুরে দেখুন'), view: 'explore' },
+    { label: t(lang, 'Museum', 'জাদুঘর'), view: 'archive' },
     { label: t(lang, 'About', 'সম্পর্কে'), view: 'about' },
   ];
 

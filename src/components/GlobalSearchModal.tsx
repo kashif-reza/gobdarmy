@@ -58,7 +58,7 @@ export const GlobalSearchModal: React.FC = () => {
       id: string;
       title: string;
       subtitle: string;
-      category: 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career';
+      category: 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career' | 'Museum';
       forceName?: string;
       item: any;
     }> = [];
@@ -193,6 +193,10 @@ export const GlobalSearchModal: React.FC = () => {
       }
     });
 
+    // 8. Museum & Archive page (findable by museum/archive/জাদুঘর)
+    if ('museum archive bangladesh military museum visitor guide জাদুঘর সামরিক জাদুঘর'.includes(q) || q.includes('museum') || q.includes('archive') || query.includes('জাদুঘর')) {
+      results.unshift({ id: 'museum-archive-page', title: 'Bangladesh Military Museum & Archive', subtitle: 'বাংলাদেশ সামরিক জাদুঘর · Visitor guide, galleries, hours & tickets', category: 'Museum', item: null });
+    }
     if (selectedCategory === 'all') return results;
     return results.filter((r) => r.category.toLowerCase() === selectedCategory.toLowerCase());
   }, [query, selectedCategory, forces, ranks, posts, uniforms, badges, equipment, careers]);
@@ -221,6 +225,9 @@ export const GlobalSearchModal: React.FC = () => {
       case 'Career':
         setSelectedCareer(result.item);
         break;
+      case 'Museum':
+        setActiveView('archive');
+        break;
     }
   };
 
@@ -241,7 +248,7 @@ export const GlobalSearchModal: React.FC = () => {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search across ranks, uniforms, equipment, roles, badges, careers..."
+            placeholder="Search ranks, uniforms, equipment, roles, badges, careers, museum..."
             className="w-full bg-transparent text-sm text-stone-100 placeholder-stone-500 focus:outline-none"
           />
           {query && (
@@ -263,7 +270,7 @@ export const GlobalSearchModal: React.FC = () => {
 
         {/* Category Filters Ribbon */}
         <div className="flex items-center gap-1.5 px-4 py-2.5 bg-[#0b1410] border-b border-stone-800/80 overflow-x-auto text-xs scrollbar-none">
-          {['all', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'force'].map((cat) => (
+          {['all', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'force', 'museum'].map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
