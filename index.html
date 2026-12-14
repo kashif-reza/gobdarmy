@@ -2,6 +2,21 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+  <script>
+    // Day/dark theme: saved choice wins, else system preference. Runs before
+    // first paint so there is no flash of the wrong theme.
+    (function () {
+      try {
+        var saved = localStorage.getItem("gobdarmy_theme");
+        var theme = saved === "light" || saved === "dark" ? saved
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+        if (localStorage.getItem("gobdarmy_lang") === "bn") document.documentElement.lang = "bn";
+      } catch (e) {}
+    })();
+  </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>gobdarmy — Go BD Army | Bangladesh Armed Forces Guide</title>
     <meta name="description" content="gobdarmy — your guide to the Bangladesh Armed Forces: Army, Navy & Air Force ranks, uniforms, equipment, careers and ISSB prep, all in one free place." />
@@ -62,7 +77,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#070b09] text-stone-100 antialiased selection:bg-[#c5a059]/30 selection:text-white">
     <noscript>

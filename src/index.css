@@ -34,3 +34,132 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #2b4233;
 }
+
+/* ------------------------------------------------------------------ */
+/* Light (day) mode — added 15 Dec 2026.                               */
+/* The site was built dark-only with hard-coded stone/emerald utility  */
+/* classes. Instead of rewriting every view (and risking the liked     */
+/* dark design), light mode remaps those surface/text/border utilities */
+/* when <html class="light">. Dark mode is byte-for-byte the original. */
+/* Image overlays (absolute gradients, bg-black/..) stay dark so white */
+/* text on photos remains readable in both modes.                      */
+/* ------------------------------------------------------------------ */
+html.light body {
+  background-color: #f6f8f6;
+  color: #1c2420;
+}
+html.light ::-webkit-scrollbar-track { background: #eef2ef; }
+html.light ::-webkit-scrollbar-thumb { background: #b9c8bd; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #93ab9a; }
+
+/* Surfaces */
+html.light [class*="bg-stone-950"],
+html.light [class*="bg-stone-900"],
+html.light [class*="bg-[#0"],
+html.light [class*="bg-[#121c16]"] { background-color: #ffffff; }
+html.light [class*="bg-stone-800"] { background-color: #edf2ee; }
+html.light [class*="bg-stone-700"] { background-color: #dfe8e1; }
+html.light [class*="bg-emerald-950"] { background-color: #e7f4ec; }
+html.light [class*="bg-emerald-900"] { background-color: #d3ecdd; }
+html.light [class*="bg-sky-950"],
+html.light [class*="bg-sky-900"] { background-color: #e6f1f8; }
+html.light [class*="bg-indigo-950"],
+html.light [class*="bg-indigo-900"] { background-color: #ececf8; }
+html.light [class*="bg-rose-950"] { background-color: #fbe9ec; }
+html.light [class*="bg-amber-950"],
+html.light [class*="bg-amber-900"] { background-color: #faf0dc; }
+html.light [class*="hover:bg-stone-900"]:hover,
+html.light [class*="hover:bg-stone-800"]:hover { background-color: #e3ede5; }
+
+/* Panel gradients (not photo overlays) */
+html.light [class*="bg-gradient"]:not(.absolute) {
+  --tw-gradient-from: #ffffff;
+  --tw-gradient-via: #f2f7f3;
+  --tw-gradient-to: #eef4ef;
+}
+
+/* Text */
+html.light [class*="text-stone-100"],
+html.light [class*="text-stone-200"] { color: #16211a; }
+html.light [class*="text-stone-300"] { color: #2c3a31; }
+html.light [class*="text-stone-400"] { color: #46564b; }
+html.light [class*="text-stone-500"] { color: #57685c; }
+html.light [class*="text-stone-600"] { color: #66766a; }
+html.light [class*="hover:text-white"]:hover { color: #0b3d2c; }
+html.light [class*="hover:text-stone-200"]:hover,
+html.light [class*="hover:text-stone-300"]:hover { color: #0b3d2c; }
+html.light [class*="text-emerald-200"],
+html.light [class*="text-emerald-300"],
+html.light [class*="text-emerald-400"] { color: #006a4e; }
+html.light [class*="text-[#c5a059]"] { color: #7d5f22; }
+html.light [class*="text-sky-300"],
+html.light [class*="text-sky-400"] { color: #075985; }
+html.light [class*="text-indigo-300"],
+html.light [class*="text-indigo-400"] { color: #4338ca; }
+html.light [class*="text-rose-200"],
+html.light [class*="text-rose-300"],
+html.light [class*="text-rose-400"] { color: #be123c; }
+html.light [class*="text-amber-200"],
+html.light [class*="text-amber-300"],
+html.light [class*="text-amber-400"] { color: #92400e; }
+html.light [class*="placeholder-stone-500"]::placeholder { color: #7a8a7e; }
+
+/* Borders / dividers */
+html.light [class*="border-stone-800"],
+html.light [class*="border-stone-700"],
+html.light [class*="border-stone-900"],
+html.light [class*="divide-stone-800"] { border-color: #d7e1d9; }
+html.light [class*="divide-stone-800"] > :not([hidden]) ~ :not([hidden]) { border-color: #d7e1d9; }
+html.light [class*="border-emerald-900"],
+html.light [class*="border-emerald-800"] { border-color: #a9d3bb; }
+html.light [class*="border-sky-800"] { border-color: #a8cbe0; }
+html.light [class*="border-indigo-800"] { border-color: #b9bce8; }
+html.light [class*="border-rose-800"] { border-color: #efb3c0; }
+html.light [class*="border-amber-800"] { border-color: #e5cfa3; }
+
+/* Form controls inherit readable colours in light mode */
+html.light input,
+html.light select,
+html.light textarea { color: #16211a; }
+
+/* Bangla mode typography: Hind Siliguri / Noto Sans Bengali for Bangla
+   glyphs, falling back to the existing fonts for Latin runs (no tofu). */
+html[lang="bn"] body {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] .font-display {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Rajdhani', sans-serif;
+  letter-spacing: 0;
+}
+
+/* Light-mode QA fix (15 Dec 2026): text sitting on dark photo/gradient
+   overlays must stay light in light mode too — otherwise hero titles,
+   Bangla names, taglines and the motto box become dark-on-dark and
+   invisible. Scoped to absolute overlays and black/75 boxes only. */
+html.light .absolute [class*="text-stone-100"],
+html.light .absolute [class*="text-stone-200"],
+html.light .absolute [class*="text-stone-300"],
+html.light [class*="bg-black/75"] [class*="text-stone-100"],
+html.light [class*="bg-black/75"] [class*="text-stone-300"] { color: #f5f5f4; }
+html.light .absolute [class*="text-stone-400"],
+html.light [class*="bg-black/75"] [class*="text-stone-400"] { color: #d6d3d1; }
+html.light .absolute [class*="text-[#c5a059]"],
+html.light [class*="bg-black/75"] [class*="text-[#c5a059]"] { color: #e8c87a; }
+html.light .absolute [class*="text-emerald-300"],
+html.light .absolute [class*="text-emerald-400"] { color: #6ee7b7; }
+/* Radar HUD stays a dark panel in both modes (same theme, presentable):
+   its labels are light-on-dark by design, flipping the panel white made
+   them invisible. */
+html.light .radar-panel { background-color: #060a08 !important; }
+html.light .radar-panel [class*="bg-stone-900"] { background-color: rgba(28,25,23,0.92) !important; }
+html.light .radar-panel [class*="border-stone-700"],
+html.light .radar-panel [class*="border-stone-800"] { border-color: #44403c !important; }
+html.light .radar-panel [class*="bg-emerald-950"],
+html.light .radar-panel [class*="bg-[#090f0c]"],
+html.light .radar-panel [class*="bg-stone-800"] { background-color: rgba(6,40,28,0.92) !important; }
+html.light .radar-panel [class*="text-stone-300"],
+html.light .radar-panel [class*="text-stone-200"] { color: #e7e5e4 !important; }
+html.light .radar-panel [class*="text-stone-400"] { color: #d6d3d1 !important; }
+html.light .radar-panel [class*="text-emerald-300"],
+html.light .radar-panel [class*="text-emerald-400"] { color: #6ee7b7 !important; }
+html.light .radar-panel [class*="text-[#c5a059]"] { color: #e8c87a !important; }

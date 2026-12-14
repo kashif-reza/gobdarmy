@@ -1,6 +1,5 @@
 import React, { useState, lazy, Suspense } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
-import { ThreeRadarCanvas } from '../components/ThreeRadarCanvas';
 import { InsigniaView } from '../components/InsigniaView';
 import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
 import { soundEngine } from '../utils/audio';
@@ -29,6 +28,11 @@ import {
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
+// Lazy-loaded too: ThreeRadarCanvas pulls in Three.js, which should not
+// block first paint of the dashboard on mobile.
+const ThreeRadarCanvas = lazy(() =>
+  import('../components/ThreeRadarCanvas').then((m) => ({ default: m.ThreeRadarCanvas }))
+);
 const ArmyGuideCommander3D = lazy(() =>
   import('../components/ArmyGuideCommander3D').then((m) => ({
     default: m.ArmyGuideCommander3D,
@@ -118,7 +122,7 @@ export const DashboardView: React.FC = () => {
 
         {/* 3D Tactical Radar Canvas */}
         <div className="max-w-6xl mx-auto px-4">
-          <ThreeRadarCanvas />
+          <Suspense fallback={<div className="h-full min-h-[240px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas /></Suspense>
         </div>
       </section>
 

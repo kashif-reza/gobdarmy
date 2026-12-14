@@ -1,10 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
+import { useLang, t } from '../utils/i18n';
 import { PostRole } from '../types/tactical';
 import { Search, Bookmark, ChevronRight, Briefcase, Wrench, Shield, RotateCcw } from 'lucide-react';
 
 export const PostsView: React.FC = () => {
   const { posts, setSelectedPost, toggleFavorite, isFavorite } = useShowcase();
+  const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -42,13 +44,16 @@ export const PostsView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Professional Specializations & Careers
+          {t(lang, 'Professional Specializations & Careers', 'পেশাগত বিশেষায়ন ও ক্যারিয়ার')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Posts & Roles Explorer
+          {t(lang, 'Posts & Roles Explorer', 'পদ ও দায়িত্ব')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Publicly documented operational billets and professional career roles across the Bangladesh Armed Forces, including aviators, marine warfare specialists, combat commandos, and military medical officers.
+        </p>
+        <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
+          {posts.length} posts & roles. A serving holder is named only where verified from an official/ISPR source (checked 15 Dec 2026); other posts are shown without a name rather than guessing. Independent guide — not an official Armed Forces website.
         </p>
       </div>
 
@@ -78,7 +83,7 @@ export const PostsView: React.FC = () => {
         {/* Filters */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
           <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
-            {['all', 'Bangladesh Army', 'Bangladesh Navy', 'Bangladesh Air Force'].map((f) => (
+            {['all', 'Bangladesh Army', 'Bangladesh Navy', 'Bangladesh Air Force', 'Joint / Armed Forces'].map((f) => (
               <button
                 key={f}
                 onClick={() => setSelectedForce(f)}
@@ -88,7 +93,7 @@ export const PostsView: React.FC = () => {
                     : 'text-stone-400 hover:text-stone-200'
                 }`}
               >
-                {f === 'all' ? 'All Forces' : f.replace('Bangladesh ', '')}
+                {f === 'all' ? 'All Forces' : f.replace('Bangladesh ', '').replace('Joint / Armed Forces', 'Joint')}
               </button>
             ))}
           </div>
@@ -156,6 +161,11 @@ export const PostsView: React.FC = () => {
                 <div className="text-xs font-mono text-[#c5a059] mt-1.5">
                   Rank Eligibility: {post.rankEligibility}
                 </div>
+                {post.holder && (
+                  <div className="text-xs text-emerald-400 mt-1">
+                    Current holder (verified): {post.holder}{post.holderSince ? ` — since ${post.holderSince}` : ''}
+                  </div>
+                )}
 
                 <p className="text-xs text-stone-300 line-clamp-3 leading-relaxed mt-3">
                   {post.description}

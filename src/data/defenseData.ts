@@ -11,6 +11,7 @@ import {
 } from '../types/tactical';
 
 export { ARCHIVAL_EXHIBITS } from './archivalData';
+import { BADGES_EXPANSION, EQUIPMENT_EXPANSION, POSTS_EXPANSION } from './expansionData';
 
 export const DEFENSE_FORCES: DefenseForce[] = [
   {
@@ -1321,7 +1322,7 @@ export const RANKS_DATA: RankItem[] = [
   }
 ];
 
-export const POSTS_ROLES_DATA: PostRole[] = [
+const POSTS_CORE: PostRole[] = [
   {
     id: 'post-fighter-pilot',
     title: 'Multirole Fighter Interceptor Pilot',
@@ -1599,7 +1600,7 @@ export const UNIFORMS_DATA: UniformItem[] = [
   }
 ];
 
-export const BADGES_DATA: BadgeItem[] = [
+const BADGES_CORE: BadgeItem[] = [
   {
     id: 'badge-bir-sreshtho',
     name: 'Bir Sreshtho (The Most Valiant Hero)',
@@ -1729,7 +1730,7 @@ export const BADGES_DATA: BadgeItem[] = [
   }
 ];
 
-export const EQUIPMENT_DATA: EquipmentItem[] = [
+const EQUIPMENT_CORE: EquipmentItem[] = [
   {
     id: 'equip-durjoy-tank',
     name: 'Type 59G (Durjoy) Main Battle Tank',
@@ -1951,15 +1952,15 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
   },
   {
     id: 'equip-bns-bangabandhu',
-    name: 'BNS Bangabandhu (Modified Ulsan-class Frigate)',
+    name: 'BNS Khalid Bin Walid F25 (Modified Ulsan-class Frigate, formerly BNS Bangabandhu)',
     category: 'Naval Fleet & Surface Vessels',
     force: 'Bangladesh Navy',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Navy_Ship_Bangabandhu_%28F-25%29.jpg?width=1024',
-    description: 'Guided-missile frigate (Pennant F-25), a modified South Korean Ulsan-class (DW 2000H) design built by Daewoo and commissioned in 2001. The fleet’s flagship surface combatant for exercises and maritime defence in the Bay of Bengal.',
+    description: 'Guided-missile frigate (Pennant F25), a modified South Korean Ulsan-class design commissioned in 2001. Renamed BNS Bangabandhu in 2009 and back to BNS Khalid Bin Walid after the 2024 government change (reported March 2025). The only Bangladesh Navy frigate armed with ASW torpedo and gun-based CIWS.',
     generalPurpose: 'Anti-surface warfare, fleet air defence, maritime sovereignty patrols, and flagship duties.',
     manufacturerOrigin: 'Daewoo Shipbuilding, South Korea (commissioned 2001)',
     specifications: {
-      'Displacement': '~2,400 tons',
+      'Displacement': '2,500 tons',
       'Length': '103.7 meters',
       'Top Speed': '26 knots',
       'Main Gun': '76 mm dual-purpose naval gun',
@@ -1967,10 +1968,10 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
       'Aviation Facility': 'Helicopter deck'
     },
     relatedRole: 'post-frigate-commander',
-    publicVerificationStatus: 'In active service (Wikipedia — List of active Bangladesh Navy ships)',
-    source: 'Wikipedia — List of active Bangladesh Navy ships',
-    lastVerified: '2026-12-12',
-    sourceUrl: 'https://en.wikipedia.org/wiki/List_of_active_Bangladesh_Navy_ships',
+    publicVerificationStatus: 'In active service as BNS Khalid Bin Walid (F25), based at Chattogram under COMBAN',
+    source: 'BNS Khalid Bin Walid; List of active Bangladesh Navy ships (checked 2026-12-15)',
+    lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/BNS_Khalid_Bin_Walid',
   },
   {
     id: 'equip-bns-abu-bakr',
@@ -1982,7 +1983,7 @@ export const EQUIPMENT_DATA: EquipmentItem[] = [
     generalPurpose: 'Anti-surface warfare, fleet air defence, and long-range maritime patrol.',
     manufacturerOrigin: 'China (Type 053H3 Jiangwei II class)',
     specifications: {
-      'Displacement': '~2,400 tons',
+      'Displacement': '2,500 tons',
       'Length': '112 meters',
       'Top Speed': '28 knots',
       'Main Gun': '100 mm dual-purpose naval gun',
@@ -3040,3 +3041,8 @@ export const HISTORY_TIMELINE: HistoryTimelineEvent[] = [
     sourceUrl: 'https://ispr.gov.bd/en/rear-admiral-khondkar-misbah-ul-azim-appointed-as-the-18th-chief-of-naval-staff-of-bangladesh-navy/',
   }
 ];
+
+// Merged catalogues: original core entries + 15 Dec 2026 researched expansion.
+export const BADGES_DATA: BadgeItem[] = [...BADGES_CORE, ...BADGES_EXPANSION];
+export const EQUIPMENT_DATA: EquipmentItem[] = [...EQUIPMENT_CORE, ...EQUIPMENT_EXPANSION];
+export const POSTS_ROLES_DATA: PostRole[] = [...POSTS_CORE, ...POSTS_EXPANSION];

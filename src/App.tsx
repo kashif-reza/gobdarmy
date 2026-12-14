@@ -36,6 +36,7 @@ import { AdminView } from './views/AdminView';
 import { AptitudeSimulator } from './components/AptitudeSimulator';
 import { AboutView } from './views/AboutView';
 import { HistoryView } from './views/HistoryView';
+import { ExploreView } from './views/ExploreView';
 import { MuseumArchiveGallery } from './components/MuseumArchiveGallery';
 import { VirtualGuidePanel } from './components/VirtualGuidePanel';
 
@@ -76,6 +77,7 @@ const MainContent: React.FC = () => {
           {activeView === 'admin' && <AdminView />}
           {activeView === 'about' && <AboutView />}
           {activeView === 'history' && <HistoryView />}
+          {activeView === 'explore' && <ExploreView />}
 
           {/* Footer */}
           <footer className="border-t border-stone-800/80 bg-[#050806] py-10 px-4 sm:px-6 lg:px-8 mt-16 text-xs text-stone-400">
@@ -125,6 +127,12 @@ const MainContent: React.FC = () => {
                   className="hover:text-stone-200 cursor-pointer"
                 >
                   History
+                </button>
+                <button
+                  onClick={() => setActiveView('explore')}
+                  className="hover:text-stone-200 cursor-pointer"
+                >
+                  Explore
                 </button>
                 <button
                   onClick={() => setActiveView('about')}

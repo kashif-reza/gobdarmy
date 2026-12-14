@@ -1,20 +1,36 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
-import { Search, Bookmark, SlidersHorizontal, Menu, X, Shield, Layers } from 'lucide-react';
+import { Search, Bookmark, SlidersHorizontal, Menu, X, Shield, Sun, Moon, Languages } from 'lucide-react';
+import { useLang, setLang, t } from '../utils/i18n';
 
 export const Navbar: React.FC = () => {
   const { activeView, setActiveView, setIsSearchOpen, favorites, compareItems } = useShowcase();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lang = useLang();
+  // Day (light) / dark theme. The inline script in index.html sets the
+  // initial class before first paint; this state mirrors it for the toggle.
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
+      ? 'light'
+      : 'dark'
+  );
+  useEffect(() => {
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(theme);
+    document.documentElement.style.colorScheme = theme;
+    try { localStorage.setItem('gobdarmy_theme', theme); } catch { /* private mode */ }
+  }, [theme]);
 
   const navLinks: { label: string; view: ViewSection }[] = [
-    { label: 'Dashboard', view: 'dashboard' },
-    { label: 'Forces', view: 'forces' },
-    { label: 'History', view: 'history' },
-    { label: 'Ranks', view: 'ranks' },
-    { label: 'Equipment', view: 'equipment' },
-    { label: 'Careers', view: 'careers' },
-    { label: 'Simulator', view: 'simulator' },
-    { label: 'About', view: 'about' },
+    { label: t(lang, 'Dashboard', 'ড্যাশবোর্ড'), view: 'dashboard' },
+    { label: t(lang, 'Forces', 'বাহিনী'), view: 'forces' },
+    { label: t(lang, 'History', 'ইতিহাস'), view: 'history' },
+    { label: t(lang, 'Ranks', 'পদমর্যাদা'), view: 'ranks' },
+    { label: t(lang, 'Equipment', 'সরঞ্জাম'), view: 'equipment' },
+    { label: t(lang, 'Careers', 'ক্যারিয়ার'), view: 'careers' },
+    { label: t(lang, 'Simulator', 'সিমুলেটর'), view: 'simulator' },
+    { label: t(lang, 'Explore', 'ঘুরে দেখুন'), view: 'explore' },
+    { label: t(lang, 'About', 'সম্পর্কে'), view: 'about' },
   ];
 
   const handleNavClick = (view: ViewSection) => {
@@ -62,7 +78,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Zone 3: 1 Primary Action + Utility Triggers */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Quick Global Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
@@ -71,7 +87,7 @@ export const Navbar: React.FC = () => {
               aria-label="Search catalog"
             >
               <Search className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">Search Catalog</span>
+              <span className="hidden sm:inline">{t(lang, 'Search Catalog', 'খুঁজুন')}</span>
               <kbd className="hidden md:inline text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">
                 ⌘K
               </kbd>
@@ -80,7 +96,7 @@ export const Navbar: React.FC = () => {
             {/* Compare items badge trigger */}
             <button
               onClick={() => setActiveView('compare')}
-              className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
+              className={`relative p-2 rounded-lg border transition-colors cursor-pointer hidden sm:block ${
                 activeView === 'compare'
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
@@ -99,7 +115,7 @@ export const Navbar: React.FC = () => {
             {/* Favorites Counter Trigger */}
             <button
               onClick={() => setActiveView('favorites')}
-              className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
+              className={`relative p-2 rounded-lg border transition-colors cursor-pointer hidden sm:block ${
                 activeView === 'favorites'
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
@@ -113,6 +129,30 @@ export const Navbar: React.FC = () => {
                   {favorites.length}
                 </span>
               )}
+            </button>
+
+            {/* Day / dark theme toggle */}
+            <button
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              className="flex items-center gap-1.5 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light (day) mode'}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-pressed={theme === 'light'}
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              <span className="hidden sm:inline text-xs font-medium">{theme === 'light' ? 'Dark' : 'Day'}</span>
+            </button>
+
+            {/* Language toggle English / বাংলা */}
+            <button
+              onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
+              className="flex items-center gap-1.5 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              title={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
+              aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
+              aria-pressed={lang === 'bn'}
+            >
+              <Languages className="w-4 h-4" />
+              <span className="hidden sm:inline text-xs font-medium">{lang === 'bn' ? 'English' : 'বাংলা'}</span>
             </button>
 
             {/* Mobile Hamburger Menu */}
@@ -144,6 +184,20 @@ export const Navbar: React.FC = () => {
             </button>
           ))}
           <div className="pt-2 border-t border-stone-800/80 flex gap-2">
+            <button
+              onClick={() => handleNavClick('compare')}
+              className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
+            >
+              Compare
+            </button>
+            <button
+              onClick={() => handleNavClick('favorites')}
+              className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
+            >
+              Favorites
+            </button>
+          </div>
+          <div className="flex gap-2">
             <button
               onClick={() => handleNavClick('admin')}
               className="w-full text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
