@@ -135,6 +135,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Service Dress Khaki / Full Ceremonial Dress with Gold Aiguillettes',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-lieutenant-general',
@@ -159,6 +160,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Service Dress Khaki / Combat Dress with General Officer Gorget Patches',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-major-general',
@@ -183,6 +185,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Service Dress / Digital Woodland Camouflage',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-brigadier-general',
@@ -207,6 +210,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Service Dress / Camouflage BD-PAT',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-colonel',
@@ -231,6 +235,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Service Dress Khaki / Combat Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-lieutenant-colonel',
@@ -255,6 +260,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Digital Camo / Office Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-major',
@@ -279,6 +285,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Dress / Office Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-captain',
@@ -303,6 +310,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Dress / Service Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-lieutenant',
@@ -327,6 +335,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Digital Camo / Office Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-second-lieutenant',
@@ -351,13 +360,14 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Dress / Ceremonial Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
 
   // NAVY RANKS
   {
     id: 'navy-admiral',
     name: 'Admiral',
-    nativeName: 'অ্যাডমিরাল',
+    nativeName: 'এ্যাডমিরাল',
     force: 'Bangladesh Navy',
     category: 'Commissioned Officer',
     hierarchyLevel: 1,
@@ -379,11 +389,12 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval White Service Dress / Blue Mess Dress',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-vice-admiral',
     name: 'Vice Admiral',
-    nativeName: 'ভাইস অ্যাডমিরাল',
+    nativeName: 'ভাইস এ্যাডমিরাল',
     force: 'Bangladesh Navy',
     category: 'Commissioned Officer',
     hierarchyLevel: 2,
@@ -404,11 +415,12 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval White Service Dress',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-rear-admiral',
     name: 'Rear Admiral',
-    nativeName: 'রিয়ার অ্যাডমিরাল',
+    nativeName: 'রিয়ার এ্যাডমিরাল',
     force: 'Bangladesh Navy',
     category: 'Commissioned Officer',
     hierarchyLevel: 3,
@@ -429,6 +441,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval White Service Dress / Working Blue',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-commodore',
@@ -454,6 +467,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval White Service Dress',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-captain',
@@ -476,6 +490,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval White Service Dress / Working Blue',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-commander',
@@ -498,6 +513,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Service Dress',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-lieutenant-commander',
@@ -520,6 +536,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Dress',
     source: 'Bangladesh Navy Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-lieutenant',
@@ -542,6 +559,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Service Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-sub-lieutenant',
@@ -564,6 +582,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Service Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-acting-sub-lieutenant',
@@ -586,6 +605,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Service Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-midshipman',
@@ -608,6 +628,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue / White Service Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-master-chief-petty-officer',
@@ -630,6 +651,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-senior-chief-petty-officer',
@@ -652,6 +674,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-chief-petty-officer',
@@ -674,6 +697,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-petty-officer',
@@ -696,11 +720,12 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-leading-seaman',
     name: 'Leading Seaman',
-    nativeName: 'লিডিং সীম্যান',
+    nativeName: 'লীডিং সীম্যান',
     force: 'Bangladesh Navy',
     category: 'Non-Commissioned Officer',
     hierarchyLevel: 16,
@@ -718,6 +743,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-able-seaman',
@@ -739,6 +765,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'navy-ordinary-seaman',
@@ -760,6 +787,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Naval Working Blue Dress',
     source: 'Bangladesh Navy Official Rank Structure (navy.mil.bd)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
 
   // AIR FORCE RANKS
@@ -786,6 +814,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Ceremonial Tunic',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-marshal',
@@ -810,6 +839,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-vice-marshal',
@@ -834,11 +864,12 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-commodore',
     name: 'Air Commodore',
-    nativeName: 'এয়ার কমোডর',
+    nativeName: 'এয়ার কমোডোর',
     force: 'Bangladesh Air Force',
     category: 'Commissioned Officer',
     hierarchyLevel: 4,
@@ -858,6 +889,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'group-captain',
@@ -880,6 +912,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'wing-commander',
@@ -902,11 +935,12 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Nomex Flight Suit / BAF Service Dress Blue',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'squadron-leader',
     name: 'Squadron Leader',
-    nativeName: 'স্কোয়াড্রন লিডার',
+    nativeName: 'স্কোয়াড্রন লীডার',
     force: 'Bangladesh Air Force',
     category: 'Commissioned Officer',
     hierarchyLevel: 7,
@@ -924,6 +958,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Nomex Flight Suit / Office Dress',
     source: 'Bangladesh Air Force Official Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-flight-lieutenant',
@@ -946,6 +981,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-flying-officer',
@@ -968,6 +1004,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-pilot-officer',
@@ -990,6 +1027,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Flight Suit',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-master-warrant-officer',
@@ -1012,6 +1050,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-senior-warrant-officer',
@@ -1034,6 +1073,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-warrant-officer',
@@ -1056,6 +1096,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-sergeant',
@@ -1078,6 +1119,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-corporal',
@@ -1100,6 +1142,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-leading-aircraftman',
@@ -1122,6 +1165,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-aircraftman-1',
@@ -1143,6 +1187,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'air-force-aircraftman-2',
@@ -1164,6 +1209,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'BAF Service Dress Blue / Working Dress',
     source: 'Bangladesh Air Force Rank Structure (BAF recruitment circulars)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
 
   // JCO / NCO / OTHER RANKS SAMPLES (VERIFIED EQUIVALENTS)
@@ -1188,6 +1234,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Digital Camo / Office Dress',
     source: 'Bangladesh Armed Forces Gazette (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-senior-warrant-officer',
@@ -1210,6 +1257,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Digital Camo / Office Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-warrant-officer',
@@ -1232,6 +1280,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Digital Camo / Office Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-sergeant',
@@ -1254,6 +1303,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Dress / Daily Service Dress',
     source: 'Bangladesh Armed Forces Gazette (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-corporal',
@@ -1276,6 +1326,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Dress / Daily Service Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-lance-corporal',
@@ -1298,6 +1349,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Dress / Daily Service Dress',
     source: 'Bangladesh Army Official Rank Structure (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   },
   {
     id: 'army-sainik',
@@ -1319,6 +1371,7 @@ export const RANKS_DATA: RankItem[] = [
     associatedUniform: 'Combat Digital Woodland Camouflage (BD-PAT)',
     source: 'Bangladesh Armed Forces Gazette (Public Domain)',
     lastVerified: '2026-12-15',
+    sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh',
   }
 ];
 
