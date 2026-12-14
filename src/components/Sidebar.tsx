@@ -312,6 +312,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           </div>
         </div>
 
+        <button
+          onClick={() => setActiveView('explore')}
+          className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+            activeView === 'explore'
+              ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
+              : 'text-stone-300 hover:bg-stone-900 hover:text-white'
+          }`}
+          title="Explore — complete guide, training directory, glossary"
+        >
+          <Compass className="w-4 h-4 text-emerald-400 shrink-0" />
+          {!isCollapsed && <span>Explore / Complete Guide</span>}
+        </button>
+
         {/* Workbench & Tools */}
         <div className="pt-3 pb-1 border-t border-stone-800/80">
           {!isCollapsed && (

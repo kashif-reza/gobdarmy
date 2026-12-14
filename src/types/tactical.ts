@@ -78,7 +78,10 @@ export interface RankItem {
 export interface PostRole {
   id: string;
   title: string;
-  force: ForceType;
+  force: ForceType | 'Joint / Armed Forces';
+  /** Named holder ONLY where verified current from an official/ISPR source. */
+  holder?: string;
+  holderSince?: string;
   department: string;
   rankEligibility: string;
   description: string;

@@ -41,6 +41,7 @@ export type ViewSection =
   | 'compare'
   | 'favorites'
   | 'admin'
+  | 'explore'
   | 'about';
 
 export interface ToastMessage {
@@ -75,6 +76,7 @@ const VIEW_HASHES: Record<ViewSection, string> = {
   compare: '#/compare',
   favorites: '#/favorites',
   admin: '#/admin',
+  explore: '#/explore',
   about: '#/about',
 };
 
@@ -158,6 +160,24 @@ interface ShowcaseContextType {
   updateItem: (collection: 'equipment' | 'uniforms' | 'posts' | 'ranks', id: string, updated: any) => void;
   deleteItem: (collection: 'equipment' | 'uniforms' | 'posts' | 'ranks', id: string) => void;
   resetAllData: () => void;
+}
+
+
+// Returning visitors: a saved Admin overlay must not hide newly published
+// catalog items. Merge saved entries with the current defaults by id —
+// defaults win for known ids (so corrections/expansions show), and any
+// genuinely custom saved items are kept at the front.
+function mergeWithDefaults<T extends { id: string }>(savedRaw: string | null, defaults: T[]): T[] {
+  if (!savedRaw) return defaults;
+  try {
+    const saved = JSON.parse(savedRaw);
+    if (!Array.isArray(saved)) return defaults;
+    const defaultIds = new Set(defaults.map((d) => d.id));
+    const custom = saved.filter((i: any) => i && typeof i.id === 'string' && !defaultIds.has(i.id));
+    return [...custom, ...defaults];
+  } catch {
+    return defaults;
+  }
 }
 
 const ShowcaseContext = createContext<ShowcaseContextType | undefined>(undefined);
@@ -316,8 +336,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Dynamic Content Collections with local storage overlay for Admin module
   const [equipmentList, setEquipmentList] = useState<EquipmentItem[]>(() => {
     try {
-      const saved = localStorage.getItem('tactical_bd_custom_equipment');
-      return saved ? JSON.parse(saved) : EQUIPMENT_DATA;
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_equipment'), EQUIPMENT_DATA);
     } catch {
       return EQUIPMENT_DATA;
     }
@@ -325,8 +344,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [uniformsList, setUniformsList] = useState<UniformItem[]>(() => {
     try {
-      const saved = localStorage.getItem('tactical_bd_custom_uniforms');
-      return saved ? JSON.parse(saved) : UNIFORMS_DATA;
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_uniforms'), UNIFORMS_DATA);
     } catch {
       return UNIFORMS_DATA;
     }
@@ -334,8 +352,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [postsList, setPostsList] = useState<PostRole[]>(() => {
     try {
-      const saved = localStorage.getItem('tactical_bd_custom_posts');
-      return saved ? JSON.parse(saved) : POSTS_ROLES_DATA;
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_posts'), POSTS_ROLES_DATA);
     } catch {
       return POSTS_ROLES_DATA;
     }
@@ -343,8 +360,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [ranksList, setRanksList] = useState<RankItem[]>(() => {
     try {
-      const saved = localStorage.getItem('tactical_bd_custom_ranks');
-      return saved ? JSON.parse(saved) : RANKS_DATA;
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_ranks'), RANKS_DATA);
     } catch {
       return RANKS_DATA;
     }

@@ -2,6 +2,20 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
+  <script>
+    // Day/dark theme: saved choice wins, else system preference. Runs before
+    // first paint so there is no flash of the wrong theme.
+    (function () {
+      try {
+        var saved = localStorage.getItem("gobdarmy_theme");
+        var theme = saved === "light" || saved === "dark" ? saved
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(theme);
+        document.documentElement.style.colorScheme = theme;
+      } catch (e) {}
+    })();
+  </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>gobdarmy — Go BD Army | Bangladesh Armed Forces Guide</title>
     <meta name="description" content="gobdarmy — your guide to the Bangladesh Armed Forces: Army, Navy & Air Force ranks, uniforms, equipment, careers and ISSB prep, all in one free place." />

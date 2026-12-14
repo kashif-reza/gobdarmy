@@ -37,6 +37,12 @@ export const PostDetailModal: React.FC = () => {
             <div className="text-xs text-[#c5a059] mt-1 font-mono">
               Eligibility: {selectedPost.rankEligibility}
             </div>
+            {selectedPost.holder && (
+              <div className="text-xs text-emerald-400 mt-1">
+                Current holder (verified {selectedPost.lastVerified ?? ''}): {selectedPost.holder}
+                {selectedPost.holderSince ? ` — since ${selectedPost.holderSince}` : ''}
+              </div>
+            )}
           </div>
 
           <button
@@ -130,6 +136,10 @@ export const PostDetailModal: React.FC = () => {
           {/* Source */}
           <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800/80 pt-3">
             Source: {selectedPost.source}
+            {selectedPost.sourceUrl && (
+              <> · <a href={selectedPost.sourceUrl} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">source link</a></>
+            )}
+            {selectedPost.lastVerified && <> · Last verified: {selectedPost.lastVerified}</>}
           </div>
         </div>
 

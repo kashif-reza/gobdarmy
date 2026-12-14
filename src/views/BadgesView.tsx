@@ -16,6 +16,7 @@ export const BadgesView: React.FC = () => {
     'Qualification & Specialist',
     'Service Badge',
     'Rank Insignia',
+    'Unit Insignia',
   ];
 
   const filteredBadges = useMemo(() => {
@@ -52,7 +53,7 @@ export const BadgesView: React.FC = () => {
           Explore the highest national military awards, airborne wings, naval dolphin pins, pilot brevets, and service insignia earned through extraordinary valor and rigorous qualification.
         </p>
         <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
-          The four gallantry medals show real photographs. Other badges are shown as schematic illustrations — not the official insignia.
+          Medals with a free-licence image show that image with credit (some are illustrations of the medal). Badges without a verified free image are shown as schematic illustrations — not the official insignia. Future-war gallantry categories have no known recipients yet.
         </p>
       </div>
 

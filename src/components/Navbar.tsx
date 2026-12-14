@@ -1,10 +1,23 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
-import { Search, Bookmark, SlidersHorizontal, Menu, X, Shield, Layers } from 'lucide-react';
+import { Search, Bookmark, SlidersHorizontal, Menu, X, Shield, Sun, Moon } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const { activeView, setActiveView, setIsSearchOpen, favorites, compareItems } = useShowcase();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  // Day (light) / dark theme. The inline script in index.html sets the
+  // initial class before first paint; this state mirrors it for the toggle.
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('light')
+      ? 'light'
+      : 'dark'
+  );
+  useEffect(() => {
+    document.documentElement.classList.remove('light', 'dark');
+    document.documentElement.classList.add(theme);
+    document.documentElement.style.colorScheme = theme;
+    try { localStorage.setItem('gobdarmy_theme', theme); } catch { /* private mode */ }
+  }, [theme]);
 
   const navLinks: { label: string; view: ViewSection }[] = [
     { label: 'Dashboard', view: 'dashboard' },
@@ -14,6 +27,7 @@ export const Navbar: React.FC = () => {
     { label: 'Equipment', view: 'equipment' },
     { label: 'Careers', view: 'careers' },
     { label: 'Simulator', view: 'simulator' },
+    { label: 'Explore', view: 'explore' },
     { label: 'About', view: 'about' },
   ];
 
@@ -62,7 +76,7 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Zone 3: 1 Primary Action + Utility Triggers */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             {/* Quick Global Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
@@ -80,7 +94,7 @@ export const Navbar: React.FC = () => {
             {/* Compare items badge trigger */}
             <button
               onClick={() => setActiveView('compare')}
-              className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
+              className={`relative p-2 rounded-lg border transition-colors cursor-pointer hidden sm:block ${
                 activeView === 'compare'
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
@@ -99,7 +113,7 @@ export const Navbar: React.FC = () => {
             {/* Favorites Counter Trigger */}
             <button
               onClick={() => setActiveView('favorites')}
-              className={`relative p-2 rounded-lg border transition-colors cursor-pointer ${
+              className={`relative p-2 rounded-lg border transition-colors cursor-pointer hidden sm:block ${
                 activeView === 'favorites'
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
@@ -113,6 +127,18 @@ export const Navbar: React.FC = () => {
                   {favorites.length}
                 </span>
               )}
+            </button>
+
+            {/* Day / dark theme toggle */}
+            <button
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              className="flex items-center gap-1.5 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light (day) mode'}
+              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+              aria-pressed={theme === 'light'}
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              <span className="hidden sm:inline text-xs font-medium">{theme === 'light' ? 'Dark' : 'Day'}</span>
             </button>
 
             {/* Mobile Hamburger Menu */}
@@ -144,6 +170,20 @@ export const Navbar: React.FC = () => {
             </button>
           ))}
           <div className="pt-2 border-t border-stone-800/80 flex gap-2">
+            <button
+              onClick={() => handleNavClick('compare')}
+              className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
+            >
+              Compare
+            </button>
+            <button
+              onClick={() => handleNavClick('favorites')}
+              className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
+            >
+              Favorites
+            </button>
+          </div>
+          <div className="flex gap-2">
             <button
               onClick={() => handleNavClick('admin')}
               className="w-full text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
