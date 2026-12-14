@@ -187,7 +187,7 @@ export const VirtualGuidePanel: React.FC = () => {
       case 'archive':
         return {
           title: 'Historical Archive & Museum Gallery',
-          salutation: 'Entering the Bangabandhu Military Museum Curatorial Wing.',
+          salutation: 'Entering the Bangladesh Military Museum Curatorial Wing.',
           briefing:
             'Here are 28 authenticated high-resolution photographs detailing our military history from 1971 to modern frontline assets. Flip any card into 3D view to read verified curatorial notes and technical provenance.',
           recommendedActions: [

@@ -3,13 +3,13 @@ import {
   DEFENSE_FORCES,
   RANKS_DATA,
   POSTS_ROLES_DATA,
-  UNIFORMS_DATA,
   BADGES_DATA,
   EQUIPMENT_DATA,
   CAPABILITIES_DATA,
   CAREER_DATA,
   ARCHIVAL_EXHIBITS
 } from '../data/defenseData';
+import { UNIFORMS_DATA } from '../data/uniformsData';
 import {
   DefenseForce,
   RankItem,

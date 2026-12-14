@@ -118,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               ? 'bg-[#c5a059]/20 text-[#c5a059] border border-[#c5a059]/60 font-semibold'
               : 'text-stone-300 hover:bg-stone-900 hover:text-white'
           }`}
-          title="Bangabandhu Military Museum & Historical Archive"
+          title="Bangladesh Military Museum & Historical Archive"
         >
           <div className="flex items-center gap-3">
             <Camera className="w-4 h-4 text-[#c5a059] shrink-0" />

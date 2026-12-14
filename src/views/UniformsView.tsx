@@ -14,16 +14,23 @@ export const UniformsView: React.FC = () => {
     'Combat & Field Dress',
     'Service / Office Dress',
     'Ceremonial / Full Dress',
-    'Specialist / Flight Suit',
     'Naval Working Dress',
+    'Cadet / Training Dress',
+    'Peacekeeping Dress',
+    'Headgear & Insignia',
   ];
 
   const filteredUniforms = useMemo(() => {
     return uniforms.filter((u) => {
+      const q = searchQuery.toLowerCase();
       const matchesSearch =
-        u.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        u.purpose.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        u.colors.some((c) => c.toLowerCase().includes(searchQuery.toLowerCase()));
+        u.name.toLowerCase().includes(q) ||
+        (u.nativeName || '').includes(searchQuery) ||
+        (u.banglaSummary || '').includes(searchQuery) ||
+        u.purpose.toLowerCase().includes(q) ||
+        u.force.toLowerCase().includes(q) ||
+        u.category.toLowerCase().includes(q) ||
+        u.colors.some((c) => c.toLowerCase().includes(q));
 
       const matchesForce = selectedForce === 'all' || u.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || u.category === selectedCategory;
@@ -50,6 +57,9 @@ export const UniformsView: React.FC = () => {
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Interactive gallery of operational combat patterns, formal service uniforms, ceremonial dresses, and aviation flight gear worn across the Bangladesh Armed Forces.
+        </p>
+        <p className="text-xs text-stone-500 mt-2">
+          Showing {filteredUniforms.length} of {uniforms.length} uniforms · ইউনিফর্ম ক্যাটালগ — প্রতিটি পোশাকের বাংলা নাম ও সারসংক্ষেপ, উৎস ও ছবির কৃতিত্ব দেওয়া আছে। যেখানে ফ্রি লাইসেন্সের ছবি যাচাই করা যায়নি, সেখানে ভুল ছবি না দিয়ে স্পষ্ট প্লেসহোল্ডার দেওয়া হয়েছে।
         </p>
       </div>
 
@@ -79,7 +89,7 @@ export const UniformsView: React.FC = () => {
         {/* Filter Rows */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
           <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
-            {['all', 'Bangladesh Army', 'Bangladesh Navy', 'Bangladesh Air Force'].map((f) => (
+            {['all', 'Bangladesh Army', 'Bangladesh Navy', 'Bangladesh Air Force', 'Joint / Armed Forces'].map((f) => (
               <button
                 key={f}
                 onClick={() => setSelectedForce(f)}
@@ -89,7 +99,7 @@ export const UniformsView: React.FC = () => {
                     : 'text-stone-400 hover:text-stone-200'
                 }`}
               >
-                {f === 'all' ? 'All Forces' : f.replace('Bangladesh ', '')}
+                {f === 'all' ? 'All Forces' : f === 'Joint / Armed Forces' ? 'Joint' : f.replace('Bangladesh ', '')}
               </button>
             ))}
           </div>
@@ -174,9 +184,16 @@ export const UniformsView: React.FC = () => {
                   >
                     {uniform.name}
                   </h3>
+                  {uniform.nativeName && <div className="text-sm text-emerald-300 mt-0.5">{uniform.nativeName}</div>}
                   <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-2">
                     {uniform.purpose}
                   </p>
+                  {uniform.banglaSummary && (
+                    <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-1.5">{uniform.banglaSummary}</p>
+                  )}
+                  {uniform.imageCredit && (
+                    <p className="text-[10px] text-stone-500 mt-2">Photo: {uniform.imageCredit}</p>
+                  )}
                 </div>
 
                 {/* Footer Controls */}
@@ -207,6 +224,9 @@ export const UniformsView: React.FC = () => {
           );
         })}
       </div>
+      {filteredUniforms.length === 0 && (
+        <p className="text-sm text-stone-400">No uniform matches — try a different search or reset filters. কোনো ইউনিফর্ম মিলল না।</p>
+      )}
     </div>
   );
 };
