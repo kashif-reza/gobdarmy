@@ -1,11 +1,13 @@
 import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
+import { useLang, t } from '../utils/i18n';
 import { BadgeCategory } from '../types/tactical';
 import { InsigniaView } from '../components/InsigniaView';
 import { Search, RotateCcw, Bookmark, ChevronRight, Award, Shield } from 'lucide-react';
 
 export const BadgesView: React.FC = () => {
   const { badges, setSelectedBadge, toggleFavorite, isFavorite } = useShowcase();
+  const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -44,10 +46,10 @@ export const BadgesView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Heraldry, Gallantry Awards & Qualification Devices
+          {t(lang, 'Heraldry, Gallantry Awards & Qualification Devices', 'বীরত্বের পুরস্কার ও যোগ্যতার ব্যাজ')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Badges, Insignia & Decorations
+          {t(lang, 'Badges, Insignia & Decorations', 'ব্যাজ, ইনসিগনিয়া ও পদক')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Explore the highest national military awards, airborne wings, naval dolphin pins, pilot brevets, and service insignia earned through extraordinary valor and rigorous qualification.

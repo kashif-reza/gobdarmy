@@ -121,3 +121,13 @@ html.light [class*="border-amber-800"] { border-color: #e5cfa3; }
 html.light input,
 html.light select,
 html.light textarea { color: #16211a; }
+
+/* Bangla mode typography: Hind Siliguri / Noto Sans Bengali for Bangla
+   glyphs, falling back to the existing fonts for Latin runs (no tofu). */
+html[lang="bn"] body {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] .font-display {
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Rajdhani', sans-serif;
+  letter-spacing: 0;
+}

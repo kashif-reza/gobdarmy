@@ -13,6 +13,7 @@
         document.documentElement.classList.remove("light", "dark");
         document.documentElement.classList.add(theme);
         document.documentElement.style.colorScheme = theme;
+        if (localStorage.getItem("gobdarmy_lang") === "bn") document.documentElement.lang = "bn";
       } catch (e) {}
     })();
   </script>
@@ -76,7 +77,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rajdhani:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#070b09] text-stone-100 antialiased selection:bg-[#c5a059]/30 selection:text-white">
     <noscript>

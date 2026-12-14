@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
+import { useLang, setLang, t } from '../utils/i18n';
 import { Search, ExternalLink, Compass, BookOpen, GraduationCap, MapPin, Globe2, HeartHandshake, Languages, Newspaper } from 'lucide-react';
 
 /**
@@ -146,6 +147,20 @@ const COVERAGE: [string, string][] = [
 ];
 
 
+
+const BANGLA_SECTION: { title: string; body: string; view?: ViewSection; href?: string }[] = [
+  { title: 'বাংলাদেশ সশস্ত্র বাহিনী — এক নজরে', body: 'বাংলাদেশ সশস্ত্র বাহিনীর তিনটি শাখা: সেনাবাহিনী (স্থলযুদ্ধ), নৌবাহিনী (বঙ্গোপসাগর ও সমুদ্রসীমা রক্ষা) এবং বিমান বাহিনী (আকাশ প্রতিরক্ষা)। তিন বাহিনীর সদর দপ্তর ঢাকায়। সশস্ত্র বাহিনী দিবস ২১ নভেম্বর। এই সাইটটি স্বাধীন শিক্ষামূলক গাইড — এটি কোনো বাহিনীর অফিসিয়াল ওয়েবসাইট নয়।', view: 'forces' },
+  { title: 'সেনাবাহিনী', body: 'সেনাবাহিনীর মূলমন্ত্র: “সমরে আমরা, শান্তিতে আমরা, সর্বত্র আমরা দেশের তরে।” ১৯৪৮ সালে প্রথম ইস্ট বেঙ্গল রেজিমেন্ট, ১৯৭১ সালে মুক্তিযুদ্ধে এগারোটি সেক্টর এবং কে, এস ও জেড ফোর্স গঠিত হয়। বর্তমানে ডিভিশনাল এরিয়া কমান্ড, প্যারা কমান্ডো ব্রিগেড এবং ARTDOC-এর অধীনে প্রশিক্ষণ প্রতিষ্ঠান রয়েছে।', view: 'forces' },
+  { title: 'নৌবাহিনী', body: 'নৌবাহিনী বঙ্গোপসাগর ও বাংলাদেশের একচেটিয়া অর্থনৈতিক অঞ্চল (EEZ) রক্ষা করে। চট্টগ্রাম, খুলনা ও ঢাকা নৌ অঞ্চল এবং ফ্লিট, নৌ-বিমান, সাবমেরিন ও SWADS কমান্ড রয়েছে। ফ্রিগেট, কর্ভেট, সাবমেরিন ও টহল জাহাজ নৌবহরের মূল শক্তি।', view: 'forces' },
+  { title: 'বিমান বাহিনী', body: '১৯৭১ সালে কিলো ফ্লাইট দিয়ে বিমান বাহিনীর যাত্রা শুরু। বর্তমানে যুদ্ধবিমান, পরিবহন বিমান, হেলিকপ্টার ও প্রশিক্ষণ বিমানের স্কোয়াড্রন এবং কুর্মিটোলা, তেজগাঁও, চট্টগ্রাম, যশোরসহ বিভিন্ন ঘাঁটি রয়েছে।', view: 'forces' },
+  { title: 'পদমর্যাদা, ইউনিফর্ম ও ব্যাজ-পদক', body: 'তিন বাহিনীর অফিসার, জুনিয়র কমিশন্ড/ওয়ারেন্ট অফিসার, এনসিও ও অন্যান্য পদের তুলনামূলক তালিকা দেখুন। বীরশ্রেষ্ঠসহ চারটি বীরত্বের পুরস্কার, মুক্তিযুদ্ধের পদক, শান্তিকালীন সেবা পদক (সেনা/নৌ/বিমান বাহিনী পদক) এবং যোগ্যতার ব্যাজ এখানে সাজানো আছে। ইনসিগনিয়ার ছবি স্কিম্যাটিক হলে তা স্পষ্টভাবে লেখা আছে।', view: 'badges' },
+  { title: 'সরঞ্জাম ও নৌবহর', body: 'ট্যাংক, কামান, আকাশ প্রতিরক্ষা, ছোট অস্ত্র, রাডার, যুদ্ধবিমান, ড্রোন (UAV), যুদ্ধজাহাজ ও টহল জাহাজ — বাহিনী ও ধরন অনুযায়ী ফিল্টার করে খুঁজুন। যেসব সরঞ্জামের ফ্রি লাইসেন্সের ছবি পাওয়া যায়নি, সেখানে ভুল ছবি না দিয়ে স্পষ্ট প্লেসহোল্ডার দেওয়া হয়েছে। ভবিষ্যতে আসার কথা থাকা সরঞ্জামকে বর্তমানে আছে বলে দেখানো হয়নি।', view: 'equipment' },
+  { title: 'পদ ও দায়িত্ব', body: 'সেনা, নৌ ও বিমান বাহিনী প্রধান, PSO, ডিভিশন কমান্ডার (GOC), নৌ অঞ্চল কমান্ডার, বিমান ঘাঁটি কমান্ডার (AOC) এবং বিভিন্ন কোর/শাখার অফিসারদের দায়িত্ব জানুন। যাঁদের বর্তমান দায়িত্ব অফিসিয়াল/ISPR সূত্রে যাচাই করা গেছে, শুধু তাঁদের নাম দেওয়া হয়েছে।', view: 'posts' },
+  { title: 'প্রশিক্ষণ প্রতিষ্ঠান', body: 'বাংলাদেশ মিলিটারি একাডেমি (BMA, ভাটিয়ারি), নৌ একাডেমি (BNA, পতেঙ্গা), বিমান বাহিনী একাডেমি (BAFA, যশোর), DSCSC ও NDC (মিরপুর), MIST, সশস্ত্র বাহিনী মেডিকেল কলেজ এবং শান্তিরক্ষী প্রশিক্ষণের জন্য BIPSOT।', view: 'explore' },
+  { title: 'শান্তিরক্ষা ও দুর্যোগ মোকাবিলা', body: 'বাংলাদেশ জাতিসংঘ শান্তিরক্ষা মিশনে দীর্ঘদিন ধরে বড় অবদান রাখছে। বন্যা, ঘূর্ণিঝড় ও ভূমিকম্পে ত্রাণ ও উদ্ধারকাজ সশস্ত্র বাহিনীর গুরুত্বপূর্ণ শান্তিকালীন দায়িত্ব — ১৯৮৮ ও ১৯৯৮ সালের বন্যা এবং ১৯৯১ সালের ঘূর্ণিঝড়ের পদক তার প্রমাণ।', view: 'capabilities' },
+  { title: 'ক্যারিয়ার ও ISSB প্রস্তুতি', body: 'অফিসার হিসেবে যোগ দিতে চাইলে প্রথমে এই সাইটে বাহিনী, পদমর্যাদা, সরঞ্জাম ও দায়িত্ব সম্পর্কে জানুন। তারপর ISSB Bro-তে যোগ্যতা যাচাই, প্রিলিমিনারি, মনোবিজ্ঞান, GTO ও সাক্ষাৎকারের অনুশীলন করুন। দুটোই ফ্রি, সাইন-আপ লাগে না। সবসময় অফিসিয়াল বিজ্ঞপ্তি অনুসরণ করুন।', href: 'https://issbbro-three.vercel.app/' },
+];
+
 const JOURNEY: { step: string; title: string; body: string; view?: ViewSection; href?: string }[] = [
   { step: '1', title: 'Start: three forces overview', body: 'Army, Navy and Air Force at a glance — who does what.', view: 'forces' },
   { step: '2', title: 'Know each service', body: 'Deep guides for Army, Navy and Air Force. Shared history lives once in History, not copied three times.', view: 'forces' },
@@ -159,6 +174,7 @@ const JOURNEY: { step: string; title: string; body: string; view?: ViewSection; 
 
 export const ExploreView: React.FC = () => {
   const { setActiveView, equipment, badges, posts } = useShowcase();
+  const lang = useLang();
   const [q, setQ] = useState('');
   const [service, setService] = useState('all');
   const filtered = useMemo(() => CARDS.filter((c) =>
@@ -172,7 +188,7 @@ export const ExploreView: React.FC = () => {
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest flex items-center gap-1.5">
           <Compass className="w-3.5 h-3.5" /> Complete Guide — nothing missing, easy to browse
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">Explore the Armed Forces</h1>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">{t(lang, 'Explore the Armed Forces', 'সশস্ত্র বাহিনী ঘুরে দেখুন')}</h1>
         <p className="text-sm text-stone-400 mt-1 max-w-3xl leading-relaxed">
           The whole picture in showcase cards: organisation, corps and branches, bases, training, peacekeeping,
           disaster response, ranks, equipment, awards and future plans — for Army, Navy and Air Force.
@@ -183,7 +199,7 @@ export const ExploreView: React.FC = () => {
       </div>
 
       <nav aria-label="Visitor journey" className="rounded-2xl bg-[#090f0c] border border-emerald-800/60 p-5 shadow-lg space-y-3">
-        <h2 className="text-lg font-bold text-stone-100 font-display">Your journey — curiosity to ISSB preparation</h2>
+        <h2 className="text-lg font-bold text-stone-100 font-display">{t(lang, 'Your journey — curiosity to ISSB preparation', 'আপনার যাত্রা — কৌতূহল থেকে ISSB প্রস্তুতি')}</h2>
         <p className="text-xs text-stone-400">Follow the steps in order, or jump anywhere with search. Shared topics (1971 history, rank equivalence, peacekeeping, Forces Goal 2030) live once and are linked from each service — no repeated copy-paste.</p>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {JOURNEY.map((j) => (
@@ -205,6 +221,34 @@ export const ExploreView: React.FC = () => {
           ))}
         </ol>
       </nav>
+
+      {lang === 'bn' && (
+        <section aria-label="বাংলা বিভাগ" className="rounded-2xl bg-[#090f0c] border border-emerald-800/60 p-5 sm:p-6 shadow-lg space-y-4">
+          <h2 className="text-2xl font-bold text-stone-100 font-display">বাংলা বিভাগ — সবকিছু বাংলায়</h2>
+          <p className="text-sm text-stone-300 leading-relaxed">
+            এই বিভাগে সশস্ত্র বাহিনীর সম্পূর্ণ ধারণা বাংলায় দেওয়া হলো। সরঞ্জাম, জাহাজ ও বিমানের নাম ইংরেজিতে রাখা হয়েছে যাতে ISSB শিক্ষার্থীরা আসল নাম চিনতে পারে, ব্যাখ্যা বাংলায়।
+            বিস্তারিত ক্যাটালগের কিছু দীর্ঘ বিবরণ এখনো ইংরেজিতে আছে — শিরোনাম, নেভিগেশন ও সারসংক্ষেপ বাংলায় করা হয়েছে।
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {BANGLA_SECTION.map((b) => (
+              <article key={b.title} className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-2">
+                <h3 className="text-base font-bold text-stone-100">{b.title}</h3>
+                <p className="text-sm text-stone-300 leading-relaxed">{b.body}</p>
+                {b.href ? (
+                  <a href={b.href} target="_blank" rel="noreferrer" className="text-xs text-[#c5a059] font-semibold hover:underline">ISSB Bro-তে অনুশীলন করুন ↗</a>
+                ) : (
+                  <button onClick={() => setActiveView(b.view!)} className="text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">বিস্তারিত দেখুন →</button>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+      {lang === 'en' && (
+        <button onClick={() => setLang('bn')} className="w-full text-left rounded-2xl bg-emerald-950 border border-emerald-700/60 p-4 text-sm text-stone-100 hover:border-[#c5a059] transition-colors cursor-pointer">
+          <strong>বাংলা বিভাগ:</strong> সবকিছু বাংলায় পড়তে এখানে চাপ দিন — সেনা, নৌ ও বিমান বাহিনী, সরঞ্জাম, পদক, পদ ও দায়িত্ব, প্রশিক্ষণ এবং ISSB প্রস্তুতি।
+        </button>
+      )}
 
       <div className="p-4 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-3 shadow-lg">
         <div className="relative">

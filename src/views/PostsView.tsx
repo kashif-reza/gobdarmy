@@ -1,10 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
+import { useLang, t } from '../utils/i18n';
 import { PostRole } from '../types/tactical';
 import { Search, Bookmark, ChevronRight, Briefcase, Wrench, Shield, RotateCcw } from 'lucide-react';
 
 export const PostsView: React.FC = () => {
   const { posts, setSelectedPost, toggleFavorite, isFavorite } = useShowcase();
+  const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -42,10 +44,10 @@ export const PostsView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Professional Specializations & Careers
+          {t(lang, 'Professional Specializations & Careers', 'পেশাগত বিশেষায়ন ও ক্যারিয়ার')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Posts & Roles Explorer
+          {t(lang, 'Posts & Roles Explorer', 'পদ ও দায়িত্ব')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Publicly documented operational billets and professional career roles across the Bangladesh Armed Forces, including aviators, marine warfare specialists, combat commandos, and military medical officers.

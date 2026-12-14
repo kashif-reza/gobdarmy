@@ -1,5 +1,6 @@
 import React from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
+import { useLang, t } from '../utils/i18n';
 import {
   LayoutDashboard,
   Shield,
@@ -37,6 +38,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
     compareItems,
   } = useShowcase();
 
+  const lang = useLang();
   const handleForceClick = (forceId: string) => {
     navigateToForce(forceId);
   };
@@ -77,7 +79,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           title="Command Dashboard"
         >
           <LayoutDashboard className="w-4 h-4 text-emerald-400 shrink-0" />
-          {!isCollapsed && <span>Dashboard</span>}
+          {!isCollapsed && <span>{t(lang, 'Dashboard', 'ড্যাশবোর্ড')}</span>}
         </button>
 
         {/* 3D Army Guide Commander */}
@@ -99,7 +101,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         >
           <div className="flex items-center gap-3">
             <UserCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            {!isCollapsed && <span>Army Guide 3D</span>}
+            {!isCollapsed && <span>{t(lang, 'Army Guide 3D', 'আর্মি গাইড 3D')}</span>}
           </div>
           {!isCollapsed && (
             <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-950 text-emerald-300 font-mono border border-emerald-800/60 font-bold">
@@ -120,7 +122,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         >
           <div className="flex items-center gap-3">
             <Camera className="w-4 h-4 text-[#c5a059] shrink-0" />
-            {!isCollapsed && <span>Museum & Archive</span>}
+            {!isCollapsed && <span>{t(lang, 'Museum & Archive', 'জাদুঘর ও আর্কাইভ')}</span>}
           </div>
           {!isCollapsed && (
             <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-950 text-[#c5a059] font-mono border border-amber-800/60 font-bold">
@@ -147,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Bangladesh Army"
             >
               <Shield className="w-4 h-4 text-emerald-400 shrink-0" />
-              {!isCollapsed && <span className="truncate">Bangladesh Army</span>}
+              {!isCollapsed && <span className="truncate">{t(lang, 'Bangladesh Army', 'বাংলাদেশ সেনাবাহিনী')}</span>}
             </button>
 
             <button
@@ -160,7 +162,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Bangladesh Navy"
             >
               <Anchor className="w-4 h-4 text-sky-400 shrink-0" />
-              {!isCollapsed && <span className="truncate">Bangladesh Navy</span>}
+              {!isCollapsed && <span className="truncate">{t(lang, 'Bangladesh Navy', 'বাংলাদেশ নৌবাহিনী')}</span>}
             </button>
 
             <button
@@ -173,7 +175,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Bangladesh Air Force"
             >
               <Plane className="w-4 h-4 text-indigo-400 shrink-0" />
-              {!isCollapsed && <span className="truncate">Bangladesh Air Force</span>}
+              {!isCollapsed && <span className="truncate">{t(lang, 'Bangladesh Air Force', 'বাংলাদেশ বিমান বাহিনী')}</span>}
             </button>
           </div>
         </div>
@@ -196,7 +198,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Rank Explorer"
             >
               <Award className="w-4 h-4 text-[#c5a059] shrink-0" />
-              {!isCollapsed && <span>Rank Explorer</span>}
+              {!isCollapsed && <span>{t(lang, 'Rank Explorer', 'পদমর্যাদা')}</span>}
             </button>
 
             <button
@@ -209,7 +211,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Posts & Roles"
             >
               <Users className="w-4 h-4 text-emerald-400 shrink-0" />
-              {!isCollapsed && <span>Posts & Roles</span>}
+              {!isCollapsed && <span>{t(lang, 'Posts & Roles', 'পদ ও দায়িত্ব')}</span>}
             </button>
 
             <button
@@ -222,7 +224,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Uniform Explorer"
             >
               <Shirt className="w-4 h-4 text-sky-400 shrink-0" />
-              {!isCollapsed && <span>Uniforms</span>}
+              {!isCollapsed && <span>{t(lang, 'Uniforms', 'ইউনিফর্ম')}</span>}
             </button>
 
             <button
@@ -235,7 +237,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Badges & Insignia"
             >
               <Award className="w-4 h-4 text-amber-400 shrink-0" />
-              {!isCollapsed && <span>Badges & Insignia</span>}
+              {!isCollapsed && <span>{t(lang, 'Badges & Insignia', 'ব্যাজ ও পদক')}</span>}
             </button>
 
             <button
@@ -248,7 +250,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Equipment Explorer"
             >
               <Plane className="w-4 h-4 text-indigo-400 shrink-0" />
-              {!isCollapsed && <span>Equipment & Fleet</span>}
+              {!isCollapsed && <span>{t(lang, 'Equipment & Fleet', 'সরঞ্জাম ও নৌবহর')}</span>}
             </button>
 
             <button
@@ -261,7 +263,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Strategic Capabilities"
             >
               <Globe2 className="w-4 h-4 text-teal-400 shrink-0" />
-              {!isCollapsed && <span>Capabilities</span>}
+              {!isCollapsed && <span>{t(lang, 'Capabilities', 'সক্ষমতা')}</span>}
             </button>
 
             <button
@@ -274,7 +276,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="History of the Armed Forces"
             >
               <History className="w-4 h-4 text-[#c5a059] shrink-0" />
-              {!isCollapsed && <span>History</span>}
+              {!isCollapsed && <span>{t(lang, 'History', 'ইতিহাস')}</span>}
             </button>
 
             <button
@@ -287,7 +289,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Career & ISSB Explorer"
             >
               <Compass className="w-4 h-4 text-rose-400 shrink-0" />
-              {!isCollapsed && <span>Careers & ISSB</span>}
+              {!isCollapsed && <span>{t(lang, 'Careers & ISSB', 'ক্যারিয়ার ও ISSB')}</span>}
             </button>
 
             <button
@@ -301,7 +303,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
             >
               <div className="flex items-center gap-3">
                 <Timer className="w-4 h-4 text-rose-400 shrink-0" />
-                {!isCollapsed && <span>Exam Simulator</span>}
+                {!isCollapsed && <span>{t(lang, 'Exam Simulator', 'পরীক্ষা সিমুলেটর')}</span>}
               </div>
               {!isCollapsed && (
                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-rose-950 text-rose-300 font-mono border border-rose-800/60">
@@ -322,7 +324,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           title="Explore — complete guide, training directory, glossary"
         >
           <Compass className="w-4 h-4 text-emerald-400 shrink-0" />
-          {!isCollapsed && <span>Explore / Complete Guide</span>}
+          {!isCollapsed && <span>{t(lang, 'Explore / Complete Guide', 'ঘুরে দেখুন / সম্পূর্ণ গাইড')}</span>}
         </button>
 
         {/* Workbench & Tools */}
@@ -344,7 +346,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
             >
               <div className="flex items-center gap-3">
                 <SlidersHorizontal className="w-4 h-4 text-[#c5a059] shrink-0" />
-                {!isCollapsed && <span>Compare</span>}
+                {!isCollapsed && <span>{t(lang, 'Compare', 'তুলনা')}</span>}
               </div>
               {compareItems.length > 0 && !isCollapsed && (
                 <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-[#c5a059] text-stone-950 font-bold">
@@ -364,7 +366,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
             >
               <div className="flex items-center gap-3">
                 <Bookmark className="w-4 h-4 text-emerald-400 shrink-0" />
-                {!isCollapsed && <span>Favorites</span>}
+                {!isCollapsed && <span>{t(lang, 'Favorites', 'পছন্দের তালিকা')}</span>}
               </div>
               {favorites.length > 0 && !isCollapsed && (
                 <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-emerald-500 text-stone-950 font-bold">
@@ -384,7 +386,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               aria-label="About, frequently asked questions and privacy"
             >
               <Info className="w-4 h-4 text-stone-400 shrink-0" />
-              {!isCollapsed && <span>About & FAQ</span>}
+              {!isCollapsed && <span>{t(lang, 'About & FAQ', 'সম্পর্কে ও প্রশ্নোত্তর')}</span>}
             </button>
 
             <button
@@ -397,7 +399,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               title="Showcase Content Editor"
             >
               <Settings className="w-4 h-4 text-stone-400 shrink-0" />
-              {!isCollapsed && <span>Showcase Editor</span>}
+              {!isCollapsed && <span>{t(lang, 'Showcase Editor', 'শোকেস এডিটর')}</span>}
             </button>
           </div>
         </div>

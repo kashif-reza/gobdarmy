@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
-import { Search, Bookmark, SlidersHorizontal, Menu, X, Shield, Sun, Moon } from 'lucide-react';
+import { Search, Bookmark, SlidersHorizontal, Menu, X, Shield, Sun, Moon, Languages } from 'lucide-react';
+import { useLang, setLang, t } from '../utils/i18n';
 
 export const Navbar: React.FC = () => {
   const { activeView, setActiveView, setIsSearchOpen, favorites, compareItems } = useShowcase();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const lang = useLang();
   // Day (light) / dark theme. The inline script in index.html sets the
   // initial class before first paint; this state mirrors it for the toggle.
   const [theme, setTheme] = useState<'light' | 'dark'>(() =>
@@ -20,15 +22,15 @@ export const Navbar: React.FC = () => {
   }, [theme]);
 
   const navLinks: { label: string; view: ViewSection }[] = [
-    { label: 'Dashboard', view: 'dashboard' },
-    { label: 'Forces', view: 'forces' },
-    { label: 'History', view: 'history' },
-    { label: 'Ranks', view: 'ranks' },
-    { label: 'Equipment', view: 'equipment' },
-    { label: 'Careers', view: 'careers' },
-    { label: 'Simulator', view: 'simulator' },
-    { label: 'Explore', view: 'explore' },
-    { label: 'About', view: 'about' },
+    { label: t(lang, 'Dashboard', 'ড্যাশবোর্ড'), view: 'dashboard' },
+    { label: t(lang, 'Forces', 'বাহিনী'), view: 'forces' },
+    { label: t(lang, 'History', 'ইতিহাস'), view: 'history' },
+    { label: t(lang, 'Ranks', 'পদমর্যাদা'), view: 'ranks' },
+    { label: t(lang, 'Equipment', 'সরঞ্জাম'), view: 'equipment' },
+    { label: t(lang, 'Careers', 'ক্যারিয়ার'), view: 'careers' },
+    { label: t(lang, 'Simulator', 'সিমুলেটর'), view: 'simulator' },
+    { label: t(lang, 'Explore', 'ঘুরে দেখুন'), view: 'explore' },
+    { label: t(lang, 'About', 'সম্পর্কে'), view: 'about' },
   ];
 
   const handleNavClick = (view: ViewSection) => {
@@ -85,7 +87,7 @@ export const Navbar: React.FC = () => {
               aria-label="Search catalog"
             >
               <Search className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">Search Catalog</span>
+              <span className="hidden sm:inline">{t(lang, 'Search Catalog', 'খুঁজুন')}</span>
               <kbd className="hidden md:inline text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">
                 ⌘K
               </kbd>
@@ -139,6 +141,18 @@ export const Navbar: React.FC = () => {
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
               <span className="hidden sm:inline text-xs font-medium">{theme === 'light' ? 'Dark' : 'Day'}</span>
+            </button>
+
+            {/* Language toggle English / বাংলা */}
+            <button
+              onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
+              className="flex items-center gap-1.5 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              title={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
+              aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
+              aria-pressed={lang === 'bn'}
+            >
+              <Languages className="w-4 h-4" />
+              <span className="hidden sm:inline text-xs font-medium">{lang === 'bn' ? 'English' : 'বাংলা'}</span>
             </button>
 
             {/* Mobile Hamburger Menu */}

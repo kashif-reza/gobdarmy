@@ -1,10 +1,12 @@
 import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
+import { useLang, t } from '../utils/i18n';
 import { EquipmentCategory } from '../types/tactical';
 import { Search, RotateCcw, SlidersHorizontal, Shield, ChevronRight, Bookmark } from 'lucide-react';
 
 export const EquipmentView: React.FC = () => {
   const { equipment, setSelectedEquipment, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
+  const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -62,10 +64,10 @@ export const EquipmentView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Defense Platforms & Service Belongings
+          {t(lang, 'Defense Platforms & Service Belongings', 'প্রতিরক্ষা প্ল্যাটফর্ম ও সরঞ্জাম')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Equipment & Fleet Explorer
+          {t(lang, 'Equipment & Fleet Explorer', 'সরঞ্জাম ও নৌবহর')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Showcase of publicly documented defense equipment, surface combatants, multirole fighter aircraft, armored vehicles, and frontline personal tactical gear.
