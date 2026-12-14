@@ -21,8 +21,22 @@ export const EquipmentView: React.FC = () => {
     'Air Defense & Missiles',
     'Infantry & Small Arms',
     'Sensors, Radar & Comms',
+    'Naval Weapons & Systems',
+    'Engineering, Logistics & Support',
     'Protective & Tactical Gear',
   ];
+  const shortLabel: Record<string, string> = {
+    'Aviation & Combat Aircraft': 'Aircraft',
+    'Naval Fleet & Surface Vessels': 'Ships & Fleet',
+    'Armored Vehicles & Tanks': 'Armour & Tanks',
+    'Artillery & Rocket Systems': 'Artillery & Rockets',
+    'Air Defense & Missiles': 'Air Defence',
+    'Infantry & Small Arms': 'Weapons & Small Arms',
+    'Sensors, Radar & Comms': 'Radar & Comms',
+    'Naval Weapons & Systems': 'Naval Weapons',
+    'Engineering, Logistics & Support': 'Engineering & Logistics',
+    'Protective & Tactical Gear': 'Tactical Gear',
+  };
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -36,7 +50,9 @@ export const EquipmentView: React.FC = () => {
         eq.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.generalPurpose.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        eq.manufacturerOrigin.toLowerCase().includes(searchQuery.toLowerCase());
+        eq.manufacturerOrigin.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        eq.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (eq.nativeName ?? '').includes(searchQuery);
 
       const matchesForce = selectedForce === 'all' || eq.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || eq.category === selectedCategory;
@@ -70,7 +86,7 @@ export const EquipmentView: React.FC = () => {
           {t(lang, 'Equipment & Fleet Explorer', 'সরঞ্জাম ও নৌবহর')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
-          Showcase of publicly documented defense equipment, surface combatants, multirole fighter aircraft, armored vehicles, and frontline personal tactical gear.
+          {t(lang, 'What weapons, systems and equipment do we have? One list, each item once — small arms, artillery, missiles, tanks, ships, aircraft, radar and support systems, from open sources. Planned/on-order types are not shown as in service.', 'আমাদের কী অস্ত্র, সিস্টেম ও সরঞ্জাম আছে? একটাই তালিকা, প্রতিটি একবার — ছোট অস্ত্র, কামান, ক্ষেপণাস্ত্র, ট্যাংক, জাহাজ, বিমান, রাডার ও সহায়ক সিস্টেম।')}
         </p>
       </div>
 
@@ -83,7 +99,7 @@ export const EquipmentView: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search equipment by name, category, or manufacturer..."
+              placeholder={t(lang, 'Search weapons, ships, aircraft… e.g. BD-08, ট্যাংক, missile', 'অস্ত্র, জাহাজ, বিমান খুঁজুন… যেমন BD-08, ট্যাংক')}
               className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]"
             />
           </div>
@@ -153,7 +169,7 @@ export const EquipmentView: React.FC = () => {
                   selectedCategory === cat ? 'bg-stone-800 text-[#c5a059] font-medium' : 'text-stone-400 hover:text-stone-300'
                 }`}
               >
-                {cat.split('&')[0]} ({categoryCounts.get(cat) ?? 0})
+                {shortLabel[cat] ?? cat} ({categoryCounts.get(cat) ?? 0})
               </button>
             ))}
           </div>
@@ -166,9 +182,7 @@ export const EquipmentView: React.FC = () => {
           <Shield className="w-10 h-10 mx-auto text-stone-600 opacity-60" />
           <h3 className="text-lg font-bold text-stone-200">No equipment matches these filters</h3>
           <p className="text-xs text-stone-400 max-w-md mx-auto leading-relaxed">
-            {selectedCategory === 'Sensors, Radar & Comms' || selectedCategory === 'Protective & Tactical Gear'
-              ? `The ${selectedCategory} category has no catalogued items yet — it is a planned category, not a missing page.`
-              : 'Try a different search term, service, or category.'}
+            {'Try a different search term, service, or category — every category above has items.'}
           </p>
           <button
             onClick={handleReset}
@@ -231,6 +245,7 @@ export const EquipmentView: React.FC = () => {
                   >
                     {eq.name}
                   </h3>
+                  {eq.nativeName && <div className="text-xs text-emerald-300/90 mt-0.5">{eq.nativeName}</div>}
                   <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-2">
                     {eq.generalPurpose}
                   </p>

@@ -140,7 +140,7 @@ const COVERAGE: [string, string][] = [
   ['Army: Organisation, structure, administrative branches (26)', 'Explore + Posts & Roles + service guides'],
   ['Army/Navy/BAF: Rank structure', 'Rank Explorer (schematic insignia labelled) + Uniforms insignia-placement guide'],
   ['Army: Training institutes, medical colleges, universities, ARTDOC (20)', 'Training directory + Posts; full institute lists = partial'],
-  ['Army/Navy/BAF: Equipment / vessels / aircraft / ordnance / radars', 'Equipment Explorer (79 items, expanded 15 Dec 2026)'],
+  ['Army/Navy/BAF: Equipment / vessels / aircraft / ordnance / radars', 'Equipment Explorer (weapons, systems, fleet & aircraft — expanded 15 Dec 2026)'],
   ['Chiefs of Army/Naval/Air Staff', 'Posts & Roles with verified holders; historical chiefs list = later'],
   ['Navy: Administration, area commanders, bases (18), training, Exercise Somudro Ghurni', 'Explore + Posts; base roles/locations = partial'],
   ['Navy: D&R branch/rank table (9 branches)', 'Uniforms working-dress entry + Posts branch roles'],

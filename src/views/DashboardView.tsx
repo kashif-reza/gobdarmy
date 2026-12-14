@@ -120,6 +120,17 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
+        {/* Start here — one clear journey for a first-time student */}
+        <div className="max-w-4xl mx-auto px-4 mt-6">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
+            <span className="font-mono uppercase tracking-wider text-stone-500">Start here:</span>
+            {([['explore','1 · Explore Journey'],['forces','2 · Three Forces'],['ranks','3 · Ranks'],['equipment','4 · Weapons & Equipment'],['careers','5 · Careers & ISSB']] as const).map(([view,label]) => (
+              <button key={view} onClick={() => setActiveView(view)} className="px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-stone-200 cursor-pointer">{label}</button>
+            ))}
+            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold">6 · Prepare on ISSB Bro ↗</a>
+          </div>
+        </div>
+
         {/* 3D Tactical Radar Canvas */}
         <div className="max-w-6xl mx-auto px-4">
           <Suspense fallback={<div className="h-full min-h-[240px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas /></Suspense>

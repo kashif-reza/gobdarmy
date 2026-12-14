@@ -12,6 +12,7 @@ import {
 
 export { ARCHIVAL_EXHIBITS } from './archivalData';
 import { BADGES_EXPANSION, EQUIPMENT_EXPANSION, POSTS_EXPANSION } from './expansionData';
+import { WEAPONS_EXPANSION } from './weaponsData';
 
 export const DEFENSE_FORCES: DefenseForce[] = [
   {
@@ -1917,7 +1918,7 @@ const EQUIPMENT_CORE: EquipmentItem[] = [
   },
   {
     id: 'equip-type56-rifle',
-    name: 'BD-08 / Type 56-2 Assault Rifle',
+    name: 'BD-08 Assault Rifle (standard issue)',
     category: 'Infantry & Small Arms',
     force: 'Bangladesh Army',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Modular_Infantry_Bangladesh_Army_%2823445743710%29.jpg?width=1024',
@@ -2028,7 +2029,7 @@ const EQUIPMENT_CORE: EquipmentItem[] = [
   },
   {
     id: 'equip-bns-abu-bakr',
-    name: 'BNS Abu Bakr (Type 053H3 Guided-Missile Frigate)',
+    name: 'BNS Abu Bakr (F15) & BNS Ali Haider (F17) — Type 053H2 Frigates',
     category: 'Naval Fleet & Surface Vessels',
     force: 'Bangladesh Navy',
     image: 'https://commons.wikimedia.org/wiki/Special:FilePath/BNS_Abu_Bakr_during_Bongosagar_exercise_with_Indian_Navy.jpg?width=1024',
@@ -3097,5 +3098,5 @@ export const HISTORY_TIMELINE: HistoryTimelineEvent[] = [
 
 // Merged catalogues: original core entries + 15 Dec 2026 researched expansion.
 export const BADGES_DATA: BadgeItem[] = [...BADGES_CORE, ...BADGES_EXPANSION];
-export const EQUIPMENT_DATA: EquipmentItem[] = [...EQUIPMENT_CORE, ...EQUIPMENT_EXPANSION];
+export const EQUIPMENT_DATA: EquipmentItem[] = [...EQUIPMENT_CORE, ...EQUIPMENT_EXPANSION, ...WEAPONS_EXPANSION];
 export const POSTS_ROLES_DATA: PostRole[] = [...POSTS_CORE, ...POSTS_EXPANSION];
