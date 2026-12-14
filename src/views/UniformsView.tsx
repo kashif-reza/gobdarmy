@@ -18,6 +18,8 @@ export const UniformsView: React.FC = () => {
     'Cadet / Training Dress',
     'Peacekeeping Dress',
     'Headgear & Insignia',
+    'Mess Dress',
+    'Specialist / Flight Suit',
   ];
 
   const filteredUniforms = useMemo(() => {
@@ -224,6 +226,20 @@ export const UniformsView: React.FC = () => {
           );
         })}
       </div>
+
+      {/* Cross-service comparison — sourced summary, details in each entry */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg overflow-x-auto">
+        <h2 className="text-xl font-bold text-stone-100 font-display">Compare the three services · তিন বাহিনীর তুলনা</h2>
+        <p className="text-xs text-stone-400 mt-1">Instant recognition: Army dark green + woodland · Navy whites + blue digital · Air Force sky/Prussian blue. No public dress regulation exists, so component details are photo/source-based and flagged where unverified.</p>
+        <table className="w-full text-xs mt-4 min-w-[640px]">
+          <thead><tr className="text-left text-stone-400 border-b border-stone-800"><th className="py-2 pr-3">Order</th><th className="py-2 pr-3">Army</th><th className="py-2 pr-3">Navy</th><th className="py-2">Air Force</th></tr></thead>
+          <tbody className="text-stone-300">
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Service</td><td className="py-2 pr-3">Dark-green tunic, red-banded peaked cap, shoulder boards</td><td className="py-2 pr-3">Whites, gold shoulder boards; dark reefer with gold sleeve stripes</td><td className="py-2">Dark-blue tunic / light-blue shirt, light-blue-on-black stripes</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Combat</td><td className="py-2 pr-3">Woodland BDU, corps beret/helmet, tactical vest</td><td className="py-2 pr-3">Blue-grey digital camo (SWADS), navy-blue sea working rig</td><td className="py-2">Blue-grey digital camo, beret/helmet, ground-combat kit</td></tr>
+            <tr><td className="py-2 pr-3 font-semibold text-stone-100">Ceremonial</td><td className="py-2 pr-3">Parade dress, medals, white belt/gloves in some contingents</td><td className="py-2 pr-3">All-whites, white cap/helmet, sword, white gloves</td><td className="py-2">Light-blue parade shirt, dark trousers, white belt/gloves/gaiters</td></tr>
+          </tbody>
+        </table>
+      </section>
       {filteredUniforms.length === 0 && (
         <p className="text-sm text-stone-400">No uniform matches — try a different search or reset filters. কোনো ইউনিফর্ম মিলল না।</p>
       )}

@@ -116,6 +116,7 @@ export interface UniformItem {
   image: string;
   imageCredit?: string;
   headgear?: string;
+  components?: string[];
   colors: string[];
   colorHexes: string[];
   purpose: string;

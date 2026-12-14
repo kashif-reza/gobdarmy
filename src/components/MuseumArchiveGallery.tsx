@@ -382,6 +382,39 @@ export const MuseumArchiveGallery: React.FC = () => {
             <a href="https://bangladeshmilitarymuseum.org/visit" target="_blank" rel="noreferrer" className="text-emerald-400 font-semibold hover:underline">Official visit page ↗</a>
           </div>
         </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-stone-100">Facilities & amenities</h3>
+            <ul className="text-stone-300 space-y-1 list-disc pl-4">
+              <li>3D Art Gallery (separate ticket), Panorama, Kids Ranger Arena, Cineplex</li>
+              <li>Convention Hall, Mukto Moncho amphitheatre, Multipurpose & Seminar Halls for hire (not Wednesday)</li>
+              <li>Free lockers, phone charging, information desks, souvenir/book shop</li>
+              <li>Restaurant, canteen, first-aid and baby corners; paid basement parking (485 vehicles)</li>
+              <li>Waterbody: BNS Nobojatra, LCT Jahangir, ML Surjodoy models</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-stone-100">Visit rules</h3>
+            <ul className="text-stone-300 space-y-1 list-disc pl-4">
+              <li>Photos allowed — no video inside galleries</li>
+              <li>Ticket covers indoor + outdoor, excluding Art Gallery; no concession tickets</li>
+              <li>Online tickets up to 3 days ahead; vacate rooms 30 min before close</li>
+              <li>Open 26 March, 21 November & 16 December despite holiday rule</li>
+              <li>Email: milmuseum.bd@gmail.com</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-stone-900/60 border border-stone-800 p-4 space-y-1.5">
+            <h3 className="text-sm font-bold text-stone-100">Institutional / student visits</h3>
+            <ul className="text-stone-300 space-y-1 list-disc pl-4">
+              <li>Apply on official pad to Director General, Military Museum, Bijoy Sarani</li>
+              <li>Send to milmuseum.bd@gmail.com / WhatsApp 01769017770 at least 7 working days ahead</li>
+              <li>Include institution, date/time, vehicles, contact, signature & seal</li>
+              <li>Confirm slot times when applying; no food in galleries</li>
+            </ul>
+            <a href="https://www.bangladeshmilitarymuseum.org/institutional-visit" target="_blank" rel="noreferrer" className="text-emerald-400 font-semibold hover:underline">Official institutional visit page ↗</a>
+          </div>
+        </div>
+        <p className="text-[11px] text-stone-500">Facilities, amenities and rules paraphrased from official museum pages, checked 2026-12-15. No current events calendar is published — check the official site/Facebook for notices. Wheelchair access is not stated on official pages — call ahead to confirm.</p>
         <p className="text-[11px] text-stone-500">
           Archive photos below keep their own credits where verified; unsourced/representative images are labelled honestly and are never called “verified”.
           Official museum photos are not copied here — visit the official site for its gallery.
