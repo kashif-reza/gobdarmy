@@ -164,11 +164,14 @@ export type EquipmentCategory =
   | 'Infantry & Small Arms'
   | 'Artillery & Rocket Systems'
   | 'Sensors, Radar & Comms' 
+  | 'Naval Weapons & Systems'
+  | 'Engineering, Logistics & Support'
   | 'Protective & Tactical Gear';
 
 export interface EquipmentItem {
   id: string;
   name: string;
+  nativeName?: string;
   category: EquipmentCategory;
   force: ForceType;
   image: string;
