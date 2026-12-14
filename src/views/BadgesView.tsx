@@ -4,6 +4,7 @@ import { useLang, t } from '../utils/i18n';
 import { BadgeCategory } from '../types/tactical';
 import { InsigniaView } from '../components/InsigniaView';
 import { Search, RotateCcw, Bookmark, ChevronRight, Award, Shield } from 'lucide-react';
+import { PhotoFilter, PhotoFilterValue, hasRealPhoto, matchesPhotoFilter } from '../components/PhotoFilter';
 
 export const BadgesView: React.FC = () => {
   const { badges, setSelectedBadge, toggleFavorite, isFavorite } = useShowcase();
@@ -12,6 +13,7 @@ export const BadgesView: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [photoFilter, setPhotoFilter] = useState<PhotoFilterValue>('all');
 
   const categories: BadgeCategory[] = [
     'National Gallantry Decoration',
@@ -31,14 +33,15 @@ export const BadgesView: React.FC = () => {
       const matchesForce = selectedForce === 'all' || b.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || b.category === selectedCategory;
 
-      return matchesSearch && matchesForce && matchesCategory;
+      return matchesSearch && matchesForce && matchesCategory && matchesPhotoFilter(b, photoFilter);
     });
-  }, [badges, searchQuery, selectedForce, selectedCategory]);
+  }, [badges, searchQuery, selectedForce, selectedCategory, photoFilter]);
 
   const handleReset = () => {
     setSearchQuery('');
     setSelectedForce('all');
     setSelectedCategory('all');
+    setPhotoFilter('all');
   };
 
   return (
@@ -81,6 +84,9 @@ export const BadgesView: React.FC = () => {
             <span>Reset</span>
           </button>
         </div>
+
+        <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={badges.length} withPhoto={badges.filter(hasRealPhoto).length} noun="badges" />
+        <p className="text-[11px] font-mono text-stone-500" aria-live="polite">Showing {filteredBadges.length} of {badges.length} badges{photoFilter === 'with' ? ' · With photo / ছবিসহ' : photoFilter === 'without' ? ' · Without photo / ছবি ছাড়া (schematic illustration only)' : ''}</p>
 
         {/* Filters */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
@@ -134,6 +140,11 @@ export const BadgesView: React.FC = () => {
               className="group rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 p-5 shadow-lg transition-all flex flex-col justify-between space-y-4"
             >
               <div>
+                {!badge.image && (
+                  <div className="mb-4 rounded-xl border border-dashed border-stone-700 p-3 text-[11px] text-stone-400 leading-relaxed">
+                    Without photo / ছবি ছাড়া — no verified free-licence photo yet; schematic illustration only, not the official insignia.
+                  </div>
+                )}
                 {badge.image && (
                   <div className="mb-4">
                     <div className="rounded-xl bg-stone-100 p-3 flex items-center justify-center h-40 overflow-hidden">

@@ -4,8 +4,11 @@
  * cross-checked against official/DGDP references cited in those lists.
  * Quantities are reported figures; sources vary. Planned/on-order types
  * (J-10CE, Eurofighter, JF-17, T-129, UH-60, RQ-21/RQ-12B) are NOT listed
- * as in service. No free photo verified for these entries yet, so an
- * honest placeholder is shown rather than a wrong-item photo.
+ * as in service. Photos added 2026-12-15 only where a free-licence file
+ * was verified on Wikimedia Commons (per-file licence + author checked);
+ * Bangladesh-service photos are credited as such, other-service photos of
+ * the same type are labelled "representative example". Remaining entries
+ * keep an honest placeholder rather than a wrong-item photo.
  */
 import { EquipmentItem, EquipmentCategory, ForceType } from '../types/tactical';
 
@@ -108,6 +111,41 @@ const ROWS: Row[] = [
   ['equip-defender-x12','Defender / X12 High-Speed Patrol Boats','দ্রুতগতির টহল নৌযান',NV,N,'United States','High-speed patrol/interceptor boats, grouped','Harbour, riverine and coastal rapid response.',SHIPS],
 ];
 
+
+// Verified free-licence photos (Commons file page checked 2026-12-15).
+// [Commons file name, credit]. "Representative" = same type, other service.
+const REP = ' — representative example of the type, not a Bangladesh unit, via Wikimedia Commons';
+const BD = ' — via Wikimedia Commons';
+const PHOTOS: Record<string, [string, string]> = {
+  'equip-browning-hi-power': ['FN Hi Power.jpg', 'U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives, Public Domain' + REP],
+  'equip-type-54-pistol': ['China 7.62mm Type 54 Pistol at Small Arms Museum.jpg', 'Zheng Zhou, CC BY-SA 4.0' + REP],
+  'equip-kriss-vector': ['Kriss Vector Right.JPG', 'Michael E. Cumpston, CC BY-SA 4.0' + REP],
+  'equip-zastava-m5966': ['Yugoslavian SKS M59 66.JPG', 'Datepalm, Public Domain' + REP],
+  'equip-rpd': ['LMG-RPD-44.jpg', 'Atirador, CC BY-SA 3.0' + REP],
+  'equip-zastava-m87': ['Bangladesh Army Zastava M87.jpg', 'Nafis Fuad Ayon, CC BY-SA 2.0' + BD],
+  'equip-dshk': ['12,7-мм станковый пулемёт ДШК образца 1938 года (3-1).jpg', 'George Shuklin, CC BY-SA 1.0' + REP],
+  'equip-milkor-mgl': ['40 mm granatrevolver Armscor MGL (4).jpg', 'Armémuseum, CC BY 4.0' + REP],
+  'equip-hj8-baktar-shikan': ['BaktarShikan3.JPG', 'KIZILSUNGUR, Public Domain' + REP],
+  'equip-type-69-rpg': ['Type 69 RPG @ PA 122nd Anniversary Caravan.jpg', 'Rhk111, CC BY-SA 4.0' + REP],
+  'equip-type-59-aa': ['Type 59 anti air.jpg', 'Thehistorianisaac, CC0' + REP],
+  'equip-tata-mrap': ['MPV Tata.jpg', 'SashankInAnitquity, CC BY-SA 4.0' + REP],
+  'equip-bozena-5': ['Bozena 5.jpg', 'MartinPlodek, CC BY-SA 4.0' + REP],
+  'equip-cessna-152': ['Bangladesh Army Aviation Cessna 152s. (38191299135).jpg', 'Shadman Samee, CC BY-SA 2.0' + BD],
+  'equip-cessna-208': ['Cessna Grand Caravan, EBACE 2018, Le Grand-Saconnex (BL7C0521).jpg', 'Matti Blume, CC BY-SA 4.0' + REP],
+  'equip-c130b': ['S3-AGD Lockheed C-130B Hercules Bangladesh Air Force.jpg', 'Md Shaifuzzaman Ayon, CC BY-SA 4.0' + BD],
+  'equip-grob-g115': ['G-GPSR Grob G115 (23705735433).jpg', 'James from Cheltenham, CC BY-SA 2.0' + REP],
+  'equip-aw119': ['AgustaWestland AW119 - Victory Day Formation Flying 2021 - Bangladesh Air Force - VGHS.jpg', 'Md Shaifuzzaman Ayon, CC BY-SA 4.0' + BD],
+  'equip-otomat': ['Otomat Mk 2 MGP 2007.jpg', 'Cloudaoc, CC BY 3.0' + REP],
+  'equip-c802': ['C-802 anti ship missile.JPG', 'Mak Hon Keong, CC BY-SA 4.0' + REP],
+  'equip-m240b': ['PEO M240B Profile.jpg', 'PEO Soldier, U.S. Army, Public Domain' + REP],
+  'equip-fn-mag-l44a1': ['FN MAG Machine Gun Left.jpg', 'FN Herstal, CC BY-SA 2.0 — FN MAG family; naval L44A1 variant' + REP],
+  'equip-cis-50mg': ['CIS 50 HMG.jpg', 'Dave1185, CC BY-SA 3.0' + REP],
+  'equip-daewoo-k7': ['K7 submachine gun.jpg', 'War Memorial of Korea Open Archives, KOGL Type 1' + REP],
+  'equip-sig-p226': ['Sig Sauer P226 Legion 1.jpg', 'IrrationalBeing, CC BY-SA 4.0 — P226 Legion variant' + REP],
+};
+const commonsImg = (f: string) =>
+  `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1024`;
+
 export const WEAPONS_EXPANSION: EquipmentItem[] = ROWS.map(
   ([id, name, nativeName, category, force, manufacturerOrigin, spec, role, sourceUrl]) => ({
     id,
@@ -115,8 +153,8 @@ export const WEAPONS_EXPANSION: EquipmentItem[] = ROWS.map(
     nativeName,
     category,
     force,
-    image: NO_PHOTO,
-    photoCredit: 'Placeholder — no free-licence photo verified yet; photo not faked',
+    image: PHOTOS[id] ? commonsImg(PHOTOS[id][0]) : NO_PHOTO,
+    photoCredit: PHOTOS[id] ? PHOTOS[id][1] : 'Placeholder — no free-licence photo verified yet; photo not faked',
     description: `${role} Listed in open equipment lists checked 2026-12-15; quantities, where shown, are reported figures and sources vary.`,
     generalPurpose: role,
     manufacturerOrigin,

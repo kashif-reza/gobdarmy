@@ -3,6 +3,7 @@ import { useShowcase } from '../context/ShowcaseContext';
 import { useLang, t } from '../utils/i18n';
 import { EquipmentCategory } from '../types/tactical';
 import { Search, RotateCcw, SlidersHorizontal, Shield, ChevronRight, Bookmark } from 'lucide-react';
+import { PhotoFilter, PhotoFilterValue, hasRealPhoto, matchesPhotoFilter } from '../components/PhotoFilter';
 
 export const EquipmentView: React.FC = () => {
   const { equipment, setSelectedEquipment, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
@@ -12,6 +13,7 @@ export const EquipmentView: React.FC = () => {
   const [selectedForce, setSelectedForce] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'force' | 'category'>('name');
+  const [photoFilter, setPhotoFilter] = useState<PhotoFilterValue>('all');
 
   const categories: EquipmentCategory[] = [
     'Aviation & Combat Aircraft',
@@ -57,7 +59,7 @@ export const EquipmentView: React.FC = () => {
       const matchesForce = selectedForce === 'all' || eq.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || eq.category === selectedCategory;
 
-      return matchesSearch && matchesForce && matchesCategory;
+      return matchesSearch && matchesForce && matchesCategory && matchesPhotoFilter(eq, photoFilter);
     });
     return [...list].sort((a, b) =>
       sortBy === 'name'
@@ -66,13 +68,14 @@ export const EquipmentView: React.FC = () => {
           ? a.force.localeCompare(b.force) || a.name.localeCompare(b.name)
           : a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
     );
-  }, [equipment, searchQuery, selectedForce, selectedCategory, sortBy]);
+  }, [equipment, searchQuery, selectedForce, selectedCategory, sortBy, photoFilter]);
 
   const handleReset = () => {
     setSearchQuery('');
     setSelectedForce('all');
     setSelectedCategory('all');
     setSortBy('name');
+    setPhotoFilter('all');
   };
 
   return (
@@ -128,10 +131,13 @@ export const EquipmentView: React.FC = () => {
           </div>
         </div>
 
+        <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={equipment.length} withPhoto={equipment.filter(hasRealPhoto).length} noun="equipment items" />
+
         <p className="text-[11px] font-mono text-stone-500 pt-1" aria-live="polite">
           Showing {filteredEquipment.length} of {equipment.length} equipment items
           {selectedCategory !== 'all' ? ` · ${selectedCategory}` : ''}
           {selectedForce !== 'all' ? ` · ${selectedForce}` : ''}
+          {photoFilter === 'with' ? ' · With photo / ছবিসহ' : photoFilter === 'without' ? ' · Without photo / ছবি ছাড়া' : ''}
         </p>
 
         {/* Filters */}
@@ -251,8 +257,9 @@ export const EquipmentView: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="text-[11px] font-mono text-stone-500 pt-2 border-t border-stone-800">
-                  {eq.manufacturerOrigin}
+                <div className="text-[11px] font-mono text-stone-500 pt-2 border-t border-stone-800 space-y-1">
+                  <div>{eq.manufacturerOrigin}</div>
+                  {eq.photoCredit && <div className="text-[10px] leading-relaxed">Photo: {eq.photoCredit}</div>}
                 </div>
 
                 {/* Footer Controls */}

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { UniformCategory } from '../types/tactical';
 import { Search, RotateCcw, Eye, SlidersHorizontal, Shirt, ChevronRight } from 'lucide-react';
+import { PhotoFilter, PhotoFilterValue, hasRealPhoto, matchesPhotoFilter } from '../components/PhotoFilter';
 
 export const UniformsView: React.FC = () => {
   const { uniforms, setSelectedUniform, addToCompare, isComparing } = useShowcase();
@@ -9,6 +10,7 @@ export const UniformsView: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [photoFilter, setPhotoFilter] = useState<PhotoFilterValue>('all');
 
   const categories: UniformCategory[] = [
     'Combat & Field Dress',
@@ -37,14 +39,15 @@ export const UniformsView: React.FC = () => {
       const matchesForce = selectedForce === 'all' || u.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || u.category === selectedCategory;
 
-      return matchesSearch && matchesForce && matchesCategory;
+      return matchesSearch && matchesForce && matchesCategory && matchesPhotoFilter(u, photoFilter);
     });
-  }, [uniforms, searchQuery, selectedForce, selectedCategory]);
+  }, [uniforms, searchQuery, selectedForce, selectedCategory, photoFilter]);
 
   const handleReset = () => {
     setSearchQuery('');
     setSelectedForce('all');
     setSelectedCategory('all');
+    setPhotoFilter('all');
   };
 
   return (
@@ -87,6 +90,8 @@ export const UniformsView: React.FC = () => {
             <span>Reset</span>
           </button>
         </div>
+
+        <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={uniforms.length} withPhoto={uniforms.filter(hasRealPhoto).length} noun="uniforms" />
 
         {/* Filter Rows */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">

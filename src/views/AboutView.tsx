@@ -1,6 +1,7 @@
 import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { Info, HelpCircle, ShieldCheck, BookOpen, Search, Bookmark, Timer, ExternalLink } from 'lucide-react';
+import { PhotoSourcesGuide } from '../components/PhotoSourcesGuide';
 
 const faqs: { q: string; a: string }[] = [
   {
@@ -28,8 +29,8 @@ const faqs: { q: string; a: string }[] = [
     a: 'Try ISSB Bro (issbbro-three.vercel.app), the sister preparation site from the same maker: eligibility checker, preliminary written mocks, medical self-check, PAT fitness plan and the 4-day ISSB. It is an independent prep site, not an official ISSB or Armed Forces website.',
   },
   {
-    q: 'Why do some photos not match the item shown?',
-    a: 'Most photos now show the actual item, from Wikimedia Commons — see Photo credits below. A few items still use an illustrative photo where no freely licensed photo of the exact item exists, such as the Air Force flight suit and the Navy working blue dress. Where a photo is only illustrative, the item text is what matters.',
+    q: 'Why do some items have no photo — and where can I find images I can use legally?',
+    a: 'Where no verified free-licence photo exists, the item shows an honest placeholder instead of a wrong photo. Use the All / With photo (ছবিসহ) / Without photo (ছবি ছাড়া) filter in Equipment, Uniforms and Badges to separate them. Legal sources — Wikimedia Commons (per-file CC0/CC BY/CC BY-SA/Public Domain), DVIDS/U.S. government, Bangladesh PID and GODL-India — are explained with credit rules in “Where to find proper images you can use legally” below.',
   },
 ];
 
@@ -183,6 +184,8 @@ export const AboutView: React.FC = () => {
           </li>
         </ul>
       </section>
+
+      <PhotoSourcesGuide />
 
       {/* Photo & source credits */}
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
