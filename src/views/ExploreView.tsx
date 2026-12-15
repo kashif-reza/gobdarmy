@@ -236,9 +236,9 @@ export const ExploreView: React.FC = () => {
 
       {lang === 'bn' && (
         <section aria-label="বাংলা বিভাগ" className="rounded-2xl bg-[#090f0c] border border-emerald-800/60 p-5 sm:p-6 shadow-lg space-y-4">
-          <h2 className="text-2xl font-bold text-stone-100 font-display">বাংলা বিভাগ — সবকিছু বাংলায়</h2>
+          <h2 className="text-2xl font-bold text-stone-100 font-display">বাংলা বিভাগ — মূল বিষয় বাংলায়</h2>
           <p className="text-sm text-stone-300 leading-relaxed">
-            এই বিভাগে সশস্ত্র বাহিনীর সম্পূর্ণ ধারণা বাংলায় দেওয়া হলো। সরঞ্জাম, জাহাজ ও বিমানের নাম ইংরেজিতে রাখা হয়েছে যাতে ISSB শিক্ষার্থীরা আসল নাম চিনতে পারে, ব্যাখ্যা বাংলায়।
+            এই বিভাগে সশস্ত্র বাহিনীর মূল ধারণা বাংলায় দেওয়া হলো — সব পৃষ্ঠা এখনো পুরোপুরি বাংলায় হয়নি। সরঞ্জাম, জাহাজ ও বিমানের নাম ইংরেজিতে রাখা হয়েছে যাতে ISSB শিক্ষার্থীরা আসল নাম চিনতে পারে, ব্যাখ্যা বাংলায়।
             বিস্তারিত ক্যাটালগের কিছু দীর্ঘ বিবরণ এখনো ইংরেজিতে আছে — শিরোনাম, নেভিগেশন ও সারসংক্ষেপ বাংলায় করা হয়েছে।
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -258,7 +258,7 @@ export const ExploreView: React.FC = () => {
       )}
       {lang === 'en' && (
         <button onClick={() => setLang('bn')} className="w-full text-left rounded-2xl bg-emerald-950 border border-emerald-700/60 p-4 text-sm text-stone-100 hover:border-[#c5a059] transition-colors cursor-pointer">
-          <strong>বাংলা বিভাগ:</strong> সবকিছু বাংলায় পড়তে এখানে চাপ দিন — সেনা, নৌ ও বিমান বাহিনী, সরঞ্জাম, পদক, পদ ও দায়িত্ব, প্রশিক্ষণ এবং ISSB প্রস্তুতি।
+          <strong>বাংলা বিভাগ:</strong> মূল বিষয় বাংলায় পড়তে এখানে চাপ দিন — সেনা, নৌ ও বিমান বাহিনী, সরঞ্জাম, পদক, পদ ও দায়িত্ব, প্রশিক্ষণ এবং ISSB প্রস্তুতি।
         </button>
       )}
 

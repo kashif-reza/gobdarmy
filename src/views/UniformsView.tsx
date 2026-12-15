@@ -2,7 +2,32 @@ import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { UniformCategory } from '../types/tactical';
 import { Search, RotateCcw, Eye, SlidersHorizontal, Shirt, ChevronRight } from 'lucide-react';
-import { PhotoFilter, PhotoFilterValue, hasRealPhoto, matchesPhotoFilter } from '../components/PhotoFilter';
+import { PhotoFilterValue } from '../components/PhotoFilter';
+
+/**
+ * Honest photo-kind classification (view-level; audit 2026-12-15).
+ * Every current uniform photo shows Bangladesh personnel, so they are
+ * 'bangladesh-photo'; entries still on the placeholder are 'none'.
+ * Representative / schematic / illustration are recognised from the
+ * credit text so a future non-BD or drawn image can never silently
+ * pass as a Bangladesh photo.
+ */
+type PhotoKind = 'bangladesh-photo' | 'representative' | 'schematic' | 'illustration' | 'none';
+const KIND_LABEL: Record<PhotoKind, string> = {
+  'bangladesh-photo': 'Bangladesh photo · বাংলাদেশের ছবি',
+  representative: 'Representative photo · প্রতিনিধিত্বমূলক ছবি',
+  schematic: 'Schematic · পরিকল্পিত চিত্র',
+  illustration: 'Illustration · অঙ্কিত চিত্র',
+  none: 'No photo yet · এখনো ছবি নেই',
+};
+function photoKind(u: { image?: string; imageCredit?: string }): PhotoKind {
+  const credit = (u.imageCredit ?? '').toLowerCase();
+  if (!u.image || u.image.includes('no-photo') || credit.includes('no free-licence photo')) return 'none';
+  if (credit.includes('representative')) return 'representative';
+  if (credit.includes('schematic') || credit.includes('redrawn')) return 'schematic';
+  if (credit.includes('illustration')) return 'illustration';
+  return 'bangladesh-photo';
+}
 
 export const UniformsView: React.FC = () => {
   const { uniforms, setSelectedUniform, addToCompare, isComparing } = useShowcase();
@@ -39,7 +64,9 @@ export const UniformsView: React.FC = () => {
       const matchesForce = selectedForce === 'all' || u.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || u.category === selectedCategory;
 
-      return matchesSearch && matchesForce && matchesCategory && matchesPhotoFilter(u, photoFilter);
+      const kind = photoKind(u);
+      const matchesPhoto = photoFilter === 'all' || (photoFilter === 'with' ? kind !== 'none' : kind === 'none');
+      return matchesSearch && matchesForce && matchesCategory && matchesPhoto;
     });
   }, [uniforms, searchQuery, selectedForce, selectedCategory, photoFilter]);
 
@@ -66,6 +93,13 @@ export const UniformsView: React.FC = () => {
         <p className="text-xs text-stone-500 mt-2">
           Showing {filteredUniforms.length} of {uniforms.length} uniforms · ইউনিফর্ম ক্যাটালগ — প্রতিটি পোশাকের বাংলা নাম ও সারসংক্ষেপ, উৎস ও ছবির কৃতিত্ব দেওয়া আছে। যেখানে ফ্রি লাইসেন্সের ছবি যাচাই করা যায়নি, সেখানে ভুল ছবি না দিয়ে স্পষ্ট প্লেসহোল্ডার দেওয়া হয়েছে।
         </p>
+        <p className="text-xs text-stone-500 mt-1" aria-live="polite">
+          {(Object.keys(KIND_LABEL) as PhotoKind[])
+            .map((k) => ({ k, n: uniforms.filter((u) => photoKind(u) === k).length }))
+            .filter(({ n }) => n > 0)
+            .map(({ k, n }) => `${KIND_LABEL[k]}: ${n}`)
+            .join(' · ')}
+        </p>
       </div>
 
       {/* Search & Filters */}
@@ -91,7 +125,25 @@ export const UniformsView: React.FC = () => {
           </button>
         </div>
 
-        <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={uniforms.length} withPhoto={uniforms.filter(hasRealPhoto).length} noun="uniforms" />
+        <div className="space-y-1.5">
+          <div role="group" aria-label="Filter uniforms by image" className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs w-fit max-w-full">
+            {([
+              { key: 'all', label: `All · সব (${uniforms.length})` },
+              { key: 'with', label: `With image · ছবিসহ (${uniforms.filter((u) => photoKind(u) !== 'none').length})` },
+              { key: 'without', label: `No photo yet · এখনো ছবি নেই (${uniforms.filter((u) => photoKind(u) === 'none').length})` },
+            ] as { key: PhotoFilterValue; label: string }[]).map((o) => (
+              <button key={o.key} onClick={() => setPhotoFilter(o.key)} aria-pressed={photoFilter === o.key}
+                className={`px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${photoFilter === o.key ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm' : 'text-stone-400 hover:text-stone-200'}`}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-[11px] text-stone-500 leading-relaxed">
+            {photoFilter === 'without'
+              ? 'No verified free-licence photo yet for these — an honest placeholder is shown, never a wrong or foreign uniform. এখনো যাচাই করা ফ্রি ছবি নেই, তাই ভুল ছবি দেওয়া হয়নি।'
+              : 'Each card is labelled by image kind — Bangladesh photo, representative, schematic, illustration, or no photo yet. প্রতিটি কার্ডে ছবির ধরন লেখা আছে।'}
+          </p>
+        </div>
 
         {/* Filter Rows */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
@@ -161,6 +213,9 @@ export const UniformsView: React.FC = () => {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
+                <span className="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/20 text-stone-100">
+                  {KIND_LABEL[photoKind(uniform)]}
+                </span>
 
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
                   <div className="flex gap-1.5">
@@ -198,8 +253,8 @@ export const UniformsView: React.FC = () => {
                   {uniform.banglaSummary && (
                     <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-1.5">{uniform.banglaSummary}</p>
                   )}
-                  {uniform.imageCredit && (
-                    <p className="text-[10px] text-stone-500 mt-2">Photo: {uniform.imageCredit}</p>
+                  {uniform.imageCredit && photoKind(uniform) !== 'none' && (
+                      <p className="text-[10px] text-stone-500 mt-2">{photoKind(uniform) === 'illustration' ? 'Illustration' : photoKind(uniform) === 'schematic' ? 'Schematic' : 'Photo'}: {uniform.imageCredit}</p>
                   )}
                 </div>
 

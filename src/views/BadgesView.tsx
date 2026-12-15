@@ -4,7 +4,39 @@ import { useLang, t } from '../utils/i18n';
 import { BadgeCategory } from '../types/tactical';
 import { InsigniaView } from '../components/InsigniaView';
 import { Search, RotateCcw, Bookmark, ChevronRight, Award, Shield } from 'lucide-react';
-import { PhotoFilter, PhotoFilterValue, hasRealPhoto, matchesPhotoFilter } from '../components/PhotoFilter';
+import { PhotoFilterValue } from '../components/PhotoFilter';
+
+/**
+ * Honest photo-kind classification (view-level, because core badges live
+ * in defenseData.ts and expansion badges in expansionData.ts; audit
+ * 2026-12-15). Medal images here are illustrations/cut-outs, not
+ * photographs, and the redrawn formation sign is a schematic — neither
+ * may be counted or labelled as a "photo". Only a credit that explicitly
+ * says representative/schematic/illustration changes the kind, and a
+ * badge with no image is 'none' (schematic icon only, never the badge).
+ * NOTE 2026-12-15: BAF Pilot Brevet Commons file
+ * "Bangladesh Air Force (BAF) Aviator Badge.png" claims CC BY-SA 4.0
+ * but its file page lists author "Unknown author" and source
+ * wingcollector.com with no permission — licence not trustworthy, so
+ * the brevet deliberately stays 'none' until a verified free image.
+ */
+type PhotoKind = 'bangladesh-photo' | 'representative' | 'schematic' | 'illustration' | 'none';
+const KIND_LABEL: Record<PhotoKind, string> = {
+  'bangladesh-photo': 'Bangladesh photo · বাংলাদেশের ছবি',
+  representative: 'Representative photo · প্রতিনিধিত্বমূলক ছবি',
+  schematic: 'Schematic — not official insignia · পরিকল্পিত চিত্র — অফিসিয়াল ইনসিগনিয়া নয়',
+  illustration: 'Illustration · অঙ্কিত চিত্র',
+  none: 'No photo yet · এখনো ছবি নেই',
+};
+function photoKind(b: { image?: string; imageCredit?: string }): PhotoKind {
+  const credit = (b.imageCredit ?? '').toLowerCase();
+  if (!b.image || b.image.includes('no-photo') || credit.includes('no free-licence photo')) return 'none';
+  if (credit.includes('representative')) return 'representative';
+  if (credit.includes('schematic') || credit.includes('redrawn') || b.image.toLowerCase().includes('.svg')) return 'schematic';
+  // All remaining badge/medal images in this catalogue are illustrations
+  // or cut-outs (credits say so); never upgrade one to "photo" by default.
+  return 'illustration';
+}
 
 export const BadgesView: React.FC = () => {
   const { badges, setSelectedBadge, toggleFavorite, isFavorite } = useShowcase();
@@ -33,7 +65,9 @@ export const BadgesView: React.FC = () => {
       const matchesForce = selectedForce === 'all' || b.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || b.category === selectedCategory;
 
-      return matchesSearch && matchesForce && matchesCategory && matchesPhotoFilter(b, photoFilter);
+      const kind = photoKind(b);
+      const matchesPhoto = photoFilter === 'all' || (photoFilter === 'with' ? kind !== 'none' : kind === 'none');
+      return matchesSearch && matchesForce && matchesCategory && matchesPhoto;
     });
   }, [badges, searchQuery, selectedForce, selectedCategory, photoFilter]);
 
@@ -60,6 +94,14 @@ export const BadgesView: React.FC = () => {
         <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
           Medals with a free-licence image show that image with credit (some are illustrations of the medal). Badges without a verified free image are shown as schematic illustrations — not the official insignia. Future-war gallantry categories have no known recipients yet.
         </p>
+        <p className="text-xs text-stone-500 mt-1" aria-live="polite">
+          {(Object.keys(KIND_LABEL) as PhotoKind[])
+            .map((k) => ({ k, n: badges.filter((b) => photoKind(b) === k).length }))
+            .filter(({ n }) => n > 0)
+            .map(({ k, n }) => `${KIND_LABEL[k]}: ${n}`)
+            .join(' · ')}
+          {' '}— medal illustrations are not photographs. পদকের অঙ্কিত চিত্রকে ছবি বলা হয়নি।
+        </p>
       </div>
 
       {/* Search & Filter Bar */}
@@ -85,8 +127,26 @@ export const BadgesView: React.FC = () => {
           </button>
         </div>
 
-        <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={badges.length} withPhoto={badges.filter(hasRealPhoto).length} noun="badges" />
-        <p className="text-[11px] font-mono text-stone-500" aria-live="polite">Showing {filteredBadges.length} of {badges.length} badges{photoFilter === 'with' ? ' · With photo / ছবিসহ' : photoFilter === 'without' ? ' · Without photo / ছবি ছাড়া (schematic illustration only)' : ''}</p>
+        <div className="space-y-1.5">
+          <div role="group" aria-label="Filter badges by image" className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs w-fit max-w-full">
+            {([
+              { key: 'all', label: `All · সব (${badges.length})` },
+              { key: 'with', label: `With image · ছবিসহ (${badges.filter((b) => photoKind(b) !== 'none').length})` },
+              { key: 'without', label: `No photo yet · এখনো ছবি নেই (${badges.filter((b) => photoKind(b) === 'none').length})` },
+            ] as { key: PhotoFilterValue; label: string }[]).map((o) => (
+              <button key={o.key} onClick={() => setPhotoFilter(o.key)} aria-pressed={photoFilter === o.key}
+                className={`px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${photoFilter === o.key ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm' : 'text-stone-400 hover:text-stone-200'}`}>
+                {o.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-[11px] text-stone-500 leading-relaxed">
+            {photoFilter === 'without'
+              ? 'No verified free-licence image yet for these — schematic icon only, not the official insignia, and never a wrong badge. এখনো যাচাই করা ফ্রি ছবি নেই।'
+              : '“With image” includes medal illustrations and the redrawn schematic sign — each card is labelled by kind, so an illustration is never called a photo. প্রতিটি কার্ডে ছবির ধরন লেখা আছে।'}
+          </p>
+        </div>
+        <p className="text-[11px] font-mono text-stone-500" aria-live="polite">Showing {filteredBadges.length} of {badges.length} badges{photoFilter === 'with' ? ' · With image / ছবিসহ' : photoFilter === 'without' ? ' · No photo yet / এখনো ছবি নেই (schematic illustration only)' : ''}</p>
 
         {/* Filters */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
@@ -142,11 +202,14 @@ export const BadgesView: React.FC = () => {
               <div>
                 {!badge.image && (
                   <div className="mb-4 rounded-xl border border-dashed border-stone-700 p-3 text-[11px] text-stone-400 leading-relaxed">
-                    Without photo / ছবি ছাড়া — no verified free-licence photo yet; schematic illustration only, not the official insignia.
+                    {KIND_LABEL.none} — no verified free-licence image yet; schematic illustration only, not the official insignia. পরিকল্পিত চিত্র — অফিসিয়াল ইনসিগনিয়া নয়।
                   </div>
                 )}
                 {badge.image && (
                   <div className="mb-4">
+                    <span className="inline-block text-[10px] font-mono px-2 py-0.5 mb-2 rounded bg-stone-900 border border-stone-700 text-stone-300">
+                      {KIND_LABEL[photoKind(badge)]}
+                    </span>
                     <div className="rounded-xl bg-stone-100 p-3 flex items-center justify-center h-40 overflow-hidden">
                       <img
                         src={badge.image}
@@ -157,7 +220,7 @@ export const BadgesView: React.FC = () => {
                     </div>
                     {badge.imageCredit && (
                       <div className="text-[10px] text-stone-500 font-mono mt-1.5 leading-relaxed">
-                        Photo: {badge.imageCredit}
+                        {photoKind(badge) === 'illustration' ? 'Illustration' : photoKind(badge) === 'schematic' ? 'Schematic' : 'Photo'}: {badge.imageCredit}
                       </div>
                     )}
                   </div>

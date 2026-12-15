@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
-import { ArchivalExhibitItem } from '../types/tactical';
+import { ArchivalExhibit } from '../data/archivalData';
 import { soundEngine } from '../utils/audio';
 import {
   RotateCw,
@@ -24,9 +24,30 @@ import {
 } from 'lucide-react';
 
 interface ArchivalFlipCardProps {
-  exhibit: ArchivalExhibitItem;
-  onExamine: (exhibit: ArchivalExhibitItem) => void;
+  exhibit: ArchivalExhibit;
+  onExamine: (exhibit: ArchivalExhibit) => void;
 }
+
+const KIND_LABEL: Record<ArchivalExhibit['photoKind'], string> = {
+  'bd-photo': 'Bangladesh photo',
+  'museum-photo': 'Museum photo',
+  document: 'Document',
+};
+
+const CreditLine: React.FC<{ exhibit: ArchivalExhibit }> = ({ exhibit }) => (
+  <p className="text-[11px] leading-snug text-stone-500">
+    {KIND_LABEL[exhibit.photoKind]}: {exhibit.photoCredit}{' '}
+    <a
+      href={exhibit.photoSource}
+      target="_blank"
+      rel="noreferrer"
+      onClick={(e) => e.stopPropagation()}
+      className="text-[#c5a059] hover:underline whitespace-nowrap"
+    >
+      Source ↗
+    </a>
+  </p>
+);
 
 const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine }) => {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -94,7 +115,8 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
           <div className="relative flex-1 bg-stone-950 overflow-hidden flex items-center justify-center p-2.5">
             <img
               src={exhibit.image}
-              alt={exhibit.title}
+              alt={`${exhibit.title} (${KIND_LABEL[exhibit.photoKind]}: ${exhibit.photoCredit})`}
+              loading="lazy"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500 shadow-md"
             />
@@ -134,6 +156,9 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
               <p className="text-xs text-stone-400 line-clamp-2 mt-1 leading-relaxed">
                 {exhibit.curatorialSummary}
               </p>
+              <div className="mt-1.5">
+                <CreditLine exhibit={exhibit} />
+              </div>
             </div>
 
             {/* Flip Action Trigger Bar */}
@@ -146,7 +171,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
               <button
                 onClick={handleFlip}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-[#c5a059]/20 text-[#c5a059] border border-stone-700/80 hover:border-[#c5a059] text-xs font-medium transition-all shadow-sm cursor-pointer"
-                title="Flip to reveal the classified story behind this image"
+                title="Flip to read the story behind this image"
               >
                 <RotateCw className="w-3.5 h-3.5" />
                 <span>Flip Card</span>
@@ -165,7 +190,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
                   {exhibit.accessionNumber}
                 </span>
                 <span className="text-[11px] font-mono text-stone-400 uppercase">
-                  Classified Dossier
+                  Exhibit Notes
                 </span>
               </div>
               <button
@@ -204,6 +229,8 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
             )}
           </div>
 
+          <CreditLine exhibit={exhibit} />
+
           {/* Back Footer Actions */}
           <div className="pt-3 border-t border-stone-800 flex items-center justify-between gap-2">
             <button
@@ -232,7 +259,10 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
 };
 
 export const MuseumArchiveGallery: React.FC = () => {
-  const { archivalExhibits, setSelectedExhibit } = useShowcase();
+  const { archivalExhibits: rawExhibits, setSelectedExhibit } = useShowcase();
+  // Runtime objects carry photoCredit/photoSource/photoKind (see archivalData);
+  // the shared context type predates those fields.
+  const archivalExhibits = rawExhibits as ArchivalExhibit[];
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -240,31 +270,40 @@ export const MuseumArchiveGallery: React.FC = () => {
   const [selectedEra, setSelectedEra] = useState<string>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'curator'>('grid');
 
-  const categories = [
-    { id: 'all', label: 'All Exhibits' },
-    { id: 'Museum Showcase', label: 'Museum Pavilion' },
-    { id: 'Fleet & Warships', label: 'Naval Fleet & SWADS' },
-    { id: 'Aviation & Pilots', label: 'Air Force & Flightlines' },
-    { id: 'Special Forces & Commandos', label: 'Para Commandos & Special Ops' },
-    { id: 'Insignia & Regalia', label: 'Insignia & Crests' },
-    { id: 'Leadership & Heritage', label: 'Commanders & Academies' },
-    { id: 'Humanitarian & Peacekeeping', label: 'Humanitarian Missions' },
+  // Filter options are generated from the data so a category/force/era present
+  // in the exhibits can never be missing from the filter row.
+  const CATEGORY_LABELS: Record<string, string> = {
+    'Museum Showcase': 'Museum Pavilion',
+    'Fleet & Warships': 'Fleet, Armour & Parade',
+    'Aviation & Pilots': 'Air Force & Flightlines',
+    'Special Forces & Commandos': 'Para Commandos & Special Ops',
+    'Insignia & Regalia': 'Insignia & Crests',
+    'Leadership & Heritage': 'Commanders & Academies',
+    'Humanitarian & Peacekeeping': 'Humanitarian & Peacekeeping',
+  };
+  const FORCE_LABELS: Record<string, string> = {
+    'Bangladesh Army': 'Army',
+    'Bangladesh Navy': 'Navy',
+    'Bangladesh Air Force': 'Air Force',
+    'Joint Armed Forces': 'Joint / Humanitarian',
+    'National Defense Heritage': 'Heritage',
+  };
+  const ERA_LABELS: Record<string, string> = {
+    '1971 Liberation War': '1971 Liberation War',
+    'Post-Independence & 1970s': '1970s Post-Independence',
+    '1980-2000 Modernization': '1980–2000 Modernisation',
+    '2000-Present Forces Goal 2030': 'Modern Forces Goal 2030',
+  };
+  const derive = (key: 'category' | 'force' | 'era', labels: Record<string, string>, allLabel: string) => [
+    { id: 'all', label: allLabel },
+    ...Array.from(new Set(archivalExhibits.map((e) => e[key]))).map((id) => ({
+      id,
+      label: labels[id] || id,
+    })),
   ];
-
-  const forces = [
-    { id: 'all', label: 'All Wings' },
-    { id: 'Bangladesh Army', label: 'Army' },
-    { id: 'Bangladesh Navy', label: 'Navy' },
-    { id: 'Bangladesh Air Force', label: 'Air Force' },
-    { id: 'Joint Armed Forces', label: 'Joint / Humanitarian' },
-  ];
-
-  const eras = [
-    { id: 'all', label: 'All Eras' },
-    { id: '1971 Liberation War', label: '1971 Liberation War' },
-    { id: 'Post-Independence & 1970s', label: '1970s Post-Independence' },
-    { id: '2000-Present Forces Goal 2030', label: 'Modern Forces Goal 2030' },
-  ];
+  const categories = derive('category', CATEGORY_LABELS, 'All Exhibits');
+  const forces = derive('force', FORCE_LABELS, 'All Wings');
+  const eras = derive('era', ERA_LABELS, 'All Eras');
 
   const filteredExhibits = useMemo(() => {
     return archivalExhibits.filter((item) => {
@@ -311,14 +350,14 @@ export const MuseumArchiveGallery: React.FC = () => {
           </h1>
 
           <p className="text-sm sm:text-base text-stone-300 leading-relaxed text-balance">
-            Explore 28 historical photographs capturing the identity, warships, aircraft, elite commandos, and leadership of Bangladesh’s Armed Forces. Each card is interactive—flip the card to uncover the rich historical narrative, tactical context, and the story behind the photograph.
+            Explore {archivalExhibits.length} credited photographs and documents — from Mukti Bahini fighters in 1971 to today's frigates, fighters and peacekeepers — sequenced by era. Every image is a Wikimedia Commons file with its author and licence shown on the card and linked to its source page. Flip a card to read the story behind the image.
           </p>
 
           {/* Quick Statistics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
             <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
-              <div className="font-mono text-xl font-bold text-[#c5a059]">28 Exhibits</div>
-              <div className="text-[11px] text-stone-400">Photographic Records — credits on cards</div>
+              <div className="font-mono text-xl font-bold text-[#c5a059]">{archivalExhibits.length} Exhibits</div>
+              <div className="text-[11px] text-stone-400">Author + licence on every card</div>
             </div>
             <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
               <div className="font-mono text-xl font-bold text-emerald-400">3D Flip Cards</div>
@@ -329,8 +368,8 @@ export const MuseumArchiveGallery: React.FC = () => {
               <div className="text-[11px] text-stone-400">Liberation to Forces Goal 2030</div>
             </div>
             <div className="p-3 rounded-xl bg-stone-900/80 border border-stone-800">
-              <div className="font-mono text-xl font-bold text-stone-200">Museum Curated</div>
-              <div className="text-[11px] text-stone-400">Sources linked; check official museum site</div>
+              <div className="font-mono text-xl font-bold text-stone-200">Credited Sources</div>
+              <div className="text-[11px] text-stone-400">Wikimedia Commons file page linked per exhibit</div>
             </div>
           </div>
         </div>
@@ -416,8 +455,8 @@ export const MuseumArchiveGallery: React.FC = () => {
         </div>
         <p className="text-[11px] text-stone-500">Facilities, amenities and rules paraphrased from official museum pages, checked 2026-12-15. No current events calendar is published — check the official site/Facebook for notices. Wheelchair access is not stated on official pages — call ahead to confirm.</p>
         <p className="text-[11px] text-stone-500">
-          Archive photos below keep their own credits where verified; unsourced/representative images are labelled honestly and are never called “verified”.
-          Official museum photos are not copied here — visit the official site for its gallery.
+          Every exhibit below is a Wikimedia Commons file whose author and licence were checked on its file page;
+          the credit and source link are printed on each card. Official museum photos are not copied here — visit the official site for its gallery.
         </p>
       </section>
 
@@ -465,10 +504,10 @@ export const MuseumArchiveGallery: React.FC = () => {
                     ? 'bg-[#c5a059] text-stone-950 font-bold'
                     : 'text-stone-400 hover:text-stone-200'
                 }`}
-                title="Curatorial Exhibition Feed"
+                title="Exhibition Story Feed"
               >
                 <List className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Curator Feed</span>
+                <span className="hidden sm:inline">Story Feed</span>
               </button>
             </div>
           </div>
@@ -582,7 +621,7 @@ export const MuseumArchiveGallery: React.FC = () => {
               }}
               className="px-4 py-2 rounded-xl bg-[#c5a059] text-stone-950 font-bold text-xs"
             >
-              Show All 28 Exhibits
+              Show All {archivalExhibits.length} Exhibits
             </button>
           </div>
         ) : viewMode === 'grid' ? (
@@ -597,7 +636,7 @@ export const MuseumArchiveGallery: React.FC = () => {
             ))}
           </div>
         ) : (
-          /* Curatorial Narrative Feed (Side-by-Side Detailed Rows) */
+          /* Narrative Feed (Side-by-Side Detailed Rows) */
           <div className="space-y-6">
             {filteredExhibits.map((item) => (
               <div
@@ -609,7 +648,8 @@ export const MuseumArchiveGallery: React.FC = () => {
                 <div className="lg:col-span-5 relative rounded-xl overflow-hidden bg-black aspect-video max-h-64 flex items-center justify-center border border-stone-800">
                   <img
                     src={item.image}
-                    alt={item.title}
+                    alt={`${item.title} (${KIND_LABEL[item.photoKind]}: ${item.photoCredit})`}
+                    loading="lazy"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
@@ -647,10 +687,12 @@ export const MuseumArchiveGallery: React.FC = () => {
                     {item.storyBehindTheImage}
                   </p>
 
+                  <CreditLine exhibit={item} />
+
                   <div className="flex items-center justify-between pt-2 border-t border-stone-800/80 text-xs">
                     <span className="text-[#c5a059] font-medium flex items-center gap-1.5 group-hover:underline">
                       <BookOpen className="w-3.5 h-3.5" />
-                      <span>Examine Curatorial Dossier</span>
+                      <span>Read the Exhibit Story</span>
                     </span>
                     <div className="flex gap-1.5">
                       {item.tags.slice(0, 3).map((tag, i) => (

@@ -163,3 +163,95 @@ html.light .radar-panel [class*="text-stone-400"] { color: #d6d3d1 !important; }
 html.light .radar-panel [class*="text-emerald-300"],
 html.light .radar-panel [class*="text-emerald-400"] { color: #6ee7b7 !important; }
 html.light .radar-panel [class*="text-[#c5a059]"] { color: #e8c87a !important; }
+
+/* ------------------------------------------------------------------ */
+/* Light-mode completion (Phase 0, 15 Dec 2026) — audit LGT-1/IMG-5.   */
+/* Dark mode untouched: every rule below is scoped to html.light.      */
+/* ------------------------------------------------------------------ */
+
+/* bg-black panels/image-wells that are NOT photo overlays (.absolute) or
+   modal backdrops (.fixed) become light surfaces, so remapped dark text
+   inside them (Compare rows, guide panel, capability/modal wells) is
+   readable instead of dark-on-dark. Overlays and backdrops stay dark. */
+html.light [class*="bg-black/"]:not(.absolute):not(.fixed),
+html.light [class~="bg-black"]:not(.absolute):not(.fixed) {
+  background-color: #eef3ef;
+}
+/* Text inside those now-light panels must be dark — this overrides the
+   earlier bg-black/75 "keep text light" rule for non-overlay panels. */
+html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-100"],
+html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-200"],
+html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-300"] { color: #22302a; }
+html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-400"] { color: #46564b; }
+html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-[#c5a059]"] { color: #7d5f22; }
+
+/* Accent text steps the first remap missed (500/600/700 + teal/violet/cyan):
+   dark enough to read on light surfaces. */
+html.light [class*="text-emerald-500"],
+html.light [class*="text-emerald-600"],
+html.light [class*="text-emerald-700"],
+html.light [class*="text-teal-300"],
+html.light [class*="text-teal-400"],
+html.light [class*="text-teal-500"],
+html.light [class*="text-teal-600"] { color: #006a4e; }
+html.light [class*="text-sky-500"],
+html.light [class*="text-sky-600"],
+html.light [class*="text-sky-700"],
+html.light [class*="text-cyan-300"],
+html.light [class*="text-cyan-400"],
+html.light [class*="text-cyan-500"],
+html.light [class*="text-cyan-600"] { color: #075985; }
+html.light [class*="text-indigo-500"],
+html.light [class*="text-indigo-600"],
+html.light [class*="text-indigo-700"],
+html.light [class*="text-violet-300"],
+html.light [class*="text-violet-400"],
+html.light [class*="text-violet-500"],
+html.light [class*="text-violet-600"] { color: #4338ca; }
+html.light [class*="text-amber-500"],
+html.light [class*="text-amber-600"],
+html.light [class*="text-amber-700"],
+html.light [class*="text-orange-300"],
+html.light [class*="text-orange-400"],
+html.light [class*="text-orange-500"],
+html.light [class*="text-orange-600"] { color: #92400e; }
+html.light [class*="text-rose-500"],
+html.light [class*="text-rose-600"],
+html.light [class*="text-rose-700"],
+html.light [class*="text-red-300"],
+html.light [class*="text-red-400"],
+html.light [class*="text-red-500"],
+html.light [class*="text-red-600"] { color: #be123c; }
+
+/* ...but accent text sitting on a dark photo overlay stays light. */
+html.light .absolute [class*="text-sky-300"],
+html.light .absolute [class*="text-sky-400"],
+html.light .absolute [class*="text-cyan-300"],
+html.light .absolute [class*="text-cyan-400"] { color: #7dd3fc; }
+html.light .absolute [class*="text-indigo-300"],
+html.light .absolute [class*="text-indigo-400"],
+html.light .absolute [class*="text-violet-300"],
+html.light .absolute [class*="text-violet-400"] { color: #a5b4fc; }
+html.light .absolute [class*="text-amber-200"],
+html.light .absolute [class*="text-amber-300"],
+html.light .absolute [class*="text-amber-400"] { color: #fcd34d; }
+html.light .absolute [class*="text-rose-200"],
+html.light .absolute [class*="text-rose-300"],
+html.light .absolute [class*="text-rose-400"] { color: #fda4af; }
+html.light .absolute [class*="text-teal-300"],
+html.light .absolute [class*="text-teal-400"] { color: #5eead4; }
+html.light .absolute [class*="text-emerald-200"],
+html.light .absolute [class*="text-emerald-500"] { color: #6ee7b7; }
+
+/* Input placeholders: readable grey-green on white, never near-black.
+   Covers both placeholder-stone-500 and placeholder:text-stone-500. */
+html.light input::placeholder,
+html.light textarea::placeholder,
+html.light [class*="placeholder:text-stone-500"]::placeholder { color: #5f7163; }
+
+/* "No photo yet" placeholder artwork is a near-black SVG; in light mode
+   invert it to a light panel with dark text/shield so placeholder cards
+   do not read as black holes. Dark mode keeps the original artwork. */
+html.light img[src*="equipment-no-photo"] {
+  filter: invert(0.93) hue-rotate(180deg) saturate(0.75);
+}
