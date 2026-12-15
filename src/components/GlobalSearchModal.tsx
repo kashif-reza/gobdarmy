@@ -2,16 +2,18 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
 import { ModalShell } from './ModalShell';
 import { useLang, t } from '../utils/i18n';
-import { Search, X, Shield, Award, Users, Shirt, Plane, Compass, ArrowRight, Camera, Globe2, LayoutGrid } from 'lucide-react';
+import { Search, X, Shield, Award, Users, Shirt, Plane, Compass, ArrowRight, Camera, Globe2, LayoutGrid, Network, GraduationCap, History } from 'lucide-react';
+import { ORG_NODES, TRAINING_INSTITUTIONS, HISTORY_EXPANSION, HISTORY_META } from '../data/organizationData';
+import { HISTORY_TIMELINE } from '../data/defenseData';
 
-type Cat = 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career' | 'Museum' | 'Capability' | 'Archive' | 'Section';
+type Cat = 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career' | 'Museum' | 'Capability' | 'Archive' | 'Section' | 'Organization' | 'Training' | 'History';
 interface Result { id: string; title: string; subtitle: string; category: Cat; item: any; haystack: string }
 
 const SECTIONS: { view: ViewSection; en: string; bn: string; extra: string }[] = [
   { view: 'dashboard', en: 'Dashboard', bn: 'ড্যাশবোর্ড', extra: 'home start' },
   { view: 'forces', en: 'Forces', bn: 'বাহিনী', extra: 'army navy air force সেনাবাহিনী নৌবাহিনী বিমান বাহিনী' },
   { view: 'ranks', en: 'Ranks', bn: 'পদমর্যাদা', extra: 'insignia hierarchy পদচিহ্ন' },
-  { view: 'posts', en: 'Posts & Roles', bn: 'পদ ও দায়িত্ব', extra: 'appointments roles' },
+  { view: 'posts', en: 'Organization, Posts & Roles', bn: 'সংগঠন, পদ ও দায়িত্ব', extra: 'appointments roles organization hierarchy command formation base সংগঠন কমান্ড' },
   { view: 'uniforms', en: 'Uniforms', bn: 'ইউনিফর্ম', extra: 'dress camouflage পোশাক' },
   { view: 'badges', en: 'Badges & Insignia', bn: 'ব্যাজ ও পদক', extra: 'medals awards পদক' },
   { view: 'equipment', en: 'Equipment', bn: 'সরঞ্জাম', extra: 'weapons vehicles ships aircraft অস্ত্র' },
@@ -20,7 +22,7 @@ const SECTIONS: { view: ViewSection; en: string; bn: string; extra: string }[] =
   { view: 'archive', en: 'Museum & Archive', bn: 'জাদুঘর ও আর্কাইভ', extra: 'bangladesh military museum visitor tickets সামরিক জাদুঘর' },
   { view: 'careers', en: 'Careers & ISSB', bn: 'ক্যারিয়ার ও ISSB', extra: 'join recruitment officer যোগদান' },
   { view: 'simulator', en: 'Exam Simulator', bn: 'পরীক্ষা সিমুলেটর', extra: 'issb practice iq' },
-  { view: 'explore', en: 'Explore / Complete Guide', bn: 'ঘুরে দেখুন / সম্পূর্ণ গাইড', extra: 'glossary training journey' },
+  { view: 'explore', en: 'Explore / Complete Guide', bn: 'ঘুরে দেখুন / সম্পূর্ণ গাইড', extra: 'glossary training institutions academy journey প্রশিক্ষণ একাডেমি' },
   { view: 'compare', en: 'Compare', bn: 'তুলনা', extra: 'comparison' },
   { view: 'favorites', en: 'Favorites', bn: 'পছন্দের তালিকা', extra: 'saved bookmarks' },
   { view: 'about', en: 'About & FAQ', bn: 'সম্পর্কে ও প্রশ্নোত্তর', extra: 'sources licence credit' },
@@ -65,6 +67,10 @@ export const GlobalSearchModal: React.FC = () => {
     ctx.careers.forEach((c) => add({ id: c.id, title: c.title, subtitle: `${c.force} · ${c.entryRoute}`, category: 'Career', item: c }, [c.force, c.trainingAcademy, c.entryRoute, c.overview, c.category]));
     ctx.capabilities.forEach((c) => add({ id: c.id, title: c.title, subtitle: `${c.force} · ${c.domain}`, category: 'Capability', item: c }, [c.force, c.domain, c.description, ...c.keyAssets, ...c.operationalHighlights]));
     ctx.archivalExhibits.forEach((x) => add({ id: x.id, title: x.title, subtitle: `${x.nativeTitle ?? ''} · ${x.force} · ${x.era}`, category: 'Archive', item: x }, [x.nativeTitle, x.force, x.era, x.category, x.curatorialSummary, x.locationOrUnit, ...x.tags]));
+    ORG_NODES.forEach((o) => add({ id: o.id, title: o.name, subtitle: `${o.nameBn ?? ''} · ${o.service} · ${o.level}`, category: 'Organization', item: 'posts' }, [o.nameBn, o.service, o.level, o.summary, o.summaryBn]));
+    TRAINING_INSTITUTIONS.forEach((x) => add({ id: x.id, title: x.name, subtitle: `${x.nameBn ?? ''} · ${x.service} · ${x.type} · ${x.who}`, category: 'Training', item: 'explore' }, [x.nameBn, x.service, x.type, x.who, x.purpose]));
+    [...HISTORY_TIMELINE.map((e) => ({ ...e, ...(HISTORY_META[e.id] ?? {}) })), ...HISTORY_EXPANSION].forEach((e) =>
+      add({ id: e.id, title: e.title, subtitle: `${e.titleBn ?? ''} · ${e.date} · ${e.era ?? ''}`, category: 'History', item: 'history' }, [e.titleBn, e.date, e.era, e.service, e.description]));
     SECTIONS.forEach((s) => add({ id: `section-${s.view}`, title: t(lang, s.en, s.bn), subtitle: `${s.en} · ${s.bn}`, category: 'Section', item: s.view }, [s.en, s.bn, s.extra]));
 
     // Tokenised AND matching: "navy captain" finds the Navy Captain.
@@ -87,7 +93,7 @@ export const GlobalSearchModal: React.FC = () => {
       case 'Archive': ctx.setSelectedExhibit(res.item); break;
       case 'Capability': ctx.setActiveView('capabilities'); break;
       case 'Museum': ctx.setActiveView('archive'); break;
-      case 'Section': ctx.setActiveView(res.item as ViewSection); break;
+      case 'Section': case 'Organization': case 'Training': case 'History': ctx.setActiveView(res.item as ViewSection); break;
     }
   };
 
@@ -108,11 +114,14 @@ export const GlobalSearchModal: React.FC = () => {
       case 'Capability': return <Globe2 className={cls} />;
       case 'Section': return <LayoutGrid className={cls} />;
       case 'Equipment': return <Plane className={cls} />;
+      case 'Organization': return <Network className={cls} />;
+      case 'Training': return <GraduationCap className={cls} />;
+      case 'History': return <History className={cls} />;
       default: return <Shield className={cls} />;
     }
   };
 
-  const cats = ['all', 'section', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'capability', 'archive', 'force'];
+  const cats = ['all', 'section', 'organization', 'training', 'history', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'capability', 'archive', 'force'];
   return (
     <ModalShell onClose={() => setIsSearchOpen(false)} align="start" label={t(lang, 'Search catalog', 'তালিকা খুঁজুন')}
       className="relative w-full max-w-2xl bg-[#090f0c] border border-stone-700/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
@@ -142,7 +151,7 @@ export const GlobalSearchModal: React.FC = () => {
           <div className="py-8 px-4 text-center">
             <div className="text-xs text-stone-500 uppercase tracking-wider mb-2 font-mono">{t(lang, 'Suggested Searches', 'প্রস্তাবিত খোঁজ')}</div>
             <div className="flex flex-wrap justify-center gap-2 max-w-lg mx-auto">
-              {['General', 'মেজর', 'Type 59G (Durjoy)', 'BNS Shadhinota', 'Bir Sreshtho', 'জাদুঘর', 'SWADS', 'BMA Long Course', 'Air Chief Marshal', 'navy captain'].map((sugg) => (
+              {['General', 'মেজর', 'ARTDOC', 'COMBAN', 'BIPSOT', 'কিলো ফ্লাইট', 'জাদুঘর', 'SWADS', 'BMA Long Course', 'navy captain'].map((sugg) => (
                 <button key={sugg} onClick={() => setQuery(sugg)} className="px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-stone-300 border border-stone-800 transition-colors cursor-pointer">{sugg}</button>
               ))}
             </div>

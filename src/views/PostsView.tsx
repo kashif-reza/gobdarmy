@@ -3,6 +3,7 @@ import { useShowcase } from '../context/ShowcaseContext';
 import { useLang, t } from '../utils/i18n';
 import { PostRole } from '../types/tactical';
 import { Search, Bookmark, ChevronRight, Briefcase, Wrench, Shield, RotateCcw } from 'lucide-react';
+import { OrganizationExplorer } from '../components/OrganizationExplorer';
 
 export const PostsView: React.FC = () => {
   const { posts, setSelectedPost, toggleFavorite, isFavorite } = useShowcase();
@@ -57,7 +58,7 @@ export const PostsView: React.FC = () => {
           {t(lang, 'Professional Specializations & Careers', 'পেশাগত বিশেষায়ন ও ক্যারিয়ার')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          {t(lang, 'Posts & Roles Explorer', 'পদ ও দায়িত্ব')}
+          {t(lang, 'Organization, Posts & Roles', 'সংগঠন, পদ ও দায়িত্ব')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Publicly documented operational billets and professional career roles across the Bangladesh Armed Forces, including aviators, marine warfare specialists, combat commandos, and military medical officers.
@@ -66,6 +67,8 @@ export const PostsView: React.FC = () => {
           {posts.length} posts & roles. A serving holder is named only where verified from an official/ISPR source (checked 15 Dec 2026); other posts are shown without a name rather than guessing. Independent guide — not an official Armed Forces website.
         </p>
       </div>
+
+      <OrganizationExplorer />
 
       {/* Filter and Search Bar */}
       <div className="p-4 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-4 shadow-lg">
