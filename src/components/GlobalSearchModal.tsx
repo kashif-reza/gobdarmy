@@ -14,6 +14,7 @@ const SECTIONS: { view: ViewSection; en: string; bn: string; extra: string }[] =
   { view: 'forces', en: 'Forces', bn: 'বাহিনী', extra: 'army navy air force সেনাবাহিনী নৌবাহিনী বিমান বাহিনী' },
   { view: 'ranks', en: 'Ranks', bn: 'পদমর্যাদা', extra: 'insignia hierarchy পদচিহ্ন' },
   { view: 'posts', en: 'Organization, Posts & Roles', bn: 'সংগঠন, পদ ও দায়িত্ব', extra: 'appointments roles organization hierarchy command formation base সংগঠন কমান্ড' },
+  { view: 'personnel', en: 'Personnel Experience — cinematic character explorer', bn: 'পার্সোনেল অভিজ্ঞতা', extra: 'soldier sailor pilot character hotspot সৈনিক নাবিক পাইলট' },
   { view: 'uniforms', en: 'Uniforms', bn: 'ইউনিফর্ম', extra: 'dress camouflage পোশাক' },
   { view: 'badges', en: 'Badges & Insignia', bn: 'ব্যাজ ও পদক', extra: 'medals awards পদক' },
   { view: 'equipment', en: 'Equipment', bn: 'সরঞ্জাম', extra: 'weapons vehicles ships aircraft অস্ত্র' },

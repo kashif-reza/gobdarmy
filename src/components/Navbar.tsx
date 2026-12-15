@@ -37,6 +37,7 @@ export const Navbar: React.FC = () => {
   const drawerLinks: { label: string; view: ViewSection }[] = [
     ...navLinks,
     { label: t(lang, 'Posts & Roles', 'পদ ও দায়িত্ব'), view: 'posts' },
+    { label: t(lang, 'Personnel Experience', 'পার্সোনেল অভিজ্ঞতা'), view: 'personnel' },
     { label: t(lang, 'Uniforms', 'ইউনিফর্ম'), view: 'uniforms' },
     { label: t(lang, 'Badges & Insignia', 'ব্যাজ ও পদক'), view: 'badges' },
     { label: t(lang, 'Capabilities', 'সক্ষমতা'), view: 'capabilities' },
