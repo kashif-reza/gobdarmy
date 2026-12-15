@@ -15,7 +15,7 @@ const NO_PHOTO_CREDIT = 'No free-licence photo verified yet — photo not faked'
 const fp = (name: string) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(name)}?width=1024`;
 
-export const UNIFORMS_DATA: UniformItem[] = [
+const UNIFORMS_RAW: UniformItem[] = [
   {
     id: 'uniform-army-combat-camo',
     name: 'Army Woodland Combat Dress (BDU)',
@@ -153,12 +153,12 @@ export const UNIFORMS_DATA: UniformItem[] = [
     category: 'Cadet / Training Dress',
     image: fp('Bangladesh Military Academy Parade 2015-12-10 (PID-0056940).jpg'),
     imageCredit: 'Press Information Department, public domain — via Wikimedia Commons',
-    colors: ['As shown in parade photo (colour naming not stated in metadata)'],
+    colors: ['Described from photo: olive-green parade tunic tones with gold appointments (colour naming not stated in metadata)'],
     colorHexes: ['#3f4e2f', '#c5a059'],
     purpose: 'Cadet officers of the Bangladesh Military Academy, Bhatiary, on parade — President’s Parade / passing-out and colours contingent. Women cadets have trained at BMA since the 47th Long Course (2000).',
     wearOccasions: ['President’s Parade / passing-out', 'Colours contingent'],
     associatedRanks: 'Officer cadets',
-    headgear: 'As shown in parade photo',
+    headgear: 'Described from photo: parade peaked cap / beret by contingent appointment — ছবি থেকে বর্ণিত',
     insigniaAndAccessories: ['Sword of honour presentation at passing-out', 'Colours party'],
     description: 'Colour details are described from the photo only; metadata does not state a colour specification.',
     source: 'Wikipedia — Bangladesh Military Academy (CC BY-SA, paraphrased); PID photo',
@@ -240,12 +240,12 @@ export const UNIFORMS_DATA: UniformItem[] = [
     category: 'Cadet / Training Dress',
     image: fp('President Md Abdul Hamid inspecting naval cadets parade Bangladesh Naval Academy Chattogram 2018-12-09 (PID-0041209).jpg'),
     imageCredit: 'Press Information Department, public domain — via Wikimedia Commons',
-    colors: ['As shown in parade photo (colour naming not stated in metadata)'],
+    colors: ['Described from photo: white naval parade dress with dark navy appointments (colour naming not stated in metadata)'],
     colorHexes: ['#f8fafc', '#0f2942'],
     purpose: 'Midshipmen and direct-entry probationary officers of the Bangladesh Naval Academy, Patenga, on parade. Women officer cadets joined from January 2000; female sailors were first enlisted in 2016.',
     wearOccasions: ['President’s Parade / passing-out at BNA'],
     associatedRanks: 'Midshipmen and officer cadets',
-    headgear: 'As shown in parade photo',
+    headgear: 'Described from photo: white-topped naval parade cap — ছবি থেকে বর্ণিত',
     insigniaAndAccessories: ['Cadet rank insignia'],
     description: 'Colour details described from the photo only.',
     source: 'Wikipedia — Bangladesh Naval Academy; Women in the Bangladesh Armed Forces (CC BY-SA)',
@@ -348,12 +348,12 @@ export const UNIFORMS_DATA: UniformItem[] = [
     category: 'Cadet / Training Dress',
     image: fp('BAFA Cadets at training.jpg'),
     imageCredit: 'Bangladesh Air Force (uploader credit as on Commons), CC BY-SA 4.0 — via Wikimedia Commons',
-    colors: ['As shown in training photo (colour naming not stated in metadata)'],
+    colors: ['Described from photo: light sky-blue and dark blue Air Force tones (colour naming not stated in metadata)'],
     colorHexes: ['#81b5ff', '#002654'],
     purpose: 'Officer cadets of the Bangladesh Air Force Academy, Jashore, in training and at graduation. Women officer cadets since 2000 (pilots’ branch from 2014); first airwomen passed out in 2020.',
     wearOccasions: ['Cadet training including arms training', 'Graduation / passing-out'],
     associatedRanks: 'Officer cadets',
-    headgear: 'As shown in training/graduation photos',
+    headgear: 'Described from photo: Air Force training cap/beret by activity — ছবি থেকে বর্ণিত',
     insigniaAndAccessories: ['Cadet rank insignia'],
     description: 'Training photo shown; graduation dress is documented in a separate Commons photo (Fahad Faisal, CC BY-SA 4.0).',
     source: 'Wikipedia — Bangladesh Air Force Academy (CC BY-SA, paraphrased)',
@@ -475,7 +475,7 @@ export const UNIFORMS_DATA: UniformItem[] = [
     nativeName: 'পিটি ও খেলাধুলার ট্র্যাকস্যুট',
     banglaSummary: 'পিটি ও খেলার জন্য ট্র্যাকস্যুট সরকারি টেন্ডারে নিশ্চিত (DGDP)। রঙ অফিসিয়াল সূত্রে যাচাই করা যায়নি।',
     force: 'Joint / Armed Forces',
-    category: 'Specialist / Flight Suit',
+    category: 'PT / Sports Dress',
     image: '/schematics/pt-tracksuit.svg',
     imageCredit: 'Schematic tracksuit outline drawn for Go BD Army — schematic, not a photograph; colour deliberately neutral because it is unverified',
     colors: ['Colour unverified from official source (commercial listings vary — not used as authority)'],
@@ -514,3 +514,41 @@ export const UNIFORMS_DATA: UniformItem[] = [
     sourceUrl: 'https://en.wikipedia.org/wiki/President_Guard_Regiment',
   },
 ];
+
+/**
+ * Phase 4 (15 Dec 2026) — Uniform Encyclopedia student rebuild.
+ * Completes footwear / variations / photo-context for all 23 entries
+ * and component breakdowns for the 10 entries that lacked them.
+ * Values come only from the sourced text / photo description already
+ * in each entry; anything not publicly documented says so plainly.
+ * Guides (beret colours, rank placement, Rajpath comparison) are
+ * labelled entryKind 'guide', not counted as plain uniforms.
+ */
+const ND = 'Not publicly documented — as shown in photo, not specified in open sources';
+type Enrich = Partial<Pick<UniformItem,'footwear'|'variations'|'photoContext'|'entryKind'|'components'>>;
+const ENRICH: Record<string, Enrich> = {
+  'uniform-army-combat-camo': { footwear:'Black combat boots (photo)', variations:['Everyday field dress is lighter than the parade display kit in the photo','Helmet/vest added for field and display duties'], photoContext:'Photo context: parade display kit with helmet and vest — heavier than everyday field dress. ছবিটি প্যারেড প্রদর্শনীর কিট।' },
+  'uniform-army-service-dress': { footwear:ND, variations:['Red gorgets and gold aiguillette for senior/appointed officers'], photoContext:'Photo context: formal visit guard-of-honour inspection in New Delhi; the guard behind is Indian, the officer in front wears Bangladesh service dress.' },
+  'uniform-army-parade-ceremonial': { footwear:ND, variations:['White belt/gloves in some contingents only','Headgear varies by appointment/contingent'], photoContext:'Photo context: 2015 parade rehearsal — rehearsal dress may differ in small details from the parade day.', components:['Headgear: beret or peaked cap by appointment/contingent','Tunic: ceremonial parade dress (colour described from parade photos)','Insignia: medals and ribbons','Appointments: white belt/gloves in some contingents; colours carried by colour party'] },
+  'uniform-para-commando-maroon-beret': { footwear:ND, variations:['Maroon beret also worn by some other corps — cap badge identifies Para Commandos'], photoContext:'Photo context: maroon beret close-up only — the full dress is not visible in this photo. ছবিতে শুধু বেরেট দেখা যায়।', components:['Headgear: maroon beret with para-commando cap badge (photo)','Uniform: woodland combat dress','Insignia: parachutist wings/badges for qualified personnel'] },
+  'uniform-army-beret-colours': { entryKind:'guide', footwear:'Not applicable — headgear guide', variations:['Same beret colour can be shared by different corps; cap badge differs','Dental Corps colour conflicts between open sources — flagged in entry'], photoContext:'Guide, not a single uniform: photo shows commandos on parade; use the colour list in the entry text.', components:['Bangladesh green: infantry regiments, PGR, BMA','Maroon: Para Commandos, medical, aviation','Black: Armoured Corps','Scarlet: Military Police','Royal blue: Engineers, ASC','Dark blue: artillery, signals and others'] },
+  'uniform-women-army-hijab': { footwear:ND, variations:['Optional hijab with uniform since September 2024','Compatible patterns for combat, working dress and saree form were being formalised in 2024 reporting'], photoContext:'Photo context: female parade contingent photographed before the 2024 hijab permission — the hijab variant is not shown in this photo. হিজাবসহ রূপটি ছবিতে নেই।', components:['Uniform: same combat/working/formal families as male personnel','Headgear: as ordered for the dress; optional hijab since Sept 2024','Insignia: rank insignia as for the dress worn'] },
+  'uniform-bma-cadet-parade': { footwear:ND, variations:['Colours contingent and sword-of-honour presentation at passing-out'], photoContext:'Photo context: BMA parade (PID photo); colours described from the photo, not from a specification.', components:['Headgear: described from photo — parade peaked cap/beret by appointment','Dress: cadet parade dress, olive-green tones with gold appointments (described from photo)','Appointments: colours party; sword of honour at passing-out'] },
+  'uniform-un-blue-helmet': { footwear:ND, variations:['Blue beret instead of helmet for some duties','Contingent patches vary by mission'], photoContext:'Photo context: Bangladeshi MONUSCO contingent on patrol near Bunia, DR Congo (2015).' },
+  'uniform-navy-service-white': { footwear:ND, variations:['Officer whites with gold shoulder boards differ from honours-guard whites with white helmet/blue band and white belt/gloves'], photoContext:'Photo context: honours guard in whites at Navy HQ — guard order, distinguished in the entry from officer white service dress.' },
+  'uniform-navy-working-blue': { footwear:ND, variations:['At sea: dark navy-blue rig with helmet/life vest','Ashore: white short-sleeve working rig with shoulder boards (CARAT 2026 photo in entry text)'], photoContext:'Photo context: Bangladesh sailors at a deck gun aboard USS Kidd (CARAT 2011) wearing life vests — branch badges are not visible in this photo.' },
+  'uniform-bna-cadet-parade': { footwear:ND, variations:['Women officer cadets since January 2000'], photoContext:'Photo context: President inspecting BNA cadet parade, Chattogram 2018 (PID photo); colours described from the photo.', components:['Headgear: described from photo — white-topped naval parade cap','Dress: white naval parade dress with dark navy appointments (described from photo)','Insignia: cadet rank insignia'] },
+  'uniform-navy-swads-camo': { footwear:ND, variations:['Tactical kit varies by task (boarding, diving, salvage)'], photoContext:'Photo context: parade display kit — not an operation. ছবিটি প্যারেড প্রদর্শনীর।' },
+  'uniform-baf-service-dress': { footwear:ND, variations:['Officers: dark-blue tunic/light-blue shirt; airmen: light-blue shirt with epaulettes'], photoContext:'Photo context: officer portrait in service dress.' },
+  'uniform-baf-parade-contingent': { footwear:ND, variations:['Standard party appointments differ from contingent dress'], photoContext:'Photo context: Victory Day Parade contingent, 2016.', components:['Headgear: peaked cap as shown in parade photo','Dress: light-blue parade shirt tones with dark trousers (described from photo)','Insignia: rank stripes; medals/ribbons as entitled'] },
+  'uniform-baf-ground-combat': { footwear:ND, variations:['Beret/patrol cap for base duties; tactical helmet for jump/combat training'], photoContext:'Photo context: BAF commando preparing to jump from a C-130 during exercise Cope South 14 (2013) — jump-prep kit, not everyday base dress.' },
+  'uniform-bafa-cadet': { footwear:ND, variations:['Training dress vs graduation dress (separate Commons photo named in entry)'], photoContext:'Photo context: cadets in training; graduation dress is a different occasion — see variations.', components:['Headgear: described from photo — training cap/beret by activity','Dress: light sky-blue and dark blue Air Force tones (described from photo)','Insignia: cadet rank insignia'] },
+  'uniform-joint-contingent-rajpath': { entryKind:'guide', footwear:'By service — not publicly documented per contingent', variations:['Army, Navy and Air Force parade dress side by side in one formation'], photoContext:'Comparison guide, not one uniform: joint contingent on Rajpath, New Delhi, 26 Jan 2021 — compare the three services in a single photo.', components:['Army contingent: ceremonial tones','Navy contingent: whites','Air Force contingent: blue parade dress','All: service rank insignia and medals as entitled'] },
+  'uniform-rank-insignia-placement': { entryKind:'guide', footwear:'Not applicable — insignia placement guide', variations:['Placement varies by dress: shoulder boards/slides, sleeve stripes, collar gorgets, arm badges'], photoContext:'Guide, not a single uniform: authentic portrait showing red gorget tabs, shoulder insignia, aiguillette and ribbons in place.', components:['Officers: shapla (water lily) in insignia','Navy: gold sleeve stripes / shoulder boards','Air Force: light-blue-on-black stripes','Army: shoulder boards/slides; gorgets for general/flag officers','Other ranks: arm badges'] },
+  'uniform-baf-flight-suit': { footwear:'Flying boots by aircraft type — not specified in the DGDP coverall specification', variations:['Sage green confirmed for normal operation (DGDP spec)'], photoContext:'Photo context: F-7BG pilots seated in a briefing (Cope South 2015) — full coverall legs/boots not shown.' },
+  'uniform-navy-mess-red-sea-rig': { footwear:ND, variations:['Mess undress vs red sea rig — components listed in entry'], photoContext:'Schematic from a former-CNS description — no verified free photo; a foreign navy mess photo was rejected.' },
+  'uniform-army-mess-kit': { footwear:ND, variations:['Existence confirmed (BIPSOT instructions); colours/components unverified'], photoContext:'Neutral schematic — colour deliberately not invented.' },
+  'uniform-pt-tracksuit': { footwear:'Canvas PT/games shoes (DGDP tender)', variations:['Service/crest markings as issued — photo unverified'], photoContext:'Neutral schematic — a generic tracksuit photo was rejected because colour/crest would be invented.' },
+  'uniform-pgr-guard-dress': { footwear:ND, variations:['Ceremonial variants by occasion; mounted red dress claim unverified — not claimed'], photoContext:'Photo context: camouflage with green berets at PGR HQ (2024) — not ceremonial guard order at Bangabhaban.' },
+};
+export const UNIFORMS_DATA: UniformItem[] = UNIFORMS_RAW.map((u) => ({ entryKind: 'uniform' as const, ...u, ...(ENRICH[u.id] ?? {}) }));

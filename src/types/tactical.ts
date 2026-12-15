@@ -104,7 +104,8 @@ export type UniformCategory =
   | 'Naval Working Dress'
   | 'Cadet / Training Dress'
   | 'Peacekeeping Dress'
-  | 'Headgear & Insignia';
+  | 'Headgear & Insignia'
+  | 'PT / Sports Dress';
 
 export interface UniformItem {
   id: string;
@@ -117,6 +118,10 @@ export interface UniformItem {
   imageCredit?: string;
   headgear?: string;
   components?: string[];
+  footwear?: string;
+  variations?: string[];
+  photoContext?: string;
+  entryKind?: 'uniform' | 'guide';
   colors: string[];
   colorHexes: string[];
   purpose: string;

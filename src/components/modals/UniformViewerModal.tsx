@@ -198,6 +198,30 @@ export const UniformViewerModal: React.FC = () => {
                 <div className="text-xs text-stone-300 mt-1">{selectedUniform.headgear}</div>
               </div>
             )}
+            {selectedUniform.footwear && (
+              <div>
+                <div className="text-xs font-mono uppercase text-stone-400">Footwear · জুতা</div>
+                <div className="text-xs text-stone-300 mt-1">{selectedUniform.footwear}</div>
+              </div>
+            )}
+            {selectedUniform.variations && selectedUniform.variations.length > 0 && (
+              <div>
+                <div className="text-xs font-mono uppercase text-stone-400 mb-1.5">Variations · ভিন্ন রূপ</div>
+                <ul className="space-y-1.5">
+                  {selectedUniform.variations.map((v, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-xs text-stone-300"><Check className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" /><span>{v}</span></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {selectedUniform.photoContext && (
+              <p className="text-[11px] text-amber-300/90 leading-relaxed bg-stone-900/40 p-3 rounded-xl border border-stone-800">{selectedUniform.photoContext}</p>
+            )}
+            <div className="flex flex-wrap gap-2 text-xs">
+              <a href="#/ranks" onClick={() => setSelectedUniform(null)} className="px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Rank insignia · র‍্যাংক ইনসিগনিয়া →</a>
+              <a href="#/equipment" onClick={() => setSelectedUniform(null)} className="px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Related equipment · সংশ্লিষ্ট সরঞ্জাম →</a>
+              <a href="#/badges" onClick={() => setSelectedUniform(null)} className="px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Badges · ব্যাজ →</a>
+            </div>
             <div>
               <div className="text-xs font-mono uppercase text-stone-400 mb-1">About this dress</div>
               <p className="text-xs text-stone-300 leading-relaxed">{selectedUniform.description}</p>
