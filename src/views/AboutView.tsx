@@ -163,8 +163,6 @@ export const AboutView: React.FC = () => {
             <a href="https://navy.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">navy.mil.bd</a>
             {' '}· Join Navy —{' '}
             <a href="https://joinnavy.navy.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">joinnavy.navy.mil.bd</a>
-            {' '}(also{' '}
-            <a href="https://joinbangladeshnavy.navy.mil.bd" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline">joinbangladeshnavy.navy.mil.bd</a>)
             <br />
             <span className="text-stone-400">Naval Headquarters, Banani, Dhaka 1213 · +88 02 983 6141-9 · info@navy.mil.bd</span>
           </li>
