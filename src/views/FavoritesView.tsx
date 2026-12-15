@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import {
@@ -28,6 +29,7 @@ export const FavoritesView: React.FC = () => {
     setSelectedExhibit,
     setActiveView,
   } = useShowcase();
+  const lang = useLang();
 
   const [activeCategoryFilter, setActiveCategoryFilter] = useState<string>('all');
 
@@ -74,10 +76,10 @@ export const FavoritesView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-800 pb-5">
         <div>
           <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-            Saved Military Archives
+            {t(lang, 'Saved Military Archives', 'সংরক্ষিত সামরিক আর্কাইভ')}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-            Bookmarked & Favorite Items
+            {t(lang, 'Bookmarked & Favorite Items', 'বুকমার্ক ও পছন্দের আইটেম')}
           </h1>
           <p className="text-sm text-stone-400 mt-1 max-w-2xl">
             Quickly reference defense assets, ranks, and specialized military roles saved to your browser's persistent storage.

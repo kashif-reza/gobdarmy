@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { ArchivalExhibit } from '../data/archivalData';
 import { soundEngine } from '../utils/audio';
@@ -264,6 +265,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
 
 export const MuseumArchiveGallery: React.FC = () => {
   const { archivalExhibits: rawExhibits, setSelectedExhibit } = useShowcase();
+  const lang = useLang();
   // Runtime objects carry photoCredit/photoSource/photoKind (see archivalData);
   // the shared context type predates those fields.
   const archivalExhibits = rawExhibits as ArchivalExhibit[];
@@ -350,7 +352,7 @@ export const MuseumArchiveGallery: React.FC = () => {
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-extrabold text-stone-100 font-display tracking-tight text-balance">
-            Archival Photographic Exhibition & Dossiers
+            {t(lang, 'Archival Photographic Exhibition & Dossiers', 'আর্কাইভ ছবি প্রদর্শনী ও ডসিয়ার')}
           </h1>
 
           <p className="text-sm sm:text-base text-stone-300 leading-relaxed text-balance">
@@ -382,7 +384,7 @@ export const MuseumArchiveGallery: React.FC = () => {
       {/* Bangladesh Military Museum visitor guide — official site, verified 2026-12-15 */}
       <section className="rounded-2xl bg-[#090f0c] border border-emerald-800/60 p-5 sm:p-6 shadow-lg space-y-4">
         <div>
-          <h2 className="text-2xl font-bold text-stone-100 font-display">Bangladesh Military Museum — Visitor Guide</h2>
+          <h2 className="text-2xl font-bold text-stone-100 font-display">{t(lang, 'Bangladesh Military Museum — Visitor Guide', 'বাংলাদেশ সামরিক জাদুঘর — দর্শনার্থী গাইড')}</h2>
           <p className="text-sm text-emerald-300 mt-1">বাংলাদেশ সামরিক জাদুঘর — বিজয় সরণি, ফার্মগেট, ঢাকা-১২১৫। তিন বাহিনীর গ্যালারি, তোষাখানা, ভিক্টরি এরিনা ও বাইরের প্রদর্শনী এক জায়গায়।</p>
           <p className="text-xs text-stone-400 mt-2 leading-relaxed">
             Began as the Army Museum at Mirpur in 1987, moved to Bijoy Sarani in 1999, Toshakhana Museum opened in 2018,

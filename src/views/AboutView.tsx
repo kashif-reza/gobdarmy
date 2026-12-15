@@ -2,73 +2,46 @@ import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { Info, HelpCircle, ShieldCheck, BookOpen, Search, Bookmark, Timer, ExternalLink } from 'lucide-react';
 import { PhotoSourcesGuide } from '../components/PhotoSourcesGuide';
+import { FAQS } from '../data/flagsFaqData';
+import { useLang, t } from '../utils/i18n';
 
-const faqs: { q: string; a: string }[] = [
-  {
-    q: 'Is this an official Bangladesh Armed Forces website?',
-    a: 'No. Go BD Army is an educational showcase, not an official government or military website. Verify any factual defence-related information against reliable official sources before relying on it.',
-  },
-  {
-    q: 'Do I need an account to use it?',
-    a: 'No. The site works without signing in. Favourites and anything you add in the Showcase Editor are saved only in your own browser.',
-  },
-  {
-    q: 'What is the ISSB Aptitude Simulator?',
-    a: 'A 5-challenge practice exam with a live timer, built to help you practise for ISSB-style aptitude and reaction tests. It is preparation practice, not the real ISSB test.',
-  },
-  {
-    q: 'Can I add my own equipment, uniforms, posts or ranks?',
-    a: 'Yes, in the Showcase Editor (Workbench in the sidebar). Entries are saved only in your browser using localStorage. They are not shared, uploaded or published anywhere.',
-  },
-  {
-    q: 'Where do the official recruitment links go?',
-    a: 'To the official joining portals of the Bangladesh Army, Navy and Air Force, listed in the Careers & ISSB view. Those sites are run by the services themselves, not by this showcase.',
-  },
-  {
-    q: 'I want to become an officer — where can I prepare for the ISSB?',
-    a: 'Try ISSB Bro (issbbro-three.vercel.app), the sister preparation site from the same maker: eligibility checker, preliminary written mocks, medical self-check, PAT fitness plan and the 4-day ISSB. It is an independent prep site, not an official ISSB or Armed Forces website.',
-  },
-  {
-    q: 'Why do some items have no photo — and where can I find images I can use legally?',
-    a: 'Where no verified free-licence photo exists, the item shows an honest placeholder instead of a wrong photo. Use the All / With photo (ছবিসহ) / Without photo (ছবি ছাড়া) filter in Equipment, Uniforms and Badges to separate them. Legal sources — Wikimedia Commons (per-file CC0/CC BY/CC BY-SA/Public Domain), DVIDS/U.S. government, Bangladesh PID and GODL-India — are explained with credit rules in “Where to find proper images you can use legally” below.',
-  },
-];
 
-const steps: { icon: React.ReactNode; title: string; text: string }[] = [
+const steps: { icon: React.ReactNode; title: string; titleBn: string; text: string }[] = [
   {
     icon: <Search className="w-5 h-5 text-emerald-400" />,
-    title: '1. Search or browse',
+    title: '1. Search or browse', titleBn: '১. খুঁজুন বা ঘুরে দেখুন',
     text: 'Use Search Catalog (Cmd+K) to find anything — a rank, a piece of equipment, a uniform — or browse the sidebar: Forces, Ranks, Posts, Uniforms, Badges, Equipment, Capabilities, Careers.',
   },
   {
     icon: <BookOpen className="w-5 h-5 text-[#c5a059]" />,
-    title: '2. Open a detail card',
+    title: '2. Open a detail card', titleBn: '২. বিস্তারিত কার্ড খুলুন',
     text: 'Tap any card to open its full detail view: insignia, tier, command level, responsibilities, and the equivalent rank in the other two services.',
   },
   {
     icon: <Bookmark className="w-5 h-5 text-emerald-400" />,
-    title: '3. Save and compare',
+    title: '3. Save and compare', titleBn: '৩. সংরক্ষণ ও তুলনা করুন',
     text: 'Add items to Favorites or to the Comparison Matrix to look at them side by side. Everything is saved in your own browser.',
   },
   {
     icon: <Timer className="w-5 h-5 text-rose-400" />,
-    title: '4. Try the simulator',
+    title: '4. Try the simulator', titleBn: '৪. সিমুলেটর চেষ্টা করুন',
     text: 'Open the Exam Simulator from the sidebar and take the 5-challenge ISSB-style aptitude test against the clock.',
   },
 ];
 
 export const AboutView: React.FC = () => {
   const { setActiveView } = useShowcase();
+  const lang = useLang();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          About This Showcase
+          {t(lang, 'About This Showcase', 'এই শোকেস সম্পর্কে')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          About, FAQ & Privacy
+          {t(lang, 'About, FAQ & Privacy', 'সম্পর্কে, প্রশ্নোত্তর ও গোপনীয়তা')}
         </h1>
         <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
           gobdarmy — Go BD Army — is your guide to the Bangladesh Armed Forces — the Army,
@@ -81,7 +54,7 @@ export const AboutView: React.FC = () => {
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
         <div className="flex items-center gap-2">
           <Info className="w-5 h-5 text-[#c5a059]" />
-          <h2 className="text-xl font-bold text-stone-100 font-display">What this site is</h2>
+          <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'What this site is', 'এই সাইট কী')}</h2>
         </div>
         <p className="text-sm text-stone-300 leading-relaxed">
           An educational reference and showcase project. It organises publicly known information about
@@ -99,7 +72,7 @@ export const AboutView: React.FC = () => {
 
       {/* Sister project: ISSB Bro */}
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
-        <h2 className="text-xl font-bold text-stone-100 font-display">Prepare with ISSB Bro</h2>
+        <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'Prepare with ISSB Bro', 'ISSB Bro-তে প্রস্তুতি নিন')}</h2>
         <p className="text-sm text-stone-300 leading-relaxed">
           Want to become a commissioned officer? ISSB Bro — the sister site to this guide — is a complete, free preparation companion: eligibility checker, preliminary written mocks for Army, Navy and Air Force, medical self-check, PAT fitness plan, and the 4-day ISSB, in English and Bangla.
         </p>
@@ -107,19 +80,19 @@ export const AboutView: React.FC = () => {
           Like this site, ISSB Bro is an independent project, not an official ISSB or Armed Forces website.
         </p>
         <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer">
-          Open ISSB Bro <ExternalLink className="w-4 h-4" />
+          {t(lang, 'Open ISSB Bro', 'ISSB Bro খুলুন')} <ExternalLink className="w-4 h-4" />
         </a>
       </section>
 
       {/* How to use */}
       <section className="space-y-4">
-        <h2 className="text-xl font-bold text-stone-100 font-display">How to use it</h2>
+        <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'How to use it', 'কীভাবে ব্যবহার করবেন')}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {steps.map((step) => (
             <div key={step.title} className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 space-y-2">
               <div className="flex items-center gap-2">
                 {step.icon}
-                <h3 className="text-sm font-bold text-stone-100">{step.title}</h3>
+                <h3 className="text-sm font-bold text-stone-100">{lang === 'bn' ? step.titleBn : step.title}</h3>
               </div>
               <p className="text-xs text-stone-400 leading-relaxed">{step.text}</p>
             </div>
@@ -131,13 +104,21 @@ export const AboutView: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-center gap-2">
           <HelpCircle className="w-5 h-5 text-[#c5a059]" />
-          <h2 className="text-xl font-bold text-stone-100 font-display">Frequently asked questions</h2>
+          <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'Frequently asked questions', 'সাধারণ প্রশ্নোত্তর')}</h2>
         </div>
         <div className="space-y-3">
-          {faqs.map((faq) => (
-            <div key={faq.q} className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 space-y-1">
-              <h3 className="text-sm font-bold text-stone-100">{faq.q}</h3>
-              <p className="text-xs text-stone-400 leading-relaxed">{faq.a}</p>
+          {FAQS.map((faq) => (
+            <div key={faq.id} className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 space-y-1">
+              <h3 className="text-sm font-bold text-stone-100">{lang === 'bn' ? faq.qBn : faq.q}</h3>
+              <p className="text-xs text-stone-400 leading-relaxed">{lang === 'bn' ? faq.aBn : faq.a}</p>
+              {faq.view && (
+                <button onClick={() => setActiveView(faq.view!)} className="text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">
+                  {t(lang, 'Open related section →', 'সংশ্লিষ্ট বিভাগ খুলুন →')}
+                </button>
+              )}
+              {faq.href && (
+                <a href={faq.href} target="_blank" rel="noreferrer" className="block text-xs text-[#c5a059] font-semibold hover:underline">{faq.hrefLabel}</a>
+              )}
             </div>
           ))}
         </div>
@@ -145,7 +126,7 @@ export const AboutView: React.FC = () => {
 
       {/* Official sources & contacts */}
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
-        <h2 className="text-xl font-bold text-stone-100 font-display">Official sources & contacts</h2>
+        <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'Official sources & contacts', 'অফিসিয়াল সূত্র ও যোগাযোগ')}</h2>
         <p className="text-sm text-stone-400 leading-relaxed">
           This showcase is not an official site. For recruitment, circulars and current facts, use the services&apos; own portals below — they run the selection process, not this site.
         </p>
@@ -187,7 +168,7 @@ export const AboutView: React.FC = () => {
 
       {/* Photo & source credits */}
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
-        <h2 className="text-xl font-bold text-stone-100 font-display">Photo & source credits</h2>
+        <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'Photo & source credits', 'ছবি ও সূত্রের কৃতিত্ব')}</h2>
         <p className="text-sm text-stone-400 leading-relaxed">
           Photographs on this site come from Wikimedia Commons, the free media library, and verified archival collections. Public-domain photos need no credit; Creative Commons photos are credited here as their licences require. Factual references come from Wikipedia, IISS The Military Balance, UN Peacekeeping records, and official service portals (army.mil.bd, navy.mil.bd, baf.mil.bd).
         </p>
@@ -202,6 +183,7 @@ export const AboutView: React.FC = () => {
           <li>Press Information Department, Government of Bangladesh, public domain — Army service dress; BMA commissioning parade.</li>
           <li>U.S. Army (Spc. Arianna Cox), public domain — Bangladesh Army soldiers on exercise.</li>
           <li>Sqr.Ld Zaman, CC BY-SA 4.0 — Bangladesh UN peacekeeper in DR Congo.</li>
+          <li>Flags (Phase 8): National/Naval/Air Force/Civil/Coast Guard ensigns via Wikimedia Commons, public domain (Denelson83, Amit6, Fry1989); Bangladesh Armed Forces Flag — Bangladesh Armed Forces / Xi Knight, CC BY 3.0; Flag of the Bangladesh Army — Bangladesh Army / Armanaziz, CC BY-SA 2.5. Per-file credits on each flag card in Explore.</li>
         </ul>
       </section>
 
@@ -209,7 +191,7 @@ export const AboutView: React.FC = () => {
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-6 space-y-3">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-5 h-5 text-emerald-400" />
-          <h2 className="text-xl font-bold text-stone-100 font-display">Privacy — how your data is handled</h2>
+          <h2 className="text-xl font-bold text-stone-100 font-display">{t(lang, 'Privacy — how your data is handled', 'গোপনীয়তা — আপনার তথ্য কীভাবে থাকে')}</h2>
         </div>
         <ul className="text-sm text-stone-300 leading-relaxed space-y-1 list-disc list-inside">
           <li>No account, no sign-in, no personal information is collected by this site.</li>
@@ -222,7 +204,7 @@ export const AboutView: React.FC = () => {
           onClick={() => setActiveView('careers')}
           className="mt-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer"
         >
-          Explore Careers & ISSB
+          {t(lang, 'Explore Careers & ISSB', 'ক্যারিয়ার ও ISSB দেখুন')}
         </button>
       </section>
     </div>

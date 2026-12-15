@@ -3,6 +3,7 @@ import { useShowcase, ViewSection } from '../context/ShowcaseContext';
 import { useLang, setLang, t } from '../utils/i18n';
 import { Search, ExternalLink, Compass, BookOpen, GraduationCap, MapPin, Globe2, HeartHandshake, Languages, Newspaper } from 'lucide-react';
 import { TRAINING_INSTITUTIONS, ORG_NODES } from '../data/organizationData';
+import { FlagsSection } from '../components/FlagsSection';
 
 /**
  * Complete Guide / Explore — added 15 Dec 2026.
@@ -143,7 +144,8 @@ const COVERAGE: [string, string][] = [
   ['Uniforms (no Wikipedia uniforms section on any service page)', 'Uniforms catalogue 5 → 23, researched from official/Commons/DVIDS sources, 15 Dec 2026'],
   ['Bangladesh Military Museum (official site + Wikipedia, 5 sections)', 'Museum visitor guide, galleries by floor, hours/tickets verified 2026-12-15'],
   ['Glossary EN+BN, official updates hub', 'Below on this page'],
-  ['Still missing / later', 'Full Bangla long descriptions, squadrons, sports, welfare & veterans, defence industry, women-in-service page, museum photo provenance per-photo audit'],
+  ['Still missing / later', 'Many long catalogue descriptions still English (Bangla names/summaries/chrome done Phase 8), squadrons, sports, welfare & veterans, defence industry, women-in-service page, museum photo provenance per-photo audit'],
+  ['Flags & ensigns + FAQ (Phase 8)', 'Flags section below (7 flags credited) + bilingual FAQ in About, both search-indexed'],
 ];
 
 
@@ -189,7 +191,7 @@ export const ExploreView: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest flex items-center gap-1.5">
-          <Compass className="w-3.5 h-3.5" /> Complete Guide — nothing missing, easy to browse
+          <Compass className="w-3.5 h-3.5" /> {t(lang, 'Complete Guide — nothing missing, easy to browse', 'সম্পূর্ণ গাইড — কিছু বাদ নেই, সহজে ঘুরে দেখুন')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">{t(lang, 'Explore the Armed Forces', 'সশস্ত্র বাহিনী ঘুরে দেখুন')}</h1>
         <p className="text-sm text-stone-400 mt-1 max-w-3xl leading-relaxed">
@@ -256,14 +258,14 @@ export const ExploreView: React.FC = () => {
       <div className="p-4 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-3 shadow-lg">
         <div className="relative">
           <Search className="w-4 h-4 text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search topics, e.g. peacekeeping, bases, corps, PSO…"
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(lang, 'Search topics, e.g. peacekeeping, bases, corps, PSO…', 'বিষয় খুঁজুন, যেমন শান্তিরক্ষা, ঘাঁটি, কোর, PSO…')}
             className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]" />
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs">
           {['all', 'Army', 'Navy', 'Air Force', 'Joint'].map((s) => (
             <button key={s} onClick={() => setService(s)}
               className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${service === s ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200'}`}>
-              {s === 'all' ? 'All Services' : s}
+              {s === 'all' ? t(lang, 'All Services', 'সব বাহিনী') : s}
             </button>
           ))}
         </div>
@@ -291,7 +293,7 @@ export const ExploreView: React.FC = () => {
             <div className="text-[10px] text-stone-500">{c.source} · Verified 2026-12-15</div>
           </article>
         ))}
-        {filtered.length === 0 && <p className="text-sm text-stone-400">No topic matches — try a different search.</p>}
+        {filtered.length === 0 && <p className="text-sm text-stone-400">{t(lang, 'No topic matches — try a different search.', 'কোনো বিষয় মেলেনি — অন্য শব্দে খুঁজুন।')}</p>}
       </div>
 
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 sm:p-6 shadow-lg space-y-4">
@@ -338,8 +340,10 @@ export const ExploreView: React.FC = () => {
         )}
       </section>
 
+      <FlagsSection />
+
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 sm:p-6 shadow-lg space-y-4">
-        <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><Languages className="w-5 h-5 text-emerald-400" /> Glossary — English + বাংলা</h2>
+        <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><Languages className="w-5 h-5 text-emerald-400" /> {t(lang, 'Glossary — English + Bangla', 'শব্দকোষ — ইংরেজি + বাংলা')}</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
           {glossary.map(([abbr, en, bn]) => (
             <div key={abbr} className="rounded-xl bg-stone-900/60 border border-stone-800 px-3.5 py-2.5">
@@ -349,12 +353,12 @@ export const ExploreView: React.FC = () => {
             </div>
           ))}
         </div>
-        {glossary.length === 0 && <p className="text-xs text-stone-400">No glossary term matches your search.</p>}
+        {glossary.length === 0 && <p className="text-xs text-stone-400">{t(lang, 'No glossary term matches your search.', 'কোনো শব্দ মেলেনি।')}</p>}
       </section>
 
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 sm:p-6 shadow-lg space-y-3">
-          <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><Newspaper className="w-5 h-5 text-emerald-400" /> Official Updates</h2>
+          <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><Newspaper className="w-5 h-5 text-emerald-400" /> {t(lang, 'Official Updates', 'অফিসিয়াল আপডেট')}</h2>
           <p className="text-xs text-stone-400 leading-relaxed">For circulars, appointments and exercises, always check the official source — this independent guide links out rather than copying releases.</p>
           <ul className="text-xs space-y-2">
             {[
@@ -369,7 +373,7 @@ export const ExploreView: React.FC = () => {
           </ul>
         </div>
         <div className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 sm:p-6 shadow-lg space-y-3">
-          <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><BookOpen className="w-5 h-5 text-emerald-400" /> Coverage Map</h2>
+          <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><BookOpen className="w-5 h-5 text-emerald-400" /> {t(lang, 'Coverage Map', 'কভারেজ মানচিত্র')}</h2>
           <p className="text-xs text-stone-400">How each Wikipedia service-page section maps onto this showcase site.</p>
           <ul className="text-xs text-stone-300 space-y-1.5">
             {COVERAGE.map(([a, b]) => (

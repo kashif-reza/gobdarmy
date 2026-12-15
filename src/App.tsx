@@ -3,49 +3,61 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useLang, t } from './utils/i18n';
 import { ShowcaseProvider, useShowcase } from './context/ShowcaseContext';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { ToastContainer } from './components/ToastContainer';
-import { GlobalSearchModal } from './components/GlobalSearchModal';
 
 // Modals
-import { RankDetailModal } from './components/modals/RankDetailModal';
-import { PostDetailModal } from './components/modals/PostDetailModal';
-import { UniformViewerModal } from './components/modals/UniformViewerModal';
-import { BadgeDetailModal } from './components/modals/BadgeDetailModal';
-import { EquipmentDetailModal } from './components/modals/EquipmentDetailModal';
-import { CareerDetailModal } from './components/modals/CareerDetailModal';
-import { ArchivalExhibitModal } from './components/modals/ArchivalExhibitModal';
 
 // Views
 import { DashboardView } from './views/DashboardView';
-import { ForcesView } from './views/ForcesView';
-import { ForceDetailView } from './views/ForceDetailView';
-import { RanksView } from './views/RanksView';
-import { PostsView } from './views/PostsView';
-import { UniformsView } from './views/UniformsView';
-import { BadgesView } from './views/BadgesView';
-import { EquipmentView } from './views/EquipmentView';
-import { CapabilitiesView } from './views/CapabilitiesView';
-import { CareersView } from './views/CareersView';
-import { CompareView } from './views/CompareView';
-import { FavoritesView } from './views/FavoritesView';
-import { AdminView } from './views/AdminView';
-import { AptitudeSimulator } from './components/AptitudeSimulator';
-import { AboutView } from './views/AboutView';
-import { HistoryView } from './views/HistoryView';
-import { ExploreView } from './views/ExploreView';
-import { PersonnelView } from './views/PersonnelView';
-import { MuseumArchiveGallery } from './components/MuseumArchiveGallery';
 import { VirtualGuidePanel } from './components/VirtualGuidePanel';
+
+
+// Phase 8 performance: route/modal code-split. Dashboard + shell stay in the
+// initial bundle; Three.js/Personnel and every other view load on demand.
+const lazyNamed = <P extends object>(load: () => Promise<any>, name: string) => lazy(() => load().then((m) => ({ default: m[name] as React.ComponentType<P> })));
+const ForcesView = lazyNamed(() => import('./views/ForcesView'), 'ForcesView');
+const ForceDetailView = lazyNamed(() => import('./views/ForceDetailView'), 'ForceDetailView');
+const RanksView = lazyNamed(() => import('./views/RanksView'), 'RanksView');
+const PostsView = lazyNamed(() => import('./views/PostsView'), 'PostsView');
+const UniformsView = lazyNamed(() => import('./views/UniformsView'), 'UniformsView');
+const BadgesView = lazyNamed(() => import('./views/BadgesView'), 'BadgesView');
+const EquipmentView = lazyNamed(() => import('./views/EquipmentView'), 'EquipmentView');
+const CapabilitiesView = lazyNamed(() => import('./views/CapabilitiesView'), 'CapabilitiesView');
+const CareersView = lazyNamed(() => import('./views/CareersView'), 'CareersView');
+const CompareView = lazyNamed(() => import('./views/CompareView'), 'CompareView');
+const FavoritesView = lazyNamed(() => import('./views/FavoritesView'), 'FavoritesView');
+const AdminView = lazyNamed(() => import('./views/AdminView'), 'AdminView');
+const AptitudeSimulator = lazyNamed<{ onClose: () => void }>(() => import('./components/AptitudeSimulator'), 'AptitudeSimulator');
+const AboutView = lazyNamed(() => import('./views/AboutView'), 'AboutView');
+const HistoryView = lazyNamed(() => import('./views/HistoryView'), 'HistoryView');
+const ExploreView = lazyNamed(() => import('./views/ExploreView'), 'ExploreView');
+const PersonnelView = lazyNamed(() => import('./views/PersonnelView'), 'PersonnelView');
+const MuseumArchiveGallery = lazyNamed(() => import('./components/MuseumArchiveGallery'), 'MuseumArchiveGallery');
+const RankDetailModal = lazyNamed(() => import('./components/modals/RankDetailModal'), 'RankDetailModal');
+const PostDetailModal = lazyNamed(() => import('./components/modals/PostDetailModal'), 'PostDetailModal');
+const UniformViewerModal = lazyNamed(() => import('./components/modals/UniformViewerModal'), 'UniformViewerModal');
+const BadgeDetailModal = lazyNamed(() => import('./components/modals/BadgeDetailModal'), 'BadgeDetailModal');
+const EquipmentDetailModal = lazyNamed(() => import('./components/modals/EquipmentDetailModal'), 'EquipmentDetailModal');
+const CareerDetailModal = lazyNamed(() => import('./components/modals/CareerDetailModal'), 'CareerDetailModal');
+const ArchivalExhibitModal = lazyNamed(() => import('./components/modals/ArchivalExhibitModal'), 'ArchivalExhibitModal');
+const GlobalSearchModal = lazyNamed(() => import('./components/GlobalSearchModal'), 'GlobalSearchModal');
+const ViewFallback = () => (
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-sm text-stone-400" role="status">
+    Loading… · লোড হচ্ছে…
+  </div>
+);
 
 const MainContent: React.FC = () => {
   const { activeView, setActiveView, hasLocalChanges, resetAllData,
     setSelectedRank, setSelectedPost, setSelectedUniform, setSelectedBadge,
-    setSelectedEquipment, setSelectedCareer, setSelectedExhibit } = useShowcase();
+    setSelectedEquipment, setSelectedCareer, setSelectedExhibit,
+    selectedRank, selectedPost, selectedUniform, selectedBadge,
+    selectedEquipment, selectedCareer, selectedExhibit, isSearchOpen, setIsSearchOpen } = useShowcase();
   const lang = useLang();
   // Escape closes any open detail modal (search + rank use ModalShell too).
   useEffect(() => {
@@ -59,6 +71,17 @@ const MainContent: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  // Search modal is code-split and mounts only when open, so the shortcut
+  // lives in the shell (Phase 8 performance).
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault(); setIsSearchOpen(!isSearchOpen);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isSearchOpen, setIsSearchOpen]);
 
   return (
     <div className="min-h-screen bg-[#060907] text-stone-100 flex flex-col font-sans selection:bg-[#c5a059]/30 selection:text-white">
@@ -80,6 +103,7 @@ const MainContent: React.FC = () => {
               </button>
             </div>
           )}
+          <Suspense fallback={<ViewFallback />}>
           {activeView === 'dashboard' && <DashboardView />}
           {activeView === 'archive' && <MuseumArchiveGallery />}
           {activeView === 'forces' && <ForcesView />}
@@ -103,6 +127,7 @@ const MainContent: React.FC = () => {
           {activeView === 'history' && <HistoryView />}
           {activeView === 'explore' && <ExploreView />}
           {activeView === 'personnel' && <PersonnelView />}
+          </Suspense>
 
           {/* Footer */}
           <footer className="border-t border-stone-800/80 bg-[#050806] py-10 px-4 sm:px-6 lg:px-8 mt-16 text-xs text-stone-400">
@@ -182,14 +207,16 @@ const MainContent: React.FC = () => {
       </div>
 
       {/* Global Modals & Dialogs */}
-      <RankDetailModal />
-      <PostDetailModal />
-      <UniformViewerModal />
-      <BadgeDetailModal />
-      <EquipmentDetailModal />
-      <CareerDetailModal />
-      <ArchivalExhibitModal />
-      <GlobalSearchModal />
+      <Suspense fallback={null}>
+        {selectedRank && <RankDetailModal />}
+        {selectedPost && <PostDetailModal />}
+        {selectedUniform && <UniformViewerModal />}
+        {selectedBadge && <BadgeDetailModal />}
+        {selectedEquipment && <EquipmentDetailModal />}
+        {selectedCareer && <CareerDetailModal />}
+        {selectedExhibit && <ArchivalExhibitModal />}
+        {isSearchOpen && <GlobalSearchModal />}
+      </Suspense>
 
       {/* 3D Army Guide Commander Virtual Assistant */}
       <VirtualGuidePanel />
