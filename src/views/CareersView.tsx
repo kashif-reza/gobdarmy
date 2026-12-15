@@ -203,14 +203,6 @@ export const CareersView: React.FC = () => {
                 </div>
                 <ExternalLink className="w-4 h-4 text-[#c5a059]" />
               </a>
-              <a
-                href="https://joinbangladeshnavy.navy.mil.bd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 text-[11px] text-stone-400 hover:text-[#c5a059] truncate"
-              >
-                Also: joinbangladeshnavy.navy.mil.bd
-              </a>
             </div>
 
             <div className="flex flex-col p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-xs text-stone-200">
@@ -225,14 +217,6 @@ export const CareersView: React.FC = () => {
                   <div className="font-semibold text-stone-100 mt-0.5">Join Air Force Portal</div>
                 </div>
                 <ExternalLink className="w-4 h-4 text-[#c5a059]" />
-              </a>
-              <a
-                href="https://joinbangladeshairforce.baf.mil.bd"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 text-[11px] text-stone-400 hover:text-[#c5a059] truncate"
-              >
-                Also: joinbangladeshairforce.baf.mil.bd
               </a>
             </div>
           </div>

@@ -55,9 +55,9 @@ export const CAREER_DEPTH: Record<string, Partial<CareerPathway>> = {
     medicalStandard: MEDICAL_CIRCULAR,
   },
   'career-army-sainik': {
-    overviewBn: 'সৈনিক হলো বাংলাদেশ সেনাবাহিনীর সাধারণ দায়িত্বের সৈন্য নিয়োগ — পদাতিক ব্যাটালিয়ন ও সহায়ক বাহিনীর মেরুদণ্ড। জেলা অনুযায়ী বিজ্ঞপ্তির মাধ্যমে নিয়োগ হয়; অফিসিয়াল বিজ্ঞপ্তি অনুযায়ী বয়স ১৭–২৩ বছর।',
-    ageRequirement: 'Age 17–23 years (per the official circular, as recorded in this pathway).',
-    applicationProcess: APPLY_OFFICIAL,
+    overviewBn: 'সৈনিক হলো বাংলাদেশ সেনাবাহিনীর সাধারণ দায়িত্বের সৈন্য নিয়োগ — পদাতিক ব্যাটালিয়ন ও সহায়ক বাহিনীর মেরুদণ্ড। নতুন GD ও Technical Trade বিজ্ঞপ্তিতে আবেদন প্রতিবেদিত ১ ডিসেম্বর ২০২৬–৩১ জানুয়ারি ২০২৭; আবেদনের আগে অফিসিয়াল পোর্টালে নিশ্চিত করুন।',
+    ageRequirement: 'Age limits are trade-specific in the current circular — check the official circular; reports conflict on the age-as-of date, so no figure is reproduced here.',
+    applicationProcess: 'Reported route for the current circular: Teletalk SMS to 16222 and sainik.teletalk.com.bd. Confirm on the official Join Army portal (join.army.mil.bd) before applying or paying any fee. Go BD Army does not take applications.',
     medicalStandard: MEDICAL_CIRCULAR,
   },
   'career-short-service-specialist': {
