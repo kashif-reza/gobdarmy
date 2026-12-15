@@ -242,7 +242,7 @@ export const DashboardView: React.FC = () => {
                       <span>Museum Archive</span>
                     </div>
                     <div className="text-[11px] text-stone-400 leading-snug">
-                      28 authentic photos with 3D flip inspection.
+                      28 credited photos with 3D flip inspection — author and licence on every card.
                     </div>
                   </button>
 
@@ -413,7 +413,7 @@ export const DashboardView: React.FC = () => {
               28 Curated Historical Photographs & Interactive 3D Dossiers
             </h2>
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-              Explore authentic archival captures of Bangladesh Navy missile warships, MiG-29 supersonic fighters, 1st Para Commando "The Cheetahs" operators, heroic flood rescue operations, and historic commanders. Click to flip each card and read the verified historical narrative and curatorial context behind the photograph.
+              Explore credited archival photos of Bangladesh Navy missile warships, MiG-29 supersonic fighters, 1st Para Commando "The Cheetahs" operators, heroic flood rescue operations, and historic commanders. Click to flip each card and read the story and photo credit behind each photograph.
             </p>
           </div>
 

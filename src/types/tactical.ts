@@ -168,6 +168,15 @@ export type EquipmentCategory =
   | 'Engineering, Logistics & Support'
   | 'Protective & Tactical Gear';
 
+/** Honest label for what an equipment image actually shows. */
+export type PhotoKind =
+  | 'bangladesh'      // photograph of a Bangladesh unit/item
+  | 'representative'  // photograph of the same type in other service / civil use
+  | 'similar'         // photograph of a similar variant or related item, not this one
+  | 'schematic'       // line drawing, diagram or model/mockup
+  | 'illustration'    // generic illustration, not a photograph of the item
+  | 'placeholder';    // no verified free-licence image yet
+
 export interface EquipmentItem {
   id: string;
   name: string;
@@ -175,6 +184,7 @@ export interface EquipmentItem {
   category: EquipmentCategory;
   force: ForceType;
   image: string;
+  photoKind: PhotoKind;
   photoCredit?: string;
   description: string;
   generalPurpose: string;

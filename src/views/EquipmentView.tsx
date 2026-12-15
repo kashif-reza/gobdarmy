@@ -3,7 +3,8 @@ import { useShowcase } from '../context/ShowcaseContext';
 import { useLang, t } from '../utils/i18n';
 import { EquipmentCategory } from '../types/tactical';
 import { Search, RotateCcw, SlidersHorizontal, Shield, ChevronRight, Bookmark } from 'lucide-react';
-import { PhotoFilter, PhotoFilterValue, hasRealPhoto, matchesPhotoFilter } from '../components/PhotoFilter';
+import { PhotoFilter, PhotoFilterValue, PhotoKindBadge, PHOTO_KIND_LABELS, hasRealPhoto, matchesPhotoFilter, photoKindOf } from '../components/PhotoFilter';
+import type { PhotoKind } from '../types/tactical';
 
 export const EquipmentView: React.FC = () => {
   const { equipment, setSelectedEquipment, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
@@ -39,6 +40,15 @@ export const EquipmentView: React.FC = () => {
     'Engineering, Logistics & Support': 'Engineering & Logistics',
     'Protective & Tactical Gear': 'Tactical Gear',
   };
+
+  const photoKindCounts = useMemo(() => {
+    const counts: Record<PhotoKind, number> = {
+      bangladesh: 0, representative: 0, similar: 0, schematic: 0, illustration: 0, placeholder: 0,
+    };
+    for (const eq of equipment) counts[photoKindOf(eq)] += 1;
+    return counts;
+  }, [equipment]);
+  const withImage = equipment.length - photoKindCounts.placeholder;
 
   const categoryCounts = useMemo(() => {
     const counts = new Map<string, number>();
@@ -133,6 +143,15 @@ export const EquipmentView: React.FC = () => {
 
         <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={equipment.length} withPhoto={equipment.filter(hasRealPhoto).length} noun="equipment items" />
 
+        <p className="text-[11px] text-stone-500 leading-relaxed">
+          {t(lang, 'Honest image counts', 'ছবির সৎ হিসাব')}: {withImage} of {equipment.length}{' '}
+          {t(lang, 'items show a credited image', 'আইটেমে কৃতিত্বসহ ছবি আছে')} —{' '}
+          {(['bangladesh', 'representative', 'similar', 'schematic', 'illustration', 'placeholder'] as PhotoKind[])
+            .map((k) => `${PHOTO_KIND_LABELS[k].en} / ${PHOTO_KIND_LABELS[k].bn} ${photoKindCounts[k]}`)
+            .join(' · ')}
+          . {t(lang, 'Representative = same type, other service; Similar = a related variant, not this item.', 'প্রতিনিধি = একই ধরন, অন্য বাহিনী; সদৃশ = কাছাকাছি সংস্করণ, এই আইটেম নয়।')}
+        </p>
+
         <p className="text-[11px] font-mono text-stone-500 pt-1" aria-live="polite">
           Showing {filteredEquipment.length} of {equipment.length} equipment items
           {selectedCategory !== 'all' ? ` · ${selectedCategory}` : ''}
@@ -221,6 +240,10 @@ export const EquipmentView: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
 
+                <div className="absolute top-3 left-3">
+                  <PhotoKindBadge item={eq} />
+                </div>
+
                 <div className="absolute top-3 right-3">
                   <button
                     onClick={(e) => {
@@ -259,7 +282,11 @@ export const EquipmentView: React.FC = () => {
 
                 <div className="text-[11px] font-mono text-stone-500 pt-2 border-t border-stone-800 space-y-1">
                   <div>{eq.manufacturerOrigin}</div>
-                  {eq.photoCredit && <div className="text-[10px] leading-relaxed">Photo: {eq.photoCredit}</div>}
+                  {eq.photoCredit && (
+                    <div className="text-[10px] leading-relaxed">
+                      {photoKindOf(eq) === 'schematic' || photoKindOf(eq) === 'illustration' ? 'Image' : 'Photo'}: {eq.photoCredit}
+                    </div>
+                  )}
                 </div>
 
                 {/* Footer Controls */}

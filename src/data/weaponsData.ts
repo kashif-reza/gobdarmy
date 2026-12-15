@@ -10,7 +10,7 @@
  * the same type are labelled "representative example". Remaining entries
  * keep an honest placeholder rather than a wrong-item photo.
  */
-import { EquipmentItem, EquipmentCategory, ForceType } from '../types/tactical';
+import { EquipmentItem, EquipmentCategory, ForceType, PhotoKind } from '../types/tactical';
 
 const ARMY = 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Army';
 const NAVY = 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Navy';
@@ -116,32 +116,47 @@ const ROWS: Row[] = [
 // [Commons file name, credit]. "Representative" = same type, other service.
 const REP = ' — representative example of the type, not a Bangladesh unit, via Wikimedia Commons';
 const BD = ' — via Wikimedia Commons';
-const PHOTOS: Record<string, [string, string]> = {
-  'equip-browning-hi-power': ['FN Hi Power.jpg', 'U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives, Public Domain' + REP],
-  'equip-type-54-pistol': ['China 7.62mm Type 54 Pistol at Small Arms Museum.jpg', 'Zheng Zhou, CC BY-SA 4.0' + REP],
-  'equip-kriss-vector': ['Kriss Vector Right.JPG', 'Michael E. Cumpston, CC BY-SA 4.0' + REP],
-  'equip-zastava-m5966': ['Yugoslavian SKS M59 66.JPG', 'Datepalm, Public Domain' + REP],
-  'equip-rpd': ['LMG-RPD-44.jpg', 'Atirador, CC BY-SA 3.0' + REP],
-  'equip-zastava-m87': ['Bangladesh Army Zastava M87.jpg', 'Nafis Fuad Ayon, CC BY-SA 2.0' + BD],
-  'equip-dshk': ['12,7-мм станковый пулемёт ДШК образца 1938 года (3-1).jpg', 'George Shuklin, CC BY-SA 1.0' + REP],
-  'equip-milkor-mgl': ['40 mm granatrevolver Armscor MGL (4).jpg', 'Armémuseum, CC BY 4.0' + REP],
-  'equip-hj8-baktar-shikan': ['BaktarShikan3.JPG', 'KIZILSUNGUR, Public Domain' + REP],
-  'equip-type-69-rpg': ['Type 69 RPG @ PA 122nd Anniversary Caravan.jpg', 'Rhk111, CC BY-SA 4.0' + REP],
-  'equip-type-59-aa': ['Type 59 anti air.jpg', 'Thehistorianisaac, CC0' + REP],
-  'equip-tata-mrap': ['MPV Tata.jpg', 'SashankInAnitquity, CC BY-SA 4.0' + REP],
-  'equip-bozena-5': ['Bozena 5.jpg', 'MartinPlodek, CC BY-SA 4.0' + REP],
-  'equip-cessna-152': ['Bangladesh Army Aviation Cessna 152s. (38191299135).jpg', 'Shadman Samee, CC BY-SA 2.0' + BD],
-  'equip-cessna-208': ['Cessna Grand Caravan, EBACE 2018, Le Grand-Saconnex (BL7C0521).jpg', 'Matti Blume, CC BY-SA 4.0' + REP],
-  'equip-c130b': ['S3-AGD Lockheed C-130B Hercules Bangladesh Air Force.jpg', 'Md Shaifuzzaman Ayon, CC BY-SA 4.0' + BD],
-  'equip-grob-g115': ['G-GPSR Grob G115 (23705735433).jpg', 'James from Cheltenham, CC BY-SA 2.0' + REP],
-  'equip-aw119': ['AgustaWestland AW119 - Victory Day Formation Flying 2021 - Bangladesh Air Force - VGHS.jpg', 'Md Shaifuzzaman Ayon, CC BY-SA 4.0' + BD],
-  'equip-otomat': ['Otomat Mk 2 MGP 2007.jpg', 'Cloudaoc, CC BY 3.0' + REP],
-  'equip-c802': ['C-802 anti ship missile.JPG', 'Mak Hon Keong, CC BY-SA 4.0' + REP],
-  'equip-m240b': ['PEO M240B Profile.jpg', 'PEO Soldier, U.S. Army, Public Domain' + REP],
-  'equip-fn-mag-l44a1': ['FN MAG Machine Gun Left.jpg', 'FN Herstal, CC BY-SA 2.0 — FN MAG family; naval L44A1 variant' + REP],
-  'equip-cis-50mg': ['CIS 50 HMG.jpg', 'Dave1185, CC BY-SA 3.0' + REP],
-  'equip-daewoo-k7': ['K7 submachine gun.jpg', 'War Memorial of Korea Open Archives, KOGL Type 1' + REP],
-  'equip-sig-p226': ['Sig Sauer P226 Legion 1.jpg', 'IrrationalBeing, CC BY-SA 4.0 — P226 Legion variant' + REP],
+const PHOTOS: Record<string, [string, string, PhotoKind]> = {
+  'equip-browning-hi-power': ['FN Hi Power.jpg', 'U.S. Bureau of Alcohol, Tobacco, Firearms and Explosives, Public Domain' + REP, 'representative'],
+  'equip-type-54-pistol': ['China 7.62mm Type 54 Pistol at Small Arms Museum.jpg', 'Zheng Zhou, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-kriss-vector': ['Kriss Vector Right.JPG', 'Michael E. Cumpston, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-zastava-m5966': ['Yugoslavian SKS M59 66.JPG', 'Datepalm, Public Domain' + REP, 'representative'],
+  'equip-rpd': ['LMG-RPD-44.jpg', 'Atirador, CC BY-SA 3.0' + REP, 'representative'],
+  'equip-zastava-m87': ['Bangladesh Army Zastava M87.jpg', 'Nafis Fuad Ayon, CC BY-SA 2.0' + BD, 'bangladesh'],
+  'equip-dshk': ['12,7-мм станковый пулемёт ДШК образца 1938 года (3-1).jpg', 'George Shuklin, CC BY-SA 1.0' + REP, 'representative'],
+  'equip-milkor-mgl': ['40 mm granatrevolver Armscor MGL (4).jpg', 'Armémuseum, CC BY 4.0' + REP, 'representative'],
+  'equip-hj8-baktar-shikan': ['BaktarShikan3.JPG', 'KIZILSUNGUR, Public Domain' + REP, 'representative'],
+  'equip-type-69-rpg': ['Type 69 RPG @ PA 122nd Anniversary Caravan.jpg', 'Rhk111, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-type-59-aa': ['Type 59 anti air.jpg', 'Thehistorianisaac, CC0' + REP, 'representative'],
+  'equip-tata-mrap': ['MPV Tata.jpg', 'SashankInAnitquity, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-bozena-5': ['Bozena 5.jpg', 'MartinPlodek, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-cessna-152': ['Bangladesh Army Aviation Cessna 152s. (38191299135).jpg', 'Shadman Samee, CC BY-SA 2.0' + BD, 'bangladesh'],
+  'equip-cessna-208': ['Cessna Grand Caravan, EBACE 2018, Le Grand-Saconnex (BL7C0521).jpg', 'Matti Blume, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-c130b': ['S3-AGD Lockheed C-130B Hercules Bangladesh Air Force.jpg', 'Md Shaifuzzaman Ayon, CC BY-SA 4.0' + BD, 'bangladesh'],
+  'equip-grob-g115': ['G-GPSR Grob G115 (23705735433).jpg', 'James from Cheltenham, CC BY-SA 2.0' + REP, 'representative'],
+  'equip-aw119': ['AgustaWestland AW119 - Victory Day Formation Flying 2021 - Bangladesh Air Force - VGHS.jpg', 'Md Shaifuzzaman Ayon, CC BY-SA 4.0' + BD, 'bangladesh'],
+  'equip-otomat': ['Otomat Mk 2 MGP 2007.jpg', 'Cloudaoc, CC BY 3.0' + REP, 'representative'],
+  'equip-c802': ['C-802 anti ship missile.JPG', 'Mak Hon Keong, CC BY-SA 4.0' + REP, 'representative'],
+  'equip-m240b': ['PEO M240B Profile.jpg', 'PEO Soldier, U.S. Army, Public Domain' + REP, 'representative'],
+  'equip-fn-mag-l44a1': ['FN MAG Machine Gun Left.jpg', 'FN Herstal, CC BY-SA 2.0 — FN MAG family; naval L44A1 variant' + REP, 'similar'],
+  'equip-cis-50mg': ['CIS 50 HMG.jpg', 'Dave1185, CC BY-SA 3.0' + REP, 'representative'],
+  'equip-daewoo-k7': ['K7 submachine gun.jpg', 'War Memorial of Korea Open Archives, KOGL Type 1' + REP, 'representative'],
+  'equip-sig-p226': ['Sig Sauer P226 Legion 1.jpg', 'IrrationalBeing, CC BY-SA 4.0 — P226 Legion variant' + REP, 'similar'],
+  'equip-bersa-thunder-9': ['SIG Sauer P226, TZ-99 (CZ-99), Walther P88, Bersa Thunder 9.jpg', 'TheLokov, CC BY-SA 3.0 — Bersa Thunder 9 at far right in a four-pistol group photo (with SIG Sauer P226, TZ-99 and Walther P88); representative example of the type, not a Bangladesh unit, via Wikimedia Commons', 'representative'],
+  'equip-m4-carbine': ['PEO M4 Carbine RAS M68 CCO.jpg', 'PEO Soldier, Public domain — U.S. example, not a Bangladesh SF weapon' + REP, 'representative'],
+  'equip-ax308': ['Indonesian Marine soldier with AX308 sniper rifle.jpg', 'Indonesian Navy, Marine Corps Information Service, Public domain (as credited on Commons) — Indonesian Marine with AX308, not a Bangladesh unit, via Wikimedia Commons', 'representative'],
+  'equip-sc76-thunderbolt': ['SC-76 Thunderbolt of Bangladesh Army.jpg', 'Nafis Fuad Ayon, CC BY-SA 4.0 — SC-76 Thunderbolt of the Bangladesh Army' + BD, 'bangladesh'],
+  'equip-arges-84-bd': ['BOF BD-20 hand grenade.jpg', 'Nafis Fuad Ayon, CC BY-SA 2.0 — BOF BD-20 hand grenade, the Bangladesh version of the Arges Type HG 84' + BD, 'bangladesh'],
+  'equip-m60-rifle-grenade': ['Yugoslav M60 AT rifle grenade.jpg', 'Keith H99, CC BY-SA 4.0 — Yugoslav M60 AT rifle grenade, not Bangladesh stock' + REP, 'representative'],
+  'equip-m56-howitzer': ['M-56 Howitzer on display.jpg', 'Chitrapa (photo by Peter Rimar), Public domain — M-56 on display at Fort Sam Houston, Texas' + REP, 'representative'],
+  'equip-m101-howitzer': ['M101A1 105mm Howitzer Display at Hualien & Taitung Defence Command Front 20150704a.jpg', '玄史生, CC0 — Taiwan display example; photo does not confirm Bangladesh status (status uncertain)' + REP, 'representative'],
+  'equip-alcotan-100': ['Alcotán 100.JPG', 'Marcomogollon, CC BY-SA 4.0 — Spanish example' + REP, 'representative'],
+  'equip-type-74-aa': ['Bangladesh Army Air Defence Artillery 37mm T-74 (23848577803).jpg', 'Shadman Samee, CC BY-SA 2.0 — Bangladesh Army 37mm T-74, Jessore 2015' + BD, 'bangladesh'],
+  'equip-da40ng': ['Diamond DA40 NG Diamond Star (N479WP, cn 40.NC175) (9-10-2022).jpg', 'ZLEA, CC BY-SA 4.0 — civil DA40NG, not an Army Aviation aircraft' + REP, 'representative'],
+  'equip-falco-uav': ['Falco UAV.jpg', 'Saggittarius A, CC BY-SA 4.0 — Leonardo Falco line drawing (schematic, not a photo); not a Bangladesh aircraft and status unconfirmed, via Wikimedia Commons', 'schematic'],
+  'equip-fl3000n': ['FL-3000N missile.jpg', '乘号同学, CC0 — FL-3000N exhibition missile in China, not on a Bangladesh ship' + REP, 'representative'],
+  'equip-chamsuri-gunboats': ['ROKS PKM-279 in Seogwipo Harbor 20140606.JPG', 'Hunini, CC BY-SA 3.0 — South Korean ROKS PKM-279 (Chamsuri class), not a Bangladesh Titash-class boat, via Wikimedia Commons', 'representative'],
+  'equip-amphibious-lct': ['Bangladesh Navy Landing Craft Tankers LCT-103 and LCT-105 commissioned in Mongla 2015-09-06 (PID-0058180).jpg', 'Press Information Department, Public domain — LCT-103 and LCT-105 shown at their Mongla commissioning; this entry covers the wider LCT/LCU fleet' + BD, 'bangladesh'],
 };
 const commonsImg = (f: string) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1024`;
@@ -154,6 +169,7 @@ export const WEAPONS_EXPANSION: EquipmentItem[] = ROWS.map(
     category,
     force,
     image: PHOTOS[id] ? commonsImg(PHOTOS[id][0]) : NO_PHOTO,
+    photoKind: PHOTOS[id] ? PHOTOS[id][2] : 'placeholder',
     photoCredit: PHOTOS[id] ? PHOTOS[id][1] : 'Placeholder — no free-licence photo verified yet; photo not faked',
     description: `${role} Listed in open equipment lists checked 2026-12-15; quantities, where shown, are reported figures and sources vary.`,
     generalPurpose: role,
