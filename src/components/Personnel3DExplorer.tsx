@@ -76,6 +76,20 @@ function tapeTexture(text: string): THREE.CanvasTexture {
   return tex;
 }
 
+function skinTexture(): THREE.CanvasTexture {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#b07a52'; g.fillRect(0, 0, 256, 256);
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  for (let i = 0; i < 2600; i++) {
+    g.fillStyle = rnd() > 0.5 ? 'rgba(140,90,55,0.16)' : 'rgba(205,155,110,0.14)';
+    g.beginPath(); g.arc(rnd() * 256, rnd() * 256, 0.6 + rnd() * 1.8, 0, Math.PI * 2); g.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 const mat = (color: string, rough = 0.85, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0.04, ...extra });
 
@@ -91,7 +105,7 @@ function mesh(geo: THREE.BufferGeometry, material: THREE.Material,
 /** Procedural service character, ~7.5-head proportions, museum pose. */
 function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
   const root = new THREE.Group();
-  const skin = mat('#b07a52', 0.62);
+  const skin = new THREE.MeshStandardMaterial({ map: skinTexture(), roughness: 0.58 });
   const dark = mat('#171a17', 0.7);
   const bootMat = mat('#101210', 0.45);
   const uniformTex = service === 'Bangladesh Army'
@@ -106,7 +120,15 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
   for (const s of [-1, 1]) {
     root.add(mesh(new THREE.CapsuleGeometry(0.21, 0.95, 6, 14), trousers, [0.26 * s, 1.02, 0]));
     root.add(mesh(new THREE.BoxGeometry(0.3, 0.22, 0.62), bootMat, [0.26 * s, 0.14, 0.12]));
+    root.add(mesh(new THREE.SphereGeometry(0.16, 16, 12), bootMat, [0.26 * s, 0.15, 0.42], [0, 0, 0], [0.95, 0.72, 1])); // toe cap
     root.add(mesh(new THREE.BoxGeometry(0.32, 0.09, 0.66), dark, [0.26 * s, 0.045, 0.12])); // sole
+    for (let i = 0; i < 5; i++) root.add(mesh(new THREE.BoxGeometry(0.34, 0.045, 0.07), dark, [0.26 * s, 0.022, -0.12 + i * 0.14])); // tread
+    root.add(mesh(new THREE.CylinderGeometry(0.19, 0.21, 0.34, 16), bootMat, [0.26 * s, 0.38, 0.02])); // boot shaft
+    for (let i = 0; i < 4; i++) { // crossed laces + eyelets
+      const y = 0.3 + i * 0.09;
+      root.add(mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.24, 6), mat('#2c2c2c', 0.9), [0.26 * s, y, 0.21], [0, 0, Math.PI / 2.6]));
+      root.add(mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.24, 6), mat('#2c2c2c', 0.9), [0.26 * s, y, 0.21], [0, 0, -Math.PI / 2.6]));
+    }
   }
   // Torso (tapered) + pelvis
   root.add(mesh(new THREE.CylinderGeometry(0.52, 0.42, 1.15, 24), uniform, [0, 2.32, 0], [0, 0, 0], [1.18, 1, 0.78]));
@@ -115,8 +137,12 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
   for (const s of [-1, 1]) {
     const arm = mesh(new THREE.CapsuleGeometry(0.16, 0.95, 6, 14), uniform, [0.78 * s, 2.28, 0.02], [0, 0, 0.16 * s]);
     root.add(arm);
-    root.add(mesh(new THREE.SphereGeometry(0.15, 16, 12),
-      service === 'Bangladesh Air Force' ? mat('#3c4438', 0.9) : skin, [0.92 * s, 1.58, 0.06], [0, 0, 0], [0.85, 1.15, 0.9]));
+    const handMat = service === 'Bangladesh Air Force' ? mat('#3c4438', 0.9) : skin;
+    root.add(mesh(new THREE.SphereGeometry(0.15, 16, 12), handMat, [0.92 * s, 1.62, 0.06], [0, 0, 0], [0.85, 1.05, 0.9]));
+    for (let f = 0; f < 4; f++) // fingers
+      root.add(mesh(new THREE.CapsuleGeometry(0.032, 0.13, 4, 8), handMat, [0.92 * s + (f - 1.5) * 0.055, 1.42, 0.08], [0.15, 0, 0.05 * s]));
+    root.add(mesh(new THREE.CapsuleGeometry(0.036, 0.11, 4, 8), handMat, [0.82 * s, 1.5, 0.14], [0.4, 0, 0.7 * s])); // thumb
+    root.add(mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.14, 14), uniform, [0.86 * s, 1.82, 0.04], [0, 0, 0.16 * s])); // cuff
     // Shoulder slide / board — plain, no invented rank device
     root.add(mesh(new THREE.BoxGeometry(0.34, 0.06, 0.2),
       service === 'Bangladesh Air Force' ? mat('#101418', 0.8) : uniform, [0.56 * s, 2.86, 0], [0, 0, -0.18 * s]));
@@ -125,6 +151,18 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
       root.add(mesh(new THREE.BoxGeometry(0.3, 0.025, 0.16), mat('#8fc7e8', 0.7), [0.56 * s, 2.9, 0], [0, 0, -0.18 * s]));
     }
   }
+  // Collar, chest pockets with flaps/buttons, centre seam, belt + buckle
+  root.add(mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.22, 20), uniform, [0, 2.92, 0], [0, 0, 0], [1.1, 1, 0.85]));
+  for (const s of [-1, 1]) {
+    root.add(mesh(new THREE.BoxGeometry(0.3, 0.34, 0.06), uniform, [0.3 * s, 2.42, 0.42]));
+    root.add(mesh(new THREE.BoxGeometry(0.32, 0.1, 0.07), uniform, [0.3 * s, 2.62, 0.43]));
+    root.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.03, 10), dark, [0.3 * s, 2.62, 0.48], [Math.PI / 2, 0, 0]));
+    root.add(mesh(new THREE.BoxGeometry(0.34, 0.4, 0.06), trousers, [0.3 * s, 1.32, 0.3])); // cargo pocket
+  }
+  root.add(mesh(new THREE.BoxGeometry(0.035, 1.05, 0.03), dark, [0, 2.35, 0.46])); // zip/seam line
+  root.add(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.13, 24), mat('#22261f', 0.85), [0, 1.84, 0], [0, 0, 0], [1.14, 1, 0.8]));
+  root.add(mesh(new THREE.BoxGeometry(0.2, 0.13, 0.05), mat('#8a8d90', 0.35, { metalness: 0.65 }), [0, 1.84, 0.44]));
+
   // Neck + head + face
   root.add(mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.3, 16), skin, [0, 3.02, 0]));
   const head = mesh(new THREE.SphereGeometry(0.34, 32, 24), skin, [0, 3.36, 0], [0, 0, 0], [0.88, 1.08, 0.94]);
@@ -136,6 +174,16 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
     root.add(mesh(new THREE.SphereGeometry(0.07, 10, 8), skin, [0.31 * s, 3.36, 0], [0, 0, 0], [0.5, 1, 0.7])); // ear
   }
   root.add(mesh(new THREE.TorusGeometry(0.09, 0.016, 8, 20, Math.PI), mat('#7a4a38', 0.7), [0, 3.18, 0.3], [0, 0, Math.PI])); // mouth
+  root.add(mesh(new THREE.SphereGeometry(0.2, 18, 12), skin, [0, 3.14, 0.1], [0, 0, 0], [1.05, 0.8, 0.95])); // jaw/chin
+  const hair = mesh(new THREE.SphereGeometry(0.35, 28, 16, 0, Math.PI * 2, 0, Math.PI / 2.1), mat('#171310', 0.92), [0, 3.42, -0.03], [0.12, 0, 0], [0.9, 1, 0.96]);
+  root.add(hair);
+  const eyes: THREE.Mesh[] = [];
+  for (const s of [-1, 1]) {
+    const white = mesh(new THREE.SphereGeometry(0.052, 14, 10), mat('#f4efe8', 0.3), [0.12 * s, 3.42, 0.285], [0, 0, 0], [1, 0.82, 0.55]);
+    const iris = mesh(new THREE.SphereGeometry(0.026, 12, 8), mat('#2a1a10', 0.25), [0.12 * s, 3.42, 0.315]);
+    root.add(white, iris); eyes.push(white, iris);
+  }
+  root.userData.eyes = eyes;
 
   if (service === 'Bangladesh Army') {
     const helmetMat = new THREE.MeshStandardMaterial({ map: uniformTex, roughness: 0.75 });
@@ -156,6 +204,13 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
     root.add(mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.14, 24), mat('#26301f', 0.9), [0, 1.82, 0], [0, 0, 0], [1.14, 1, 0.8]));
     root.add(mesh(new THREE.BoxGeometry(0.78, 1.0, 0.42), mat('#31402a', 0.95), [0, 2.4, -0.62]));
     root.add(mesh(new THREE.BoxGeometry(0.6, 0.34, 0.16), mat('#28361f', 0.95), [0, 1.98, -0.86]));
+    for (let r = 0; r < 4; r++) root.add(mesh(new THREE.BoxGeometry(0.9, 0.055, 0.04), mat('#26331f', 0.95), [0, 2.08 + r * 0.19, 0.47])); // MOLLE webbing rows
+    for (const sd of [-1, 1]) {
+      root.add(mesh(new THREE.BoxGeometry(0.07, 0.42, 0.03), mat('#2a2f26', 0.9), [0.3 * sd, 3.3, 0.22], [0.25, 0, 0.15 * sd])); // helmet chin strap
+      root.add(mesh(new THREE.SphereGeometry(0.2, 16, 12), mat('#2e3a28', 0.9), [0.26 * sd, 1.06, 0.24], [0, 0, 0], [1, 1.15, 0.55])); // knee pad
+      root.add(mesh(new THREE.BoxGeometry(0.09, 0.9, 0.04), mat('#26331f', 0.95), [0.34 * sd, 2.45, -0.86])); // pack compression strap
+    }
+    root.add(mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.72, 16), mat('#3d4c30', 0.95), [0, 3.02, -0.62], [0, 0, Math.PI / 2])); // bedroll
   }
 
   if (service === 'Bangladesh Navy') {
@@ -167,6 +222,9 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
     root.add(mesh(new THREE.BoxGeometry(0.98, 0.9, 0.2), vest, [0, 2.4, -0.34]));
     for (const y of [2.62, 2.2]) root.add(mesh(new THREE.BoxGeometry(1.0, 0.09, 0.26), mat('#c8ccd0', 0.35), [0, y, 0.35])); // reflective bands
     root.add(mesh(new THREE.BoxGeometry(0.16, 0.5, 0.05), mat('#2c343c', 0.85), [0, 2.4, 0.48])); // front strap
+    root.add(mesh(new THREE.TorusGeometry(0.34, 0.11, 10, 24, Math.PI), vest, [0, 2.86, 0.08], [Math.PI / 2.4, 0, Math.PI])); // life-vest collar
+    for (const y of [2.62, 2.2]) root.add(mesh(new THREE.BoxGeometry(0.18, 0.13, 0.06), mat('#1e242b', 0.6), [0, y, 0.5])); // buckles
+    root.add(mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.1, 24), mat('#2c343c', 0.85), [0, 1.98, 0], [0, 0, 0], [1.14, 1, 0.82])); // waist strap
   }
 
   if (service === 'Bangladesh Air Force') {
@@ -181,6 +239,16 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
     for (const s of [-1, 1]) root.add(mesh(new THREE.BoxGeometry(0.14, 0.95, 0.05), mat('#2f362c', 0.9), [0.3 * s, 2.35, 0.42], [0, 0, 0.1 * s]));
     root.add(mesh(new THREE.BoxGeometry(0.42, 0.07, 0.03), mat('#c5a059', 0.4, { metalness: 0.55 }), [-0.3, 2.66, 0.44]));
     root.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.04, 16), mat('#c5a059', 0.4, { metalness: 0.55 }), [-0.3, 2.66, 0.46], [Math.PI / 2, 0, 0]));
+    const hoseCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.3, 2.82, 0.5), new THREE.Vector3(-0.52, 2.55, 0.55),
+      new THREE.Vector3(-0.45, 2.25, 0.5), new THREE.Vector3(-0.18, 2.08, 0.46),
+    ]);
+    root.add(mesh(new THREE.TubeGeometry(hoseCurve, 24, 0.045, 10), mat('#2e332c', 0.85), [0, 0, 0])); // oxygen hose
+    for (const sd of [-1, 1]) {
+      root.add(mesh(new THREE.SphereGeometry(0.14, 14, 10), mat('#c9c5ba', 0.45), [0.4 * sd, 3.38, 0], [0, 0, 0], [0.55, 1, 1])); // helmet ear cup
+      root.add(mesh(new THREE.BoxGeometry(0.3, 0.42, 0.06), uniform, [0.28 * sd, 1.28, 0.3])); // leg pocket
+      root.add(mesh(new THREE.BoxGeometry(0.2, 0.26, 0.04), mat('#5d6b52', 0.92), [0.34 * sd, 2.5, 0.44])); // plain velcro panel
+    }
   }
   return root;
 }
@@ -251,6 +319,25 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     floor.receiveShadow = true; plinth.add(floor);
     scene.add(plinth);
 
+    // Museum backdrop: glowing arcs + drifting dust for depth.
+    for (const [r, tube, op] of [[3.4, 0.02, 0.5], [4.1, 0.014, 0.3]] as const) {
+      const arc = new THREE.Mesh(new THREE.TorusGeometry(r, tube, 8, 90, Math.PI),
+        new THREE.MeshBasicMaterial({ color: character.accent, transparent: true, opacity: op }));
+      arc.position.set(0, 0.4, -2.6); scene.add(arc);
+    }
+    const dustGeo = new THREE.BufferGeometry();
+    const dustPos = new Float32Array(240 * 3);
+    for (let i = 0; i < 240; i++) {
+      dustPos[i * 3] = (Math.random() - 0.5) * 9;
+      dustPos[i * 3 + 1] = Math.random() * 5;
+      dustPos[i * 3 + 2] = (Math.random() - 0.5) * 6 - 1;
+    }
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+    const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+      color: 0xd8c9a3, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false,
+    }));
+    scene.add(dust);
+
     const figure = buildCharacter(character.service);
     scene.add(figure);
 
@@ -302,13 +389,19 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
       s.look.lerp(s.targetLook, k);
       figure.rotation.y = s.rotY;
       figure.position.y = Math.sin(time * 1.4) * 0.018; // breathing idle
+      figure.rotation.z = Math.sin(time * 0.7) * 0.008; // subtle sway
+      dust.rotation.y = time * 0.02;
+      const blink = (time % 3.7) > 3.58 ? 0.12 : 1; // eyelid blink
+      for (const eye of (figure.userData.eyes ?? []) as THREE.Mesh[]) eye.scale.y = blink;
       plinth.rotation.y = s.rotY * 0.25;
       camera.position.set(0, s.look.y + 0.55, s.dist);
       camera.lookAt(s.look);
       renderer.render(scene, camera);
 
-      // Project circular markers; fade those rotated to the back.
+      // Project circular markers; fade those rotated to the back, then
+      // spread overlaps apart so labels stay readable while rotating.
       const w = mount.clientWidth, h = mount.clientHeight;
+      const placed: { btn: HTMLButtonElement; x: number; y: number; facing: number }[] = [];
       for (const hotspot of character.hotspots) {
         const btn = markerRefs.current.get(hotspot.id); if (!btn) continue;
         const a = ANCHORS[hotspot.id]; if (!a) { btn.style.display = 'none'; continue; }
@@ -317,12 +410,24 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
         const facing = world.clone().setY(0).normalize().dot(new THREE.Vector3(0, 0, 1));
         const visible = v.z < 1 && facing > -0.25;
         btn.style.display = visible ? 'flex' : 'none';
-        if (visible) {
-          btn.style.left = `${(v.x * 0.5 + 0.5) * w}px`;
-          btn.style.top = `${(-v.y * 0.5 + 0.5) * h}px`;
-          btn.style.opacity = String(0.35 + 0.65 * Math.max(0, facing));
-          btn.style.zIndex = String(Math.round(10 + facing * 10));
+        if (visible) placed.push({ btn, x: (v.x * 0.5 + 0.5) * w, y: (-v.y * 0.5 + 0.5) * h, facing });
+      }
+      for (let iter = 0; iter < 3; iter++) {
+        for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
+          const dx = placed[j].x - placed[i].x, dy = placed[j].y - placed[i].y;
+          const d = Math.hypot(dx, dy), min = 52;
+          if (d > 0.01 && d < min) {
+            const push = ((min - d) / d) * 0.5;
+            placed[i].x -= dx * push; placed[i].y -= dy * push;
+            placed[j].x += dx * push; placed[j].y += dy * push;
+          }
         }
+      }
+      for (const m of placed) {
+        m.btn.style.left = `${Math.max(26, Math.min(w - 26, m.x))}px`;
+        m.btn.style.top = `${Math.max(26, Math.min(h - 40, m.y))}px`;
+        m.btn.style.opacity = String(0.35 + 0.65 * Math.max(0, m.facing));
+        m.btn.style.zIndex = String(Math.round(10 + m.facing * 10));
       }
     };
     tick();
@@ -369,7 +474,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
             aria-label={`${t(lang, 'Inspect', 'পরীক্ষা করুন')}: ${t(lang, h.name, h.nameBn)}`}
             aria-pressed={active}
             title={t(lang, h.name, h.nameBn)}
-            className="group absolute -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full cursor-pointer"
+            className="personnel-hotspot group absolute -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full cursor-pointer"
             style={{
               width: active ? 46 : 38, height: active ? 46 : 38, display: 'flex',
               background: active ? '#c5a059' : 'rgba(4,8,6,.72)',
@@ -380,8 +485,8 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
             }}
           >
             {i + 1}
-            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 -top-8 whitespace-nowrap rounded-md px-2 py-1 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity"
-              style={{ background: 'rgba(4,8,6,.9)', color: '#fff', border: `1px solid ${character.accent}` }}>
+            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold"
+              style={{ background: active ? '#c5a059' : 'rgba(4,8,6,.88)', color: active ? '#161006' : '#fff', border: `1px solid ${character.accent}` }}>
               {t(lang, h.name, h.nameBn)}
             </span>
           </button>
