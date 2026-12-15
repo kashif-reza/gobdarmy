@@ -96,7 +96,9 @@ every collection.
    provenance** — later content phases, recorded in Explore coverage map.
 7. **Main bundle still 711 kB** — catalogue data in context; data-layer
    code-split is a bigger refactor.
-8. **Screenshot QA** — headless Chrome blocked in VM throughout; build,
+8. **Dead duplicate uniforms catalogue** in defenseData (shadowed, import trap) — removed in Phase 8 QC corrections; stale Explore insignia math and Bangla schematic sentence corrected; Personnel hotspots indexed in search with 60-result cap and Bangla category chips; Personnel light-mode tab contrast fixed.
+9. **Unused scraped files still ship** in `public/assets/aistudio/` (28 files, no live references after quarantine) — deletion follow-up; hash-SPA SEO limits (fragment sitemap, one indexable page, no per-view titles/prerender) recorded.
+10. **Screenshot QA** — headless Chrome blocked in VM throughout; build,
    data, link, preview/production and live-bundle checks done each phase;
    user's phone check is the deciding test.
 

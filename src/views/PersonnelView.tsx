@@ -193,20 +193,16 @@ export const PersonnelView: React.FC = () => {
             {PERSONNEL_CHARACTERS.map((c) => (
               <button key={c.id} onClick={() => openCharacter(c.id, mode)}
                 aria-pressed={c.id === character.id}
-                className="px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors"
-                style={c.id === character.id
-                  ? { background: c.accent, color: '#06110b', borderColor: c.accent }
-                  : { color: '#e7e5e4', borderColor: '#44403c' }}>
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${c.id === character.id ? '' : 'bg-stone-900/60 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
+                style={c.id === character.id ? { background: c.accent, color: '#06110b', borderColor: c.accent } : undefined}>
                 {t(lang, c.service.replace('Bangladesh ', '').toUpperCase(), c.serviceBn)}
               </button>
             ))}
             <span className="flex-1" />
             {(['photo', '3d'] as const).map((m) => (
               <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m}
-                className="px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors"
-                style={mode === m
-                  ? { background: '#c5a059', color: '#161006', borderColor: '#c5a059' }
-                  : { color: '#e7e5e4', borderColor: '#44403c' }}>
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${mode === m ? '' : 'bg-stone-900/60 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
+                style={mode === m ? { background: '#c5a059', color: '#161006', borderColor: '#c5a059' } : undefined}>
                 {m === 'photo' ? t(lang, 'PHOTO DIALOGUE', 'ছবির সংলাপ') : t(lang, '3D EXPLORER 2.0', '3D এক্সপ্লোরার 2.0')}
               </button>
             ))}
