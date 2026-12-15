@@ -14,7 +14,6 @@ import { ToastContainer } from './components/ToastContainer';
 
 // Views
 import { DashboardView } from './views/DashboardView';
-import { VirtualGuidePanel } from './components/VirtualGuidePanel';
 
 
 // Phase 8 performance: route/modal code-split. Dashboard + shell stay in the
@@ -46,6 +45,7 @@ const EquipmentDetailModal = lazyNamed(() => import('./components/modals/Equipme
 const CareerDetailModal = lazyNamed(() => import('./components/modals/CareerDetailModal'), 'CareerDetailModal');
 const ArchivalExhibitModal = lazyNamed(() => import('./components/modals/ArchivalExhibitModal'), 'ArchivalExhibitModal');
 const GlobalSearchModal = lazyNamed(() => import('./components/GlobalSearchModal'), 'GlobalSearchModal');
+const VirtualGuidePanel = lazyNamed(() => import('./components/VirtualGuidePanel'), 'VirtualGuidePanel');
 const ViewFallback = () => (
   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-sm text-stone-400" role="status">
     Loading… · লোড হচ্ছে…
@@ -219,7 +219,7 @@ const MainContent: React.FC = () => {
       </Suspense>
 
       {/* 3D Army Guide Commander Virtual Assistant */}
-      <VirtualGuidePanel />
+      <Suspense fallback={null}><VirtualGuidePanel /></Suspense>
 
       {/* Floating Notifications */}
       <ToastContainer />

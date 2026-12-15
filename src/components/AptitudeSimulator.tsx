@@ -17,8 +17,10 @@ import {
   Clock,
   Eye,
   Maximize2,
+  X,
 } from 'lucide-react';
 import { ItemImage } from './ItemImage';
+import { ModalShell } from './ModalShell';
 
 interface AptitudeSimulatorProps {
   onClose?: () => void;
@@ -65,9 +67,29 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
     }
   });
   const savedAttemptRef = useRef(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [tabHidden, setTabHidden] = useState(false);
 
   const currentQ: SimulatorQuestion = questions[currentQuestionIndex];
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Pause the countdown while the tab is hidden (returning to a timed-out
+  // question you never saw is not a fair test).
+  useEffect(() => {
+    const onVis = () => setTabHidden(document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  // Bring the evaluation result into view after answering (mobile: the
+  // feedback + Next button sit below the options).
+  useEffect(() => {
+    if (!isAnswerSubmitted) return;
+    const id = window.setTimeout(() =>
+      feedbackRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60);
+    return () => window.clearTimeout(id);
+  }, [isAnswerSubmitted, currentQuestionIndex]);
 
   // Sync soundEngine enabled state
   useEffect(() => {
@@ -76,7 +98,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
   // Main countdown timer loop
   useEffect(() => {
-    if (!isTimerRunning || isAnswerSubmitted || isExamCompleted) {
+    if (!isTimerRunning || isAnswerSubmitted || isExamCompleted || enlargedImage || tabHidden) {
       if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
@@ -105,7 +127,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isTimerRunning, isAnswerSubmitted, isExamCompleted, currentQuestionIndex]);
+  }, [isTimerRunning, isAnswerSubmitted, isExamCompleted, currentQuestionIndex, enlargedImage, tabHidden]);
 
   const handleTimeout = () => {
     if (isAnswerSubmitted) return;
@@ -142,6 +164,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
   const handleNextQuestion = () => {
     soundEngine.playClick();
+    rootRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (currentQuestionIndex + 1 < questions.length) {
       setCurrentQuestionIndex((prev) => prev + 1);
       setSelectedOption(null);
@@ -218,25 +241,25 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
   };
 
   return (
-    <div className="rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-2xl relative">
+    <div ref={rootRef} className="rounded-2xl bg-[#090f0c] border border-stone-800 overflow-clip shadow-2xl relative scroll-mt-4">
       {/* Top Simulator HUD Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 p-4 sm:px-6 bg-[#0c1511] border-b border-stone-800">
-        <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-emerald-950/80 border border-emerald-800/60 text-[#c5a059]">
+      <div className="sticky top-0 z-30 flex flex-wrap items-center justify-between gap-2 sm:gap-4 p-3 sm:p-4 sm:px-6 bg-[#0c1511]/95 backdrop-blur-md border-b border-stone-800">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+          <div className="hidden min-[420px]:block p-2 rounded-xl bg-emerald-950/80 border border-emerald-800/60 text-[#c5a059]">
             <Shield className="w-5 h-5 text-emerald-400" />
           </div>
           <div>
-            <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-400">
+            <div className="hidden sm:block text-[10px] font-mono uppercase tracking-widest text-emerald-400">
               ISSB Armed Forces Selection Board Simulator
             </div>
-            <h3 className="text-base font-bold text-stone-100 font-display">
+            <h3 className="text-sm sm:text-base font-bold text-stone-100 font-display leading-snug">
               Officer Aptitude & Reaction Exam (Real-Time Mode)
             </h3>
           </div>
         </div>
 
         {/* Status HUD & Controls */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
           {/* Sound Toggle */}
           <button
             onClick={() => {
@@ -244,15 +267,16 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
               setSoundEnabled(next);
               if (next) soundEngine.playClick();
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs transition-colors cursor-pointer ${
               soundEnabled
                 ? 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60'
                 : 'bg-stone-900 text-stone-500 border-stone-800'
             }`}
             title={soundEnabled ? 'Mute Audio Alerts' : 'Enable Audio Alerts'}
+            aria-label={soundEnabled ? 'Mute audio alerts' : 'Enable audio alerts'} aria-pressed={soundEnabled}
           >
             {soundEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
-            <span className="font-mono text-[11px]">{soundEnabled ? 'Audio Alert: ON' : 'Muted'}</span>
+            <span className="hidden min-[420px]:inline font-mono text-[11px]">{soundEnabled ? 'Audio Alert: ON' : 'Muted'}</span>
           </button>
 
           {/* Real-Time Countdown Badge */}
@@ -268,6 +292,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
               <span>
                 00:{timeLeft < 10 ? `0${timeLeft}` : timeLeft}
               </span>
+              {(enlargedImage || tabHidden) && <span className="text-[10px] uppercase">Paused</span>}
             </div>
           )}
         </div>
@@ -275,7 +300,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
       {/* Main Examination Viewport */}
       {!isExamCompleted ? (
-        <div className="p-6 sm:p-8 space-y-6">
+        <div className="p-4 sm:p-8 space-y-6">
           {/* Progress Strip */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs text-stone-400 font-mono">
@@ -311,7 +336,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
                 />
                 <button
                   onClick={() => setEnlargedImage(currentQ.image || null)}
-                  className="absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-sm border border-stone-700 text-[11px] text-stone-200 hover:text-white"
+                  className="min-h-11 absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-sm border border-stone-700 text-[11px] text-stone-200 hover:text-white"
                   title="Enlarge Tactical Reference"
                 >
                   <Maximize2 className="w-3 h-3 text-[#c5a059]" />
@@ -362,7 +387,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
                       disabled={isAnswerSubmitted}
                       className={`w-full p-3.5 rounded-xl border text-left text-xs transition-all flex items-center justify-between gap-3 cursor-pointer disabled:cursor-default ${optionStyle}`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <span className="w-6 h-6 rounded-lg bg-stone-800 border border-stone-700 flex items-center justify-center font-mono text-[11px] font-bold text-stone-300 shrink-0">
                           {String.fromCharCode(65 + idx)}
                         </span>
@@ -382,7 +407,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
               {/* Immediate Feedback Explanation */}
               {isAnswerSubmitted && (
-                <div className="p-4 rounded-xl bg-[#07110b] border border-emerald-800/50 text-xs space-y-1 animate-fadeIn">
+                <div ref={feedbackRef} className="scroll-mt-28 p-4 rounded-xl bg-[#07110b] border border-emerald-800/50 text-xs space-y-1 animate-fadeIn">
                   <div className="font-semibold text-emerald-400 flex items-center gap-1.5">
                     <Award className="w-4 h-4" />
                     <span>Officer Evaluation Briefing:</span>
@@ -397,14 +422,14 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
                   <button
                     onClick={handleConfirmAnswer}
                     disabled={selectedOption === null}
-                    className="px-6 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    className="min-h-11 px-6 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-all shadow-md disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Lock In Tactical Decision
                   </button>
                 ) : (
                   <button
                     onClick={handleNextQuestion}
-                    className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer ml-auto"
+                    className="min-h-11 flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md cursor-pointer ml-auto"
                   >
                     <span>
                       {currentQuestionIndex + 1 < questions.length
@@ -420,7 +445,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
         </div>
       ) : (
         /* Final Assessment Scorecard */
-        <div className="p-8 sm:p-10 text-center space-y-8 animate-fadeIn">
+        <div className="p-5 sm:p-10 text-center space-y-8 animate-fadeIn">
           <div className="max-w-md mx-auto space-y-3">
             <div className="w-16 h-16 rounded-2xl bg-emerald-950/80 border border-emerald-700 flex items-center justify-center text-[#c5a059] mx-auto shadow-xl">
               <Award className="w-8 h-8 text-[#c5a059]" />
@@ -498,7 +523,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
                 <div className="text-xs font-mono uppercase text-[#c5a059]">Attempt History (this browser)</div>
                 <button
                   onClick={clearHistory}
-                  className="text-[11px] text-rose-400 hover:underline cursor-pointer"
+                  className="min-h-11 text-[11px] text-rose-400 hover:underline cursor-pointer"
                 >
                   Clear history
                 </button>
@@ -520,7 +545,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               onClick={handleRestart}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors cursor-pointer"
+              className="min-h-11 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors cursor-pointer"
             >
               <RotateCcw className="w-4 h-4 text-[#c5a059]" />
               <span>Retake Simulator Exam</span>
@@ -529,7 +554,7 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
             {onClose && (
               <button
                 onClick={onClose}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="min-h-11 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 Return to Career Explorer
               </button>
@@ -540,19 +565,22 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
 
       {/* Enlarged Image Lightbox */}
       {enlargedImage && (
-        <div
-          onClick={() => setEnlargedImage(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn cursor-pointer"
-        >
-          <div className="max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden border border-stone-700 bg-black">
-            <ItemImage
-                  variant="detail"
-                  src={enlargedImage}
-                  alt="Enlarged Reference"
-                  className="w-full h-full"
-                />
-          </div>
-        </div>
+        <ModalShell onClose={() => setEnlargedImage(null)} label="Enlarged reference image"
+          className="relative w-full max-w-4xl max-h-[92dvh] rounded-2xl overflow-hidden border border-stone-700 bg-black">
+          <button
+            onClick={() => setEnlargedImage(null)}
+            data-modal-close aria-label="Close enlarged image"
+            className="absolute top-2 right-2 z-10 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-black/80 border border-stone-700 text-stone-200 hover:text-white cursor-pointer"
+          >
+            <X className="w-5 h-5" />
+          </button>
+          <ItemImage
+            variant="detail"
+            src={enlargedImage}
+            alt="Enlarged Reference"
+            className="w-full h-full max-h-[92dvh]"
+          />
+        </ModalShell>
       )}
     </div>
   );

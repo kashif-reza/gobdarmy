@@ -3,6 +3,7 @@ import { useShowcase } from '../../context/ShowcaseContext';
 import { InsigniaView } from '../InsigniaView';
 import { X, Bookmark, Award, Shield, CheckCircle, ArrowRight } from 'lucide-react';
 import { ItemImage, ImageCredit } from '../ItemImage';
+import { ModalShell } from '../ModalShell';
 
 export const BadgeDetailModal: React.FC = () => {
   const {
@@ -20,10 +21,10 @@ export const BadgeDetailModal: React.FC = () => {
   const relatedPostItem = posts.find((p) => p.id === selectedBadge.relatedRole);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <ModalShell onClose={() => setSelectedBadge(null)} label={selectedBadge.name}
+      className="relative w-full max-w-xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
-        <div className="flex items-start justify-between p-5 border-b border-stone-800 bg-[#0d1712]">
+        <div className="flex items-start justify-between gap-2 p-4 sm:p-5 border-b border-stone-800 bg-[#0d1712]">
           <div className="flex items-center gap-4">
             <InsigniaView badge={selectedBadge} size="lg" />
             <div>
@@ -41,7 +42,7 @@ export const BadgeDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedBadge(null)}
-            className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors" data-modal-close aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -104,7 +105,7 @@ export const BadgeDetailModal: React.FC = () => {
                   setSelectedBadge(null);
                   setSelectedPost(relatedPostItem);
                 }}
-                className="flex items-center gap-2 px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-emerald-300 border border-stone-700 transition-colors"
+                className="min-h-11 flex items-center gap-2 px-3 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-emerald-300 border border-stone-700 transition-colors"
               >
                 <span>View Role: {relatedPostItem.title}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-emerald-400" />
@@ -127,10 +128,10 @@ export const BadgeDetailModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-4 border-t border-stone-800 bg-[#0d1712]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedBadge.id, 'badge', selectedBadge)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               favorited
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                 : 'bg-stone-900 text-stone-300 border-stone-800 hover:bg-stone-800'
@@ -142,12 +143,11 @@ export const BadgeDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedBadge(null)}
-            className="px-4 py-2 rounded-xl text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
+            className="min-h-11 px-4 py-2 rounded-xl text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
           >
             Close
           </button>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

@@ -1,4 +1,4 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Anchor, ArrowLeft, ChevronRight, ExternalLink, Info, Plane, Play,
   RotateCcw, Shield, SkipForward, Sparkles, X,
@@ -44,6 +44,16 @@ export const PersonnelView: React.FC = () => {
   );
   const hotspot = character?.hotspots.find((h) => h.id === hotspotId) ?? null;
   const lastStep = character ? character.dialogue.length - 1 : 0;
+
+  const panelRef = useRef<HTMLDivElement>(null);
+  // On stacked (mobile) layout the inspection panel sits below the
+  // character, so bring the result into view after a marker/chip tap.
+  const selectHotspot = (id: string | null) => {
+    setHotspotId(id);
+    if (id && typeof window !== 'undefined' && window.innerWidth < 1024) {
+      window.setTimeout(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+    }
+  };
 
   const openCharacter = (id: PersonnelCharacter['id'], openMode: 'photo' | '3d' = 'photo') => {
     setCharacterId(id); setStep(0); setHotspotId(null); setMode(openMode);
@@ -184,7 +194,7 @@ export const PersonnelView: React.FC = () => {
         <div className="personnel-rise">
           <button
             onClick={backToSelection}
-            className="mb-4 flex items-center gap-2 text-xs font-semibold text-stone-300 hover:text-[#c5a059] cursor-pointer"
+            className="mb-4 flex min-h-11 items-center gap-2 text-xs font-semibold text-stone-300 hover:text-[#c5a059] cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" /> {t(lang, 'All personnel', 'সব সদস্য')}
           </button>
@@ -193,7 +203,7 @@ export const PersonnelView: React.FC = () => {
             {PERSONNEL_CHARACTERS.map((c) => (
               <button key={c.id} onClick={() => openCharacter(c.id, mode)}
                 aria-pressed={c.id === character.id}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${c.id === character.id ? '' : 'bg-stone-900/60 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
+                className={`min-h-11 px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${c.id === character.id ? '' : 'bg-stone-900/60 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
                 style={c.id === character.id ? { background: c.accent, color: '#06110b', borderColor: c.accent } : undefined}>
                 {t(lang, c.service.replace('Bangladesh ', '').toUpperCase(), c.serviceBn)}
               </button>
@@ -201,7 +211,7 @@ export const PersonnelView: React.FC = () => {
             <span className="flex-1" />
             {(['photo', '3d'] as const).map((m) => (
               <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m}
-                className={`px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${mode === m ? '' : 'bg-stone-900/60 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
+                className={`min-h-11 px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${mode === m ? '' : 'bg-stone-900/60 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
                 style={mode === m ? { background: '#c5a059', color: '#161006', borderColor: '#c5a059' } : undefined}>
                 {m === 'photo' ? t(lang, 'PHOTO DIALOGUE', 'ছবির সংলাপ') : t(lang, '3D EXPLORER 2.0', '3D এক্সপ্লোরার 2.0')}
               </button>
@@ -228,7 +238,7 @@ export const PersonnelView: React.FC = () => {
                       {t(lang, 'Loading 3D character…', '3D চরিত্র লোড হচ্ছে…')}
                     </div>
                   }>
-                    <Personnel3DExplorer character={character} selectedId={hotspotId} onSelect={setHotspotId} />
+                    <Personnel3DExplorer character={character} selectedId={hotspotId} onSelect={selectHotspot} />
                   </Suspense>
                 ) : (<>
                 <img
@@ -242,11 +252,11 @@ export const PersonnelView: React.FC = () => {
                 {character.hotspots.map((h, i) => (
                   <button
                     key={h.id}
-                    onClick={() => setHotspotId(h.id === hotspotId ? null : h.id)}
+                    onClick={() => selectHotspot(h.id === hotspotId ? null : h.id)}
                     aria-label={`${t(lang, 'Inspect', 'পরীক্ষা করুন')}: ${t(lang, h.name, h.nameBn)}`}
                     aria-pressed={h.id === hotspotId}
                     title={t(lang, h.name, h.nameBn)}
-                    className={`personnel-hotspot absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold cursor-pointer transition-transform hover:scale-110 ${h.id === hotspotId ? 'scale-125' : ''}`}
+                    className={`personnel-hotspot absolute z-10 -translate-x-1/2 -translate-y-1/2 w-11 h-11 min-h-11 min-w-11 rounded-full flex items-center justify-center text-xs font-extrabold cursor-pointer transition-transform hover:scale-110 ${h.id === hotspotId ? 'scale-125' : ''}`}
                     style={{
                       left: `${h.x}%`, top: `${h.y}%`,
                       background: h.id === hotspotId ? '#c5a059' : 'rgba(3,6,5,.78)',
@@ -260,7 +270,7 @@ export const PersonnelView: React.FC = () => {
                 ))}
 
                 </>)}
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 pointer-events-none">
                   <div className="text-[10px] font-mono font-bold tracking-[0.25em]" style={{ color: character.accent }}>
                     {t(lang, character.service.toUpperCase(), character.serviceBn)}
                   </div>
@@ -276,7 +286,7 @@ export const PersonnelView: React.FC = () => {
               </div>
 
               {/* RIGHT: dialogue / hotspot panel */}
-              <div className="relative p-5 sm:p-8 flex flex-col gap-5" style={{ color: '#fff' }}>
+              <div ref={panelRef} className="relative scroll-mt-4 p-5 sm:p-8 flex flex-col gap-5" style={{ color: '#fff' }}>
                 {hotspot ? (
                   <div className="personnel-rise space-y-4" key={hotspot.id}>
                     <div className="flex items-start justify-between gap-3">
@@ -287,7 +297,7 @@ export const PersonnelView: React.FC = () => {
                         <h2 className="text-2xl font-extrabold font-display mt-1">{t(lang, hotspot.name, hotspot.nameBn)}</h2>
                       </div>
                       <button onClick={() => setHotspotId(null)} aria-label={t(lang, 'Close equipment panel', 'সরঞ্জাম প্যানেল বন্ধ করুন')}
-                        className="p-2 rounded-lg cursor-pointer hover:bg-white/10" style={{ border: '1px solid rgba(255,255,255,.25)' }}>
+                        className="p-2 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg cursor-pointer hover:bg-white/10" style={{ border: '1px solid rgba(255,255,255,.25)' }}>
                         <X className="w-4 h-4" />
                       </button>
                     </div>
@@ -326,7 +336,7 @@ export const PersonnelView: React.FC = () => {
                       <p className="text-sm mt-1 leading-relaxed" style={{ color: 'rgba(255,255,255,.88)' }}>{hotspot.description}</p>
                     </div>
                     <a href={hotspot.sourceUrl} target="_blank" rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold hover:underline" style={{ color: character.accent }}>
+                      className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold hover:underline" style={{ color: character.accent }}>
                       {t(lang, 'Reference source', 'তথ্যসূত্র')}: {hotspot.sourceLabel} <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -386,12 +396,12 @@ export const PersonnelView: React.FC = () => {
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1">
                     <button onClick={() => setMode(mode === '3d' ? 'photo' : '3d')}
-                      className="px-4 py-2.5 rounded-xl font-extrabold text-xs tracking-wide cursor-pointer"
+                      className="min-h-11 px-4 py-2.5 rounded-xl font-extrabold text-xs tracking-wide cursor-pointer"
                       style={{ background: character.accent, color: '#06110b' }}>
                       {mode === '3d' ? t(lang, 'PHOTO DIALOGUE', 'ছবির সংলাপ') : '3D CHARACTER INSPECTION'}
                     </button>
                     <button onClick={open3D}
-                      className="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
+                      className="min-h-11 px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
                       style={{ border: '1px solid rgba(255,255,255,.3)', color: '#fff' }}>
                       {t(lang, 'Commander Tanvir 3D', 'কমান্ডার তানভীর 3D')}
                     </button>
@@ -399,13 +409,13 @@ export const PersonnelView: React.FC = () => {
                       onClick={() => navigateToForce(
                         character.service === 'Bangladesh Army' ? 'army'
                           : character.service === 'Bangladesh Navy' ? 'navy' : 'air-force')}
-                      className="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
+                      className="min-h-11 px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
                       style={{ border: '1px solid rgba(255,255,255,.3)', color: '#fff' }}
                     >
                       {t(lang, `${character.service} guide`, `${character.serviceBn} গাইড`)}
                     </button>
                     <button onClick={() => setActiveView('uniforms')}
-                      className="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
+                      className="min-h-11 px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
                       style={{ border: '1px solid rgba(255,255,255,.3)', color: '#fff' }}>
                       {t(lang, 'Uniforms', 'ইউনিফর্ম')}
                     </button>
@@ -425,9 +435,9 @@ export const PersonnelView: React.FC = () => {
             {character.hotspots.map((h, i) => (
               <button
                 key={h.id}
-                onClick={() => setHotspotId(h.id === hotspotId ? null : h.id)}
+                onClick={() => selectHotspot(h.id === hotspotId ? null : h.id)}
                 aria-pressed={h.id === hotspotId}
-                className={`px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer border transition-colors ${
+                className={`min-h-11 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer border transition-colors ${
                   h.id === hotspotId
                     ? 'bg-[#c5a059] text-[#161006] border-[#c5a059]'
                     : 'border-stone-700 text-stone-200 hover:border-[#c5a059]/70'

@@ -3,18 +3,25 @@
   <head>
     <meta charset="UTF-8" />
   <script>
-    // Day/dark theme: saved choice wins, else system preference. Runs before
-    // first paint so there is no flash of the wrong theme.
+    // Day/dark theme: dark is the default on a first visit, always — the
+    // system preference is deliberately NOT consulted. Only a saved
+    // gobdarmy_theme choice (written when the visitor taps the toggle)
+    // overrides it. Runs before first paint; the inline background on
+    // <html> matches the chosen theme so a returning light-mode visitor
+    // never sees a dark flash (and vice versa). index.css re-asserts the
+    // same backgrounds from the .light/.dark class, so toggling later
+    // still recolours the page edge/overscroll.
     (function () {
+      var theme = "dark";
       try {
         var saved = localStorage.getItem("gobdarmy_theme");
-        var theme = saved === "light" || saved === "dark" ? saved
-          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-        document.documentElement.classList.remove("light", "dark");
-        document.documentElement.classList.add(theme);
-        document.documentElement.style.colorScheme = theme;
+        if (saved === "light" || saved === "dark") theme = saved;
         if (localStorage.getItem("gobdarmy_lang") === "bn") document.documentElement.lang = "bn";
       } catch (e) {}
+      document.documentElement.classList.remove("light", "dark");
+      document.documentElement.classList.add(theme);
+      document.documentElement.style.colorScheme = theme;
+      document.documentElement.style.backgroundColor = theme === "light" ? "#f6f8f6" : "#060907";
     })();
   </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

@@ -3,6 +3,7 @@ import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, ExternalLink, GraduationCap, Activity, Award, CheckCircle2, AlertCircle, SlidersHorizontal } from 'lucide-react';
 import { ItemImage } from '../ItemImage';
 import { useLang, t } from '../../utils/i18n';
+import { ModalShell } from '../ModalShell';
 
 export const CareerDetailModal: React.FC = () => {
   const {
@@ -21,10 +22,10 @@ export const CareerDetailModal: React.FC = () => {
   const comparing = isComparing(selectedCareer.id);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <ModalShell onClose={() => setSelectedCareer(null)} label={selectedCareer.title}
+      className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
-        <div className="flex items-start justify-between p-5 border-b border-stone-800 bg-[#0d1712]">
+        <div className="flex items-start justify-between gap-2 p-4 sm:p-5 border-b border-stone-800 bg-[#0d1712]">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
               <span>{selectedCareer.force}</span>
@@ -37,7 +38,7 @@ export const CareerDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedCareer(null)}
-            className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors" data-modal-close aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -207,7 +208,7 @@ export const CareerDetailModal: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2 p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedCareer.id, 'career', selectedCareer)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               favorited
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                 : 'bg-stone-900 text-stone-300 border-stone-800 hover:bg-stone-800'
@@ -221,7 +222,7 @@ export const CareerDetailModal: React.FC = () => {
             <button
               onClick={() => addToCompare(selectedCareer, 'career')}
               disabled={comparing}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+              className={`min-h-11 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                 comparing
                   ? 'bg-stone-800 text-stone-500 border-stone-700 cursor-not-allowed'
                   : 'bg-stone-900 text-stone-200 border-stone-700 hover:bg-stone-800'
@@ -236,7 +237,7 @@ export const CareerDetailModal: React.FC = () => {
                 href={selectedCareer.additionalPortalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-stone-900 text-stone-200 font-semibold border border-stone-700 hover:bg-stone-800 transition-colors"
+                className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-stone-900 text-stone-200 font-semibold border border-stone-700 hover:bg-stone-800 transition-colors"
               >
                 <span>{selectedCareer.additionalPortalLabel || 'Join Portal'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -248,7 +249,7 @@ export const CareerDetailModal: React.FC = () => {
                 href={selectedCareer.circularUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-emerald-950 text-emerald-300 font-semibold border border-emerald-700 hover:bg-emerald-900 transition-colors"
+                className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-emerald-950 text-emerald-300 font-semibold border border-emerald-700 hover:bg-emerald-900 transition-colors"
               >
                 <span>{selectedCareer.circularLabel || 'Official Circular'}</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -259,14 +260,13 @@ export const CareerDetailModal: React.FC = () => {
               href={selectedCareer.officialPortalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-[#c5a059] text-stone-950 font-semibold hover:bg-[#d4af37] transition-colors"
+              className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs bg-[#c5a059] text-stone-950 font-semibold hover:bg-[#d4af37] transition-colors"
             >
               <span>Official Portal</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

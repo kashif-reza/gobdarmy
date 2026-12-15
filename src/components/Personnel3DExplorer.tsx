@@ -292,7 +292,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     mount.appendChild(renderer.domElement);
-    renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab';
+    renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab';
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(0x050807, 12, 26);
@@ -415,7 +415,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
       for (let iter = 0; iter < 3; iter++) {
         for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
           const dx = placed[j].x - placed[i].x, dy = placed[j].y - placed[i].y;
-          const d = Math.hypot(dx, dy), min = 52;
+          const d = Math.hypot(dx, dy), min = 56;
           if (d > 0.01 && d < min) {
             const push = ((min - d) / d) * 0.5;
             placed[i].x -= dx * push; placed[i].y -= dy * push;
@@ -424,8 +424,8 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
         }
       }
       for (const m of placed) {
-        m.btn.style.left = `${Math.max(26, Math.min(w - 26, m.x))}px`;
-        m.btn.style.top = `${Math.max(26, Math.min(h - 40, m.y))}px`;
+        m.btn.style.left = `${Math.max(24, Math.min(w - 24, m.x))}px`;
+        m.btn.style.top = `${Math.max(24, Math.min(h - 44, m.y))}px`;
         m.btn.style.opacity = String(0.35 + 0.65 * Math.max(0, m.facing));
         m.btn.style.zIndex = String(Math.round(10 + m.facing * 10));
       }
@@ -474,9 +474,9 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
             aria-label={`${t(lang, 'Inspect', 'পরীক্ষা করুন')}: ${t(lang, h.name, h.nameBn)}`}
             aria-pressed={active}
             title={t(lang, h.name, h.nameBn)}
-            className="personnel-hotspot group absolute -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full cursor-pointer"
+            className="min-h-11 personnel-hotspot group absolute -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full cursor-pointer"
             style={{
-              width: active ? 46 : 38, height: active ? 46 : 38, display: 'flex',
+              width: active ? 48 : 44, height: active ? 48 : 44, minWidth: 44, minHeight: 44, display: 'flex',
               background: active ? '#c5a059' : 'rgba(4,8,6,.72)',
               border: `2px solid ${active ? '#fff' : character.accent}`,
               boxShadow: `0 0 0 5px ${character.accentSoft}, 0 6px 18px rgba(0,0,0,.5)`,
@@ -485,7 +485,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
             }}
           >
             {i + 1}
-            <span className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold"
+            <span className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold ${active ? 'block' : 'hidden'} sm:block`}
               style={{ background: active ? '#c5a059' : 'rgba(4,8,6,.88)', color: active ? '#161006' : '#fff', border: `1px solid ${character.accent}` }}>
               {t(lang, h.name, h.nameBn)}
             </span>
@@ -494,21 +494,21 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
       })}
 
       {/* Show / Hide / Reset */}
-      <div className="absolute top-4 right-4 flex flex-col gap-2 z-30">
+      <div className="absolute top-4 right-3 sm:right-4 flex flex-col gap-2 z-30">
         <button onClick={() => setShowMarkers((v) => !v)}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-white/15"
+          className="min-h-11 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-white/15"
           style={{ background: 'rgba(4,8,6,.78)', color: '#fff', border: '1px solid rgba(255,255,255,.3)' }}>
           {showMarkers ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           {showMarkers ? t(lang, 'Hide All', 'সব লুকান') : t(lang, 'Show All', 'সব দেখান')}
         </button>
         <button onClick={resetView}
-          className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-white/15"
+          className="min-h-11 flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold cursor-pointer hover:bg-white/15"
           style={{ background: 'rgba(4,8,6,.78)', color: '#fff', border: '1px solid rgba(255,255,255,.3)' }}>
           <RotateCcw className="w-4 h-4" /> {t(lang, 'Reset View', 'ভিউ রিসেট')}
         </button>
       </div>
 
-      <div className="absolute top-4 left-4 z-30 px-3 py-2 rounded-xl text-[10px] font-mono font-bold tracking-widest"
+      <div className="absolute top-4 left-3 sm:left-4 z-30 max-w-[calc(100%-8.5rem)] px-2.5 sm:px-3 py-2 rounded-xl text-[9px] sm:text-[10px] font-mono font-bold tracking-wider sm:tracking-widest leading-snug"
         style={{ background: 'rgba(4,8,6,.78)', color: character.accent, border: `1px solid ${character.accent}` }}>
         {t(lang, '3D EXPLORER 2.0 · DRAG TO ROTATE', '3D এক্সপ্লোরার 2.0 · ঘোরাতে টানুন')}
       </div>

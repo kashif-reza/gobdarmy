@@ -17,6 +17,7 @@ import {
   Info
 } from 'lucide-react';
 import { ItemImage } from '../ItemImage';
+import { ModalShell } from '../ModalShell';
 
 export const ArchivalExhibitModal: React.FC = () => {
   const {
@@ -64,15 +65,15 @@ export const ArchivalExhibitModal: React.FC = () => {
       : 'border-amber-600/70 text-amber-400 bg-amber-950/40';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-5xl my-auto rounded-2xl bg-[#080d0a] border border-[#c5a059]/40 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <ModalShell onClose={handleClose} label={selectedExhibit.title}
+      className="relative w-full max-w-5xl rounded-2xl bg-[#080d0a] border border-[#c5a059]/40 shadow-2xl overflow-hidden flex flex-col max-h-[94dvh]">
         {/* Top Archival Header Bar */}
-        <div className="flex items-center justify-between px-5 py-3.5 bg-[#050806] border-b border-stone-800">
-          <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 sm:py-3.5 bg-[#050806] border-b border-stone-800">
+          <div className="flex items-center gap-2 min-w-0">
             <span className="px-2.5 py-1 rounded bg-[#c5a059]/15 border border-[#c5a059]/40 font-mono text-[11px] font-bold text-[#c5a059] tracking-wider uppercase">
               {selectedExhibit.accessionNumber}
             </span>
-            <span className={`px-2 py-0.5 rounded text-[11px] font-medium border ${forceColor}`}>
+            <span className={`hidden min-[420px]:inline px-2 py-0.5 rounded text-[11px] font-medium border ${forceColor}`}>
               {selectedExhibit.force}
             </span>
             <span className="hidden sm:inline text-xs font-mono text-stone-400">
@@ -80,40 +81,40 @@ export const ArchivalExhibitModal: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={handleFlip}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-[#c5a059] border border-[#c5a059]/30 hover:border-[#c5a059] transition-all cursor-pointer font-medium"
+              className="min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-[#c5a059] border border-[#c5a059]/30 hover:border-[#c5a059] transition-all cursor-pointer font-medium"
               title="Flip between Photograph and Curatorial Dossier"
             >
               <RotateCw className="w-3.5 h-3.5" />
-              <span>{isFlipped ? 'View Photograph' : 'View Content Behind Image'}</span>
+              <span className="hidden sm:inline">{isFlipped ? 'View Photograph' : 'View Content Behind Image'}</span><span className="sm:hidden">{isFlipped ? 'Photo' : 'Story'}</span>
             </button>
 
             <button
               onClick={() => toggleFavorite(selectedExhibit.id, 'exhibit', selectedExhibit)}
-              className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+              className={`p-2 min-h-11 min-w-11 flex items-center justify-center rounded-lg border transition-colors cursor-pointer ${
                 isFavorite(selectedExhibit.id)
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900 border-stone-800 text-stone-400 hover:text-stone-200'
               }`}
-              title="Save to Favorites"
+              title="Save to Favorites" aria-label="Save to favorites"
             >
               <Bookmark className="w-4 h-4" />
             </button>
 
             <button
               onClick={handleShare}
-              className="p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
-              title="Copy Citation"
+              className="p-2 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-stone-900 border border-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
+              title="Copy Citation" aria-label="Copy citation"
             >
               <Share2 className="w-4 h-4" />
             </button>
 
             <button
               onClick={handleClose}
-              className="p-2 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-400 hover:text-white transition-colors cursor-pointer"
-              title="Close Exhibition"
+              className="p-2 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-400 hover:text-white transition-colors cursor-pointer"
+              title="Close Exhibition" data-modal-close aria-label="Close exhibition"
             >
               <X className="w-4 h-4" />
             </button>
@@ -121,13 +122,13 @@ export const ArchivalExhibitModal: React.FC = () => {
         </div>
 
         {/* Modal Main Content: Dual-Pane or Flipped View */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-6">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6">
           {!isFlipped ? (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Left Pane: High-Resolution Photo Frame with Museum Matting */}
               <div className="lg:col-span-7 space-y-3">
                 <div className="relative rounded-xl overflow-hidden bg-black/90 border border-stone-800 shadow-inner p-2 sm:p-3 group">
-                  <div className="relative overflow-hidden rounded-lg flex items-center justify-center bg-stone-950 min-h-[320px] max-h-[500px]">
+                  <div className="relative overflow-hidden rounded-lg flex items-center justify-center bg-stone-950 min-h-[240px] sm:min-h-[320px] max-h-[500px]">
                     <ItemImage
                       variant="detail"
                       src={selectedExhibit.image}
@@ -150,7 +151,7 @@ export const ArchivalExhibitModal: React.FC = () => {
                       <button
                         onClick={() => setZoomLevel((z) => Math.max(1, z - 0.25))}
                         disabled={zoomLevel <= 1}
-                        className="p-1 rounded bg-stone-900 hover:bg-stone-800 disabled:opacity-30 cursor-pointer"
+                        className="min-h-11 min-w-11 p-1 rounded bg-stone-900 hover:bg-stone-800 disabled:opacity-30 cursor-pointer"
                         title="Zoom Out"
                       >
                         <ZoomOut className="w-3.5 h-3.5" />
@@ -161,7 +162,7 @@ export const ArchivalExhibitModal: React.FC = () => {
                       <button
                         onClick={() => setZoomLevel((z) => Math.min(2.5, z + 0.25))}
                         disabled={zoomLevel >= 2.5}
-                        className="p-1 rounded bg-stone-900 hover:bg-stone-800 disabled:opacity-30 cursor-pointer"
+                        className="min-h-11 min-w-11 p-1 rounded bg-stone-900 hover:bg-stone-800 disabled:opacity-30 cursor-pointer"
                         title="Zoom In"
                       >
                         <ZoomIn className="w-3.5 h-3.5" />
@@ -173,7 +174,7 @@ export const ArchivalExhibitModal: React.FC = () => {
                 {/* Quick Interactive Flip Button */}
                 <button
                   onClick={handleFlip}
-                  className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-stone-900 via-[#0e1711] to-stone-900 hover:border-[#c5a059] border border-stone-800 text-xs font-semibold text-[#c5a059] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+                  className="min-h-11 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-stone-900 via-[#0e1711] to-stone-900 hover:border-[#c5a059] border border-stone-800 text-xs font-semibold text-[#c5a059] flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
                 >
                   <RotateCw className="w-4 h-4" />
                   <span>Flip Card: Read Historical Narrative & Curatorial Story</span>
@@ -329,7 +330,7 @@ export const ArchivalExhibitModal: React.FC = () => {
               <div className="flex justify-center pt-2">
                 <button
                   onClick={handleFlip}
-                  className="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-xs transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
+                  className="min-h-11 flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-xs transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
                 >
                   <RotateCw className="w-4 h-4" />
                   <span>Flip Back to Photograph</span>
@@ -338,7 +339,6 @@ export const ArchivalExhibitModal: React.FC = () => {
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

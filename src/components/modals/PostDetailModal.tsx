@@ -1,6 +1,7 @@
 import React from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, Briefcase, CheckCircle2, Shield, Wrench, ArrowRight } from 'lucide-react';
+import { ModalShell } from '../ModalShell';
 
 export const PostDetailModal: React.FC = () => {
   const {
@@ -23,10 +24,10 @@ export const PostDetailModal: React.FC = () => {
   const relatedUniformItem = uniforms.find((u) => u.id === selectedPost.relatedUniform);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <ModalShell onClose={() => setSelectedPost(null)} label={selectedPost.title}
+      className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
-        <div className="flex items-start justify-between p-5 border-b border-stone-800 bg-[#0d1712]">
+        <div className="flex items-start justify-between gap-2 p-4 sm:p-5 border-b border-stone-800 bg-[#0d1712]">
           <div>
             <div className="flex items-center gap-2 text-xs text-stone-400 font-mono">
               <span className="text-emerald-400 font-semibold">{selectedPost.force}</span>
@@ -47,7 +48,7 @@ export const PostDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedPost(null)}
-            className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors" data-modal-close aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -111,7 +112,7 @@ export const PostDetailModal: React.FC = () => {
                     setSelectedPost(null);
                     setSelectedUniform(relatedUniformItem);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors"
+                  className="min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors"
                 >
                   <span>Uniform: {relatedUniformItem.name}</span>
                   <ArrowRight className="w-3 h-3 text-emerald-400" />
@@ -124,7 +125,7 @@ export const PostDetailModal: React.FC = () => {
                     setSelectedPost(null);
                     setSelectedEquipment(eq);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors"
+                  className="min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors"
                 >
                   <span>Gear: {eq.name}</span>
                   <ArrowRight className="w-3 h-3 text-emerald-400" />
@@ -144,10 +145,10 @@ export const PostDetailModal: React.FC = () => {
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between p-4 border-t border-stone-800 bg-[#0d1712]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedPost.id, 'post', selectedPost)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               favorited
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                 : 'bg-stone-900 text-stone-300 border-stone-800 hover:bg-stone-800'
@@ -159,12 +160,11 @@ export const PostDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedPost(null)}
-            className="px-4 py-2 rounded-xl text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
+            className="min-h-11 px-4 py-2 rounded-xl text-xs bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
           >
             Done
           </button>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

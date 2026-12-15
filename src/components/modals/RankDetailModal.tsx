@@ -43,15 +43,15 @@ export const RankDetailModal: React.FC = () => {
 
   return (
     <ModalShell onClose={() => setSelectedRank(null)} label={`${selectedRank.name} — ${selectedRank.nativeName}`}
-      className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Modal Header */}
-        <div className="flex items-start justify-between p-5 border-b border-stone-800 bg-[#0d1712]">
+        <div className="flex items-start justify-between gap-2 p-4 sm:p-5 border-b border-stone-800 bg-[#0d1712]">
           <div className="flex items-center gap-4">
             <div className="flex flex-col items-center gap-1">
               <InsigniaView rank={selectedRank} size={enlarged ? 'xl' : 'lg'} />
               {insignia.status === 'available' && (
                 <button onClick={() => setEnlarged(!enlarged)} aria-pressed={enlarged}
-                  className="flex items-center gap-1 text-[10px] text-stone-400 hover:text-[#c5a059] cursor-pointer">
+                  className="min-h-11 flex items-center gap-1 text-[10px] text-stone-400 hover:text-[#c5a059] cursor-pointer">
                   {enlarged ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
                   {enlarged ? t(lang, 'Smaller', 'ছোট করুন') : t(lang, 'Enlarge insignia', 'পদচিহ্ন বড় করুন')}
                 </button>
@@ -70,7 +70,7 @@ export const RankDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedRank(null)}
-            className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors" data-modal-close
             aria-label={t(lang, 'Close', 'বন্ধ করুন')}
           >
             <X className="w-5 h-5" />
@@ -138,7 +138,7 @@ export const RankDetailModal: React.FC = () => {
               <button
                 disabled={!equivalentArmyItem}
                 onClick={() => equivalentArmyItem && setSelectedRank(equivalentArmyItem)}
-                className={`p-2.5 rounded-lg border transition-all ${
+                className={`min-h-11 p-2.5 rounded-lg border transition-all ${
                   selectedRank.force === 'Bangladesh Army'
                     ? 'bg-emerald-950/60 border-emerald-600 font-bold text-emerald-300'
                     : 'bg-stone-900/40 border-stone-800 text-stone-300 hover:border-stone-700 cursor-pointer'
@@ -150,7 +150,7 @@ export const RankDetailModal: React.FC = () => {
               <button
                 disabled={!equivalentNavyItem}
                 onClick={() => equivalentNavyItem && setSelectedRank(equivalentNavyItem)}
-                className={`p-2.5 rounded-lg border transition-all ${
+                className={`min-h-11 p-2.5 rounded-lg border transition-all ${
                   selectedRank.force === 'Bangladesh Navy'
                     ? 'bg-sky-950/60 border-sky-600 font-bold text-sky-300'
                     : 'bg-stone-900/40 border-stone-800 text-stone-300 hover:border-stone-700 cursor-pointer'
@@ -162,7 +162,7 @@ export const RankDetailModal: React.FC = () => {
               <button
                 disabled={!equivalentAirForceItem}
                 onClick={() => equivalentAirForceItem && setSelectedRank(equivalentAirForceItem)}
-                className={`p-2.5 rounded-lg border transition-all ${
+                className={`min-h-11 p-2.5 rounded-lg border transition-all ${
                   selectedRank.force === 'Bangladesh Air Force'
                     ? 'bg-indigo-950/60 border-indigo-600 font-bold text-indigo-300'
                     : 'bg-stone-900/40 border-stone-800 text-stone-300 hover:border-stone-700 cursor-pointer'
@@ -191,23 +191,23 @@ export const RankDetailModal: React.FC = () => {
         {/* Previous / next rank in the same service */}
         <div className="flex items-center justify-between gap-2 px-4 py-2 border-t border-stone-800/80 bg-[#0a120e] text-xs">
           <button disabled={!prevRank} onClick={() => prevRank && setSelectedRank(prevRank)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border ${prevRank ? 'border-stone-700 text-stone-300 hover:text-[#c5a059] cursor-pointer' : 'border-stone-800 text-stone-600 cursor-not-allowed'}`}>
+            className={`min-h-11 flex items-center gap-1 px-2.5 py-1.5 rounded-lg border ${prevRank ? 'border-stone-700 text-stone-300 hover:text-[#c5a059] cursor-pointer' : 'border-stone-800 text-stone-600 cursor-not-allowed'}`}>
             <ChevronLeft className="w-3.5 h-3.5" />
             <span>{t(lang, 'Senior', 'জ্যেষ্ঠ')}{prevRank ? `: ${prevRank.name}` : ''}</span>
           </button>
           <span className="text-stone-500 font-mono text-[11px]">{idx + 1} / {sameForce.length}</span>
           <button disabled={!nextRank} onClick={() => nextRank && setSelectedRank(nextRank)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border ${nextRank ? 'border-stone-700 text-stone-300 hover:text-[#c5a059] cursor-pointer' : 'border-stone-800 text-stone-600 cursor-not-allowed'}`}>
+            className={`min-h-11 flex items-center gap-1 px-2.5 py-1.5 rounded-lg border ${nextRank ? 'border-stone-700 text-stone-300 hover:text-[#c5a059] cursor-pointer' : 'border-stone-800 text-stone-600 cursor-not-allowed'}`}>
             <span>{t(lang, 'Junior', 'কনিষ্ঠ')}{nextRank ? `: ${nextRank.name}` : ''}</span>
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
         {/* Modal Footer Actions */}
-        <div className="flex items-center justify-between p-4 border-t border-stone-800 bg-[#0d1712]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedRank.id, 'rank', selectedRank)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               favorited
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                 : 'bg-stone-900 text-stone-300 border-stone-800 hover:bg-stone-800'
@@ -221,7 +221,7 @@ export const RankDetailModal: React.FC = () => {
             <button
               onClick={() => addToCompare(selectedRank, 'rank')}
               disabled={comparing}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+              className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
                 comparing
                   ? 'bg-stone-800 text-stone-500 border-stone-700 cursor-not-allowed'
                   : 'bg-[#c5a059] text-stone-950 font-semibold border-[#c5a059] hover:bg-[#d4af37]'

@@ -79,7 +79,7 @@ export const AboutView: React.FC = () => {
         <p className="text-sm text-stone-400 leading-relaxed">
           Like this site, ISSB Bro is an independent project, not an official ISSB or Armed Forces website.
         </p>
-        <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer">
+        <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer">
           {t(lang, 'Open ISSB Bro', 'ISSB Bro খুলুন')} <ExternalLink className="w-4 h-4" />
         </a>
       </section>
@@ -112,7 +112,7 @@ export const AboutView: React.FC = () => {
               <h3 className="text-sm font-bold text-stone-100">{lang === 'bn' ? faq.qBn : faq.q}</h3>
               <p className="text-xs text-stone-400 leading-relaxed">{lang === 'bn' ? faq.aBn : faq.a}</p>
               {faq.view && (
-                <button onClick={() => setActiveView(faq.view!)} className="text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">
+                <button onClick={() => setActiveView(faq.view!)} className="min-h-11 text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">
                   {t(lang, 'Open related section →', 'সংশ্লিষ্ট বিভাগ খুলুন →')}
                 </button>
               )}
@@ -202,7 +202,7 @@ export const AboutView: React.FC = () => {
         </ul>
         <button
           onClick={() => setActiveView('careers')}
-          className="mt-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer"
+          className="min-h-11 mt-2 px-4 py-2 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-colors cursor-pointer"
         >
           {t(lang, 'Explore Careers & ISSB', 'ক্যারিয়ার ও ISSB দেখুন')}
         </button>

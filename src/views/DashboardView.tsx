@@ -1,4 +1,4 @@
-import React, { useState, lazy, Suspense } from 'react';
+import React, { useEffect, useRef, useState, lazy, Suspense } from 'react';
 import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
@@ -40,6 +40,89 @@ const ArmyGuideCommander3D = lazy(() =>
     default: m.ArmyGuideCommander3D,
   }))
 );
+
+/**
+ * Gate a heavy animated 3D panel so its chunk + WebGL scene only start
+ * when the panel is about to scroll into view, and never auto-start for
+ * prefers-reduced-motion users. The placeholder reserves the exact same
+ * box (no layout shift) and reduced-motion users keep the feature via an
+ * explicit opt-in button instead of forced animation. Once loaded, the
+ * panel stays mounted so its state (e.g. salutes) is preserved.
+ */
+const Gated3D: React.FC<{
+  label: string;
+  placeholderClassName: string;
+  children: React.ReactNode;
+}> = ({ label, placeholderClassName, children }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [nearViewport, setNearViewport] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [optedIn, setOptedIn] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(query.matches);
+    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      // Start loading a little before it scrolls in so it is ready on arrival.
+      { rootMargin: '600px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const shouldLoad = nearViewport && (!reducedMotion || optedIn);
+
+  return (
+    <div ref={ref}>
+      {shouldLoad ? (
+        children
+      ) : (
+        <div
+          className={`${placeholderClassName} flex flex-col items-center justify-center gap-3 text-center px-4`}
+          role="img"
+          aria-label={`${label} (3D preview not loaded)`}
+        >
+          <span className="text-xs font-mono uppercase tracking-wider text-stone-400">
+            {label}
+          </span>
+          {reducedMotion && !optedIn ? (
+            <>
+              <span className="text-[11px] text-stone-500 max-w-xs leading-relaxed">
+                Animated 3D is paused because your device prefers reduced motion.
+              </span>
+              <button
+                type="button"
+                onClick={() => setOptedIn(true)}
+                className="px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Load interactive 3D
+              </button>
+            </>
+          ) : (
+            <span className="text-[11px] text-stone-500">Loading when scrolled into view…</span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const DashboardView: React.FC = () => {
   const {
@@ -133,9 +216,14 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        {/* 3D Tactical Radar Canvas */}
+        {/* 3D Tactical Radar Canvas — gated until near viewport / opt-in */}
         <div className="max-w-6xl mx-auto px-4">
-          <Suspense fallback={<div className="h-full min-h-[240px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas /></Suspense>
+          <Gated3D
+            label="3D Tactical Radar"
+            placeholderClassName="h-[480px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 shadow-2xl"
+          >
+            <Suspense fallback={<div className="h-[480px] lg:h-[580px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas /></Suspense>
+          </Gated3D>
         </div>
       </section>
 
@@ -160,21 +248,26 @@ export const DashboardView: React.FC = () => {
                 </span>
               </div>
 
-              <Suspense
-                fallback={
-                  <div className="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
-                    Loading 3D Army Guide…
-                  </div>
-                }
+              <Gated3D
+                label="Interactive 3D Army Guide — Commander Tanvir"
+                placeholderClassName="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800"
               >
-                <ArmyGuideCommander3D
-                  initialStance="at-ease"
-                  initialHeadgear="beret"
-                  heightClass="h-[460px] sm:h-[480px]"
-                  showControls={true}
-                  onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
-                />
-              </Suspense>
+                <Suspense
+                  fallback={
+                    <div className="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
+                      Loading 3D Army Guide…
+                    </div>
+                  }
+                >
+                  <ArmyGuideCommander3D
+                    initialStance="at-ease"
+                    initialHeadgear="beret"
+                    heightClass="h-[460px] sm:h-[480px]"
+                    showControls={true}
+                    onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
+                  />
+                </Suspense>
+              </Gated3D>
             </div>
 
             {/* Right 5 Cols: Tactical Intelligence Briefing & Actions */}

@@ -52,7 +52,7 @@ export const AdminView: React.FC = () => {
               resetAllData();
             }
           }}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer w-fit"
+          className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer w-fit"
           title="Restore factory default defense catalog"
         >
           <RotateCcw className="w-4 h-4 text-emerald-400" />
@@ -78,7 +78,7 @@ export const AdminView: React.FC = () => {
               onClick={() => {
                 setActiveCollection(col);
               }}
-              className={`px-3 py-1.5 rounded-lg capitalize whitespace-nowrap cursor-pointer transition-colors ${
+              className={`min-h-11 px-3 py-1.5 rounded-lg capitalize whitespace-nowrap cursor-pointer transition-colors ${
                 activeCollection === col
                   ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60'
                   : 'text-stone-400 hover:text-stone-200'
@@ -127,7 +127,7 @@ export const AdminView: React.FC = () => {
                       deleteItem(activeCollection, item.id);
                     }
                   }}
-                  className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-rose-400 transition-colors cursor-pointer"
+                  className="min-h-11 min-w-11 p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-rose-400 transition-colors cursor-pointer"
                   title="Delete from showcase"
                 >
                   <Trash2 className="w-4 h-4" />

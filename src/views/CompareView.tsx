@@ -84,7 +84,7 @@ export const CompareView: React.FC = () => {
         {compareItems.length > 0 && (
           <button
             onClick={clearCompare}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-rose-400 hover:text-rose-300 transition-colors w-fit"
+            className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-rose-400 hover:text-rose-300 transition-colors w-fit"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear Comparison ({compareItems.length})</span>
@@ -100,17 +100,18 @@ export const CompareView: React.FC = () => {
           </div>
           <button
             onClick={() => setActiveView('forces')}
-            className="flex items-center gap-1 text-xs text-[#c5a059] hover:underline cursor-pointer w-fit"
+            className="min-h-11 flex items-center gap-1 text-xs text-[#c5a059] hover:underline cursor-pointer w-fit"
           >
             <span>Explore the services</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
-        <div className="overflow-x-auto">
+        <p className="px-4 pt-3 text-[11px] text-stone-500 sm:hidden">{t(lang, 'Scroll sideways to compare all three services →', 'তিন বাহিনী তুলনা করতে পাশে স্ক্রল করুন →')}</p>
+        <div className="overflow-x-auto overscroll-x-contain">
           <table className="w-full text-xs min-w-[720px]">
             <thead>
               <tr className="border-b border-stone-800 text-left">
-                <th className="p-3 text-stone-500 font-mono uppercase w-40">Aspect</th>
+                <th scope="col" className="sticky left-0 z-10 bg-[#090f0c] p-3 text-stone-500 font-mono uppercase w-28 sm:w-40 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Aspect</th>
                 {forces.map((f) => (
                   <th key={f.id} className="p-3 text-stone-100 font-display text-sm">
                     {f.name}
@@ -121,7 +122,7 @@ export const CompareView: React.FC = () => {
             <tbody className="divide-y divide-stone-800/80">
               {serviceRows.map((row) => (
                 <tr key={row.label}>
-                  <td className="p-3 text-stone-500 font-mono align-top">{row.label}</td>
+                  <td className="sticky left-0 z-10 bg-[#090f0c] p-3 text-stone-500 font-mono align-top shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">{row.label}</td>
                   {row.values.map((v, i) => (
                     <td key={i} className="p-3 text-stone-300 leading-relaxed align-top">
                       {v}
@@ -152,19 +153,19 @@ export const CompareView: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <button
               onClick={() => setActiveView('ranks')}
-              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
             >
               Go to Ranks
             </button>
             <button
               onClick={() => setActiveView('equipment')}
-              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
             >
               Go to Equipment
             </button>
             <button
               onClick={() => setActiveView('uniforms')}
-              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
             >
               Go to Uniforms
             </button>
@@ -178,8 +179,8 @@ export const CompareView: React.FC = () => {
             <div className="p-5 rounded-2xl bg-[#090f0c] border border-stone-800 relative">
               <button
                 onClick={() => removeFromCompare(item1.id)}
-                className="absolute top-4 right-4 p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
-                title="Remove Item"
+                className="absolute top-2.5 right-2.5 min-h-11 min-w-11 flex items-center justify-center rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
+                title="Remove Item" aria-label="Remove item from comparison"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -197,7 +198,7 @@ export const CompareView: React.FC = () => {
               <div className="p-5 rounded-2xl bg-[#090f0c] border border-stone-800 relative">
                 <button
                   onClick={() => removeFromCompare(item2.id)}
-                  className="absolute top-4 right-4 p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
+                  className="min-h-11 min-w-11 absolute top-4 right-4 p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-white"
                   title="Remove Item"
                 >
                   <X className="w-4 h-4" />
@@ -223,7 +224,7 @@ export const CompareView: React.FC = () => {
                     else if (compareType === 'uniform') setActiveView('uniforms');
                     else if (compareType === 'career') setActiveView('careers');
                   }}
-                  className="mt-2 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-300"
+                  className="min-h-11 mt-2 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-300"
                 >
                   Browse {compareType}s
                 </button>
@@ -242,7 +243,7 @@ export const CompareView: React.FC = () => {
               {compareType === 'rank' && (
                 <div className="divide-y divide-stone-800/80 text-xs">
                   {/* Insignia Row */}
-                  <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0 bg-black/40">
                     <div className="flex justify-center">
                       <InsigniaView rank={item1.data} size="lg" />
                     </div>
@@ -252,7 +253,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Hierarchy Tier */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block">Hierarchy Level:</span>
                       <span className="text-base font-bold text-stone-100 font-mono">
@@ -268,7 +269,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Force */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block">Branch of Service:</span>
                       <span className="text-stone-200 font-semibold">{item1.data.force}</span>
@@ -280,7 +281,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Category & Command Level */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block">Category & Level:</span>
                       <span className="text-stone-200">{item1.data.category} ({item1.data.careerLevel})</span>
@@ -292,7 +293,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Primary Duties */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block mb-1">Key Responsibilities:</span>
                       <ul className="space-y-1 text-stone-300">
@@ -317,8 +318,8 @@ export const CompareView: React.FC = () => {
               {compareType === 'equipment' && (
                 <div className="divide-y divide-stone-800/80 text-xs">
                   {/* Images */}
-                  <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
-                    <div className="h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0 bg-black/40">
+                    <div className="h-32 sm:h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <ItemImage
                         variant="detail"
                         src={item1.data.image}
@@ -326,7 +327,7 @@ export const CompareView: React.FC = () => {
                         className="w-full h-full"
                       />
                     </div>
-                    <div className="h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
+                    <div className="h-32 sm:h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <ItemImage
                         variant="detail"
                         src={item2.data.image}
@@ -337,7 +338,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Category & Role */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block">Category & Role:</span>
                       <span className="text-stone-200 font-semibold">{item1.data.category}</span>
@@ -358,7 +359,7 @@ export const CompareView: React.FC = () => {
                     ['Introduced / acquired', (d: any) => equipmentFields(d).introducedPeriod],
                     ['Origin / Facility (as sourced)', (d: any) => d.manufacturerOrigin],
                   ] as [string, (d: any) => string][]).map(([label, get]) => (
-                    <div key={label} className="grid grid-cols-2 p-4 gap-6">
+                    <div key={label} className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                       <div>
                         <span className="text-stone-500 font-mono block">{label}:</span>
                         <span className="text-[#c5a059] font-medium">{get(item1.data)}</span>
@@ -371,7 +372,7 @@ export const CompareView: React.FC = () => {
                   ))}
 
                   {/* Specifications */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block mb-1">Specifications:</span>
                       <div className="space-y-1 text-stone-300">
@@ -400,8 +401,8 @@ export const CompareView: React.FC = () => {
               {compareType === 'uniform' && (
                 <div className="divide-y divide-stone-800/80 text-xs">
                   {/* Images */}
-                  <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
-                    <div className="h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0 bg-black/40">
+                    <div className="h-36 sm:h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <ItemImage
                         variant="detail"
                         src={item1.data.image}
@@ -409,7 +410,7 @@ export const CompareView: React.FC = () => {
                         className="w-full h-full"
                       />
                     </div>
-                    <div className="h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
+                    <div className="h-36 sm:h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
                       <ItemImage
                         variant="detail"
                         src={item2.data.image}
@@ -420,7 +421,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Color Palette */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block mb-1">Colors:</span>
                       <div className="flex gap-2">
@@ -448,7 +449,7 @@ export const CompareView: React.FC = () => {
                   </div>
 
                   {/* Purpose */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block mb-1">Purpose:</span>
                       <p className="text-stone-300">{item1.data.purpose}</p>
@@ -464,7 +465,7 @@ export const CompareView: React.FC = () => {
               {/* CAREER COMPARISON */}
               {compareType === 'career' && (
                 <div className="divide-y divide-stone-800/80 text-xs">
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block">Entry Route:</span>
                       <span className="text-stone-200 font-semibold">{item1.data.entryRoute}</span>
@@ -475,7 +476,7 @@ export const CompareView: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 p-4 gap-6">
+                  <div className="grid grid-cols-2 p-3 sm:p-4 gap-3 sm:gap-6 break-words [&>*]:min-w-0">
                     <div>
                       <span className="text-stone-500 font-mono block">Academy & Duration:</span>
                       <span className="text-stone-200">{item1.data.trainingAcademy} ({item1.data.trainingDuration})</span>

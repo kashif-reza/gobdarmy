@@ -4,6 +4,7 @@ import { X, Bookmark, SlidersHorizontal, Shield, Wrench, CheckCircle2, Factory }
 import { ItemImage, ImageCredit } from '../ItemImage';
 import { equipmentFields, EQUIPMENT_STATUS_LABELS, NOT_DOCUMENTED_BN } from '../../utils/equipmentFields';
 import { useLang, t } from '../../utils/i18n';
+import { ModalShell } from '../ModalShell';
 
 export const EquipmentDetailModal: React.FC = () => {
   const {
@@ -23,10 +24,10 @@ export const EquipmentDetailModal: React.FC = () => {
   const comparing = isComparing(selectedEquipment.id);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-3xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <ModalShell onClose={() => setSelectedEquipment(null)} label={selectedEquipment.name}
+      className="relative w-full max-w-3xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
         {/* Header */}
-        <div className="flex items-start justify-between p-5 border-b border-stone-800 bg-[#0d1712]">
+        <div className="flex items-start justify-between gap-2 p-4 sm:p-5 border-b border-stone-800 bg-[#0d1712]">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
               <span>{selectedEquipment.force}</span>
@@ -38,7 +39,7 @@ export const EquipmentDetailModal: React.FC = () => {
 
           <button
             onClick={() => setSelectedEquipment(null)}
-            className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors" data-modal-close aria-label="Close"
           >
             <X className="w-5 h-5" />
           </button>
@@ -143,10 +144,10 @@ export const EquipmentDetailModal: React.FC = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between p-4 border-t border-stone-800 bg-[#0d1712]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedEquipment.id, 'equipment', selectedEquipment)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               favorited
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                 : 'bg-stone-900 text-stone-300 border-stone-800 hover:bg-stone-800'
@@ -159,7 +160,7 @@ export const EquipmentDetailModal: React.FC = () => {
           <button
             onClick={() => addToCompare(selectedEquipment, 'equipment')}
             disabled={comparing}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               comparing
                 ? 'bg-stone-800 text-stone-500 border-stone-700 cursor-not-allowed'
                 : 'bg-[#c5a059] text-stone-950 font-semibold border-[#c5a059] hover:bg-[#d4af37]'
@@ -169,7 +170,6 @@ export const EquipmentDetailModal: React.FC = () => {
             <span>{comparing ? 'In Comparison' : 'Compare Equipment'}</span>
           </button>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

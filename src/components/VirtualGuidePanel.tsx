@@ -136,9 +136,13 @@ export const VirtualGuidePanel: React.FC = () => {
   useEffect(() => {
     if (prevViewRef.current === activeView) return;
     prevViewRef.current = activeView;
-    if (!isOpen) setHasUnreadAlert(true);
+    // Navigating closes the panel so it never covers the new page
+    // (especially on mobile). The saved open/minimised preference is
+    // left as the visitor set it.
+    setIsOpen(false);
+    setAvatarExpanded(false);
+    setHasUnreadAlert(false);
     playGuideAnimation(animationForView(activeView));
-    if (isOpen) soundEngine.playRadioChirp();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeView]);
 
@@ -397,10 +401,10 @@ export const VirtualGuidePanel: React.FC = () => {
     <>
       {/* Floating Tactical Launcher Button (Visible when minimized) */}
       {!isOpen && (
-        <aside aria-label="Tactical Guide Assistant" className="fixed bottom-5 right-5 z-40">
+        <aside aria-label="Tactical Guide Assistant" className="guide-panel fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40">
           <button
             onClick={handleToggleOpen}
-            className="group relative flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[#090f0c] hover:bg-[#121c16] border border-[#c5a059]/80 text-stone-100 shadow-2xl shadow-black/80 hover:scale-105 transition-all cursor-pointer backdrop-blur-md"
+            className="group relative flex min-h-11 items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-2xl bg-[#090f0c] hover:bg-[#121c16] border border-[#c5a059]/80 text-stone-100 shadow-2xl shadow-black/80 hover:scale-105 transition-all cursor-pointer backdrop-blur-md"
             title="Open Army Guide Commander Assistant"
           >
             {/* Animated Ping Ring */}
@@ -430,16 +434,16 @@ export const VirtualGuidePanel: React.FC = () => {
 
       {/* Expanded Tactical Guide Assistant Panel */}
       {isOpen && (
-        <aside aria-label="Tactical Guide Assistant" className={`fixed bottom-4 right-4 sm:right-6 z-40 w-[92vw] ${avatarExpanded ? 'sm:w-[560px] max-h-[92vh]' : 'sm:w-[420px] max-h-[82vh]'} flex flex-col rounded-2xl bg-[#070b09]/98 border border-emerald-900/80 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden transition-all duration-300`}>
+        <aside aria-label="Tactical Guide Assistant" className={`guide-panel fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-4 sm:right-6 z-40 w-auto ${avatarExpanded ? 'sm:w-[560px] max-h-[92dvh]' : 'sm:w-[420px] max-h-[82dvh]'} flex flex-col rounded-2xl bg-[#070b09]/98 border border-emerald-900/80 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden transition-all duration-300`}>
           {/* Header Bar */}
-          <div className="flex items-center justify-between px-4 py-3 bg-[#0a120e] border-b border-stone-800/80">
-            <div className="flex items-center gap-2.5">
+          <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-[#0a120e] border-b border-stone-800/80">
+            <div className="flex items-center gap-2.5 min-w-0">
               <div className="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-[#c5a059]">
                 <Shield className="w-4 h-4 text-emerald-400" />
               </div>
               <div>
                 <div className="text-xs font-bold font-display text-stone-100 flex items-center gap-1.5">
-                  <span>ARMY GUIDE // COMMANDER</span>
+                  <span className="truncate">ARMY GUIDE // COMMANDER</span>
                   <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
                     LIVE
                   </span>
@@ -456,7 +460,7 @@ export const VirtualGuidePanel: React.FC = () => {
                   setActiveTab('briefing');
                   handleToggleOpen();
                 }}
-                className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
+                className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
                 title={t(lang, 'Minimise guide', 'গাইড ছোট করুন')} aria-label={t(lang, 'Minimise guide', 'গাইড ছোট করুন')}
               >
                 <X className="w-4 h-4" />
@@ -471,7 +475,7 @@ export const VirtualGuidePanel: React.FC = () => {
                 setActiveTab('briefing');
                 soundEngine.playClick();
               }}
-              className={`flex-1 py-2 text-center border-b-2 transition-colors cursor-pointer ${
+              className={`min-h-11 flex-1 py-2 text-center border-b-2 transition-colors cursor-pointer ${
                 activeTab === 'briefing'
                   ? 'border-[#c5a059] text-[#c5a059] font-bold'
                   : 'border-transparent text-stone-400 hover:text-stone-200'
@@ -484,7 +488,7 @@ export const VirtualGuidePanel: React.FC = () => {
                 setActiveTab('3d-avatar');
                 soundEngine.playClick();
               }}
-              className={`flex-1 py-2 text-center border-b-2 transition-colors cursor-pointer flex items-center justify-center gap-1 ${
+              className={`min-h-11 flex-1 py-2 text-center border-b-2 transition-colors cursor-pointer flex items-center justify-center gap-1 ${
                 activeTab === '3d-avatar'
                   ? 'border-[#c5a059] text-[#c5a059] font-bold'
                   : 'border-transparent text-stone-400 hover:text-stone-200'
@@ -498,7 +502,7 @@ export const VirtualGuidePanel: React.FC = () => {
                 setActiveTab('faq');
                 soundEngine.playClick();
               }}
-              className={`flex-1 py-2 text-center border-b-2 transition-colors cursor-pointer ${
+              className={`min-h-11 flex-1 py-2 text-center border-b-2 transition-colors cursor-pointer ${
                 activeTab === 'faq'
                   ? 'border-[#c5a059] text-[#c5a059] font-bold'
                   : 'border-transparent text-stone-400 hover:text-stone-200'
@@ -509,7 +513,7 @@ export const VirtualGuidePanel: React.FC = () => {
           </div>
 
           {/* Panel Scrollable Body — grows with the expanded 3D view */}
-          <div className={`flex-1 overflow-y-auto p-4 space-y-4 ${avatarExpanded ? 'max-h-[70vh]' : 'max-h-[55vh]'} scrollbar-thin`}>
+          <div className={`flex-1 overflow-y-auto overscroll-contain p-3.5 sm:p-4 space-y-4 ${avatarExpanded ? 'max-h-[70dvh]' : 'max-h-[55dvh]'} scrollbar-thin`}>
             {/* Tab 1: Contextual Briefing */}
             {activeTab === 'briefing' && (
               <div className="space-y-4">
@@ -551,7 +555,7 @@ export const VirtualGuidePanel: React.FC = () => {
                           rec.action();
                           soundEngine.playClick();
                         }}
-                        className="w-full flex items-center justify-between p-2.5 rounded-xl bg-stone-900/80 hover:bg-stone-800 border border-stone-800 hover:border-stone-700 text-left text-xs transition-colors cursor-pointer group"
+                        className="min-h-11 w-full flex items-center justify-between p-2.5 rounded-xl bg-stone-900/80 hover:bg-stone-800 border border-stone-800 hover:border-stone-700 text-left text-xs transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-2.5 text-stone-200 group-hover:text-white">
                           {rec.icon}
@@ -585,7 +589,7 @@ export const VirtualGuidePanel: React.FC = () => {
                           setActiveView(chip.view);
                           soundEngine.playClick();
                         }}
-                        className="px-2.5 py-1 rounded-full bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800/70 text-[11px] font-mono text-emerald-200 transition-colors cursor-pointer"
+                        className="min-h-11 px-2.5 py-1 rounded-full bg-emerald-950/60 hover:bg-emerald-900/60 border border-emerald-800/70 text-[11px] font-mono text-emerald-200 transition-colors cursor-pointer"
                       >
                         {chip.label}
                       </button>
@@ -632,7 +636,7 @@ export const VirtualGuidePanel: React.FC = () => {
                         playGuideAnimation(a.name);
                         soundEngine.playClick();
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                      className={`min-h-11 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
                         guideAnim.name === a.name
                           ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
                           : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
@@ -703,7 +707,7 @@ export const VirtualGuidePanel: React.FC = () => {
                 playGuideAnimation('salute');
                 soundEngine.playSaluteAcknowledge();
               }}
-              className="text-[#c5a059] hover:underline cursor-pointer flex items-center gap-1"
+              className="text-[#c5a059] hover:underline cursor-pointer flex min-h-11 items-center gap-1 px-2 -mr-2"
             >
               <UserCheck className="w-3.5 h-3.5" />
               <span>{t(lang, 'Salute', 'সালাম')}</span>

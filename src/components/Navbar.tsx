@@ -18,7 +18,6 @@ export const Navbar: React.FC = () => {
     document.documentElement.classList.remove('light', 'dark');
     document.documentElement.classList.add(theme);
     document.documentElement.style.colorScheme = theme;
-    try { localStorage.setItem('gobdarmy_theme', theme); } catch { /* private mode */ }
   }, [theme]);
 
   const navLinks: { label: string; view: ViewSection }[] = [
@@ -43,6 +42,16 @@ export const Navbar: React.FC = () => {
     { label: t(lang, 'Capabilities', 'সক্ষমতা'), view: 'capabilities' },
   ];
 
+  // Close the drawer when navigation happens from elsewhere (search,
+  // guide, in-page links) and on Escape.
+  useEffect(() => { setMobileMenuOpen(false); }, [activeView]);
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileMenuOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (view: ViewSection) => {
     setActiveView(view);
     setMobileMenuOpen(false);
@@ -50,18 +59,18 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-stone-800/80 bg-[#060a08]/95 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-8 h-16">
+      <div className="max-w-7xl mx-auto px-2 min-[360px]:px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-4 xl:gap-8 h-16 min-w-0">
           {/* Zone 1: Single text wordmark */}
           <button
             onClick={() => handleNavClick('dashboard')}
-            className="flex items-center gap-2.5 text-left focus:outline-none group shrink-0"
+            className="flex items-center gap-2 min-[420px]:gap-2.5 text-left focus:outline-none group shrink min-w-0 min-h-11"
             aria-label="Go BD Army — go to dashboard"
           >
-            <div className="w-8 h-8 rounded-lg bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
+            <div className="hidden min-[420px]:flex w-8 h-8 shrink-0 rounded-lg bg-emerald-950 border border-emerald-700/60 items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
               <Shield className="w-4 h-4 text-emerald-400" />
             </div>
-            <div className="text-xl font-bold tracking-wider text-stone-100 font-display whitespace-nowrap">
+            <div className="text-[15px] min-[360px]:text-lg sm:text-xl font-bold tracking-tight min-[360px]:tracking-wider text-stone-100 font-display whitespace-nowrap">
               GO BD <span className="text-[#c5a059] font-normal">ARMY</span>
             </div>
           </button>
@@ -75,7 +84,7 @@ export const Navbar: React.FC = () => {
                   key={link.view}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleNavClick(link.view)}
-                  className={`relative py-1 transition-colors whitespace-nowrap cursor-pointer hover:text-white ${
+                  className={`min-h-11 relative py-1 transition-colors whitespace-nowrap cursor-pointer hover:text-white ${
                     isActive ? 'text-[#c5a059] font-semibold' : 'text-stone-300'
                   }`}
                 >
@@ -89,11 +98,11 @@ export const Navbar: React.FC = () => {
           </nav>
 
           {/* Zone 3: 1 Primary Action + Utility Triggers */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-2.5 shrink-0">
             {/* Quick Global Search Trigger */}
             <button
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer shadow-sm"
+              className="flex items-center justify-center gap-2 min-h-11 min-w-11 px-0 sm:px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer shadow-sm"
               title="Search Defense Catalog (Cmd+K)"
               aria-label="Search catalog"
             >
@@ -107,7 +116,7 @@ export const Navbar: React.FC = () => {
             {/* Compare items badge trigger */}
             <button
               onClick={() => setActiveView('compare')}
-              className={`relative p-2 rounded-lg border transition-colors cursor-pointer hidden sm:block ${
+              className={`relative p-2 min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors cursor-pointer hidden sm:flex ${
                 activeView === 'compare'
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
@@ -126,7 +135,7 @@ export const Navbar: React.FC = () => {
             {/* Favorites Counter Trigger */}
             <button
               onClick={() => setActiveView('favorites')}
-              className={`relative p-2 rounded-lg border transition-colors cursor-pointer hidden sm:block ${
+              className={`relative p-2 min-h-11 min-w-11 items-center justify-center rounded-lg border transition-colors cursor-pointer hidden sm:flex ${
                 activeView === 'favorites'
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900/80 border-stone-800 text-stone-300 hover:text-white'
@@ -144,32 +153,32 @@ export const Navbar: React.FC = () => {
 
             {/* Day / dark theme toggle */}
             <button
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-              className="flex items-center gap-1.5 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              onClick={() => { const next = theme === 'light' ? 'dark' : 'light'; setTheme(next); try { localStorage.setItem('gobdarmy_theme', next); } catch { /* private mode */ } }}
+              className="flex items-center justify-center gap-1.5 min-h-11 min-w-11 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
               title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light (day) mode'}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               aria-pressed={theme === 'light'}
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-              <span className="text-xs font-medium">{theme === 'light' ? t(lang,'Dark','রাত') : t(lang,'Day','দিন')}</span>
+              <span className="hidden sm:inline text-xs font-medium">{theme === 'light' ? t(lang,'Dark','রাত') : t(lang,'Day','দিন')}</span>
             </button>
 
             {/* Language toggle English / বাংলা */}
             <button
               onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-              className="flex items-center gap-1.5 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              className="flex items-center justify-center gap-1.5 min-h-11 min-w-11 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
               title={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
               aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
               aria-pressed={lang === 'bn'}
             >
               <Languages className="w-4 h-4" />
-              <span className="text-xs font-medium">{lang === 'bn' ? 'EN' : 'বাংলা'}</span>
+              <span className="hidden sm:inline text-xs font-medium">{lang === 'bn' ? 'EN' : 'বাংলা'}</span>
             </button>
 
             {/* Mobile Hamburger Menu */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
+              className="xl:hidden flex items-center justify-center min-h-11 min-w-11 p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
               aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-drawer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -180,13 +189,13 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-drawer" className="xl:hidden border-t border-stone-800 bg-[#090f0c] px-4 py-4 space-y-2 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div id="mobile-drawer" className="xl:hidden border-t border-stone-800 bg-[#090f0c] px-3 sm:px-4 py-3 sm:py-4 space-y-1.5 sm:space-y-2 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
           {drawerLinks.map((link) => (
             <button
               key={link.view}
               aria-current={activeView === link.view ? 'page' : undefined}
               onClick={() => handleNavClick(link.view)}
-              className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
+              className={`w-full min-h-11 flex items-center text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                 activeView === link.view
                   ? 'bg-emerald-950 text-[#c5a059] font-medium'
                   : 'text-stone-300 hover:bg-stone-800'
@@ -198,13 +207,13 @@ export const Navbar: React.FC = () => {
           <div className="pt-2 border-t border-stone-800/80 flex gap-2">
             <button
               onClick={() => handleNavClick('compare')}
-              className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
+              className="flex-1 min-h-11 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
             >
               {t(lang, 'Compare', 'তুলনা')}
             </button>
             <button
               onClick={() => handleNavClick('favorites')}
-              className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
+              className="flex-1 min-h-11 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
             >
               {t(lang, 'Favorites', 'পছন্দের তালিকা')}
             </button>

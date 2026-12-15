@@ -48,7 +48,7 @@ export const ForceVectorPaletteViewer: React.FC<ForceVectorPaletteViewerProps> =
             <button
               key={idx}
               onClick={() => handleCopy(swatch.hex)}
-              className="group relative flex-1 h-7 rounded-lg border border-stone-700/80 transition-transform hover:scale-105 cursor-pointer shadow-sm overflow-hidden"
+              className="min-h-11 group relative flex-1 h-7 rounded-lg border border-stone-700/80 transition-transform hover:scale-105 cursor-pointer shadow-sm overflow-hidden"
               style={{ backgroundColor: swatch.hex }}
               title={`Click to copy: ${swatch.name} (${swatch.hex})`}
             >
@@ -116,7 +116,7 @@ export const ForceVectorPaletteViewer: React.FC<ForceVectorPaletteViewerProps> =
             >
               <button
                 onClick={() => handleCopy(swatch.hex)}
-                className="group relative w-full h-16 rounded-lg border border-stone-700/60 transition-transform hover:scale-[1.02] cursor-pointer shadow-md overflow-hidden flex items-end p-2 text-left"
+                className="min-h-11 min-w-11 group relative w-full h-16 rounded-lg border border-stone-700/60 transition-transform hover:scale-[1.02] cursor-pointer shadow-md overflow-hidden flex items-end p-2 text-left"
                 style={{ backgroundColor: swatch.hex }}
                 title={`Copy ${swatch.hex}`}
               >

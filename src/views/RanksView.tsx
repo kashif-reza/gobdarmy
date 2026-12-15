@@ -75,7 +75,7 @@ export const RanksView: React.FC = () => {
       <span className="flex items-center gap-1.5">
         <button
           onClick={() => setSelectedRank(r)}
-          className="flex items-center gap-2 text-left hover:text-[#c5a059] cursor-pointer min-w-0"
+          className="flex min-h-11 items-center gap-2 text-left hover:text-[#c5a059] cursor-pointer min-w-0"
           title={`${r.name} — ${r.careerLevel}. ${t(lang, 'Click for details', 'বিস্তারিত দেখুন')}`}
         >
           <InsigniaView rank={r} size="xs" showLabel={false} />
@@ -89,7 +89,7 @@ export const RanksView: React.FC = () => {
           disabled={isComparing(r.id)}
           aria-label={`${t(lang, 'Compare', 'তুলনা করুন')}: ${r.name}`}
           title={isComparing(r.id) ? t(lang, 'In comparison', 'তুলনায় আছে') : t(lang, 'Add to compare', 'তুলনায় যোগ করুন')}
-          className={`p-1 rounded-md border shrink-0 ${isComparing(r.id) ? 'border-[#c5a059] text-[#c5a059] cursor-not-allowed' : 'border-stone-700 text-stone-400 hover:text-[#c5a059] cursor-pointer'}`}
+          className={`p-1 min-h-11 min-w-11 flex items-center justify-center rounded-md border shrink-0 ${isComparing(r.id) ? 'border-[#c5a059] text-[#c5a059] cursor-not-allowed' : 'border-stone-700 text-stone-400 hover:text-[#c5a059] cursor-pointer'}`}
         >
           <SlidersHorizontal className="w-3 h-3" />
         </button>
@@ -122,7 +122,7 @@ export const RanksView: React.FC = () => {
 
         <button
           onClick={() => setActiveView('compare')}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors w-fit"
+          className="min-h-11 flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors w-fit"
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-[#c5a059]" />
           <span>{t(lang, 'Open Comparison Workbench', 'তুলনা খুলুন')}{compareItems.length ? ` (${compareItems.length})` : ''}</span>
@@ -156,7 +156,7 @@ export const RanksView: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={t(lang, 'Search rank — English or বাংলা (Major, মেজর, Wing Commander)…', 'পদ খুঁজুন — Major, মেজর, Wing Commander…')}
-              className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]"
+              className="w-full min-h-11 pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-base sm:text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]"
             />
           </div>
 
@@ -165,7 +165,7 @@ export const RanksView: React.FC = () => {
               onClick={() =>
                 setSortOrder(sortOrder === 'hierarchy-desc' ? 'hierarchy-asc' : 'hierarchy-desc')
               }
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900 border border-stone-700 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer"
+              className="min-h-11 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900 border border-stone-700 text-xs text-stone-300 hover:text-white transition-colors cursor-pointer"
               title="Reverse the list order"
             >
               <ArrowUpDown className="w-3.5 h-3.5 text-[#c5a059]" />
@@ -176,7 +176,7 @@ export const RanksView: React.FC = () => {
 
             <button
               onClick={handleResetFilters}
-              className="flex items-center gap-1 px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
+              className="min-h-11 flex items-center gap-1 px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
               title="Reset all filters"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -193,7 +193,7 @@ export const RanksView: React.FC = () => {
                 <button
                   key={f}
                   onClick={() => setSelectedForce(f)}
-                  className={`px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+                  className={`min-h-11 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
                     selectedForce === f
                       ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm'
                       : 'text-stone-400 hover:text-stone-200'
@@ -208,7 +208,7 @@ export const RanksView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-1.5 text-xs w-full md:w-auto">
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+              className={`min-h-11 px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
                 selectedCategory === 'all'
                   ? 'bg-stone-800 text-stone-100 font-medium'
                   : 'text-stone-400 hover:text-stone-300'
@@ -220,7 +220,7 @@ export const RanksView: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+                className={`min-h-11 px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
                   selectedCategory === cat
                     ? 'bg-stone-800 text-[#c5a059] font-medium'
                     : 'text-stone-400 hover:text-stone-300'
@@ -239,7 +239,7 @@ export const RanksView: React.FC = () => {
 
       {/* The single rank list — Wikipedia-style equivalence table, senior to junior */}
       {visibleCount > 0 ? (
-        <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg overflow-x-auto">
+        <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-4 sm:p-5 shadow-lg">
           <h2 className="text-xl font-bold text-stone-100 font-display">Rank List — Army · Navy · Air Force · পদমর্যাদার তালিকা</h2>
           <p className="text-xs text-stone-400 mt-1 max-w-3xl">
             Arranged senior-to-junior like the Wikipedia rank tables: general/flag/air officers, senior
@@ -272,12 +272,13 @@ export const RanksView: React.FC = () => {
                 {visibleForces.length > 1 && (
                   <p className="text-[11px] text-stone-500 mt-1 sm:hidden">{t(lang, 'Scroll sideways to see all three services →', 'তিন বাহিনী দেখতে পাশে স্ক্রল করুন →')}</p>
                 )}
+                <div className="overflow-x-auto overscroll-x-contain -mx-4 px-4 sm:mx-0 sm:px-0">
                 <table className={`w-full text-xs mt-2 ${visibleForces.length > 1 ? 'min-w-[680px]' : ''}`}>
                   <caption className="sr-only">{group} — {visibleForces.join(', ')}</caption>
                   <thead>
                     <tr className="text-left text-stone-400 border-b border-stone-800">
-                      {visibleForces.map((force) => (
-                        <th key={force} scope="col" className="py-2 pr-3" style={{ width: `${100 / visibleForces.length}%` }}>
+                      {visibleForces.map((force, fi) => (
+                        <th key={force} scope="col" className={`py-2 pr-3 ${fi === 0 && visibleForces.length > 1 ? 'sticky left-0 z-10 bg-[#090f0c] shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]' : ''}`} style={{ width: `${100 / visibleForces.length}%` }}>
                           {force} · {forceBn[force]}
                         </th>
                       ))}
@@ -289,7 +290,7 @@ export const RanksView: React.FC = () => {
                         {columns.map((col, ci) => {
                           const r = col.find((x) => x.hierarchyLevel === level);
                           return (
-                            <td key={ci} className="py-2.5 pr-3">
+                            <td key={ci} className={`py-2.5 pr-3 ${ci === 0 && visibleForces.length > 1 ? 'sticky left-0 z-10 bg-[#090f0c] shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]' : ''}`}>
                               {r && matches(r) ? cell(r) : <span className="text-stone-600">—</span>}
                             </td>
                           );
@@ -298,6 +299,7 @@ export const RanksView: React.FC = () => {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             );
           })}
@@ -316,7 +318,7 @@ export const RanksView: React.FC = () => {
           </p>
           <button
             onClick={handleResetFilters}
-            className="mt-4 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-xs text-stone-200 border border-stone-700"
+            className="min-h-11 mt-4 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-xs text-stone-200 border border-stone-700"
           >
             {t(lang, 'Reset Filters', 'ফিল্টার রিসেট')}
           </button>

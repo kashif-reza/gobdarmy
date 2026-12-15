@@ -133,13 +133,13 @@ export const UniformsView: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search uniforms by pattern, color, or dress regulation..."
-              className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]"
+              className="w-full min-h-11 pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-base sm:text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]"
             />
           </div>
 
           <button
             onClick={handleReset}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-400 hover:text-stone-200 transition-colors cursor-pointer self-start sm:self-auto"
+            className="min-h-11 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-400 hover:text-stone-200 transition-colors cursor-pointer self-start sm:self-auto"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset</span>
@@ -154,7 +154,7 @@ export const UniformsView: React.FC = () => {
               { key: 'without', label: `No photo yet · এখনো ছবি নেই (${uniforms.filter((u) => photoKind(u) === 'none').length})` },
             ] as { key: PhotoFilterValue; label: string }[]).map((o) => (
               <button key={o.key} onClick={() => setPhotoFilter(o.key)} aria-pressed={photoFilter === o.key}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${photoFilter === o.key ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm' : 'text-stone-400 hover:text-stone-200'}`}>
+                className={`min-h-11 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${photoFilter === o.key ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm' : 'text-stone-400 hover:text-stone-200'}`}>
                 {o.label}
               </button>
             ))}
@@ -173,7 +173,7 @@ export const UniformsView: React.FC = () => {
               <button
                 key={f}
                 onClick={() => setSelectedForce(f)}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+                className={`min-h-11 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
                   selectedForce === f
                     ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm'
                     : 'text-stone-400 hover:text-stone-200'
@@ -187,7 +187,7 @@ export const UniformsView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-1.5 text-xs w-full md:w-auto">
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+              className={`min-h-11 px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
                 selectedCategory === 'all'
                   ? 'bg-stone-800 text-stone-100 font-medium'
                   : 'text-stone-400 hover:text-stone-300'
@@ -199,7 +199,7 @@ export const UniformsView: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+                className={`min-h-11 px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
                   selectedCategory === cat
                     ? 'bg-stone-800 text-[#c5a059] font-medium'
                     : 'text-stone-400 hover:text-stone-300'
@@ -219,20 +219,23 @@ export const UniformsView: React.FC = () => {
       </section>
 
       {/* Cross-service comparison — sourced summary, details in each entry */}
-      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg overflow-x-auto">
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-4 sm:p-5 shadow-lg">
         <h2 className="text-xl font-bold text-stone-100 font-display">Compare the three services · তিন বাহিনীর তুলনা</h2>
         <p className="text-xs text-stone-400 mt-1">Instant recognition: Army dark green + woodland · Navy whites + blue digital · Air Force sky/Prussian blue. No public dress regulation exists, so component details are photo/source-based and flagged where unverified.</p>
+        <p className="text-[11px] text-stone-500 mt-2 sm:hidden">Scroll sideways to see all three services → · তিন বাহিনী দেখতে পাশে স্ক্রল করুন</p>
+        <div className="overflow-x-auto overscroll-x-contain -mx-4 px-4 sm:mx-0 sm:px-0">
         <table className="w-full text-xs mt-4 min-w-[640px]">
-          <thead><tr className="text-left text-stone-400 border-b border-stone-800"><th className="py-2 pr-3">Order</th><th className="py-2 pr-3">Army</th><th className="py-2 pr-3">Navy</th><th className="py-2">Air Force</th></tr></thead>
+          <thead><tr className="text-left text-stone-400 border-b border-stone-800"><th scope="col" className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Order</th><th className="py-2 pr-3">Army</th><th className="py-2 pr-3">Navy</th><th className="py-2">Air Force</th></tr></thead>
           <tbody className="text-stone-300">
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Service</td><td className="py-2 pr-3">Dark-green tunic, red-banded peaked cap, shoulder boards</td><td className="py-2 pr-3">Whites, gold shoulder boards, white-topped peaked cap</td><td className="py-2">Dark-blue tunic / light-blue shirt, light-blue-on-black stripes</td></tr>
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Combat</td><td className="py-2 pr-3">Woodland BDU, corps beret/helmet, tactical vest</td><td className="py-2 pr-3">Blue-grey digital camo (SWADS), navy-blue sea working rig</td><td className="py-2">Blue-grey digital camo, beret/helmet, ground-combat kit</td></tr>
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Ceremonial</td><td className="py-2 pr-3">Parade dress, medals, white belt/gloves in some contingents</td><td className="py-2 pr-3">All-whites, white cap/helmet, sword, white gloves</td><td className="py-2">Light-blue parade shirt tones, dark trousers (described from parade photo)</td></tr>
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Cadet</td><td className="py-2 pr-3">BMA parade dress, olive-green tones (described from photo)</td><td className="py-2 pr-3">BNA whites, dark navy appointments (described from photo)</td><td className="py-2">BAFA light/dark blue tones (described from photo)</td></tr>
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Mess</td><td className="py-2 pr-3">Mess kit exists (BIPSOT) — colours not publicly documented</td><td className="py-2 pr-3">Mess undress: monkey jacket, bow tie; red sea rig: cummerbund</td><td className="py-2">Not publicly documented</td></tr>
-            <tr><td className="py-2 pr-3 font-semibold text-stone-100">PT / Sports</td><td className="py-2 pr-3" colSpan={3}>Tracksuit + canvas PT shoes confirmed by DGDP tender — colour not publicly documented, not guessed</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 font-semibold text-stone-100 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Service</td><td className="py-2 pr-3">Dark-green tunic, red-banded peaked cap, shoulder boards</td><td className="py-2 pr-3">Whites, gold shoulder boards, white-topped peaked cap</td><td className="py-2">Dark-blue tunic / light-blue shirt, light-blue-on-black stripes</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 font-semibold text-stone-100 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Combat</td><td className="py-2 pr-3">Woodland BDU, corps beret/helmet, tactical vest</td><td className="py-2 pr-3">Blue-grey digital camo (SWADS), navy-blue sea working rig</td><td className="py-2">Blue-grey digital camo, beret/helmet, ground-combat kit</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 font-semibold text-stone-100 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Ceremonial</td><td className="py-2 pr-3">Parade dress, medals, white belt/gloves in some contingents</td><td className="py-2 pr-3">All-whites, white cap/helmet, sword, white gloves</td><td className="py-2">Light-blue parade shirt tones, dark trousers (described from parade photo)</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 font-semibold text-stone-100 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Cadet</td><td className="py-2 pr-3">BMA parade dress, olive-green tones (described from photo)</td><td className="py-2 pr-3">BNA whites, dark navy appointments (described from photo)</td><td className="py-2">BAFA light/dark blue tones (described from photo)</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 font-semibold text-stone-100 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">Mess</td><td className="py-2 pr-3">Mess kit exists (BIPSOT) — colours not publicly documented</td><td className="py-2 pr-3">Mess undress: monkey jacket, bow tie; red sea rig: cummerbund</td><td className="py-2">Not publicly documented</td></tr>
+            <tr><td className="sticky left-0 z-10 bg-[#090f0c] py-2 pr-3 font-semibold text-stone-100 shadow-[8px_0_12px_-8px_rgba(0,0,0,0.8)]">PT / Sports</td><td className="py-2 pr-3" colSpan={3}>Tracksuit + canvas PT shoes confirmed by DGDP tender — colour not publicly documented, not guessed</td></tr>
           </tbody>
         </table>
+        </div>
       </section>
 
       {/* Uniforms Grid */}
@@ -311,7 +314,7 @@ export const UniformsView: React.FC = () => {
                   <button
                     onClick={() => addToCompare(uniform, 'uniform')}
                     disabled={comparing}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
+                    className={`min-h-11 flex items-center gap-1 px-2.5 py-1 rounded-lg border transition-colors cursor-pointer ${
                       comparing
                         ? 'bg-stone-800 text-stone-500 border-stone-700 cursor-not-allowed'
                         : 'bg-stone-900 hover:bg-stone-800 text-stone-300 border-stone-700'
@@ -323,7 +326,7 @@ export const UniformsView: React.FC = () => {
 
                   <button
                     onClick={() => setSelectedUniform(uniform)}
-                    className="flex items-center gap-1 text-[#c5a059] hover:underline font-semibold cursor-pointer"
+                    className="min-h-11 flex items-center gap-1 text-[#c5a059] hover:underline font-semibold cursor-pointer"
                   >
                     <span>Full Viewer</span>
                     <ChevronRight className="w-3.5 h-3.5" />

@@ -48,7 +48,7 @@ export const HistoryView: React.FC = () => {
     [e.title, e.titleBn, e.description, e.date].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
 
   const chip = (active: boolean) =>
-    `px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors text-xs ${active ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200 border border-stone-800'}`;
+    `min-h-11 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors text-xs ${active ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200 border border-stone-800'}`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -85,7 +85,7 @@ export const HistoryView: React.FC = () => {
           <input value={q} onChange={(e) => setQ(e.target.value)}
             placeholder={t(lang, 'Search history, e.g. Kilo Flight, শান্তিরক্ষা, submarine…', 'ইতিহাস খুঁজুন, যেমন কিলো ফ্লাইট, শান্তিরক্ষা, সাবমেরিন…')}
             aria-label={t(lang, 'Search history', 'ইতিহাস খুঁজুন')}
-            className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]" />
+            className="w-full min-h-11 pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-base sm:text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]" />
         </div>
         <div className="flex flex-wrap gap-1.5" aria-label="Era filter">
           {ERAS.map((e) => (
@@ -151,9 +151,9 @@ export const HistoryView: React.FC = () => {
           Corrections are welcome via GitHub issues.
         </p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-          <button onClick={() => setActiveView('badges')} className="text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Bir gallantry awards & medals →', 'বীরত্বের পুরস্কার ও পদক →')}</button>
-          <button onClick={() => setActiveView('capabilities')} className="text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Peacekeeping & capabilities →', 'শান্তিরক্ষা ও সক্ষমতা →')}</button>
-          <button onClick={() => setActiveView('posts')} className="text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Organization today →', 'আজকের সংগঠন →')}</button>
+          <button onClick={() => setActiveView('badges')} className="min-h-11 text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Bir gallantry awards & medals →', 'বীরত্বের পুরস্কার ও পদক →')}</button>
+          <button onClick={() => setActiveView('capabilities')} className="min-h-11 text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Peacekeeping & capabilities →', 'শান্তিরক্ষা ও সক্ষমতা →')}</button>
+          <button onClick={() => setActiveView('posts')} className="min-h-11 text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Organization today →', 'আজকের সংগঠন →')}</button>
           <a href="https://issbbro-three.vercel.app/" target="_blank" rel="noreferrer" className="text-emerald-400 font-semibold hover:underline">{t(lang, 'Prepare on ISSB Bro ↗', 'ISSB Bro-তে প্রস্তুতি ↗')}</a>
         </div>
       </section>
