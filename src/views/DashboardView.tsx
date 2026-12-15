@@ -25,6 +25,7 @@ import {
   Radio,
   SlidersHorizontal,
 } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
@@ -353,12 +354,12 @@ export const DashboardView: React.FC = () => {
             >
               {/* Force Banner Image */}
               <div className="relative h-48 overflow-hidden bg-stone-900">
-                <img
-                loading="lazy"
+                <ItemImage
+                  variant="banner"
                   src={force.bannerImage}
                   alt={force.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full"
+                  imgClassName="group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-black/40 to-transparent" />
                 <div className="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-sm text-[11px] font-mono text-stone-300 border border-stone-700/60">
@@ -435,12 +436,12 @@ export const DashboardView: React.FC = () => {
               className="group rounded-xl bg-[#090f0c] border border-stone-800 hover:border-[#c5a059]/70 overflow-hidden shadow-lg transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
               <div className="relative aspect-video overflow-hidden bg-black">
-                <img
-                  loading="lazy"
+                <ItemImage
+                  variant="museum"
                   src={item.image}
                   alt={item.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full"
+                  imgClassName="group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/80 font-mono text-[9px] text-[#c5a059] border border-[#c5a059]/40">
                   {item.accessionNumber}
@@ -675,13 +676,12 @@ export const DashboardView: React.FC = () => {
                   className="flex items-center justify-between p-3 rounded-xl bg-stone-900/40 hover:bg-stone-800/60 border border-stone-800/60 cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <img
-                loading="lazy"
-                      src={eq.image}
-                      alt={eq.name}
-                      referrerPolicy="no-referrer"
-                      className="w-12 h-10 object-cover rounded-lg bg-black"
-                    />
+                    <ItemImage
+                  variant="thumb"
+                  src={eq.image}
+                  alt={eq.name}
+                  className="w-12 h-10 rounded-lg bg-black"
+                />
                     <div>
                       <div className="text-sm font-semibold text-stone-200 line-clamp-1">{eq.name}</div>
                       <div className="text-xs text-stone-400">

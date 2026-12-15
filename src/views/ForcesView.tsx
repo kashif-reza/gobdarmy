@@ -2,6 +2,7 @@ import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
 import { Shield, ArrowRight, MapPin, Users, Calendar, Flag, Award } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 export const ForcesView: React.FC = () => {
   const { forces, navigateToForce } = useShowcase();
@@ -45,12 +46,11 @@ export const ForcesView: React.FC = () => {
           >
             {/* Left: Force Hero Visual */}
             <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-[380px] bg-stone-900 overflow-hidden">
-              <img
-                loading="lazy"
+              <ItemImage
+                variant="banner"
                 src={force.bannerImage}
                 alt={force.name}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full"
               />
               <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-black/80 via-black/30 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
@@ -92,12 +92,12 @@ export const ForcesView: React.FC = () => {
                   {force.chief && (
                     <div className="flex items-center gap-2 text-stone-300">
                       {force.chief.portrait ? (
-                        <img
-                          src={force.chief.portrait}
-                          alt={`Portrait of ${force.chief.rank} ${force.chief.name}`}
-                          loading="lazy"
-                          className="w-8 h-8 rounded-full object-cover object-top border border-stone-700 shrink-0"
-                        />
+                        <ItemImage
+                variant="portrait"
+                src={force.chief.portrait}
+                alt={`Portrait of ${force.chief.rank} ${force.chief.name}`}
+                className="w-8 h-8 rounded-full border border-stone-700 shrink-0"
+              />
                       ) : (
                         <Award className="w-4 h-4 text-[#c5a059] shrink-0" />
                       )}

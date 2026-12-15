@@ -2,6 +2,7 @@ import React from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import { SlidersHorizontal, Trash2, ArrowRight, X, Shield, Award, Shirt, Plane, Compass } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 export const CompareView: React.FC = () => {
   const { compareItems, removeFromCompare, clearCompare, setActiveView, forces, careers, equipment } = useShowcase();
@@ -315,21 +316,19 @@ export const CompareView: React.FC = () => {
                   {/* Images */}
                   <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
                     <div className="h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
-                      <img
-                loading="lazy"
+                      <ItemImage
+                        variant="detail"
                         src={item1.data.image}
                         alt={item1.data.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full"
                       />
                     </div>
                     <div className="h-44 rounded-xl overflow-hidden bg-black flex items-center justify-center">
-                      <img
-                loading="lazy"
+                      <ItemImage
+                        variant="detail"
                         src={item2.data.image}
                         alt={item2.data.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full"
                       />
                     </div>
                   </div>
@@ -392,21 +391,19 @@ export const CompareView: React.FC = () => {
                   {/* Images */}
                   <div className="grid grid-cols-2 p-4 gap-6 bg-black/40">
                     <div className="h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
-                      <img
-                loading="lazy"
+                      <ItemImage
+                        variant="detail"
                         src={item1.data.image}
                         alt={item1.data.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full"
                       />
                     </div>
                     <div className="h-48 rounded-xl overflow-hidden bg-black flex items-center justify-center">
-                      <img
-                loading="lazy"
+                      <ItemImage
+                        variant="detail"
                         src={item2.data.image}
                         alt={item2.data.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full"
                       />
                     </div>
                   </div>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, ZoomIn, ZoomOut, Maximize2, Minimize2, Check, Shield, Layers } from 'lucide-react';
+import { ItemImage, ImageCredit } from '../ItemImage';
 
 export const UniformViewerModal: React.FC = () => {
   const {
@@ -69,13 +70,13 @@ export const UniformViewerModal: React.FC = () => {
           {/* Left: Image Viewer with Interactive Zoom Controls */}
           <div className="lg:col-span-7 relative bg-black/60 flex flex-col items-center justify-center p-4 min-h-[320px] lg:min-h-[460px] overflow-hidden border-b lg:border-b-0 lg:border-r border-stone-800">
             <div className="overflow-hidden w-full h-full flex items-center justify-center rounded-xl bg-[#060a08]">
-              <img
-                loading="lazy"
+              <ItemImage
+                variant="uniform"
                 src={selectedUniform.image}
                 alt={selectedUniform.name}
-                referrerPolicy="no-referrer"
-                style={{ transform: `scale(${zoomLevel})` }}
-                className="max-h-[420px] w-auto object-contain transition-transform duration-200 select-none"
+                className="w-full h-full max-h-[420px]"
+                imgClassName="transition-transform duration-200 select-none"
+                imgStyle={{ transform: `scale(${zoomLevel})` }}
               />
             </div>
 
@@ -207,7 +208,7 @@ export const UniformViewerModal: React.FC = () => {
               {selectedUniform.sourceUrl && (
                 <a href={selectedUniform.sourceUrl} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline break-all">{selectedUniform.sourceUrl}</a>
               )}
-              {selectedUniform.imageCredit && <div>Photo: {selectedUniform.imageCredit}</div>}
+              <ImageCredit credit={selectedUniform.imageCredit} src={selectedUniform.image} />
             </div>
           </div>
         </div>

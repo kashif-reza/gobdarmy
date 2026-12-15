@@ -1,6 +1,7 @@
 import React from 'react';
 import { HISTORY_TIMELINE } from '../data/defenseData';
 import { useShowcase } from '../context/ShowcaseContext';
+import { ItemImage } from '../components/ItemImage';
 
 const HERO_IMAGE =
   'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024';
@@ -26,11 +27,12 @@ export const HistoryView: React.FC = () => {
 
       {/* Hero */}
       <div className="rounded-2xl overflow-hidden border border-stone-800">
-        <img
+        <ItemImage
+          variant="banner"
           src={HERO_IMAGE}
           alt="Cadet officers at the Bangladesh Military Academy commissioning parade"
-          className="w-full h-64 sm:h-80 object-cover"
-          loading="lazy"
+          className="absolute inset-0 h-64 sm:h-80"
+          eager
         />
         <p className="text-[11px] text-stone-500 px-4 py-2 bg-[#090f0c]">
           Bangladesh Military Academy commissioning parade — Press Information Department,

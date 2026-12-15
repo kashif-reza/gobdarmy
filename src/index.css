@@ -255,3 +255,28 @@ html.light [class*="placeholder:text-stone-500"]::placeholder { color: #5f7163; 
 html.light img[src*="equipment-no-photo"] {
   filter: invert(0.93) hue-rotate(180deg) saturate(0.75);
 }
+
+/* ------------------------------------------------------------------ */
+/* Phase 3 — one image system (ItemImage). Same theme, both modes:     */
+/* image wells are a deep green-black in dark, a soft green-grey in    */
+/* light, so contain-fitted uniforms/badges/schematics/placeholders    */
+/* never sit in a black hole or a glaring white box.                   */
+/* ------------------------------------------------------------------ */
+.item-image { background-color: #0a120d; }
+html.light .item-image { background-color: #e9f0ea; }
+.item-image--badge,
+.item-image--schematic,
+.item-image--illustration,
+.item-image--placeholder { background-color: #101a13; }
+html.light .item-image--badge,
+html.light .item-image--schematic,
+html.light .item-image--illustration,
+html.light .item-image--placeholder { background-color: #eef3ef; }
+/* Padded kinds: breathing room so drawings/medals/placeholder text are
+   never cropped or stretched against the card edge. */
+.item-image--badge .item-image__img,
+.item-image--schematic .item-image__img,
+.item-image--illustration .item-image__img,
+.item-image--placeholder .item-image__img { padding: 0.75rem; }
+.item-image--thumb .item-image__img { padding: 0; }
+.item-image__img { display: block; }

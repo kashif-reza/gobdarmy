@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ExternalLink,
 } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 export const CapabilitiesView: React.FC = () => {
   const { capabilities } = useShowcase();
@@ -104,12 +105,11 @@ export const CapabilitiesView: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 {cap.image && (
                   <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 border border-stone-800 aspect-video flex items-center justify-center">
-                    <img
-                loading="lazy"
+                    <ItemImage
+                      variant="equipment"
                       src={cap.image}
                       alt={cap.title}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full"
                     />
                   </div>
                 )}
