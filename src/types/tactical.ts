@@ -282,6 +282,11 @@ export interface HistoryTimelineEvent {
   source: string;
   lastVerified?: string;
   sourceUrl?: string;
+  /** Phase 6 timeline depth: sorting + era/service filters + Bangla title. */
+  year?: number;
+  era?: 'Roots' | 'Liberation War' | 'Build-up' | 'Peacekeeping & Service' | 'Modernization' | 'People & Institutions';
+  service?: 'Army' | 'Navy' | 'Air Force' | 'Joint';
+  titleBn?: string;
 }
 
 export interface ServiceGuideInventoryItem {

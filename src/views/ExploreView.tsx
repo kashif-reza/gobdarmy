@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useShowcase, ViewSection } from '../context/ShowcaseContext';
 import { useLang, setLang, t } from '../utils/i18n';
 import { Search, ExternalLink, Compass, BookOpen, GraduationCap, MapPin, Globe2, HeartHandshake, Languages, Newspaper } from 'lucide-react';
+import { TRAINING_INSTITUTIONS, ORG_NODES } from '../data/organizationData';
 
 /**
  * Complete Guide / Explore — added 15 Dec 2026.
@@ -71,7 +72,7 @@ const CARDS: Card[] = [
     body: 'Main bases include Bir Uttom A. K. Khandker (Kurmitola), Bashar (Tejgaon), Zahurul Haque (Chattogram), Matiur Rahman (Jashore, with BAFA), Cox’s Bazar, Sultan Mahmud (Tangail) and Shamshernagar. Base names have changed over time — verify the current official name before relying on older lists.',
     goTo: 'posts', goLabel: 'See base commanders', source: 'Wikipedia — Bangladesh Air Force, Installations and bases (CC BY-SA)', sourceUrl: WIKI_BAF },
   { title: 'Ranks of all three services', service: 'Joint', topic: 'Ranks',
-    body: 'Commissioned officers, junior commissioned / warrant officers, NCOs and other ranks — with Army, Navy and Air Force equivalents side by side. Insignia drawings on this site are schematic and labelled as such, never presented as authentic official insignia.',
+    body: 'Commissioned officers, junior commissioned / warrant officers, NCOs and other ranks — with Army, Navy and Air Force equivalents side by side. 38 of 53 ranks show researched authentic insignia illustrations credited to their Commons authors; the other 12 are labelled unavailable, never invented.',
     goTo: 'ranks', goLabel: 'Open Rank Explorer', source: 'Wikipedia — Military ranks of Bangladesh (CC BY-SA); army.mil.bd Rank Categories', sourceUrl: 'https://en.wikipedia.org/wiki/Military_ranks_of_Bangladesh' },
   { title: 'Equipment & inventory', service: 'Joint', topic: 'Equipment',
     body: 'Tanks, artillery, air defence, small arms, radar, aircraft, UAVs, warships and patrol vessels — now catalogued by category and service with filters and search. Planned/on-order types are not listed as in service.',
@@ -100,18 +101,6 @@ const CARDS: Card[] = [
     goTo: 'archive', goLabel: 'Open Museum & Archive', source: 'Official museum site; Wikipedia — Bangladesh Military Museum (CC BY-SA)', sourceUrl: 'https://bangladeshmilitarymuseum.org/visit' },
 ];
 
-const TRAINING = [
-  { name: 'Bangladesh Military Academy (BMA), Bhatiary', who: 'Army officer cadets', url: 'https://bma.army.mil.bd/about/bma/comdt-bma-profile' },
-  { name: 'Bangladesh Naval Academy (BNA), Patenga', who: 'Naval officer cadets', url: 'https://bup.edu.bd/all-affiliate-institutes' },
-  { name: 'Bangladesh Air Force Academy (BAFA), Jashore', who: 'Air Force officer cadets', url: 'https://en.wikipedia.org/wiki/Bangladesh_Air_Force_Academy' },
-  { name: 'Defence Services Command and Staff College (DSCSC), Mirpur', who: 'Mid-career tri-service officers (psc)', url: 'https://bup.edu.bd/all-affiliate-institutes' },
-  { name: 'National Defence College (NDC), Mirpur', who: 'Senior officers & civil officials', url: 'https://bup.edu.bd/all-affiliate-institutes' },
-  { name: 'Military Institute of Science and Technology (MIST)', who: 'Engineering & technology degrees', url: 'https://bup.edu.bd/all-affiliate-institutes' },
-  { name: 'Armed Forces Medical College / Institute (AFMC/AFMI)', who: 'Military doctors & medical training', url: 'https://www.afd.gov.bd/training/training-institutions' },
-  { name: 'BIPSOT', who: 'UN peacekeeping training', url: 'https://www.afd.gov.bd/index.php/training/training-institutions/bipsot' },
-  { name: 'School of Infantry and Tactics (SI&T) & arms/services schools', who: 'Specialist Army courses under ARTDOC', url: 'https://en.wikipedia.org/wiki/ARTDOC' },
-  { name: 'Bangladesh University of Professionals (BUP) affiliates', who: 'Degree-awarding military institutes', url: 'https://bup.edu.bd/all-affiliate-institutes' },
-];
 
 const GLOSSARY: [string, string, string][] = [
   ['CAS', 'Chief of Army Staff', 'সেনাবাহিনী প্রধান'],
@@ -142,13 +131,13 @@ const COVERAGE: [string, string][] = [
   ['Army: UN peacekeeping, Women in Army', 'Explore cards + Capabilities + Uniforms (women & optional hijab)'],
   ['Army: Coups / Controversies', 'Excluded from showcase detail — neutral history timeline only, claims attributed if ever added'],
   ['Army: Organisation, structure, administrative branches (26)', 'Explore + Posts & Roles + service guides'],
-  ['Army/Navy/BAF: Rank structure', 'Rank Explorer (schematic insignia labelled) + Uniforms insignia-placement guide'],
-  ['Army: Training institutes, medical colleges, universities, ARTDOC (20)', 'Training directory + Posts; full institute lists = partial'],
+  ['Army/Navy/BAF: Rank structure', 'Rank Explorer — authentic insignia 38/53 credited, 12 unavailable labelled + Uniforms insignia-placement guide'],
+  ['Army: Training institutes, medical colleges, universities, ARTDOC (20)', 'Training directory expanded Phase 6 + Organization explorer in Posts'],
   ['Army/Navy/BAF: Equipment / vessels / aircraft / ordnance / radars', 'Equipment Explorer (weapons, systems, fleet & aircraft — expanded 15 Dec 2026)'],
   ['Chiefs of Army/Naval/Air Staff', 'Posts & Roles with verified holders; historical chiefs list = later'],
-  ['Navy: Administration, area commanders, bases (18), training, Exercise Somudro Ghurni', 'Explore + Posts; base roles/locations = partial'],
+  ['Navy: Administration, area commanders, bases (18), training, Exercise Somudro Ghurni', 'Organization explorer (commands/bases/branches) + training directory Phase 6'],
   ['Navy: D&R branch/rank table (9 branches)', 'Uniforms working-dress entry + Posts branch roles'],
-  ['BAF: Organisation, branches (12), airmen trades, squadrons (20), bases & commands', 'Explore + Posts; squadron-by-squadron list = later'],
+  ['BAF: Organisation, branches (12), airmen trades, squadrons (20), bases & commands', 'Organization explorer (HQ branches/bases/squadron categories); squadron-by-squadron = later, functional commands labelled unconfirmed'],
   ['BAF: Accidents', 'Excluded — not a showcase topic; no speculation'],
   ['Future modernisation / procurement delays', 'Explore card labelled planned/reported — never in-service equipment'],
   ['Uniforms (no Wikipedia uniforms section on any service page)', 'Uniforms catalogue 5 → 23, researched from official/Commons/DVIDS sources, 15 Dec 2026'],
@@ -178,7 +167,7 @@ const JOURNEY: { step: string; title: string; body: string; view?: ViewSection; 
   { step: '2', title: 'Know each service', body: 'Deep guides for Army, Navy and Air Force. Shared history lives once in History, not copied three times.', view: 'forces' },
   { step: '3', title: 'Ranks, uniforms & badges', body: 'Who wears what, rank equivalence across services, medals and qualification badges.', view: 'ranks' },
   { step: '4', title: 'Equipment & fleet', body: 'Tanks to frigates to fighters and UAVs — filter by service and type.', view: 'equipment' },
-  { step: '5', title: 'Posts & roles', body: 'Chiefs, commanders, corps and branch careers — what each job actually does.', view: 'posts' },
+  { step: '5', title: 'Organization, posts & roles', body: 'Hierarchy explorer HQ → commands → formations/bases, plus chiefs, commanders, corps and branch careers.', view: 'posts' },
   { step: '6', title: 'History & museum', body: '1971 to today, plus the Bangladesh Military Museum visitor guide and archive. One shared timeline for all three services.', view: 'archive' },
   { step: '7', title: 'Careers & joining', body: 'Officer and soldier/sailor/airman pathways with official portals and circular status.', view: 'careers' },
   { step: '8', title: 'Prepare with ISSB Bro', body: 'Go BD Army = know and understand. ISSB Bro = practise and prepare: eligibility, prelim, psychology, GTO, interview, roadmap. Free, no sign-up.', href: 'https://issbbro-three.vercel.app/' },
@@ -189,6 +178,8 @@ export const ExploreView: React.FC = () => {
   const lang = useLang();
   const [q, setQ] = useState('');
   const [service, setService] = useState('all');
+  const [trainService, setTrainService] = useState('all');
+  const [trainType, setTrainType] = useState('all');
   const filtered = useMemo(() => CARDS.filter((c) =>
     (service === 'all' || c.service === service) &&
     (c.title + c.topic + c.body).toLowerCase().includes(q.toLowerCase())), [q, service]);
@@ -304,15 +295,47 @@ export const ExploreView: React.FC = () => {
       </div>
 
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 sm:p-6 shadow-lg space-y-4">
-        <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><GraduationCap className="w-5 h-5 text-emerald-400" /> Training Institutions Directory</h2>
+        <h2 className="text-xl font-bold text-stone-100 font-display flex items-center gap-2"><GraduationCap className="w-5 h-5 text-emerald-400" /> {t(lang, 'Training Institutions Directory', 'প্রশিক্ষণ প্রতিষ্ঠানের তালিকা')}</h2>
+        <p className="text-xs text-stone-400 leading-relaxed">
+          {t(lang,
+            `${TRAINING_INSTITUTIONS.length} publicly documented academies, staff colleges, specialist/technical/medical schools and universities — filter by service and type, or use the search above. Organization hierarchy (${ORG_NODES.length} nodes) lives in Posts & Roles.`,
+            `${TRAINING_INSTITUTIONS.length}টি নথিভুক্ত একাডেমি, স্টাফ কলেজ, বিশেষায়িত/কারিগরি/মেডিকেল স্কুল ও বিশ্ববিদ্যালয় — বাহিনী ও ধরন অনুযায়ী ফিল্টার করুন।`)}
+          {' '}<button onClick={() => setActiveView('posts')} className="text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Open Organization Explorer →', 'সংগঠন এক্সপ্লোরার খুলুন →')}</button>
+        </p>
+        <div className="flex flex-wrap gap-1.5 text-xs" aria-label="Training service filter">
+          {['all', 'Joint', 'Army', 'Navy', 'Air Force'].map((sv) => (
+            <button key={sv} onClick={() => setTrainService(sv)} aria-pressed={trainService === sv}
+              className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${trainService === sv ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200 border border-stone-800'}`}>
+              {sv === 'all' ? t(lang, 'All services', 'সব বাহিনী') : sv} ({sv === 'all' ? TRAINING_INSTITUTIONS.length : TRAINING_INSTITUTIONS.filter((x) => x.service === sv).length})
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-1.5 text-xs" aria-label="Training type filter">
+          {['all', ...Array.from(new Set(TRAINING_INSTITUTIONS.map((x) => x.type)))].map((ty) => (
+            <button key={ty} onClick={() => setTrainType(ty)} aria-pressed={trainType === ty}
+              className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${trainType === ty ? 'bg-stone-800 text-[#c5a059] font-medium' : 'text-stone-400 hover:text-stone-300'}`}>
+              {ty === 'all' ? t(lang, 'All types', 'সব ধরন') : ty}
+            </button>
+          ))}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          {TRAINING.map((t) => (
-            <a key={t.name} href={t.url} target="_blank" rel="noreferrer" className="rounded-xl bg-stone-900/60 border border-stone-800 p-3.5 hover:border-emerald-700/60 transition-colors">
-              <div className="text-xs font-semibold text-stone-100">{t.name}</div>
-              <div className="text-[11px] text-stone-400 mt-1">{t.who}</div>
+          {TRAINING_INSTITUTIONS.filter((x) =>
+            (trainService === 'all' || x.service === trainService) &&
+            (trainType === 'all' || x.type === trainType) &&
+            [x.name, x.nameBn, x.who, x.purpose, x.type, x.service].join(' ').toLowerCase().includes(q.toLowerCase())
+          ).map((x) => (
+            <a key={x.id} href={x.url} target="_blank" rel="noreferrer" className="rounded-xl bg-stone-900/60 border border-stone-800 p-3.5 hover:border-emerald-700/60 transition-colors flex flex-col gap-1">
+              <div className="text-[10px] font-mono uppercase text-emerald-400">{x.service} · {x.type}</div>
+              <div className="text-xs font-semibold text-stone-100">{lang === 'bn' && x.nameBn ? `${x.nameBn} · ${x.name}` : x.name}</div>
+              <div className="text-[11px] text-[#c5a059]">{x.who}</div>
+              <div className="text-[11px] text-stone-400 leading-relaxed">{x.purpose}</div>
+              <div className="text-[10px] text-stone-500 mt-auto pt-1">{x.source} · {t(lang, 'Verified', 'যাচাই')} {x.lastVerified} ↗</div>
             </a>
           ))}
         </div>
+        {TRAINING_INSTITUTIONS.filter((x) => (trainService === 'all' || x.service === trainService) && (trainType === 'all' || x.type === trainType) && [x.name, x.nameBn, x.who, x.purpose].join(' ').toLowerCase().includes(q.toLowerCase())).length === 0 && (
+          <p className="text-xs text-stone-400">{t(lang, 'No institution matches — clear search or filters.', 'কোনো প্রতিষ্ঠান মেলেনি — খোঁজ বা ফিল্টার মুছুন।')}</p>
+        )}
       </section>
 
       <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 sm:p-6 shadow-lg space-y-4">
