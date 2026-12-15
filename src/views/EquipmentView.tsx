@@ -6,6 +6,8 @@ import { Search, RotateCcw, SlidersHorizontal, Shield, ChevronRight, Bookmark } 
 import { PhotoFilter, PhotoFilterValue, PhotoKindBadge, PHOTO_KIND_LABELS, hasRealPhoto, matchesPhotoFilter, photoKindOf } from '../components/PhotoFilter';
 import type { PhotoKind } from '../types/tactical';
 import { ItemImage, ImageCredit } from '../components/ItemImage';
+import { equipmentFields, EQUIPMENT_STATUSES, EQUIPMENT_STATUS_LABELS } from '../utils/equipmentFields';
+import type { EquipmentStatus } from '../types/tactical';
 
 export const EquipmentView: React.FC = () => {
   const { equipment, setSelectedEquipment, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
@@ -16,6 +18,7 @@ export const EquipmentView: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'name' | 'force' | 'category'>('name');
   const [photoFilter, setPhotoFilter] = useState<PhotoFilterValue>('all');
+  const [selectedStatus, setSelectedStatus] = useState<'all' | EquipmentStatus>('all');
 
   const categories: EquipmentCategory[] = [
     'Aviation & Combat Aircraft',
@@ -57,6 +60,15 @@ export const EquipmentView: React.FC = () => {
     return counts;
   }, [equipment]);
 
+  const statusCounts = useMemo(() => {
+    const counts = new Map<EquipmentStatus, number>();
+    for (const eq of equipment) {
+      const st = equipmentFields(eq).status;
+      counts.set(st, (counts.get(st) ?? 0) + 1);
+    }
+    return counts;
+  }, [equipment]);
+
   const filteredEquipment = useMemo(() => {
     const list = equipment.filter((eq) => {
       const matchesSearch =
@@ -67,12 +79,17 @@ export const EquipmentView: React.FC = () => {
         eq.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (eq.nativeName ?? '').includes(searchQuery) ||
         (eq.photoDifference ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (eq.photoDifferenceBn ?? '').includes(searchQuery);
+        (eq.photoDifferenceBn ?? '').includes(searchQuery) ||
+        equipmentFields(eq).manufacturer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        equipmentFields(eq).countryOfOrigin.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        EQUIPMENT_STATUS_LABELS[equipmentFields(eq).status].en.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        EQUIPMENT_STATUS_LABELS[equipmentFields(eq).status].bn.includes(searchQuery);
 
       const matchesForce = selectedForce === 'all' || eq.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || eq.category === selectedCategory;
 
-      return matchesSearch && matchesForce && matchesCategory && matchesPhotoFilter(eq, photoFilter);
+      const matchesStatus = selectedStatus === 'all' || equipmentFields(eq).status === selectedStatus;
+      return matchesSearch && matchesForce && matchesCategory && matchesStatus && matchesPhotoFilter(eq, photoFilter);
     });
     return [...list].sort((a, b) =>
       sortBy === 'name'
@@ -81,7 +98,7 @@ export const EquipmentView: React.FC = () => {
           ? a.force.localeCompare(b.force) || a.name.localeCompare(b.name)
           : a.category.localeCompare(b.category) || a.name.localeCompare(b.name),
     );
-  }, [equipment, searchQuery, selectedForce, selectedCategory, sortBy, photoFilter]);
+  }, [equipment, searchQuery, selectedForce, selectedCategory, sortBy, photoFilter, selectedStatus]);
 
   const handleReset = () => {
     setSearchQuery('');
@@ -89,6 +106,7 @@ export const EquipmentView: React.FC = () => {
     setSelectedCategory('all');
     setSortBy('name');
     setPhotoFilter('all');
+    setSelectedStatus('all');
   };
 
   return (
@@ -102,7 +120,7 @@ export const EquipmentView: React.FC = () => {
           {t(lang, 'Equipment & Fleet Explorer', 'সরঞ্জাম ও নৌবহর')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
-          {t(lang, 'What weapons, systems and equipment do we have? One list, each item once — small arms, artillery, missiles, tanks, ships, aircraft, radar and support systems, from open sources. Planned/on-order types are not shown as in service.', 'আমাদের কী অস্ত্র, সিস্টেম ও সরঞ্জাম আছে? একটাই তালিকা, প্রতিটি একবার — ছোট অস্ত্র, কামান, ক্ষেপণাস্ত্র, ট্যাংক, জাহাজ, বিমান, রাডার ও সহায়ক সিস্টেম।')}
+          {t(lang, 'What weapons, systems and equipment do we have? One list, each item once — small arms, artillery, missiles, tanks, ships, aircraft, radar and support systems, from open sources. Planned/on-order types are not shown as in service — use the status filter: Current / Historical / Retired / Proposed-reported / Unconfirmed.', 'আমাদের কী অস্ত্র, সিস্টেম ও সরঞ্জাম আছে? একটাই তালিকা, প্রতিটি একবার — ছোট অস্ত্র, কামান, ক্ষেপণাস্ত্র, ট্যাংক, জাহাজ, বিমান, রাডার ও সহায়ক সিস্টেম।')}
         </p>
       </div>
 
@@ -146,6 +164,26 @@ export const EquipmentView: React.FC = () => {
 
         <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={equipment.length} withPhoto={equipment.filter(hasRealPhoto).length} noun="equipment items" />
 
+        {/* Service-status filter (Phase 7) */}
+        <div className="flex flex-wrap items-center gap-1.5 text-xs" role="group" aria-label="Service status filter">
+          <span className="text-[11px] font-mono uppercase text-stone-500 mr-1">{t(lang, 'Status', 'অবস্থা')}</span>
+          <button
+            onClick={() => setSelectedStatus('all')}
+            className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${selectedStatus === 'all' ? 'bg-stone-800 text-stone-100 font-medium' : 'text-stone-400 hover:text-stone-300'}`}
+          >
+            {t(lang, 'All statuses', 'সব অবস্থা')} ({equipment.length})
+          </button>
+          {EQUIPMENT_STATUSES.map((st) => (
+            <button
+              key={st}
+              onClick={() => setSelectedStatus(st)}
+              className={`px-2.5 py-1 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${selectedStatus === st ? 'bg-stone-800 text-[#c5a059] font-medium' : 'text-stone-400 hover:text-stone-300'}`}
+            >
+              {lang === 'bn' ? EQUIPMENT_STATUS_LABELS[st].bn : EQUIPMENT_STATUS_LABELS[st].en} ({statusCounts.get(st) ?? 0})
+            </button>
+          ))}
+        </div>
+
         <p className="text-[11px] text-stone-500 leading-relaxed">
           {t(lang, 'Honest image counts', 'ছবির সৎ হিসাব')}: {withImage} of {equipment.length}{' '}
           {t(lang, 'items show a credited image', 'আইটেমে কৃতিত্বসহ ছবি আছে')} —{' '}
@@ -160,6 +198,7 @@ export const EquipmentView: React.FC = () => {
           {selectedCategory !== 'all' ? ` · ${selectedCategory}` : ''}
           {selectedForce !== 'all' ? ` · ${selectedForce}` : ''}
           {photoFilter === 'with' ? ' · With photo / ছবিসহ' : photoFilter === 'without' ? ' · Without photo / ছবি ছাড়া' : ''}
+          {selectedStatus !== 'all' ? ` · ${EQUIPMENT_STATUS_LABELS[selectedStatus].en} / ${EQUIPMENT_STATUS_LABELS[selectedStatus].bn}` : ''}
         </p>
 
         {/* Filters */}
@@ -269,8 +308,11 @@ export const EquipmentView: React.FC = () => {
               {/* Body */}
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <div className="text-[10px] font-mono uppercase text-emerald-400">
-                    {eq.force} · {eq.category}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-mono uppercase text-emerald-400">{eq.force} · {eq.category}</span>
+                    <span className={`px-2 py-0.5 rounded-md border text-[10px] font-medium ${EQUIPMENT_STATUS_LABELS[equipmentFields(eq).status].className}`}>
+                      {lang === 'bn' ? EQUIPMENT_STATUS_LABELS[equipmentFields(eq).status].bn : EQUIPMENT_STATUS_LABELS[equipmentFields(eq).status].en}
+                    </span>
                   </div>
                   <h3
                     onClick={() => setSelectedEquipment(eq)}
@@ -285,7 +327,7 @@ export const EquipmentView: React.FC = () => {
                 </div>
 
                 <div className="text-[11px] font-mono text-stone-500 pt-2 border-t border-stone-800 space-y-1">
-                  <div>{eq.manufacturerOrigin}</div>
+                  <div>{equipmentFields(eq).manufacturer} · {equipmentFields(eq).countryOfOrigin}</div>
                   {eq.photoDifference && (
                     <div className="text-[10px] leading-relaxed text-amber-300/90">
                       Difference / পার্থক্য: {lang === 'bn' && eq.photoDifferenceBn ? eq.photoDifferenceBn : eq.photoDifference}

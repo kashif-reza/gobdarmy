@@ -3,6 +3,7 @@ import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import { SlidersHorizontal, Trash2, ArrowRight, X, Shield, Award, Shirt, Plane, Compass } from 'lucide-react';
 import { ItemImage } from '../components/ItemImage';
+import { equipmentFields, EQUIPMENT_STATUS_LABELS } from '../utils/equipmentFields';
 
 export const CompareView: React.FC = () => {
   const { compareItems, removeFromCompare, clearCompare, setActiveView, forces, careers, equipment } = useShowcase();
@@ -347,17 +348,25 @@ export const CompareView: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Origin */}
-                  <div className="grid grid-cols-2 p-4 gap-6">
-                    <div>
-                      <span className="text-stone-500 font-mono block">Origin / Facility:</span>
-                      <span className="text-[#c5a059] font-medium">{item1.data.manufacturerOrigin}</span>
+                  {/* Manufacturer / country / introduced / status (Phase 7) */}
+                  {([
+                    ['Status / অবস্থা', (d: any) => `${EQUIPMENT_STATUS_LABELS[equipmentFields(d).status].en} / ${EQUIPMENT_STATUS_LABELS[equipmentFields(d).status].bn}`],
+                    ['Manufacturer / প্রস্তুতকারক', (d: any) => equipmentFields(d).manufacturer],
+                    ['Country of origin / উৎপত্তির দেশ', (d: any) => equipmentFields(d).countryOfOrigin],
+                    ['Introduced / acquired', (d: any) => equipmentFields(d).introducedPeriod],
+                    ['Origin / Facility (as sourced)', (d: any) => d.manufacturerOrigin],
+                  ] as [string, (d: any) => string][]).map(([label, get]) => (
+                    <div key={label} className="grid grid-cols-2 p-4 gap-6">
+                      <div>
+                        <span className="text-stone-500 font-mono block">{label}:</span>
+                        <span className="text-[#c5a059] font-medium">{get(item1.data)}</span>
+                      </div>
+                      <div>
+                        <span className="text-stone-500 font-mono block">{label}:</span>
+                        <span className="text-[#c5a059] font-medium">{get(item2.data)}</span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-stone-500 font-mono block">Origin / Facility:</span>
-                      <span className="text-[#c5a059] font-medium">{item2.data.manufacturerOrigin}</span>
-                    </div>
-                  </div>
+                  ))}
 
                   {/* Specifications */}
                   <div className="grid grid-cols-2 p-4 gap-6">

@@ -2,6 +2,8 @@ import React from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, SlidersHorizontal, Shield, Wrench, CheckCircle2, Factory } from 'lucide-react';
 import { ItemImage, ImageCredit } from '../ItemImage';
+import { equipmentFields, EQUIPMENT_STATUS_LABELS, NOT_DOCUMENTED_BN } from '../../utils/equipmentFields';
+import { useLang, t } from '../../utils/i18n';
 
 export const EquipmentDetailModal: React.FC = () => {
   const {
@@ -13,7 +15,9 @@ export const EquipmentDetailModal: React.FC = () => {
     isComparing,
   } = useShowcase();
 
+  const lang = useLang();
   if (!selectedEquipment) return null;
+  const fields = equipmentFields(selectedEquipment);
 
   const favorited = isFavorite(selectedEquipment.id);
   const comparing = isComparing(selectedEquipment.id);
@@ -60,18 +64,35 @@ export const EquipmentDetailModal: React.FC = () => {
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 p-2.5 rounded-lg bg-stone-900/60 border border-stone-800 text-xs">
-                <Factory className="w-4 h-4 text-[#c5a059] shrink-0" />
-                <div>
-                  <span className="text-stone-400">Origin / Facility: </span>
-                  <span className="text-stone-200 font-medium">{selectedEquipment.manufacturerOrigin}</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="flex items-start gap-2 p-2.5 rounded-lg bg-stone-900/60 border border-stone-800">
+                  <Factory className="w-4 h-4 text-[#c5a059] shrink-0 mt-0.5" />
+                  <div>
+                    <div className="text-stone-400">{t(lang, 'Manufacturer', 'প্রস্তুতকারক')}</div>
+                    <div className="text-stone-200 font-medium">{fields.manufacturer === 'Not documented in current record' && lang === 'bn' ? NOT_DOCUMENTED_BN : fields.manufacturer}</div>
+                  </div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-stone-900/60 border border-stone-800">
+                  <div className="text-stone-400">{t(lang, 'Country of origin', 'উৎপত্তির দেশ')}</div>
+                  <div className="text-stone-200 font-medium">{fields.countryOfOrigin === 'Not documented in current record' && lang === 'bn' ? NOT_DOCUMENTED_BN : fields.countryOfOrigin}</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-stone-900/60 border border-stone-800">
+                  <div className="text-stone-400">{t(lang, 'Introduced / acquired (Bangladesh)', 'বাংলাদেশে অন্তর্ভুক্তি')}</div>
+                  <div className="text-stone-200 font-medium">{fields.introducedPeriod === 'Not documented in current record' && lang === 'bn' ? NOT_DOCUMENTED_BN : fields.introducedPeriod}</div>
+                </div>
+                <div className="p-2.5 rounded-lg bg-stone-900/60 border border-stone-800">
+                  <div className="text-stone-400">{t(lang, 'Service status', 'সার্ভিস অবস্থা')}</div>
+                  <span className={`inline-block mt-0.5 px-2 py-0.5 rounded-md border text-[11px] font-medium ${EQUIPMENT_STATUS_LABELS[fields.status].className}`}>
+                    {lang === 'bn' ? EQUIPMENT_STATUS_LABELS[fields.status].bn : EQUIPMENT_STATUS_LABELS[fields.status].en}
+                  </span>
                 </div>
               </div>
+              <div className="text-[11px] text-stone-500">{t(lang, 'Origin / facility as sourced', 'উৎস অনুযায়ী উৎপত্তি')}: {selectedEquipment.manufacturerOrigin}</div>
 
               <div className="flex items-center gap-2 p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-800/50 text-xs">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                 <div className="text-emerald-200">
-                  <span className="font-semibold">Service Status: </span>
+                  <span className="font-semibold">{t(lang, 'Verification', 'যাচাই')}: </span>
                   <span>{selectedEquipment.publicVerificationStatus}</span>
                 </div>
               </div>

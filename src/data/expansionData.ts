@@ -432,7 +432,9 @@ export const EQUIPMENT_EXPANSION: EquipmentItem[] = [
     description: 'Soldier modernisation programme described in open sources: night-vision goggles, ballistic helmet, eye protection, bulletproof vest, person-to-person communications, GPS and BD-08 with collimator sight. Presented as a programme — model names and rollout extent are not verified in open sources.',
     generalPurpose: 'Protection, night fighting and communications for the individual soldier.',
     manufacturerOrigin: 'Not stated in open sources',
-    specifications: { 'Components (reported)': 'NVG, ballistic helmet, eye protection, bulletproof vest, comms, GPS, collimator sight', 'Status': 'Programme-level description; rollout unverified' } }),
+    specifications: { 'Components (reported)': 'NVG, ballistic helmet, eye protection, bulletproof vest, comms, GPS, collimator sight', 'Status': 'Programme-level description; rollout unverified' },
+    status: 'proposed-reported',
+    publicVerificationStatus: 'Modernisation programme described in open sources; model names and rollout extent are not verified — not confirmed as issued kit.' }),
 
   // Aviation additions
   equip({ id: 'equip-aw139', name: 'AgustaWestland AW139 Helicopter', category: 'Aviation & Combat Aircraft', force: 'Bangladesh Air Force',

@@ -182,6 +182,17 @@ export type PhotoKind =
   | 'illustration'    // generic illustration, not a photograph of the item
   | 'placeholder';    // no verified free-licence image yet
 
+/**
+ * Honest service-status taxonomy (Phase 7). Planned types are never
+ * shown as in service; uncertain items are labelled unconfirmed.
+ */
+export type EquipmentStatus =
+  | 'current'            // documented in Bangladesh service in open sources
+  | 'historical'         // formerly operated, kept for heritage context
+  | 'retired'            // documented as withdrawn/decommissioned
+  | 'proposed-reported'  // reported/proposed acquisition, not in service
+  | 'unconfirmed';       // listed in open sources, status uncertain
+
 export interface EquipmentItem {
   id: string;
   name: string;
@@ -197,6 +208,16 @@ export interface EquipmentItem {
   description: string;
   generalPurpose: string;
   manufacturerOrigin: string;
+  /**
+   * Phase 7 explicit fields. Optional in data: when absent they are
+   * derived conservatively from the sourced manufacturerOrigin /
+   * specifications / verification text (see utils/equipmentFields.ts),
+   * reading "Not publicly documented" rather than guessing.
+   */
+  manufacturer?: string;
+  countryOfOrigin?: string;
+  introducedPeriod?: string;
+  status?: EquipmentStatus;
   specifications: { [key: string]: string };
   relatedRole: string;
   publicVerificationStatus: string;
@@ -232,6 +253,12 @@ export interface CareerPathway {
   image?: string;
   entryRoute: string;
   overview: string;
+  /** Bangla summary (Phase 7). Long criteria stay in English + official circular. */
+  overviewBn?: string;
+  /** Explicit Phase 7 depth fields; "see official circular" where not reproduced. */
+  ageRequirement?: string;
+  applicationProcess?: string;
+  medicalStandard?: string;
   eligibilityEducation: string[];
   physicalStandards: string[];
   selectionSteps: string[];
