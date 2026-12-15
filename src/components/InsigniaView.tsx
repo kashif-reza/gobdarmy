@@ -1,11 +1,13 @@
 import React from 'react';
 import { RankItem, BadgeItem } from '../types/tactical';
+import { rankInsignia } from '../data/rankInsigniaData';
+import { useLang, t } from '../utils/i18n';
 
 interface InsigniaViewProps {
   rank?: RankItem;
   badge?: BadgeItem;
   className?: string;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   /** Show the "schematic — not the official insignia" caption. Card grids
    *  pass false and carry one legend line instead, so thumbnails stay compact. */
   showLabel?: boolean;
@@ -23,7 +25,9 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
       Schematic illustration — not the official insignia
     </span>
   );
+  const lang = useLang();
   const sizeMap = {
+    xs: 'w-8 h-8',
     sm: 'w-10 h-10',
     md: 'w-16 h-16',
     lg: 'w-24 h-24',
@@ -34,7 +38,7 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
     return (
       <div className={`flex flex-col items-center gap-1 ${className}`}>
       <div
-        className={`flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-2 shadow-inner ${sizeMap[size]}`}
+        className={`flex items-center justify-center insignia-well rounded-xl bg-[#0a120e] border border-stone-800 p-2 shadow-inner ${sizeMap[size]}`}
       >
         {badge.iconType === 'star' && (
           <svg viewBox="0 0 100 100" className="w-full h-full text-[#d4af37]">
@@ -147,195 +151,46 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
 
   if (!rank) return null;
 
-  const isArmy = rank.force === 'Bangladesh Army';
-  const isNavy = rank.force === 'Bangladesh Navy';
-  const isAirForce = rank.force === 'Bangladesh Air Force';
+  const insignia = rankInsignia(rank.force, rank.name);
+  const credit =
+    insignia.status === 'available'
+      ? `${t(lang, 'Insignia', 'পদচিহ্ন')}: ${insignia.author}, ${insignia.licence}, via Wikimedia Commons`
+      : insignia.status === 'none'
+        ? t(lang, 'This rank wears no insignia', 'এই পদে কোনো পদচিহ্ন নেই')
+        : t(lang, 'Insignia image unavailable — not invented', 'পদচিহ্নের ছবি পাওয়া যায়নি — বানানো নয়');
 
   return (
     <div className={`flex flex-col items-center gap-1 ${className}`}>
-    <div
-      className={`relative flex flex-col items-center justify-center rounded-xl bg-gradient-to-b from-[#111c16] to-[#0a110d] border border-stone-800 p-2.5 shadow-md ${sizeMap[size]}`}
-      title={`${rank.name} insignia (schematic illustration)`}
-    >
-      {/* Insignia Epaulette / Gorget Styling */}
-      <svg viewBox="0 0 80 120" className="w-full h-full">
-        {/* Background Epaulette Plate */}
-        <polygon
-          points="10,5 70,5 75,115 5,115"
-          fill={isNavy ? '#0a192f' : isAirForce ? '#172554' : '#143322'}
-          stroke="#3f4e43"
-          strokeWidth="1.5"
-        />
-
-        {/* Top Gold National Emblem (Shapla) if applicable */}
-        {rank.hasShapla && (
-          <g transform="translate(40, 26) scale(0.65)">
-            <ellipse cx="0" cy="0" rx="14" ry="14" fill="#92400e" opacity="0.3" />
-            <path
-              d="M0 -15 C -6 -5, -12 2, 0 12 C 12 2, 6 -5, 0 -15 Z"
-              fill="#d4af37"
-            />
-            <path
-              d="M-5 -2 C -16 -4, -18 8, -2 10 Z"
-              fill="#c5a059"
-            />
-            <path
-              d="M5 -2 C 16 -4, 18 8, 2 10 Z"
-              fill="#c5a059"
-            />
-            {/* Base water waves */}
-            <path d="M-15 14 Q 0 18 15 14" stroke="#d4af37" strokeWidth="2" fill="none" />
-          </g>
+      <div
+        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-1.5 shadow-inner shrink-0 ${sizeMap[size]}`}
+        title={`${rank.name} — ${credit}`}
+      >
+        {insignia.status === 'available' && insignia.url ? (
+          <img
+            src={insignia.url}
+            alt={`${rank.name} (${rank.nativeName}) rank insignia — ${credit}`}
+            loading="lazy"
+            decoding="async"
+            className="max-w-full max-h-full object-contain"
+          />
+        ) : (
+          <span className="text-center text-[9px] leading-tight font-mono text-stone-400 px-0.5">
+            {insignia.status === 'none'
+              ? t(lang, 'No insignia', 'পদচিহ্ন নেই')
+              : t(lang, 'Image unavailable', 'ছবি নেই')}
+          </span>
         )}
-
-        {/* Eagle Emblem (Air Force) */}
-        {rank.hasEagle && (
-          <g transform="translate(40, 28) scale(0.65)">
-            <path
-              d="M0 -10 C -12 -8, -22 4, -20 12 C -10 10, -5 2, 0 6 C 5 2, 10 10, 20 12 C 22 4, 12 -8, 0 -10 Z"
-              fill="#60a5fa"
-              stroke="#93c5fd"
-              strokeWidth="1.5"
-            />
-            <circle cx="0" cy="0" r="4" fill="#d4af37" />
-          </g>
-        )}
-
-        {/* Crossed Swords (General / Flag officers) */}
-        {rank.hasSwords && (
-          <g transform={`translate(40, ${rank.hasShapla || rank.hasEagle ? 52 : 40}) scale(0.7)`}>
-            <line x1="-20" y1="-14" x2="20" y2="14" stroke="#d4af37" strokeWidth="3" strokeLinecap="round" />
-            <line x1="20" y1="-14" x2="-20" y2="14" stroke="#d4af37" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="0" cy="0" r="3" fill="#fef08a" />
-          </g>
-        )}
-
-        {/* Anchor Emblem (Navy) */}
-        {rank.hasAnchor && (
-          <g transform="translate(40, 48) scale(0.6)">
-            <line x1="0" y1="-18" x2="0" y2="18" stroke="#d4af37" strokeWidth="3" />
-            <circle cx="0" cy="-18" r="4" stroke="#d4af37" strokeWidth="2" fill="none" />
-            <path d="M-14 10 Q 0 24 14 10" stroke="#d4af37" strokeWidth="3" fill="none" />
-          </g>
-        )}
-
-        {/* Stars */}
-        {rank.starsCount && rank.starsCount > 0 && (
-          <g transform={`translate(40, ${rank.hasSwords ? 82 : rank.hasShapla ? 68 : 50})`}>
-            {rank.starsCount === 1 && (
-              <polygon
-                points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                fill="#d4af37"
-              />
-            )}
-            {rank.starsCount === 2 && (
-              <>
-                <polygon
-                  transform="translate(-12, 0) scale(0.85)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-                <polygon
-                  transform="translate(12, 0) scale(0.85)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-              </>
-            )}
-            {rank.starsCount === 3 && (
-              <>
-                <polygon
-                  transform="translate(0, -10) scale(0.8)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-                <polygon
-                  transform="translate(-14, 8) scale(0.8)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-                <polygon
-                  transform="translate(14, 8) scale(0.8)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-              </>
-            )}
-            {rank.starsCount === 4 && (
-              <>
-                <polygon
-                  transform="translate(-18, -6) scale(0.7)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-                <polygon
-                  transform="translate(-6, 6) scale(0.7)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-                <polygon
-                  transform="translate(6, -6) scale(0.7)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-                <polygon
-                  transform="translate(18, 6) scale(0.7)"
-                  points="0,-8 2,-2 8,-2 3,2 5,8 0,4 -5,8 -3,2 -8,-2 -2,-2"
-                  fill="#d4af37"
-                />
-              </>
-            )}
-          </g>
-        )}
-
-        {/* Naval & BAF Stripes / Rings if applicable */}
-        {rank.stripesCount && rank.category !== 'Non-Commissioned Officer' && (
-          <g transform="translate(15, 60)">
-            {Array.from({ length: rank.stripesCount }).map((_, i) => (
-              <rect
-                key={i}
-                x="0"
-                y={i * 12}
-                width="50"
-                height={isNavy ? '6' : '5'}
-                fill={isNavy ? '#d4af37' : '#60a5fa'}
-                stroke={isNavy ? '#92400e' : '#1e3a8a'}
-                strokeWidth="0.5"
-                rx="1"
-              />
-            ))}
-          </g>
-        )}
-
-        {/* NCO Chevrons */}
-        {rank.category === 'Non-Commissioned Officer' && rank.stripesCount && (
-          <g transform="translate(40, 50)">
-            {Array.from({ length: rank.stripesCount }).map((_, i) => (
-              <path
-                key={i}
-                d={`M -22 ${i * 14} L 0 ${i * 14 + 14} L 22 ${i * 14}`}
-                stroke="#c5a059"
-                strokeWidth="4.5"
-                fill="none"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ))}
-          </g>
-        )}
-
-        {/* Other rank plain brass title bar */}
-        {rank.category === 'Other Rank' && (
-          <g transform="translate(40, 60)">
-            <rect x="-24" y="-8" width="48" height="16" fill="#78350f" stroke="#d4af37" strokeWidth="1.5" rx="3" />
-            <text x="0" y="4" textAnchor="middle" fill="#fef08a" fontSize="8" fontWeight="bold">
-              BANGLADESH
-            </text>
-          </g>
-        )}
-      </svg>
-    </div>
-    {showLabel && (size === 'lg' || size === 'xl') && schematicLabel}
+      </div>
+      {showLabel && (size === 'lg' || size === 'xl') && (
+        <span className="block text-center text-[9px] leading-tight font-mono text-stone-500 max-w-[11rem]">
+          {credit}
+          {insignia.caution && (
+            <span className="block text-amber-400/90">
+              {t(lang, 'File description uses a neighbouring rank name; mapped by the Wikipedia rank template.', 'ফাইলের বর্ণনায় পাশের পদের নাম আছে; উইকিপিডিয়া টেমপ্লেট অনুযায়ী মিলানো।')}
+            </span>
+          )}
+        </span>
+      )}
     </div>
   );
 };

@@ -280,3 +280,36 @@ html.light .item-image--placeholder { background-color: #eef3ef; }
 .item-image--placeholder .item-image__img { padding: 0.75rem; }
 .item-image--thumb .item-image__img { padding: 0; }
 .item-image__img { display: block; }
+
+/* Phase 5 shell: utilities that were used but never defined (Tailwind v4). */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-thin { scrollbar-width: thin; }
+@keyframes gobd-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gobd-slide-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fadeIn { animation: gobd-fade-in 0.18s ease-out; }
+.animate-slideUp { animation: gobd-slide-up 0.22s ease-out; }
+
+/* Keyboard focus must be visible everywhere in the shell. */
+:focus-visible {
+  outline: 2px solid #c5a059;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Selection readable in both modes (was white-on-pale-gold in light). */
+::selection { background: #006a4e; color: #ffffff; }
+html.light ::selection { background: #006a4e; color: #ffffff; }
+
+/* Insignia well: pale-gold artwork needs a deep well in light mode too,
+   otherwise authentic SVG stripes wash out on white. */
+html.light .insignia-well { background-color: #12241a !important; border-color: #b9c8bd !important; }
+html.light .insignia-well .text-stone-400 { color: #d6d3d1 !important; }
+
+/* Light hover: substring remap flattened hover surfaces to the resting
+   colour; give hover a distinct, visible step. */
+html.light [class*="hover:bg-stone-900"]:hover,
+html.light [class*="hover:bg-stone-800"]:hover,
+html.light [class*="hover:bg-emerald-950"]:hover { background-color: #dcebe0 !important; }
+html.light [class*="hover:border-stone-700"]:hover,
+html.light [class*="hover:border-emerald-700"]:hover { border-color: #7fae92 !important; }

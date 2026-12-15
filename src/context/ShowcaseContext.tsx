@@ -160,6 +160,7 @@ interface ShowcaseContextType {
   updateItem: (collection: 'equipment' | 'uniforms' | 'posts' | 'ranks', id: string, updated: any) => void;
   deleteItem: (collection: 'equipment' | 'uniforms' | 'posts' | 'ranks', id: string) => void;
   resetAllData: () => void;
+  hasLocalChanges: boolean;
 }
 
 
@@ -167,17 +168,50 @@ interface ShowcaseContextType {
 // catalog items. Merge saved entries with the current defaults by id —
 // defaults win for known ids (so corrections/expansions show), and any
 // genuinely custom saved items are kept at the front.
-function mergeWithDefaults<T extends { id: string }>(savedRaw: string | null, defaults: T[]): T[] {
-  if (!savedRaw) return defaults;
+function readTombstones(key: string): Set<string> {
+  try {
+    const raw = localStorage.getItem(`${key}_deleted`);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(parsed) ? parsed.filter((x: any) => typeof x === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function writeTombstones(key: string, ids: Set<string>) {
+  try {
+    localStorage.setItem(`${key}_deleted`, JSON.stringify([...ids]));
+  } catch { /* private mode */ }
+}
+
+function mergeWithDefaults<T extends { id: string }>(savedRaw: string | null, defaults: T[], storageKey?: string): T[] {
+  const tombstones = storageKey ? readTombstones(storageKey) : new Set<string>();
+  const liveDefaults = defaults.filter((d) => !tombstones.has(d.id));
+  if (!savedRaw) return liveDefaults;
   try {
     const saved = JSON.parse(savedRaw);
-    if (!Array.isArray(saved)) return defaults;
+    if (!Array.isArray(saved)) return liveDefaults;
     const defaultIds = new Set(defaults.map((d) => d.id));
-    const custom = saved.filter((i: any) => i && typeof i.id === 'string' && !defaultIds.has(i.id));
-    return [...custom, ...defaults];
+    const seen = new Set<string>();
+    const custom = saved.filter((i: any) => {
+      // Validate overlay entries so malformed localStorage can never
+      // crash a view or hide the published catalogue.
+      if (!i || typeof i !== 'object' || typeof i.id !== 'string' || !i.id) return false;
+      if (defaultIds.has(i.id) || tombstones.has(i.id) || seen.has(i.id)) return false;
+      const label = i.name ?? i.title;
+      if (typeof label !== 'string' || !label.trim()) return false;
+      seen.add(i.id);
+      return true;
+    }).slice(0, 200);
+    return [...custom, ...liveDefaults];
   } catch {
-    return defaults;
+    return liveDefaults;
   }
+}
+
+function scrollMainToTop() {
+  document.getElementById('app-main')?.scrollTo({ top: 0 });
+  window.scrollTo(0, 0);
 }
 
 const ShowcaseContext = createContext<ShowcaseContextType | undefined>(undefined);
@@ -192,6 +226,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Keep the URL hash in step with the view (pushState: no hashchange loop),
   // and honour the browser back/forward buttons via the hashchange event.
   const setActiveView = (view: ViewSection) => {
+    if (view === activeView) scrollMainToTop();
     setActiveViewState(view);
     const hash = hashFor(view, selectedForceId);
     if (window.location.hash !== hash) window.history.pushState(null, '', hash);
@@ -209,8 +244,8 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   // Return to the top of the page whenever the section changes
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [activeView]);
+    scrollMainToTop();
+  }, [activeView, selectedForceId]);
 
   // Modals
   const [selectedRank, setSelectedRank] = useState<RankItem | null>(null);
@@ -336,7 +371,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // Dynamic Content Collections with local storage overlay for Admin module
   const [equipmentList, setEquipmentList] = useState<EquipmentItem[]>(() => {
     try {
-      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_equipment'), EQUIPMENT_DATA);
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_equipment'), EQUIPMENT_DATA, 'tactical_bd_custom_equipment');
     } catch {
       return EQUIPMENT_DATA;
     }
@@ -344,7 +379,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [uniformsList, setUniformsList] = useState<UniformItem[]>(() => {
     try {
-      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_uniforms'), UNIFORMS_DATA);
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_uniforms'), UNIFORMS_DATA, 'tactical_bd_custom_uniforms');
     } catch {
       return UNIFORMS_DATA;
     }
@@ -352,7 +387,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [postsList, setPostsList] = useState<PostRole[]>(() => {
     try {
-      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_posts'), POSTS_ROLES_DATA);
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_posts'), POSTS_ROLES_DATA, 'tactical_bd_custom_posts');
     } catch {
       return POSTS_ROLES_DATA;
     }
@@ -360,10 +395,17 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const [ranksList, setRanksList] = useState<RankItem[]>(() => {
     try {
-      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_ranks'), RANKS_DATA);
+      return mergeWithDefaults(localStorage.getItem('tactical_bd_custom_ranks'), RANKS_DATA, 'tactical_bd_custom_ranks');
     } catch {
       return RANKS_DATA;
     }
+  });
+
+  const [hasLocalChanges, setHasLocalChanges] = useState<boolean>(() => {
+    try {
+      return ['tactical_bd_custom_equipment','tactical_bd_custom_uniforms','tactical_bd_custom_posts','tactical_bd_custom_ranks']
+        .some((k) => localStorage.getItem(k) || localStorage.getItem(`${k}_deleted`));
+    } catch { return false; }
   });
 
   // Admin Mutations
@@ -385,6 +427,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setRanksList(updated);
       localStorage.setItem('tactical_bd_custom_ranks', JSON.stringify(updated));
     }
+    setHasLocalChanges(true);
     showToast(`New ${collection.slice(0, -1)} added successfully`, 'success');
   };
 
@@ -406,6 +449,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setRanksList(list);
       localStorage.setItem('tactical_bd_custom_ranks', JSON.stringify(list));
     }
+    setHasLocalChanges(true);
     showToast(`Item updated successfully`, 'success');
   };
 
@@ -427,6 +471,9 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setRanksList(list);
       localStorage.setItem('tactical_bd_custom_ranks', JSON.stringify(list));
     }
+    const key = `tactical_bd_custom_${collection}`;
+    const tomb = readTombstones(key); tomb.add(id); writeTombstones(key, tomb);
+    setHasLocalChanges(true);
     showToast(`Item deleted from registry`, 'info');
   };
 
@@ -435,6 +482,9 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     localStorage.removeItem('tactical_bd_custom_uniforms');
     localStorage.removeItem('tactical_bd_custom_posts');
     localStorage.removeItem('tactical_bd_custom_ranks');
+    ['tactical_bd_custom_equipment','tactical_bd_custom_uniforms','tactical_bd_custom_posts','tactical_bd_custom_ranks']
+      .forEach((k) => localStorage.removeItem(`${k}_deleted`));
+    setHasLocalChanges(false);
     setEquipmentList(EQUIPMENT_DATA);
     setUniformsList(UNIFORMS_DATA);
     setPostsList(POSTS_ROLES_DATA);
@@ -443,6 +493,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const navigateToForce = (forceId: string) => {
+    if (forceId === selectedForceId && activeView === 'force-detail') scrollMainToTop();
     setSelectedForceId(forceId);
     setActiveViewState('force-detail');
     window.history.pushState(null, '', `#/forces/${forceId}`);
@@ -504,6 +555,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         updateItem,
         deleteItem,
         resetAllData,
+        hasLocalChanges,
       }}
     >
       {children}

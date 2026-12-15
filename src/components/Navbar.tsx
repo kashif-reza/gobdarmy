@@ -34,6 +34,14 @@ export const Navbar: React.FC = () => {
     { label: t(lang, 'About', 'সম্পর্কে'), view: 'about' },
   ];
 
+  const drawerLinks: { label: string; view: ViewSection }[] = [
+    ...navLinks,
+    { label: t(lang, 'Posts & Roles', 'পদ ও দায়িত্ব'), view: 'posts' },
+    { label: t(lang, 'Uniforms', 'ইউনিফর্ম'), view: 'uniforms' },
+    { label: t(lang, 'Badges & Insignia', 'ব্যাজ ও পদক'), view: 'badges' },
+    { label: t(lang, 'Capabilities', 'সক্ষমতা'), view: 'capabilities' },
+  ];
+
   const handleNavClick = (view: ViewSection) => {
     setActiveView(view);
     setMobileMenuOpen(false);
@@ -64,6 +72,7 @@ export const Navbar: React.FC = () => {
               return (
                 <button
                   key={link.view}
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => handleNavClick(link.view)}
                   className={`relative py-1 transition-colors whitespace-nowrap cursor-pointer hover:text-white ${
                     isActive ? 'text-[#c5a059] font-semibold' : 'text-stone-300'
@@ -141,7 +150,7 @@ export const Navbar: React.FC = () => {
               aria-pressed={theme === 'light'}
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-              <span className="hidden sm:inline text-xs font-medium">{theme === 'light' ? 'Dark' : 'Day'}</span>
+              <span className="text-xs font-medium">{theme === 'light' ? t(lang,'Dark','রাত') : t(lang,'Day','দিন')}</span>
             </button>
 
             {/* Language toggle English / বাংলা */}
@@ -153,14 +162,14 @@ export const Navbar: React.FC = () => {
               aria-pressed={lang === 'bn'}
             >
               <Languages className="w-4 h-4" />
-              <span className="hidden sm:inline text-xs font-medium">{lang === 'bn' ? 'English' : 'বাংলা'}</span>
+              <span className="text-xs font-medium">{lang === 'bn' ? 'EN' : 'বাংলা'}</span>
             </button>
 
             {/* Mobile Hamburger Menu */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="xl:hidden p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
-              aria-label="Toggle navigation menu"
+              aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-drawer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -170,10 +179,11 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="xl:hidden border-t border-stone-800 bg-[#090f0c] px-4 py-4 space-y-2">
-          {navLinks.map((link) => (
+        <div id="mobile-drawer" className="xl:hidden border-t border-stone-800 bg-[#090f0c] px-4 py-4 space-y-2 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          {drawerLinks.map((link) => (
             <button
               key={link.view}
+              aria-current={activeView === link.view ? 'page' : undefined}
               onClick={() => handleNavClick(link.view)}
               className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                 activeView === link.view
@@ -189,21 +199,13 @@ export const Navbar: React.FC = () => {
               onClick={() => handleNavClick('compare')}
               className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
             >
-              Compare
+              {t(lang, 'Compare', 'তুলনা')}
             </button>
             <button
               onClick={() => handleNavClick('favorites')}
               className="flex-1 text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
             >
-              Favorites
-            </button>
-          </div>
-          <div className="flex gap-2">
-            <button
-              onClick={() => handleNavClick('admin')}
-              className="w-full text-center py-2 px-3 text-xs bg-stone-900 hover:bg-stone-800 rounded-lg text-stone-300"
-            >
-              Showcase Editor (Admin)
+              {t(lang, 'Favorites', 'পছন্দের তালিকা')}
             </button>
           </div>
         </div>

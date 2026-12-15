@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { ModalShell } from '../ModalShell';
+import { rankInsignia } from '../../data/rankInsigniaData';
+import { useLang, t } from '../../utils/i18n';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { InsigniaView } from '../InsigniaView';
-import { X, Bookmark, SlidersHorizontal, ArrowRight, Shield, Award, CheckCircle } from 'lucide-react';
+import { X, Bookmark, SlidersHorizontal, Shield, Award, CheckCircle, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
 
 export const RankDetailModal: React.FC = () => {
   const {
@@ -14,7 +17,21 @@ export const RankDetailModal: React.FC = () => {
     ranks,
   } = useShowcase();
 
+  const lang = useLang();
+  const [enlarged, setEnlarged] = useState(false);
   if (!selectedRank) return null;
+  const insignia = rankInsignia(selectedRank.force, selectedRank.name);
+  const sameForce = ranks.filter((r) => r.force === selectedRank.force).sort((a, b) => a.hierarchyLevel - b.hierarchyLevel);
+  const idx = sameForce.findIndex((r) => r.id === selectedRank.id);
+  const prevRank = idx > 0 ? sameForce[idx - 1] : undefined;
+  const nextRank = idx >= 0 && idx < sameForce.length - 1 ? sameForce[idx + 1] : undefined;
+  const classification = selectedRank.category === 'Commissioned Officer'
+    ? t(lang, 'Commissioned officer', 'কমিশন্ড অফিসার')
+    : selectedRank.category === 'Junior Commissioned Officer'
+      ? t(lang, 'Junior commissioned / warrant officer', 'জুনিয়র কমিশন্ড / ওয়ারেন্ট অফিসার')
+      : selectedRank.category === 'Non-Commissioned Officer'
+        ? t(lang, 'Non-commissioned officer', 'নন-কমিশন্ড অফিসার')
+        : t(lang, 'Other rank', 'অন্যান্য পদমর্যাদা');
 
   const favorited = isFavorite(selectedRank.id);
   const comparing = isComparing(selectedRank.id);
@@ -25,17 +42,26 @@ export const RankDetailModal: React.FC = () => {
   const equivalentAirForceItem = ranks.find((r) => r.force === 'Bangladesh Air Force' && r.name === selectedRank.equivalentAirForce);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <ModalShell onClose={() => setSelectedRank(null)} label={`${selectedRank.name} — ${selectedRank.nativeName}`}
+      className="relative w-full max-w-2xl bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Modal Header */}
         <div className="flex items-start justify-between p-5 border-b border-stone-800 bg-[#0d1712]">
           <div className="flex items-center gap-4">
-            <InsigniaView rank={selectedRank} size="lg" />
+            <div className="flex flex-col items-center gap-1">
+              <InsigniaView rank={selectedRank} size={enlarged ? 'xl' : 'lg'} />
+              {insignia.status === 'available' && (
+                <button onClick={() => setEnlarged(!enlarged)} aria-pressed={enlarged}
+                  className="flex items-center gap-1 text-[10px] text-stone-400 hover:text-[#c5a059] cursor-pointer">
+                  {enlarged ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+                  {enlarged ? t(lang, 'Smaller', 'ছোট করুন') : t(lang, 'Enlarge insignia', 'পদচিহ্ন বড় করুন')}
+                </button>
+              )}
+            </div>
             <div>
               <div className="flex items-center gap-2 text-xs text-stone-400 font-mono">
                 <span className="text-emerald-400 font-semibold">{selectedRank.force}</span>
                 <span>·</span>
-                <span>Tier {selectedRank.hierarchyLevel}</span>
+                <span>{t(lang, 'Level', 'স্তর')} {selectedRank.hierarchyLevel} · {classification}</span>
               </div>
               <h3 className="text-2xl font-bold text-stone-100 font-display">{selectedRank.name}</h3>
               <div className="text-sm text-[#c5a059] font-medium font-display">{selectedRank.nativeName}</div>
@@ -45,6 +71,7 @@ export const RankDetailModal: React.FC = () => {
           <button
             onClick={() => setSelectedRank(null)}
             className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+            aria-label={t(lang, 'Close', 'বন্ধ করুন')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -55,11 +82,11 @@ export const RankDetailModal: React.FC = () => {
           {/* Key Overview Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-3.5 rounded-xl bg-stone-900/60 border border-stone-800">
-              <div className="text-[11px] font-mono text-stone-400 uppercase">Category</div>
+              <div className="text-[11px] font-mono text-stone-400 uppercase">{t(lang, 'Category', 'শ্রেণি')}</div>
               <div className="text-sm font-semibold text-stone-200 mt-0.5">{selectedRank.category}</div>
             </div>
             <div className="p-3.5 rounded-xl bg-stone-900/60 border border-stone-800">
-              <div className="text-[11px] font-mono text-stone-400 uppercase">Command Level</div>
+              <div className="text-[11px] font-mono text-stone-400 uppercase">{t(lang, 'Command Level', 'কমান্ড স্তর')}</div>
               <div className="text-sm font-semibold text-[#c5a059] mt-0.5">{selectedRank.careerLevel}</div>
             </div>
           </div>
@@ -68,10 +95,21 @@ export const RankDetailModal: React.FC = () => {
           <div>
             <h4 className="text-xs uppercase tracking-wider font-mono text-emerald-400 mb-2 flex items-center gap-1.5">
               <Award className="w-3.5 h-3.5" />
-              <span>Official Insignia Description</span>
+              <span>{t(lang, 'Official Insignia Description', 'পদচিহ্নের বর্ণনা')}</span>
             </h4>
             <p className="text-sm text-stone-300 bg-stone-900/40 p-3 rounded-xl border border-stone-800/80 leading-relaxed">
               {selectedRank.insigniaDescription}
+            </p>
+            <p className="text-[11px] text-stone-500 mt-2">
+              {insignia.status === 'available' ? (
+                <>
+                  {t(lang, 'Insignia illustration', 'পদচিহ্নের ছবি')}: {insignia.author}, {insignia.licence}, via Wikimedia Commons
+                  {insignia.filePage && <> · <a href={insignia.filePage} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">{t(lang, 'File page ↗', 'ফাইল পৃষ্ঠা ↗')}</a></>}
+                  {insignia.caution && <span className="block text-amber-400/90">{t(lang, 'Caution: file description uses a neighbouring rank name; mapped by the Wikipedia rank template.', 'সতর্কতা: ফাইলের বর্ণনায় পাশের পদের নাম আছে; উইকিপিডিয়া টেমপ্লেট অনুযায়ী মিলানো।')}</span>}
+                </>
+              ) : insignia.status === 'none'
+                ? t(lang, 'This rank authentically wears no insignia.', 'এই পদে সত্যিই কোনো পদচিহ্ন নেই।')
+                : t(lang, 'No verified Bangladesh insignia file is available for this rank, so none is shown — a foreign or invented badge would mislead.', 'এই পদের যাচাই করা বাংলাদেশি পদচিহ্নের ফাইল নেই, তাই দেখানো হয়নি — বিদেশি বা বানানো ব্যাজ বিভ্রান্ত করত।')}
             </p>
           </div>
 
@@ -79,7 +117,7 @@ export const RankDetailModal: React.FC = () => {
           <div>
             <h4 className="text-xs uppercase tracking-wider font-mono text-emerald-400 mb-2 flex items-center gap-1.5">
               <Shield className="w-3.5 h-3.5" />
-              <span>General Publicly Documented Responsibilities</span>
+              <span>{t(lang, 'General Publicly Documented Responsibilities', 'সর্বজনীনভাবে নথিভুক্ত দায়িত্ব')}</span>
             </h4>
             <ul className="space-y-2">
               {selectedRank.generalResponsibilities.map((resp, i) => (
@@ -97,7 +135,8 @@ export const RankDetailModal: React.FC = () => {
               Three-Service Rank Equivalencies
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
-              <div
+              <button
+                disabled={!equivalentArmyItem}
                 onClick={() => equivalentArmyItem && setSelectedRank(equivalentArmyItem)}
                 className={`p-2.5 rounded-lg border transition-all ${
                   selectedRank.force === 'Bangladesh Army'
@@ -105,10 +144,11 @@ export const RankDetailModal: React.FC = () => {
                     : 'bg-stone-900/40 border-stone-800 text-stone-300 hover:border-stone-700 cursor-pointer'
                 }`}
               >
-                <div className="text-[10px] text-stone-400 uppercase font-mono">Army</div>
+                <div className="text-[10px] text-stone-400 uppercase font-mono">{t(lang, 'Army', 'সেনাবাহিনী')}</div>
                 <div className="mt-1 truncate">{selectedRank.equivalentArmy}</div>
-              </div>
-              <div
+              </button>
+              <button
+                disabled={!equivalentNavyItem}
                 onClick={() => equivalentNavyItem && setSelectedRank(equivalentNavyItem)}
                 className={`p-2.5 rounded-lg border transition-all ${
                   selectedRank.force === 'Bangladesh Navy'
@@ -116,10 +156,11 @@ export const RankDetailModal: React.FC = () => {
                     : 'bg-stone-900/40 border-stone-800 text-stone-300 hover:border-stone-700 cursor-pointer'
                 }`}
               >
-                <div className="text-[10px] text-stone-400 uppercase font-mono">Navy</div>
+                <div className="text-[10px] text-stone-400 uppercase font-mono">{t(lang, 'Navy', 'নৌবাহিনী')}</div>
                 <div className="mt-1 truncate">{selectedRank.equivalentNavy}</div>
-              </div>
-              <div
+              </button>
+              <button
+                disabled={!equivalentAirForceItem}
                 onClick={() => equivalentAirForceItem && setSelectedRank(equivalentAirForceItem)}
                 className={`p-2.5 rounded-lg border transition-all ${
                   selectedRank.force === 'Bangladesh Air Force'
@@ -127,24 +168,39 @@ export const RankDetailModal: React.FC = () => {
                     : 'bg-stone-900/40 border-stone-800 text-stone-300 hover:border-stone-700 cursor-pointer'
                 }`}
               >
-                <div className="text-[10px] text-stone-400 uppercase font-mono">Air Force</div>
+                <div className="text-[10px] text-stone-400 uppercase font-mono">{t(lang, 'Air Force', 'বিমান বাহিনী')}</div>
                 <div className="mt-1 truncate">{selectedRank.equivalentAirForce}</div>
-              </div>
+              </button>
             </div>
           </div>
 
           {/* Public Source Citation */}
           <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800/80 pt-3 space-y-1">
-            <div>Source: {selectedRank.source}</div>
-            {selectedRank.lastVerified && <div>Verified: {selectedRank.lastVerified}</div>}
+            <div>{t(lang, 'Source', 'উৎস')}: {selectedRank.source}</div>
+            {selectedRank.lastVerified && <div>{t(lang, 'Verified', 'যাচাই')}: {selectedRank.lastVerified}</div>}
             {selectedRank.sourceUrl && (
               <div>
                 <a href={selectedRank.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
-                  Open source ↗
+                  {t(lang, 'Open source ↗', 'উৎস খুলুন ↗')}
                 </a>
               </div>
             )}
           </div>
+        </div>
+
+        {/* Previous / next rank in the same service */}
+        <div className="flex items-center justify-between gap-2 px-4 py-2 border-t border-stone-800/80 bg-[#0a120e] text-xs">
+          <button disabled={!prevRank} onClick={() => prevRank && setSelectedRank(prevRank)}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border ${prevRank ? 'border-stone-700 text-stone-300 hover:text-[#c5a059] cursor-pointer' : 'border-stone-800 text-stone-600 cursor-not-allowed'}`}>
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>{t(lang, 'Senior', 'জ্যেষ্ঠ')}{prevRank ? `: ${prevRank.name}` : ''}</span>
+          </button>
+          <span className="text-stone-500 font-mono text-[11px]">{idx + 1} / {sameForce.length}</span>
+          <button disabled={!nextRank} onClick={() => nextRank && setSelectedRank(nextRank)}
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg border ${nextRank ? 'border-stone-700 text-stone-300 hover:text-[#c5a059] cursor-pointer' : 'border-stone-800 text-stone-600 cursor-not-allowed'}`}>
+            <span>{t(lang, 'Junior', 'কনিষ্ঠ')}{nextRank ? `: ${nextRank.name}` : ''}</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
         {/* Modal Footer Actions */}
@@ -158,7 +214,7 @@ export const RankDetailModal: React.FC = () => {
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${favorited ? 'fill-emerald-400' : ''}`} />
-            <span>{favorited ? 'Saved in Favorites' : 'Add to Favorites'}</span>
+            <span>{favorited ? t(lang, 'Saved in Favorites', 'পছন্দে সংরক্ষিত') : t(lang, 'Add to Favorites', 'পছন্দে যোগ করুন')}</span>
           </button>
 
           <div className="flex items-center gap-2">
@@ -172,11 +228,10 @@ export const RankDetailModal: React.FC = () => {
               }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>{comparing ? 'In Comparison' : 'Compare Rank'}</span>
+              <span>{comparing ? t(lang, 'In Comparison', 'তুলনায় আছে') : t(lang, 'Compare Rank', 'পদ তুলনা করুন')}</span>
             </button>
           </div>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

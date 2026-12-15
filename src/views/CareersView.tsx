@@ -110,7 +110,7 @@ export const CareersView: React.FC = () => {
           >
             <Timer className="w-3.5 h-3.5 text-rose-400" />
             <span>Exam Simulator</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded bg-rose-950 text-rose-300 font-mono">
+            <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-950 text-rose-300 font-mono">
               AUDIO ALERTS
             </span>
           </button>

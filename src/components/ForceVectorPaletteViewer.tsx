@@ -142,7 +142,7 @@ export const ForceVectorPaletteViewer: React.FC<ForceVectorPaletteViewerProps> =
                     {swatch.name}
                   </span>
                   {swatch.tcxCode && (
-                    <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-stone-900 text-sky-300 border border-stone-800">
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-stone-900 text-sky-300 border border-stone-800">
                       {swatch.tcxCode}
                     </span>
                   )}

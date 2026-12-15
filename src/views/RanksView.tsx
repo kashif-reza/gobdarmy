@@ -2,6 +2,8 @@ import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import { RankCategory, RankItem } from '../types/tactical';
+import { INSIGNIA_COUNTS } from '../data/rankInsigniaData';
+import { useLang, t } from '../utils/i18n';
 import {
   Search,
   SlidersHorizontal,
@@ -13,18 +15,21 @@ import {
 const FORCES = ['Bangladesh Army', 'Bangladesh Navy', 'Bangladesh Air Force'] as const;
 
 // One clear rank list, arranged senior-to-junior like the Wikipedia rank
-// tables. Each group is a slice of one category, in hierarchy order.
+// tables. Groups are defined by hierarchyLevel bounds (not array slice
+// position), so a local overlay add/delete can never shift a rank into
+// the wrong group or hide a counted rank.
 const GROUPS: [string, string, RankCategory, number, number][] = [
-  ['General / Flag / Air Officers', 'জেনারেল / ফ্ল্যাগ / এয়ার অফিসার', 'Commissioned Officer', 0, 4],
-  ['Senior Officers', 'জ্যেষ্ঠ অফিসার', 'Commissioned Officer', 4, 7],
-  ['Junior Officers', 'কনিষ্ঠ অফিসার', 'Commissioned Officer', 7, 11],
-  ['Junior Commissioned / Warrant Officers', 'জুনিয়র কমিশন্ড / ওয়ারেন্ট অফিসার', 'Junior Commissioned Officer', 0, 3],
-  ['Non-Commissioned Officers', 'নন-কমিশন্ড অফিসার', 'Non-Commissioned Officer', 0, 3],
-  ['Other Ranks', 'অন্যান্য পদমর্যাদা', 'Other Rank', 0, 3],
+  ['General / Flag / Air Officers', 'জেনারেল / ফ্ল্যাগ / এয়ার অফিসার', 'Commissioned Officer', 1, 4],
+  ['Senior Officers', 'জ্যেষ্ঠ অফিসার', 'Commissioned Officer', 5, 7],
+  ['Junior Officers', 'কনিষ্ঠ অফিসার', 'Commissioned Officer', 8, 11],
+  ['Junior Commissioned / Warrant Officers', 'জুনিয়র কমিশন্ড / ওয়ারেন্ট অফিসার', 'Junior Commissioned Officer', 1, 99],
+  ['Non-Commissioned Officers', 'নন-কমিশন্ড অফিসার', 'Non-Commissioned Officer', 1, 99],
+  ['Other Ranks', 'অন্যান্য পদমর্যাদা', 'Other Rank', 1, 99],
 ];
 
 export const RanksView: React.FC = () => {
-  const { ranks, setSelectedRank, setActiveView } = useShowcase();
+  const { ranks, setSelectedRank, setActiveView, addToCompare, isComparing, compareItems } = useShowcase();
+  const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -67,17 +72,28 @@ export const RanksView: React.FC = () => {
 
   const cell = (r: RankItem | undefined) =>
     r ? (
-      <button
-        onClick={() => setSelectedRank(r)}
-        className="flex items-center gap-2 text-left hover:text-[#c5a059] cursor-pointer"
-        title={`${r.name} — ${r.careerLevel}. Click for details, responsibilities and compare.`}
-      >
-        <InsigniaView rank={r} size="sm" />
-        <span>
-          <span className="block font-semibold text-stone-100">{r.name}</span>
-          <span className="block text-[11px] text-[#c5a059]">{r.nativeName}</span>
-        </span>
-      </button>
+      <span className="flex items-center gap-1.5">
+        <button
+          onClick={() => setSelectedRank(r)}
+          className="flex items-center gap-2 text-left hover:text-[#c5a059] cursor-pointer min-w-0"
+          title={`${r.name} — ${r.careerLevel}. ${t(lang, 'Click for details', 'বিস্তারিত দেখুন')}`}
+        >
+          <InsigniaView rank={r} size="xs" showLabel={false} />
+          <span className="min-w-0">
+            <span className="block font-semibold text-stone-100">{r.name}</span>
+            <span className="block text-[11px] text-[#c5a059]">{r.nativeName}</span>
+          </span>
+        </button>
+        <button
+          onClick={() => addToCompare(r, 'rank')}
+          disabled={isComparing(r.id)}
+          aria-label={`${t(lang, 'Compare', 'তুলনা করুন')}: ${r.name}`}
+          title={isComparing(r.id) ? t(lang, 'In comparison', 'তুলনায় আছে') : t(lang, 'Add to compare', 'তুলনায় যোগ করুন')}
+          className={`p-1 rounded-md border shrink-0 ${isComparing(r.id) ? 'border-[#c5a059] text-[#c5a059] cursor-not-allowed' : 'border-stone-700 text-stone-400 hover:text-[#c5a059] cursor-pointer'}`}
+        >
+          <SlidersHorizontal className="w-3 h-3" />
+        </button>
+      </span>
     ) : (
       <span className="text-stone-600">—</span>
     );
@@ -98,7 +114,9 @@ export const RanksView: React.FC = () => {
             equivalence. Click any rank for its career level, responsibilities and compare option.
           </p>
           <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
-            Rank insignia shown here are schematic illustrations drawn from the rank description — not photographs of the official insignia.
+            {t(lang,
+              `Authentic insignia: ${INSIGNIA_COUNTS.available} of ${INSIGNIA_COUNTS.total} ranks show researched Bangladesh insignia (Wikimedia Commons, credited); ${INSIGNIA_COUNTS.none} ranks wear no insignia; ${INSIGNIA_COUNTS.unavailable} have no verified Bangladesh file and are labelled unavailable — never invented.`,
+              `আসল পদচিহ্ন: ${INSIGNIA_COUNTS.total}টি পদের মধ্যে ${INSIGNIA_COUNTS.available}টিতে গবেষণাভিত্তিক বাংলাদেশি পদচিহ্ন (উইকিমিডিয়া কমন্স, কৃতিত্বসহ); ${INSIGNIA_COUNTS.none}টি পদে পদচিহ্ন নেই; ${INSIGNIA_COUNTS.unavailable}টির যাচাই করা ফাইল নেই — বানানো নয়, “পাওয়া যায়নি” লেখা আছে।`)}
           </p>
         </div>
 
@@ -107,7 +125,7 @@ export const RanksView: React.FC = () => {
           className="flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200 transition-colors w-fit"
         >
           <SlidersHorizontal className="w-3.5 h-3.5 text-[#c5a059]" />
-          <span>Open Comparison Workbench</span>
+          <span>{t(lang, 'Open Comparison Workbench', 'তুলনা খুলুন')}{compareItems.length ? ` (${compareItems.length})` : ''}</span>
         </button>
       </div>
 
@@ -137,7 +155,7 @@ export const RanksView: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search rank by name — English or বাংলা (e.g., Major, মেজর, Wing Commander)..."
+              placeholder={t(lang, 'Search rank — English or বাংলা (Major, মেজর, Wing Commander)…', 'পদ খুঁজুন — Major, মেজর, Wing Commander…')}
               className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]"
             />
           </div>
@@ -152,7 +170,7 @@ export const RanksView: React.FC = () => {
             >
               <ArrowUpDown className="w-3.5 h-3.5 text-[#c5a059]" />
               <span>
-                {sortOrder === 'hierarchy-desc' ? 'Top Rank First' : 'Entry Rank First'}
+                {sortOrder === 'hierarchy-desc' ? t(lang, 'Top Rank First', 'শীর্ষ পদ আগে') : t(lang, 'Entry Rank First', 'প্রবেশ পদ আগে')}
               </span>
             </button>
 
@@ -162,7 +180,7 @@ export const RanksView: React.FC = () => {
               title="Reset all filters"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Reset</span>
+              <span className="hidden sm:inline">{t(lang, 'Reset', 'রিসেট')}</span>
             </button>
           </div>
         </div>
@@ -170,7 +188,7 @@ export const RanksView: React.FC = () => {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
           <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
             {['all', ...FORCES].map((f) => {
-              const label = f === 'all' ? 'All Forces' : f.replace('Bangladesh ', '');
+              const label = f === 'all' ? t(lang, 'All Forces', 'সব বাহিনী') : t(lang, f.replace('Bangladesh ', ''), f === 'Bangladesh Army' ? 'সেনাবাহিনী' : f === 'Bangladesh Navy' ? 'নৌবাহিনী' : 'বিমান বাহিনী');
               return (
                 <button
                   key={f}
@@ -196,7 +214,7 @@ export const RanksView: React.FC = () => {
                   : 'text-stone-400 hover:text-stone-300'
               }`}
             >
-              All Categories
+              {t(lang, 'All Categories', 'সব শ্রেণি')}
             </button>
             {categories.map((cat) => (
               <button
@@ -208,14 +226,14 @@ export const RanksView: React.FC = () => {
                     : 'text-stone-400 hover:text-stone-300'
                 }`}
               >
-                {cat}
+                {t(lang, cat, cat === 'Commissioned Officer' ? 'কমিশন্ড অফিসার' : cat === 'Junior Commissioned Officer' ? 'জুনিয়র কমিশন্ড অফিসার' : cat === 'Non-Commissioned Officer' ? 'নন-কমিশন্ড অফিসার' : 'অন্যান্য পদমর্যাদা')}
               </button>
             ))}
           </div>
         </div>
 
         <p className="text-[11px] text-stone-500">
-          Showing {visibleCount} of {ranks.length} ranks — one list, each rank once.
+          {t(lang, `Showing ${visibleCount} of ${ranks.length} ranks — one list, each rank once.`, `${ranks.length}টি পদের মধ্যে ${visibleCount}টি — একটি তালিকা, প্রতিটি পদ একবার।`)}
         </p>
       </div>
 
@@ -226,24 +244,23 @@ export const RanksView: React.FC = () => {
           <p className="text-xs text-stone-400 mt-1 max-w-3xl">
             Arranged senior-to-junior like the Wikipedia rank tables: general/flag/air officers, senior
             officers, junior officers, junior commissioned/warrant officers, NCOs and other ranks. Each
-            row aligns the three services by equivalence. Click a rank for details. Insignia are schematic
-            and labelled. Sources: Military ranks of Bangladesh (Wikipedia, CC BY-SA, paraphrased) +
+            row aligns the three services by equivalence. Click a rank for details; use the small compare button to add it to comparison. Sources: Military ranks of Bangladesh (Wikipedia, CC BY-SA, paraphrased) +
             official service rank pages, checked 2026-12-15.
           </p>
           {groups.map(([group, groupBn, cat, from, to]) => {
             if (selectedCategory !== 'all' && selectedCategory !== cat) return null;
-            const byForce = (force: string) =>
-              ranks
-                .filter((r) => r.force === force && r.category === cat)
-                .sort((a, b) => a.hierarchyLevel - b.hierarchyLevel)
-                .slice(from, to);
-            const columns = visibleForces.map((force) => byForce(force));
-            // Keep equivalence rows aligned; a row shows only if a cell in it matches.
-            const rowIndexes = Array.from({ length: Math.max(...columns.map((c) => c.length), 0) }, (_, i) => i).filter(
-              (i) => columns.some((c) => c[i] && matches(c[i])),
+            const inGroup = (r: RankItem) =>
+              r.category === cat && r.hierarchyLevel >= from && r.hierarchyLevel <= to;
+            const columns = visibleForces.map((force) =>
+              ranks.filter((r) => r.force === force && inGroup(r)).sort((a, b) => a.hierarchyLevel - b.hierarchyLevel),
+            );
+            // Rows align by hierarchyLevel equivalence, not array position.
+            const levels = [...new Set(columns.flatMap((c) => c.map((r) => r.hierarchyLevel)))].sort((a, b) => a - b);
+            const rowIndexes = levels.filter((level) =>
+              columns.some((c) => { const r = c.find((x) => x.hierarchyLevel === level); return r && matches(r); }),
             );
             if (!rowIndexes.length) return null;
-            if (sortOrder === 'hierarchy-asc') rowIndexes.reverse();
+            const orderedLevels = sortOrder === 'hierarchy-asc' ? [...rowIndexes].reverse() : rowIndexes;
             const forceBn: Record<string, string> = {
               'Bangladesh Army': 'সেনাবাহিনী',
               'Bangladesh Navy': 'নৌবাহিনী',
@@ -252,24 +269,31 @@ export const RanksView: React.FC = () => {
             return (
               <div key={group} className="mt-5">
                 <h3 className="text-sm font-bold text-emerald-400 font-display">{group} · {groupBn}</h3>
-                <table className="w-full text-xs mt-2 min-w-[680px]">
+                {visibleForces.length > 1 && (
+                  <p className="text-[11px] text-stone-500 mt-1 sm:hidden">{t(lang, 'Scroll sideways to see all three services →', 'তিন বাহিনী দেখতে পাশে স্ক্রল করুন →')}</p>
+                )}
+                <table className={`w-full text-xs mt-2 ${visibleForces.length > 1 ? 'min-w-[680px]' : ''}`}>
+                  <caption className="sr-only">{group} — {visibleForces.join(', ')}</caption>
                   <thead>
                     <tr className="text-left text-stone-400 border-b border-stone-800">
                       {visibleForces.map((force) => (
-                        <th key={force} className="py-2 pr-3" style={{ width: `${100 / visibleForces.length}%` }}>
+                        <th key={force} scope="col" className="py-2 pr-3" style={{ width: `${100 / visibleForces.length}%` }}>
                           {force} · {forceBn[force]}
                         </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {rowIndexes.map((i) => (
-                      <tr key={i} className="border-b border-stone-800/60 align-middle">
-                        {columns.map((col, ci) => (
-                          <td key={ci} className="py-2.5 pr-3">
-                            {col[i] && matches(col[i]) ? cell(col[i]) : <span className="text-stone-600">—</span>}
-                          </td>
-                        ))}
+                    {orderedLevels.map((level) => (
+                      <tr key={level} className="border-b border-stone-800/60 align-middle">
+                        {columns.map((col, ci) => {
+                          const r = col.find((x) => x.hierarchyLevel === level);
+                          return (
+                            <td key={ci} className="py-2.5 pr-3">
+                              {r && matches(r) ? cell(r) : <span className="text-stone-600">—</span>}
+                            </td>
+                          );
+                        })}
                       </tr>
                     ))}
                   </tbody>
@@ -286,15 +310,15 @@ export const RanksView: React.FC = () => {
       ) : (
         <div className="py-16 text-center text-stone-500 bg-[#090f0c] border border-stone-800 rounded-2xl">
           <Award className="w-10 h-10 mx-auto mb-3 opacity-40 text-stone-400" />
-          <h3 className="text-base font-semibold text-stone-300">No ranks matching your criteria</h3>
+          <h3 className="text-base font-semibold text-stone-300">{t(lang, 'No ranks matching your criteria', 'কোনো পদ মিলল না')}</h3>
           <p className="text-xs text-stone-500 mt-1 max-w-sm mx-auto">
-            Try adjusting your search query, selecting "All Forces", or clicking reset.
+            {t(lang, 'Try adjusting your search, selecting All Forces, or clicking reset.', 'খোঁজ বদলান, সব বাহিনী বেছে নিন, বা রিসেট করুন।')}
           </p>
           <button
             onClick={handleResetFilters}
             className="mt-4 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-xs text-stone-200 border border-stone-700"
           >
-            Reset Filters
+            {t(lang, 'Reset Filters', 'ফিল্টার রিসেট')}
           </button>
         </div>
       )}
