@@ -186,6 +186,9 @@ export interface EquipmentItem {
   image: string;
   photoKind: PhotoKind;
   photoCredit?: string;
+  /** For Similar/Representative/Illustration images: exactly how the pictured item differs. */
+  photoDifference?: string;
+  photoDifferenceBn?: string;
   description: string;
   generalPurpose: string;
   manufacturerOrigin: string;

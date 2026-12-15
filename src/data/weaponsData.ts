@@ -156,7 +156,24 @@ const PHOTOS: Record<string, [string, string, PhotoKind]> = {
   'equip-falco-uav': ['Falco UAV.jpg', 'Saggittarius A, CC BY-SA 4.0 — Leonardo Falco line drawing (schematic, not a photo); not a Bangladesh aircraft and status unconfirmed, via Wikimedia Commons', 'schematic'],
   'equip-fl3000n': ['FL-3000N missile.jpg', '乘号同学, CC0 — FL-3000N exhibition missile in China, not on a Bangladesh ship' + REP, 'representative'],
   'equip-chamsuri-gunboats': ['ROKS PKM-279 in Seogwipo Harbor 20140606.JPG', 'Hunini, CC BY-SA 3.0 — South Korean ROKS PKM-279 (Chamsuri class), not a Bangladesh Titash-class boat, via Wikimedia Commons', 'representative'],
+  'equip-type-80-gpmg': ['Chinese pkms.png', 'National Ground Intelligence Center, Public domain — Chinese Type 80 (PKMS) illustration, not a photograph and not a Bangladesh weapon, via Wikimedia Commons', 'illustration'],
+  'equip-type-83-howitzer': ['122mm howitzer D-30 - Armory masters4.jpg', 'Ministry of Defence of the Russian Federation, CC BY 4.0 — Soviet D-30A howitzer, via Wikimedia Commons', 'similar'],
+  'equip-m29a1-mortar': ['Mortar M29.jpg', 'US Air Force, Public domain — base M29 81mm mortar, via Wikimedia Commons', 'similar'],
+  'equip-type-56-aa': ['Soviet 14.5mm Anti-Aircraft Gun ZPU-4, Used by Iraq (10470662496).jpg', 'Gary Todd, CC0 — Soviet ZPU-4 at Fort Campbell, via Wikimedia Commons', 'similar'],
+  'equip-bell-206-baf': ['Bell 206L-4 LongRanger IV over Botafogo Bay, Rio de Janeiro.jpg', 'Wilfredo Rodríguez (Wilfredor), CC0 — civil Bell 206L-4 over Rio de Janeiro, via Wikimedia Commons', 'similar'],
+  'equip-defender-x12': ['Coast Guard boat crew on patrol during the Fourth of July - 180704-G-NO310-836.jpg', 'Petty Officer 3rd Class Matthew West, US Coast Guard, Public domain — 25-foot Response Boat-Small (Defender class) at Honolulu, via Wikimedia Commons', 'similar'],
   'equip-amphibious-lct': ['Bangladesh Navy Landing Craft Tankers LCT-103 and LCT-105 commissioned in Mongla 2015-09-06 (PID-0058180).jpg', 'Press Information Department, Public domain — LCT-103 and LCT-105 shown at their Mongla commissioning; this entry covers the wider LCT/LCU fleet' + BD, 'bangladesh'],
+};
+// Phase 2: exact difference between pictured similar item and Bangladesh item.
+const DIFF: Record<string, [string, string]> = {
+  'equip-type-80-gpmg': ['Illustration of the Chinese Type 80 (PKMS); not a photograph of a Bangladesh Army gun.', 'চীনা টাইপ-৮০-এর অঙ্কিত চিত্র; বাংলাদেশ সেনাবাহিনীর বন্দুকের ছবি নয়।'],
+  'equip-type-83-howitzer': ['Photo shows the Soviet D-30; the Bangladesh Type 83 is the Chinese derivative.', 'ছবিতে সোভিয়েত ডি-৩০; বাংলাদেশের টাইপ-৮৩ এর চীনা সংস্করণ।'],
+  'equip-m29a1-mortar': ['Photo shows the base M29; Bangladesh lists the M29A1 variant.', 'ছবিতে মূল এম-২৯; বাংলাদেশের তালিকায় এম-২৯এ১ সংস্করণ।'],
+  'equip-type-56-aa': ['Photo shows the Soviet ZPU-4; the Bangladesh Type 56 is the Chinese quad copy.', 'ছবিতে সোভিয়েত জেডপিইউ-৪; বাংলাদেশের টাইপ-৫৬ এর চীনা চার-নল সংস্করণ।'],
+  'equip-bell-206-baf': ['Photo shows a civil Bell 206L-4 sub-variant; it is not a BAF trainer.', 'ছবিতে বেসামরিক বেল ২০৬এল-৪ উপ-সংস্করণ; এটি বিমানবাহিনীর প্রশিক্ষণ হেলিকপ্টার নয়।'],
+  'equip-fn-mag-l44a1': ['Photo shows the FN MAG family; the naval L44A1 variant is not pictured.', 'ছবিতে এফএন ম্যাগ পরিবার; নৌ এল৪৪এ১ সংস্করণ ছবিতে নেই।'],
+  'equip-sig-p226': ['Photo shows the P226 Legion variant; the standard SWADS P226 is not pictured.', 'ছবিতে পি-২২৬ লেজিয়ন সংস্করণ; সোয়াডসের সাধারণ পি-২২৬ ছবিতে নেই।'],
+  'equip-defender-x12': ['Photo shows a US Coast Guard Defender-class boat; Bangladesh Defender/X12 boats are not pictured.', 'ছবিতে মার্কিন কোস্ট গার্ডের ডিফেন্ডার শ্রেণির নৌযান; বাংলাদেশের ডিফেন্ডার/এক্স১২ ছবিতে নেই।'],
 };
 const commonsImg = (f: string) =>
   `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1024`;
@@ -171,6 +188,7 @@ export const WEAPONS_EXPANSION: EquipmentItem[] = ROWS.map(
     image: PHOTOS[id] ? commonsImg(PHOTOS[id][0]) : NO_PHOTO,
     photoKind: PHOTOS[id] ? PHOTOS[id][2] : 'placeholder',
     photoCredit: PHOTOS[id] ? PHOTOS[id][1] : 'Placeholder — no free-licence photo verified yet; photo not faked',
+    ...(DIFF[id] ? { photoDifference: DIFF[id][0], photoDifferenceBn: DIFF[id][1] } : {}),
     description: `${role} Listed in open equipment lists checked 2026-12-15; quantities, where shown, are reported figures and sources vary.`,
     generalPurpose: role,
     manufacturerOrigin,
