@@ -59,12 +59,12 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-stone-800/80 bg-[#060a08]/95 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-2 min-[360px]:px-3 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-4 xl:gap-8 h-16 min-w-0">
+      <div className="max-w-7xl 2xl:max-w-[1680px] mx-auto px-2 min-[360px]:px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-1.5 min-[360px]:gap-2 sm:gap-4 2xl:gap-6 h-16 min-w-0">
           {/* Zone 1: Single text wordmark */}
           <button
             onClick={() => handleNavClick('dashboard')}
-            className="flex items-center gap-2 min-[420px]:gap-2.5 text-left focus:outline-none group shrink min-w-0 min-h-11"
+            className="flex items-center gap-2 min-[420px]:gap-2.5 text-left focus:outline-none group shrink-0 min-h-11"
             aria-label="Go BD Army — go to dashboard"
           >
             <div className="hidden min-[420px]:flex w-8 h-8 shrink-0 rounded-lg bg-emerald-950 border border-emerald-700/60 items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
@@ -76,7 +76,7 @@ export const Navbar: React.FC = () => {
           </button>
 
           {/* Zone 2: Clean single-line text navigation links */}
-          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-stone-300">
+          <nav className="hidden 2xl:flex items-center gap-5 text-sm font-medium text-stone-300 min-w-0" aria-label="Primary">
             {navLinks.map((link) => {
               const isActive = activeView === link.view;
               return (
@@ -107,8 +107,8 @@ export const Navbar: React.FC = () => {
               aria-label="Search catalog"
             >
               <Search className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden sm:inline">{t(lang, 'Search Catalog', 'খুঁজুন')}</span>
-              <kbd className="hidden md:inline text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">
+              <span className="hidden sm:inline 2xl:hidden min-[1680px]:inline">{t(lang, 'Search Catalog', 'খুঁজুন')}</span>
+              <kbd className="hidden md:inline 2xl:hidden min-[1680px]:inline text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">
                 ⌘K
               </kbd>
             </button>
@@ -178,7 +178,7 @@ export const Navbar: React.FC = () => {
             {/* Mobile Hamburger Menu */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden flex items-center justify-center min-h-11 min-w-11 p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
+              className="2xl:hidden flex items-center justify-center min-h-11 min-w-11 p-2 rounded-lg bg-stone-900 border border-stone-800 text-stone-300"
               aria-label="Toggle navigation menu" aria-expanded={mobileMenuOpen} aria-controls="mobile-drawer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -189,7 +189,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-drawer" className="xl:hidden border-t border-stone-800 bg-[#090f0c] px-3 sm:px-4 py-3 sm:py-4 space-y-1.5 sm:space-y-2 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
+        <div id="mobile-drawer" className="2xl:hidden border-t border-stone-800 bg-[#090f0c] px-3 sm:px-4 py-3 sm:py-4 space-y-1.5 sm:space-y-2 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain">
           {drawerLinks.map((link) => (
             <button
               key={link.view}

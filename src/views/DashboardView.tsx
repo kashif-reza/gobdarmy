@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { ItemImage } from '../components/ItemImage';
 import { ModalShell } from '../components/ModalShell';
+import { PERSONNEL_CHARACTERS, personnelPhoto } from '../data/personnelData';
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
@@ -227,6 +228,77 @@ export const DashboardView: React.FC = () => {
             ))}
             <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#c5a059]/15 hover:bg-[#c5a059]/25 border border-[#c5a059]/60 text-[#e8cf8f] font-semibold cursor-pointer"><Users className="w-3.5 h-3.5" />{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</button>
             <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold">6 · Prepare on ISSB Bro ↗</a>
+          </div>
+        </div>
+
+
+        {/* Personnel — cinematic 3D / radar-surveillance entry (user request):
+            the three verified character photos inside a technical radar frame,
+            hotspot markers like the Personnel Explorer, no extra 3D mount. */}
+        <div className="max-w-6xl mx-auto px-4 mt-8">
+          <div className="radar-panel relative overflow-hidden rounded-3xl border border-emerald-900/70 bg-[#060a08] shadow-2xl">
+            {/* radar rings + sweep, decorative */}
+            <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 w-96 h-96 rounded-full border border-emerald-500/20" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 w-64 h-64 rounded-full border border-emerald-500/25" />
+            <div aria-hidden="true" className="pointer-events-none absolute right-10 top-10 w-36 h-36 rounded-full border border-emerald-400/30" />
+            <div aria-hidden="true" className="pointer-events-none absolute right-[7.5rem] top-[7.5rem] w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.13]" style={{ backgroundImage: 'linear-gradient(rgba(52,211,153,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,.5) 1px, transparent 1px)', backgroundSize: '44px 44px' }} />
+            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-7 items-center">
+              <div className="lg:col-span-4 min-w-0 space-y-3 text-left">
+                <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-emerald-300">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                  <span className="break-words">{t(lang, 'Personnel · 3D Surveillance View', 'কর্মী পরিচিতি · 3D নজরদারি দৃশ্য')}</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display leading-tight break-words">
+                  {t(lang, 'Meet the Personnel', 'কর্মীদের সঙ্গে পরিচিত হোন')}
+                </h2>
+                <p className="text-sm text-stone-400 leading-relaxed">
+                  {t(lang, 'Army soldier, Navy sailor and Air Force pilot — inspect uniform hotspots in the cinematic Personnel Explorer, with the 3D guide beside them.', 'সেনা সৈনিক, নৌ নাবিক ও বিমান বাহিনীর পাইলট — সিনেমাটিক পার্সোনেল এক্সপ্লোরারে ইউনিফর্মের হটস্পট পরীক্ষা করুন, পাশে 3D গাইড।')}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button type="button" onClick={() => setActiveView('personnel')} className="min-h-11 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-colors cursor-pointer">
+                    <Users className="w-4 h-4" />
+                    <span>{t(lang, 'Open Personnel Explorer', 'পার্সোনেল এক্সপ্লোরার খুলুন')}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer">
+                    <Radio className="w-4 h-4 text-emerald-300" />
+                    <span>{t(lang, 'Choose service', 'বাহিনী বেছে নিন')}</span>
+                  </button>
+                </div>
+                <p className="text-[11px] text-stone-500 leading-relaxed">
+                  {t(lang, 'Guide personas with verified, credited uniform photos — not the real people pictured.', 'যাচাই করা, কৃতিত্বসহ ইউনিফর্ম ছবিসহ গাইড চরিত্র — ছবির আসল মানুষ নন।')}
+                </p>
+              </div>
+              <div className="lg:col-span-8 grid grid-cols-3 gap-2 sm:gap-4 min-w-0">
+                {PERSONNEL_CHARACTERS.map((c) => {
+                  const photo = personnelPhoto(c);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => setActiveView('personnel')}
+                      aria-label={`${t(lang, c.service, c.serviceBn)} — ${t(lang, 'open Personnel Explorer', 'পার্সোনেল এক্সপ্লোরার খুলুন')}`}
+                      className="group relative min-w-0 overflow-hidden rounded-2xl border border-emerald-800/70 bg-stone-950 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+                    >
+                      <ItemImage src={photo.image} alt={t(lang, c.designation, c.designationBn)} variant="portrait" credit={photo.imageCredit} className="aspect-[3/4] w-full" imgClassName="group-hover:scale-105 transition-transform duration-500" imgStyle={{ objectPosition: c.focal }} />
+                      {/* surveillance frame corners + hotspot markers */}
+                      <span aria-hidden="true" className="pointer-events-none absolute left-1.5 top-1.5 w-4 h-4 border-l-2 border-t-2 border-emerald-300/80" />
+                      <span aria-hidden="true" className="pointer-events-none absolute right-1.5 top-1.5 w-4 h-4 border-r-2 border-t-2 border-emerald-300/80" />
+                      <span aria-hidden="true" className="pointer-events-none absolute bottom-10 left-1.5 w-4 h-4 border-l-2 border-b-2 border-emerald-300/80" />
+                      <span aria-hidden="true" className="pointer-events-none absolute bottom-10 right-1.5 w-4 h-4 border-r-2 border-b-2 border-emerald-300/80" />
+                      {c.hotspots.slice(0, 4).map((h) => (
+                        <span key={h.id} aria-hidden="true" className="pointer-events-none absolute w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-stone-950 shadow" style={{ left: `${h.x}%`, top: `${h.y * 0.82}%`, backgroundColor: c.accent }} />
+                      ))}
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-2.5 pb-2 pt-8">
+                        <span className="block text-[11px] sm:text-sm font-bold text-stone-100 leading-tight break-words">{t(lang, c.service.replace('Bangladesh ', ''), c.serviceBn)}</span>
+                        <span className="hidden sm:block text-[11px] text-emerald-200/90 leading-tight break-words">{t(lang, c.designation, c.designationBn)}</span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </div>
 
@@ -845,22 +917,25 @@ export const DashboardView: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
-            {[
-              { icon: Shield, en: 'Army', bn: 'সেনাবাহিনী', lineEn: 'Soldier, uniform & equipment', lineBn: 'সৈনিক, ইউনিফর্ম ও সরঞ্জাম' },
-              { icon: Anchor, en: 'Navy', bn: 'নৌবাহিনী', lineEn: 'Sailor, uniform & equipment', lineBn: 'নাবিক, ইউনিফর্ম ও সরঞ্জাম' },
-              { icon: Plane, en: 'Air Force', bn: 'বিমান বাহিনী', lineEn: 'Pilot, uniform & equipment', lineBn: 'পাইলট, ইউনিফর্ম ও সরঞ্জাম' },
-            ].map((choice) => (
+            {PERSONNEL_CHARACTERS.map((c) => {
+              const choice = { icon: c.id === 'army-soldier' ? Shield : c.id === 'navy-sailor' ? Anchor : Plane, en: c.service.replace('Bangladesh ', ''), bn: c.serviceBn, lineEn: c.designation, lineBn: c.designationBn };
+              const photo = personnelPhoto(c);
+              return (
               <button
                 key={choice.en}
                 type="button"
                 onClick={() => { setPersonnelOpen(false); setActiveView('personnel'); }}
-                className="min-h-11 p-4 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-700 hover:border-[#c5a059]/70 text-left transition-colors cursor-pointer"
+                className="min-h-11 overflow-hidden rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-700 hover:border-[#c5a059]/70 text-left transition-colors cursor-pointer"
               >
-                <choice.icon className="w-6 h-6 text-[#c5a059] mb-2" />
+                <ItemImage src={photo.image} alt={t(lang, c.designation, c.designationBn)} variant="portrait" credit={photo.imageCredit} className="aspect-[16/10] w-full" imgStyle={{ objectPosition: c.focal }} />
+                <span className="block p-3">
+                <choice.icon className="w-5 h-5 text-[#c5a059] mb-1.5" />
                 <span className="block text-sm font-bold text-stone-100 leading-snug">{t(lang, choice.en, choice.bn)}</span>
                 <span className="block text-[11px] text-stone-400 leading-snug mt-1">{t(lang, choice.lineEn, choice.lineBn)}</span>
+                </span>
               </button>
-            ))}
+              );
+            })}
           </div>
 
           <button
