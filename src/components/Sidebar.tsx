@@ -109,6 +109,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           )}
         </button>
 
+        {/* Cinematic Personnel Experience */}
+        <button
+          onClick={() => setActiveView('personnel')}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+            activeView === 'personnel'
+              ? 'bg-[#c5a059]/20 text-[#c5a059] border border-[#c5a059]/60 font-semibold'
+              : 'text-stone-300 hover:bg-stone-900 hover:text-white'
+          }`}
+          title="Cinematic Personnel Experience — Army, Navy, Air Force characters"
+        >
+          <div className="flex items-center gap-3">
+            <Users className="w-4 h-4 text-[#c5a059] shrink-0" />
+            {!isCollapsed && <span>{t(lang, 'Personnel Experience', 'পার্সোনেল অভিজ্ঞতা')}</span>}
+          </div>
+          {!isCollapsed && (
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-950 text-[#c5a059] font-mono border border-amber-800/60 font-bold">
+              NEW
+            </span>
+          )}
+        </button>
+
         {/* Historical Archive & Museum Gallery */}
         <button
           onClick={() => setActiveView('archive')}

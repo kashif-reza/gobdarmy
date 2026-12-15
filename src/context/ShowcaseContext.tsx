@@ -42,6 +42,7 @@ export type ViewSection =
   | 'favorites'
   | 'admin'
   | 'explore'
+  | 'personnel'
   | 'about';
 
 export interface ToastMessage {
@@ -77,6 +78,7 @@ const VIEW_HASHES: Record<ViewSection, string> = {
   favorites: '#/favorites',
   admin: '#/admin',
   explore: '#/explore',
+  personnel: '#/personnel',
   about: '#/about',
 };
 

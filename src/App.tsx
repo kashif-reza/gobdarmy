@@ -38,6 +38,7 @@ import { AptitudeSimulator } from './components/AptitudeSimulator';
 import { AboutView } from './views/AboutView';
 import { HistoryView } from './views/HistoryView';
 import { ExploreView } from './views/ExploreView';
+import { PersonnelView } from './views/PersonnelView';
 import { MuseumArchiveGallery } from './components/MuseumArchiveGallery';
 import { VirtualGuidePanel } from './components/VirtualGuidePanel';
 
@@ -101,6 +102,7 @@ const MainContent: React.FC = () => {
           {activeView === 'about' && <AboutView />}
           {activeView === 'history' && <HistoryView />}
           {activeView === 'explore' && <ExploreView />}
+          {activeView === 'personnel' && <PersonnelView />}
 
           {/* Footer */}
           <footer className="border-t border-stone-800/80 bg-[#050806] py-10 px-4 sm:px-6 lg:px-8 mt-16 text-xs text-stone-400">
