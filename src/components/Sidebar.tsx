@@ -19,8 +19,7 @@ import {
   Anchor,
   Timer,
   Camera,
-  UserCheck,
-} from 'lucide-react';
+  UserCheck, Radar } from 'lucide-react';
 
 interface SidebarProps {
   isCollapsed: boolean;
@@ -126,6 +125,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           {!isCollapsed && (
             <span className="text-[9px] px-1.5 py-0.5 rounded bg-amber-950 text-[#c5a059] font-mono border border-amber-800/60 font-bold">
               NEW
+            </span>
+          )}
+        </button>
+
+        {/* Eyes in the Sky 2.0 */}
+        <button
+          onClick={() => setActiveView('eyes-in-the-sky')}
+          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+            activeView === 'eyes-in-the-sky'
+              ? 'bg-teal-500/20 text-teal-300 border border-teal-400/60 font-semibold'
+              : 'text-stone-300 hover:bg-stone-900 hover:text-white'
+          }`}
+          title="Eyes in the Sky — radar & surveillance explorer"
+        >
+          <div className="flex items-center gap-3">
+            <Radar className="w-4 h-4 text-teal-300 shrink-0" />
+            {!isCollapsed && <span>{t(lang, 'Eyes in the Sky', 'আকাশের চোখ')}</span>}
+          </div>
+          {!isCollapsed && (
+            <span className="text-[9px] px-1.5 py-0.5 rounded bg-teal-950 text-teal-300 font-mono border border-teal-800/60 font-bold">
+              2.0
             </span>
           )}
         </button>
