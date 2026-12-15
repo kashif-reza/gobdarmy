@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import { SlidersHorizontal, Trash2, ArrowRight, X, Shield, Award, Shirt, Plane, Compass } from 'lucide-react';
@@ -7,6 +8,7 @@ import { equipmentFields, EQUIPMENT_STATUS_LABELS } from '../utils/equipmentFiel
 
 export const CompareView: React.FC = () => {
   const { compareItems, removeFromCompare, clearCompare, setActiveView, forces, careers, equipment } = useShowcase();
+  const lang = useLang();
 
   const item1 = compareItems[0];
   const item2 = compareItems[1];
@@ -64,10 +66,10 @@ export const CompareView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-800 pb-5">
         <div>
           <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-            Tactical Analysis Matrix
+            {t(lang, 'Tactical Analysis Matrix', 'কৌশলগত বিশ্লেষণ ম্যাট্রিক্স')}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-            Side-by-Side Comparison Workbench
+            {t(lang, 'Side-by-Side Comparison Workbench', 'পাশাপাশি তুলনা ওয়ার্কবেঞ্চ')}
           </h1>
           <p className="text-sm text-stone-400 mt-1 max-w-2xl">
             Compare two defense assets, military ranks, uniform specifications, or career pipelines with structured side-by-side attribute diffing.
@@ -94,7 +96,7 @@ export const CompareView: React.FC = () => {
       <div className="rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-xl">
         <div className="p-4 bg-[#0d1611] border-b border-stone-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="text-xs font-mono uppercase tracking-wider text-[#c5a059]">
-            Three-Service Comparison — Army · Navy · Air Force
+            {t(lang, 'Three-Service Comparison — Army · Navy · Air Force', 'তিন বাহিনীর তুলনা — সেনা · নৌ · বিমান')}
           </div>
           <button
             onClick={() => setActiveView('forces')}

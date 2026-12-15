@@ -49,8 +49,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
             name: 'Para Commando Brigade ("The Cheetahs")',
             role: 'Airborne special forces brigade trained for hostage rescue, counter-terrorism, and rapid special operations.',
             service: 'Bangladesh Army',
-            image: '/assets/aistudio/THE_CHEETAS_____983204f1.jpg',
-            photoCredit: 'Archive Exhibit — 1st Para Commando Brigade',
+            image: '/equipment-no-photo.svg',
+            photoCredit: 'No verified free-licence photo yet — photo not faked (Phase 8 QC removed uncredited scraped image)',
             source: 'Wikipedia — Para Commando Brigade (Bangladesh)',
           },
         ],
@@ -228,8 +228,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'During cyclones and severe monsoonal floods, Army soldiers deploy rescue boats, medical teams, emergency bridges, and food supplies within hours.',
         highlightStat: 'Rapid nationwide deployment alongside civil administration',
-        image: '/assets/aistudio/___________We_are_really_proud_of_Bangladesh__5563e66f.jpg',
-        photoCredit: 'Archive Exhibit — Flood Rescue Operations',
+        image: '/equipment-no-photo.svg',
+        photoCredit: 'No verified free-licence photo yet — photo not faked (Phase 8 QC removed uncredited scraped image)',
         source: 'Armed Forces Division / ISPR Public Releases',
       },
       {
@@ -418,8 +418,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
             name: 'SWADS Fast Combat RHIBs',
             role: 'High-speed inflatable boats used by Special Warfare Diving and Salvage (SWADS) teams for boarding and riverine raids.',
             service: 'Bangladesh Navy',
-            image: '/assets/aistudio/Marine_Boat_4661ad6d.jpg',
-            photoCredit: 'Archive Exhibit — Bangladesh Military Museum',
+            image: '/equipment-no-photo.svg',
+            photoCredit: 'No verified free-licence photo yet — photo not faked (Phase 8 QC removed uncredited scraped image)',
             source: 'Bangladesh Navy / Bangladesh Military Museum',
           },
         ],
@@ -489,8 +489,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'Patrols 118,813 km² of sea waters, protecting shipping lanes into Chattogram and Mongla, offshore gas fields, and national fisheries.',
         highlightStat: '118,813 km² maritime zone safeguarded',
-        image: '/assets/aistudio/Bangladesh_Navy_ca4457d5.jpg',
-        photoCredit: 'Archive Exhibit — Bangladesh Navy Fleet',
+        image: '/equipment-no-photo.svg',
+        photoCredit: 'No verified free-licence photo yet — photo not faked (Phase 8 QC removed uncredited scraped image)',
         source: 'Wikipedia — Bangladesh Navy / ITLOS Maritime Rulings',
       },
       {
@@ -524,8 +524,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'Navy landing craft, patrol ships, and medical teams deliver drinking water, food, and emergency rescue to coastal islands after cyclones.',
         highlightStat: 'Amphibious LCU/LCT sealift to coastal districts',
-        image: '/assets/aistudio/______________________________________d009b01d.jpg',
-        photoCredit: 'Archive Exhibit — Bangladesh Navy',
+        image: '/equipment-no-photo.svg',
+        photoCredit: 'No verified free-licence photo yet — photo not faked (Phase 8 QC removed uncredited scraped image)',
         source: 'Bangladesh Navy / ISPR Public Releases',
       },
       {
@@ -802,8 +802,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'BAF C-130Js and helicopters airlift food, medicine, and rescue crews to cyclone- and flood-cut communities and fly emergency medical evacuations.',
         highlightStat: 'C-130J & helicopter rapid humanitarian airlift',
-        image: '/assets/aistudio/Bangladesh_fighter_Jet____7cd99fc9.jpg',
-        photoCredit: 'Archive Exhibit — BAF C-130 Airlift',
+        image: '/equipment-no-photo.svg',
+        photoCredit: 'No verified free-licence photo yet — photo not faked (Phase 8 QC removed uncredited scraped image)',
         source: 'ISPR / Bangladesh Air Force Public Releases',
       },
       {

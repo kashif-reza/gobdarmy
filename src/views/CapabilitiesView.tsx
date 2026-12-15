@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import {
   Globe2,
@@ -14,6 +15,7 @@ import { ItemImage } from '../components/ItemImage';
 
 export const CapabilitiesView: React.FC = () => {
   const { capabilities } = useShowcase();
+  const lang = useLang();
 
   const getDomainIcon = (domain: string) => {
     if (domain.includes('Peace')) return Globe2;
@@ -29,10 +31,10 @@ export const CapabilitiesView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Verified Strategic Readiness & National Pillars
+          {t(lang, 'Verified Strategic Readiness & National Pillars', 'যাচাই করা কৌশলগত প্রস্তুতি ও জাতীয় স্তম্ভ')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Power & Capability Showcase
+          {t(lang, 'Power & Capability Showcase', 'শক্তি ও সক্ষমতা প্রদর্শনী')}
         </h1>
         <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
           High-level, verified capabilities of the Bangladesh Armed Forces across global peacekeeping leadership, maritime sovereignty, integrated air defense, strategic engineering, and disaster response.

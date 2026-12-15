@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { UniformCategory } from '../types/tactical';
 import { Search, RotateCcw, Eye, SlidersHorizontal, Shirt, ChevronRight } from 'lucide-react';
@@ -34,6 +35,7 @@ function photoKind(u: { image?: string; imageCredit?: string }): PhotoKind {
 
 export const UniformsView: React.FC = () => {
   const { uniforms, setSelectedUniform, addToCompare, isComparing } = useShowcase();
+  const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
@@ -101,10 +103,10 @@ export const UniformsView: React.FC = () => {
       {/* Header */}
       <div className="border-b border-stone-800 pb-5">
         <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-          Military Attire, Camouflage & Dress Regulations
+          {t(lang, 'Military Attire, Camouflage & Dress Regulations', 'সামরিক পোশাক, ক্যামোফ্লাজ ও ড্রেস বিধি')}
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-          Uniform Catalog & Gallery
+          {t(lang, 'Uniform Catalog & Gallery', 'ইউনিফর্ম তালিকা ও গ্যালারি')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
           Interactive gallery of operational combat patterns, formal service uniforms, ceremonial dresses, and aviation flight gear worn across the Bangladesh Armed Forces.

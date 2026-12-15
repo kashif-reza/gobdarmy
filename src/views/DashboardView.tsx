@@ -1,4 +1,5 @@
 import React, { useState, lazy, Suspense } from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
@@ -55,6 +56,7 @@ export const DashboardView: React.FC = () => {
     setSelectedRank,
     setSelectedEquipment,
   } = useShowcase();
+  const lang = useLang();
 
   const [commanderSalutes, setCommanderSalutes] = useState<number>(0);
 
@@ -71,9 +73,9 @@ export const DashboardView: React.FC = () => {
       <section className="relative">
         <div className="max-w-4xl mx-auto text-center space-y-4 px-4 mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-[#c5a059] uppercase">
-            <span>Bangladesh Armed Forces</span>
+            <span>{t(lang, 'Bangladesh Armed Forces', 'বাংলাদেশ সশস্ত্র বাহিনী')}</span>
             <span>·</span>
-            <span>Digital Encyclopedia & Defense Museum</span>
+            <span>{t(lang, 'Digital Encyclopedia & Defense Museum', 'ডিজিটাল বিশ্বকোষ ও প্রতিরক্ষা জাদুঘর')}</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-100 tracking-tight font-display text-balance">
@@ -81,8 +83,7 @@ export const DashboardView: React.FC = () => {
           </h1>
 
           <p className="text-base sm:text-lg text-stone-400 max-w-2xl mx-auto leading-relaxed text-balance">
-            Explore the Structure, Strength, and Identity of Bangladesh's Defense Forces.
-            An interactive catalog of ranks, uniforms, insignia, equipment, and verified strategic capabilities.
+            {t(lang, "Explore the Structure, Strength, and Identity of Bangladesh's Defense Forces. An interactive catalog of ranks, uniforms, insignia, equipment, and verified strategic capabilities.", 'বাংলাদেশ প্রতিরক্ষা বাহিনীর কাঠামো, শক্তি ও পরিচয় ঘুরে দেখুন। পদমর্যাদা, ইউনিফর্ম, পদচিহ্ন, সরঞ্জাম ও যাচাই করা কৌশলগত সক্ষমতার ইন্টারঅ্যাক্টিভ তালিকা।')}
           </p>
 
           <p className="text-xs text-stone-500 max-w-xl mx-auto leading-relaxed">
@@ -95,7 +96,7 @@ export const DashboardView: React.FC = () => {
               onClick={() => setActiveView('forces')}
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
             >
-              <span>Explore All Forces</span>
+              <span>{t(lang, 'Explore All Forces', 'সব বাহিনী দেখুন')}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -107,7 +108,7 @@ export const DashboardView: React.FC = () => {
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer"
             >
               <UserCheck className="w-4 h-4 text-[#c5a059]" />
-              <span>Meet 3D Army Guide</span>
+              <span>{t(lang, 'Meet 3D Army Guide', '3D আর্মি গাইডের সঙ্গে পরিচিত হোন')}</span>
             </button>
 
             <button
@@ -115,7 +116,7 @@ export const DashboardView: React.FC = () => {
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4 text-emerald-400" />
-              <span>Search Catalog</span>
+              <span>{t(lang, 'Search Catalog', 'তালিকা খুঁজুন')}</span>
               <kbd className="text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">⌘K</kbd>
             </button>
           </div>
@@ -124,7 +125,7 @@ export const DashboardView: React.FC = () => {
         {/* Start here — one clear journey for a first-time student */}
         <div className="max-w-4xl mx-auto px-4 mt-6">
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="font-mono uppercase tracking-wider text-stone-500">Start here:</span>
+            <span className="font-mono uppercase tracking-wider text-stone-500">{t(lang, 'Start here:', 'এখান থেকে শুরু করুন:')}</span>
             {([['explore','1 · Explore Journey'],['forces','2 · Three Forces'],['ranks','3 · Ranks'],['equipment','4 · Weapons & Equipment'],['careers','5 · Careers & ISSB']] as const).map(([view,label]) => (
               <button key={view} onClick={() => setActiveView(view)} className="px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-stone-200 cursor-pointer">{label}</button>
             ))}

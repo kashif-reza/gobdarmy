@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLang, t } from '../utils/i18n';
 import { useShowcase } from '../context/ShowcaseContext';
 import { ForceVectorPaletteViewer } from '../components/ForceVectorPaletteViewer';
 import { Shield, ArrowRight, MapPin, Users, Calendar, Flag, Award } from 'lucide-react';
@@ -6,6 +7,7 @@ import { ItemImage } from '../components/ItemImage';
 
 export const ForcesView: React.FC = () => {
   const { forces, navigateToForce } = useShowcase();
+  const lang = useLang();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
@@ -13,10 +15,10 @@ export const ForcesView: React.FC = () => {
       <div className="border-b border-stone-800 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="text-xs font-mono uppercase text-[#c5a059] tracking-widest">
-            Sovereignty & National Security
+            {t(lang, 'Sovereignty & National Security', 'সার্বভৌমত্ব ও জাতীয় নিরাপত্তা')}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-stone-100 font-display mt-1">
-            Bangladesh Defense Forces
+            {t(lang, 'Bangladesh Defense Forces', 'বাংলাদেশ প্রতিরক্ষা বাহিনী')}
           </h1>
           <p className="text-sm text-stone-400 mt-2 max-w-2xl leading-relaxed">
             Explore complete guides to the three service branches of the Bangladesh Armed Forces:
