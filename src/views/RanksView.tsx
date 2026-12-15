@@ -80,7 +80,7 @@ export const RanksView: React.FC = () => {
         >
           <InsigniaView rank={r} size="xs" showLabel={false} />
           <span className="min-w-0">
-            <span className="block font-semibold text-stone-100">{r.name}</span>
+            <span className="block font-semibold text-stone-100 leading-snug break-words">{r.name}</span>
             <span className="block text-[11px] text-[#c5a059]">{r.nativeName}</span>
           </span>
         </button>

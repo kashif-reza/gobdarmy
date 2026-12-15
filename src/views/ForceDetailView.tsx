@@ -627,7 +627,7 @@ export const ForceDetailView: React.FC = () => {
             </p>
             <p className="text-xs text-stone-400 leading-relaxed">
               এই বাহিনীর সব পদমর্যাদা একটিমাত্র তালিকায় সাজানো আছে — এখানে আবার পুনরাবৃত্তি করা হয়নি।
-              Rank insignia there are schematic illustrations — not the official insignia.
+              Rank insignia there are researched Bangladesh illustrations, credited; ranks without a verified file are labelled unavailable — never invented.
             </p>
             <button
               onClick={() => setActiveView('ranks')}
