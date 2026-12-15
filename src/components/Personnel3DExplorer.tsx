@@ -485,7 +485,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
             }}
           >
             {i + 1}
-            <span className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold ${active ? 'block' : 'hidden'} sm:block`}
+            <span className={`pointer-events-none absolute left-1/2 -translate-x-1/2 top-full mt-1 max-w-28 sm:max-w-36 truncate whitespace-nowrap rounded-md px-1.5 py-0.5 text-[9px] font-bold ${active ? 'block' : 'hidden'} sm:block`}
               style={{ background: active ? '#c5a059' : 'rgba(4,8,6,.88)', color: active ? '#161006' : '#fff', border: `1px solid ${character.accent}` }}>
               {t(lang, h.name, h.nameBn)}
             </span>

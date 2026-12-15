@@ -25,8 +25,10 @@ import {
   UserCheck,
   Radio,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import { ItemImage } from '../components/ItemImage';
+import { ModalShell } from '../components/ModalShell';
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
@@ -120,6 +122,7 @@ const Gated3D: React.FC<{
           )}
         </div>
       )}
+
     </div>
   );
 };
@@ -142,6 +145,7 @@ export const DashboardView: React.FC = () => {
   const lang = useLang();
 
   const [commanderSalutes, setCommanderSalutes] = useState<number>(0);
+  const [personnelOpen, setPersonnelOpen] = useState(false);
 
   // One featured rank per force — the previous level filter picked Army ranks only.
   const featuredRanks = ['army-general', 'navy-admiral', 'air-chief-marshal']
@@ -155,7 +159,7 @@ export const DashboardView: React.FC = () => {
       {/* 1. Hero Section */}
       <section className="relative">
         <div className="max-w-4xl mx-auto text-center space-y-4 px-4 mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest text-[#c5a059] uppercase">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs font-mono tracking-[0.16em] sm:tracking-widest text-[#c5a059] uppercase leading-relaxed text-center">
             <span>{t(lang, 'Bangladesh Armed Forces', 'বাংলাদেশ সশস্ত্র বাহিনী')}</span>
             <span>·</span>
             <span>{t(lang, 'Digital Encyclopedia & Defense Museum', 'ডিজিটাল বিশ্বকোষ ও প্রতিরক্ষা জাদুঘর')}</span>
@@ -177,7 +181,7 @@ export const DashboardView: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={() => setActiveView('forces')}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
+              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
             >
               <span>{t(lang, 'Explore All Forces', 'সব বাহিনী দেখুন')}</span>
               <ArrowRight className="w-4 h-4" />
@@ -188,15 +192,24 @@ export const DashboardView: React.FC = () => {
                 const el = document.getElementById('army-guide-section');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer"
+              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer"
             >
               <UserCheck className="w-4 h-4 text-[#c5a059]" />
               <span>{t(lang, 'Meet 3D Army Guide', '3D আর্মি গাইডের সঙ্গে পরিচিত হোন')}</span>
             </button>
 
             <button
+              type="button"
+              onClick={() => setPersonnelOpen(true)}
+              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059]/15 hover:bg-[#c5a059]/25 text-[#e8cf8f] border border-[#c5a059]/60 text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <Users className="w-4 h-4" />
+              <span>{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</span>
+            </button>
+
+            <button
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm transition-colors cursor-pointer"
+              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4 text-emerald-400" />
               <span>{t(lang, 'Search Catalog', 'তালিকা খুঁজুন')}</span>
@@ -210,9 +223,10 @@ export const DashboardView: React.FC = () => {
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
             <span className="font-mono uppercase tracking-wider text-stone-500">{t(lang, 'Start here:', 'এখান থেকে শুরু করুন:')}</span>
             {([['explore','1 · Explore Journey'],['forces','2 · Three Forces'],['ranks','3 · Ranks'],['equipment','4 · Weapons & Equipment'],['careers','5 · Careers & ISSB']] as const).map(([view,label]) => (
-              <button key={view} onClick={() => setActiveView(view)} className="px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-stone-200 cursor-pointer">{label}</button>
+              <button key={view} onClick={() => setActiveView(view)} className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-stone-200 cursor-pointer">{label}</button>
             ))}
-            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold">6 · Prepare on ISSB Bro ↗</a>
+            <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#c5a059]/15 hover:bg-[#c5a059]/25 border border-[#c5a059]/60 text-[#e8cf8f] font-semibold cursor-pointer"><Users className="w-3.5 h-3.5" />{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</button>
+            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold">6 · Prepare on ISSB Bro ↗</a>
           </div>
         </div>
 
@@ -236,14 +250,14 @@ export const DashboardView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left 7 Cols: Interactive 3D Commander Model */}
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+                <div className="flex items-center gap-2 min-w-0">
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
                   <span className="text-xs font-mono uppercase tracking-wider text-[#c5a059]">
                     Interactive 3D Virtual Operator
                   </span>
                 </div>
-                <span className="text-[11px] font-mono text-stone-500">
+                <span className="hidden sm:block text-[11px] font-mono text-stone-500 text-right leading-snug">
                   Mouse Drag to Rotate 360° · Head Tracking Active
                 </span>
               </div>
@@ -303,9 +317,9 @@ export const DashboardView: React.FC = () => {
                 <p className="text-xs text-stone-300 italic leading-relaxed">
                   "Stand firm, be disciplined, and remain ever vigilant in service of the Motherland. Whether serving in the riverine delta, coastal EEZ, or deployed under the UN flag, our commitment is absolute."
                 </p>
-                <div className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-800/80 flex items-center justify-between">
+                <div className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-800/80 flex flex-wrap items-center gap-x-3 gap-y-1">
                   <span>Duty Station: AHQ Dhaka Cantonment</span>
-                  <span className="text-emerald-400">Salutes Exchanged: {commanderSalutes}</span>
+                  <span className="text-emerald-400 whitespace-nowrap tabular-nums">Salutes Exchanged: {commanderSalutes}</span>
                 </div>
               </div>
 
@@ -376,35 +390,35 @@ export const DashboardView: React.FC = () => {
       {/* 2. Key National Defense Statistics */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 rounded-2xl bg-[#090f0c] border border-stone-800">
-          <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#c5a059] tabular-nums">
+          <div className="space-y-1 min-w-0">
+            <div className="text-xl min-[375px]:text-2xl sm:text-3xl leading-tight break-words font-bold font-mono text-[#c5a059] tabular-nums">
               4th Largest
             </div>
-            <div className="text-xs text-stone-400 font-medium">UN Peacekeeping Contributor Worldwide</div>
-            <div className="text-[11px] text-stone-500 font-mono">4,003 personnel · UN Data Hub, 31 Jul 2026</div>
+            <div className="text-xs text-stone-400 font-medium leading-snug break-words">UN Peacekeeping Contributor Worldwide</div>
+            <div className="text-[11px] text-stone-500 font-mono leading-snug break-words tabular-nums">4,003 personnel · UN Data Hub, 31 Jul 2026</div>
           </div>
 
-          <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-emerald-400 tabular-nums">
+          <div className="space-y-1 min-w-0">
+            <div className="text-xl min-[375px]:text-2xl sm:text-3xl leading-tight break-words font-bold font-mono text-emerald-400 tabular-nums">
               118,813 km²
             </div>
-            <div className="text-xs text-stone-400 font-medium">Sovereign Maritime EEZ Defended</div>
+            <div className="text-xs text-stone-400 font-medium leading-snug break-words">Sovereign Maritime EEZ Defended</div>
             <div className="text-[11px] text-stone-500 font-mono">Bay of Bengal Coastline & Sea</div>
           </div>
 
-          <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-sky-400 tabular-nums">
+          <div className="space-y-1 min-w-0">
+            <div className="text-xl min-[375px]:text-2xl sm:text-3xl leading-tight break-words font-bold font-mono text-sky-400 tabular-nums">
               24 / 7 QRA
             </div>
-            <div className="text-xs text-stone-400 font-medium">Air Defense Scramble Coverage</div>
+            <div className="text-xs text-stone-400 font-medium leading-snug break-words">Air Defense Scramble Coverage</div>
             <div className="text-[11px] text-stone-500 font-mono">Integrated Military-Civil Radars</div>
           </div>
 
-          <div className="space-y-1">
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-stone-200 tabular-nums">
+          <div className="space-y-1 min-w-0">
+            <div className="text-xl min-[375px]:text-2xl sm:text-3xl leading-tight break-words font-bold font-mono text-stone-200 tabular-nums">
               1971
             </div>
-            <div className="text-xs text-stone-400 font-medium">Liberation War Foundation</div>
+            <div className="text-xs text-stone-400 font-medium leading-snug break-words">Liberation War Foundation</div>
             <div className="text-[11px] text-stone-500 font-mono">Formed During Mukti Bahini Epoch</div>
           </div>
         </div>
@@ -505,7 +519,7 @@ export const DashboardView: React.FC = () => {
               <span>Bangladesh Military Museum & Historical Archive</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display">
-              28 Curated Historical Photographs & Interactive 3D Dossiers
+              28 Credited Historical Photographs & Interactive 3D Dossiers
             </h2>
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
               Explore credited archival photos of Bangladesh Navy missile warships, MiG-29 supersonic fighters, 1st Para Commando "The Cheetahs" operators, heroic flood rescue operations, and historic commanders. Click to flip each card and read the story and photo credit behind each photograph.
@@ -587,7 +601,7 @@ export const DashboardView: React.FC = () => {
             },
             {
               title: 'Rank Hierarchy',
-              desc: 'Official insignia & equivalence',
+              desc: 'Researched insignia & equivalence',
               icon: Award,
               view: 'ranks' as const,
               color: 'text-emerald-400',
@@ -715,7 +729,7 @@ export const DashboardView: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-stone-100 font-display">Featured Rank Insignias</h3>
                 <div className="text-xs text-stone-400">Commissioned hierarchy across the forces</div>
-                <div className="text-[10px] text-stone-500">Schematic illustrations — not the official insignia</div>
+                <div className="text-[10px] text-stone-500 leading-snug">Researched Bangladesh insignia for 38 of 53 ranks, credited; 12 unavailable and never invented</div>
               </div>
               <button
                 onClick={() => setActiveView('ranks')}
@@ -732,10 +746,10 @@ export const DashboardView: React.FC = () => {
                   onClick={() => setSelectedRank(r)}
                   className="flex items-center justify-between p-3 rounded-xl bg-stone-900/40 hover:bg-stone-800/60 border border-stone-800/60 cursor-pointer transition-colors"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
                     <InsigniaView rank={r} size="sm" />
-                    <div>
-                      <div className="text-sm font-semibold text-stone-200">{r.name}</div>
+                    <div className="min-w-0">
+                      <div className="text-sm font-semibold text-stone-200 leading-snug break-words">{r.name}</div>
                       <div className="text-xs text-stone-400">
                         {r.force} · {r.careerLevel}
                       </div>
@@ -800,6 +814,66 @@ export const DashboardView: React.FC = () => {
           </p>
         </div>
       </section>
+
+      {personnelOpen && (
+        <ModalShell
+          onClose={() => setPersonnelOpen(false)}
+          label={t(lang, 'Personnel — choose a service', 'কর্মী পরিচিতি — বাহিনী বেছে নিন')}
+          className="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl bg-[#090f0c] border border-[#c5a059]/50 shadow-2xl p-5 sm:p-6"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[#c5a059]">
+                {t(lang, 'Fast access', 'দ্রুত প্রবেশ')}
+              </div>
+              <h2 className="text-2xl font-extrabold text-stone-100 font-display leading-tight break-words">
+                {t(lang, 'Personnel', 'কর্মী পরিচিতি')}
+              </h2>
+              <p className="text-xs text-stone-400 leading-relaxed mt-1">
+                {t(lang, 'Meet the Army, Navy and Air Force characters, inspect their uniform hotspots, then continue in the full Personnel Explorer.', 'সেনা, নৌ ও বিমান বাহিনীর চরিত্রদের দেখুন, ইউনিফর্মের হটস্পট পরীক্ষা করুন, তারপর পূর্ণ পার্সোনেল এক্সপ্লোরারে যান।')}
+              </p>
+            </div>
+            <button
+              type="button"
+              data-modal-close
+              onClick={() => setPersonnelOpen(false)}
+              aria-label={t(lang, 'Close Personnel pop-up', 'কর্মী পরিচিতি বন্ধ করুন')}
+              className="min-h-11 min-w-11 shrink-0 flex items-center justify-center rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-stone-200 cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5">
+            {[
+              { icon: Shield, en: 'Army', bn: 'সেনাবাহিনী', lineEn: 'Soldier, uniform & equipment', lineBn: 'সৈনিক, ইউনিফর্ম ও সরঞ্জাম' },
+              { icon: Anchor, en: 'Navy', bn: 'নৌবাহিনী', lineEn: 'Sailor, uniform & equipment', lineBn: 'নাবিক, ইউনিফর্ম ও সরঞ্জাম' },
+              { icon: Plane, en: 'Air Force', bn: 'বিমান বাহিনী', lineEn: 'Pilot, uniform & equipment', lineBn: 'পাইলট, ইউনিফর্ম ও সরঞ্জাম' },
+            ].map((choice) => (
+              <button
+                key={choice.en}
+                type="button"
+                onClick={() => { setPersonnelOpen(false); setActiveView('personnel'); }}
+                className="min-h-11 p-4 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-700 hover:border-[#c5a059]/70 text-left transition-colors cursor-pointer"
+              >
+                <choice.icon className="w-6 h-6 text-[#c5a059] mb-2" />
+                <span className="block text-sm font-bold text-stone-100 leading-snug">{t(lang, choice.en, choice.bn)}</span>
+                <span className="block text-[11px] text-stone-400 leading-snug mt-1">{t(lang, choice.lineEn, choice.lineBn)}</span>
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => { setPersonnelOpen(false); setActiveView('personnel'); }}
+            className="min-h-11 w-full mt-4 flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-colors cursor-pointer"
+          >
+            <Users className="w-4 h-4" />
+            <span>{t(lang, 'Open Personnel Explorer', 'পার্সোনেল এক্সপ্লোরার খুলুন')}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </ModalShell>
+      )}
     </div>
   );
 };

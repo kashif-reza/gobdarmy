@@ -33,6 +33,25 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
     lg: 'w-24 h-24',
     xl: 'w-32 h-32',
   };
+  // Most Bangladesh rank files are tall shoulder boards (about 0.4 width/height).
+  // A square base shrank them to an unreadable strip, so rank wells follow the
+  // artwork: portrait boards stay portrait; BAF chevrons stay landscape.
+  const rankSizeMap = {
+    portrait: {
+      xs: 'w-10 h-14',
+      sm: 'w-12 h-16',
+      md: 'w-16 h-24',
+      lg: 'w-24 h-36',
+      xl: 'w-32 h-48',
+    },
+    landscape: {
+      xs: 'w-14 h-10',
+      sm: 'w-16 h-12',
+      md: 'w-24 h-16',
+      lg: 'w-36 h-24',
+      xl: 'w-48 h-32',
+    },
+  };
 
   if (badge) {
     return (
@@ -152,6 +171,10 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
   if (!rank) return null;
 
   const insignia = rankInsignia(rank.force, rank.name);
+  const landscapeRank =
+    rank.force === 'Bangladesh Air Force' &&
+    ['Sergeant', 'Corporal', 'Leading Aircraftman', 'Aircraftman 1'].includes(rank.name);
+  const rankWellSize = rankSizeMap[landscapeRank ? 'landscape' : 'portrait'][size];
   const credit =
     insignia.status === 'available'
       ? `${t(lang, 'Insignia', 'পদচিহ্ন')}: ${insignia.author}, ${insignia.licence}, via Wikimedia Commons`
@@ -162,7 +185,7 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
   return (
     <div className={`flex flex-col items-center gap-1 ${className}`}>
       <div
-        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-1.5 shadow-inner shrink-0 ${sizeMap[size]}`}
+        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-1 shadow-inner shrink-0 ${rankWellSize}`}
         title={`${rank.name} — ${credit}`}
       >
         {insignia.status === 'available' && insignia.url ? (
