@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Submarine dolphin schematic — design unverified">
+<rect width="800" height="600" fill="#f4f1ea"/>
+<rect x="24" y="24" width="752" height="552" rx="24" fill="none" stroke="#006a4e" stroke-width="4" stroke-dasharray="12 8"/>
+<g fill="none" stroke="#57534e" stroke-width="7" stroke-linecap="round"><path d="M230 330 Q400 270 570 330 Q400 390 230 330"/><path d="M360 305 L400 255 L445 305"/><path d="M120 260 Q190 200 250 270 Q180 300 120 330 M680 260 Q610 200 550 270 Q620 300 680 330"/></g>
+<text x="400" y="528" text-anchor="middle" font-family="sans-serif" font-size="27" font-weight="700" fill="#7c2d12">SCHEMATIC — NOT OFFICIAL / নকশা — অফিসিয়াল নয়</text>
+<text x="400" y="562" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#44403c">Submarine dolphin schematic — design unverified</text>
+</svg>

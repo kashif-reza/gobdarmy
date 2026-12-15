@@ -31,6 +31,7 @@ const KIND_LABEL: Record<PhotoKind, string> = {
 function photoKind(b: { image?: string; imageCredit?: string }): PhotoKind {
   const credit = (b.imageCredit ?? '').toLowerCase();
   if (!b.image || b.image.includes('no-photo') || credit.includes('no free-licence photo')) return 'none';
+  if (credit.includes('bangladesh photo')) return 'bangladesh-photo';
   if (credit.includes('representative')) return 'representative';
   if (credit.includes('schematic') || credit.includes('redrawn') || b.image.toLowerCase().includes('.svg')) return 'schematic';
   // All remaining badge/medal images in this catalogue are illustrations

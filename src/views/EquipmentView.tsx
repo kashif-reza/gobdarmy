@@ -64,7 +64,9 @@ export const EquipmentView: React.FC = () => {
         eq.generalPurpose.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.manufacturerOrigin.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (eq.nativeName ?? '').includes(searchQuery);
+        (eq.nativeName ?? '').includes(searchQuery) ||
+        (eq.photoDifference ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (eq.photoDifferenceBn ?? '').includes(searchQuery);
 
       const matchesForce = selectedForce === 'all' || eq.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || eq.category === selectedCategory;
@@ -282,6 +284,11 @@ export const EquipmentView: React.FC = () => {
 
                 <div className="text-[11px] font-mono text-stone-500 pt-2 border-t border-stone-800 space-y-1">
                   <div>{eq.manufacturerOrigin}</div>
+                  {eq.photoDifference && (
+                    <div className="text-[10px] leading-relaxed text-amber-300/90">
+                      Difference / পার্থক্য: {lang === 'bn' && eq.photoDifferenceBn ? eq.photoDifferenceBn : eq.photoDifference}
+                    </div>
+                  )}
                   {eq.photoCredit && (
                     <div className="text-[10px] leading-relaxed">
                       {photoKindOf(eq) === 'schematic' || photoKindOf(eq) === 'illustration' ? 'Image' : 'Photo'}: {eq.photoCredit}

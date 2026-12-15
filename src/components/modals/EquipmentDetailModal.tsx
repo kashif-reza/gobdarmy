@@ -108,6 +108,7 @@ export const EquipmentDetailModal: React.FC = () => {
           {/* Public Source Citation */}
           <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800 pt-3 space-y-1">
             <div>Source: {selectedEquipment.source}</div>
+            {selectedEquipment.photoDifference && <div className="text-amber-300/90">Difference / পার্থক্য: {selectedEquipment.photoDifference}{selectedEquipment.photoDifferenceBn ? ` · ${selectedEquipment.photoDifferenceBn}` : ''}</div>}
             {selectedEquipment.photoCredit && <div>Photo: {selectedEquipment.photoCredit}</div>}
             {selectedEquipment.lastVerified && <div>Verified: {selectedEquipment.lastVerified}</div>}
             {selectedEquipment.sourceUrl && (
