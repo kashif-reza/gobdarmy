@@ -2,6 +2,7 @@ import React from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, ExternalLink, GraduationCap, Activity, Award, CheckCircle2, AlertCircle, SlidersHorizontal } from 'lucide-react';
 import { ItemImage } from '../ItemImage';
+import { useLang, t } from '../../utils/i18n';
 
 export const CareerDetailModal: React.FC = () => {
   const {
@@ -13,6 +14,7 @@ export const CareerDetailModal: React.FC = () => {
     isComparing,
   } = useShowcase();
 
+  const lang = useLang();
   if (!selectedCareer) return null;
 
   const favorited = isFavorite(selectedCareer.id);
@@ -84,9 +86,34 @@ export const CareerDetailModal: React.FC = () => {
           <div>
             <h4 className="text-xs uppercase tracking-wider font-mono text-emerald-400 mb-1.5">Pathway Overview</h4>
             <p className="text-xs text-stone-300 leading-relaxed bg-stone-900/40 p-3.5 rounded-xl border border-stone-800">
-              {selectedCareer.overview}
+              {lang === 'bn' && selectedCareer.overviewBn ? selectedCareer.overviewBn : selectedCareer.overview}
             </p>
+            {lang !== 'bn' && selectedCareer.overviewBn && (
+              <p className="text-xs text-emerald-300/85 leading-relaxed mt-2">{selectedCareer.overviewBn}</p>
+            )}
           </div>
+
+          {/* Age / Application / Medical (Phase 7 explicit fields) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            {([
+              [t(lang, 'Age requirement', 'বয়সের শর্ত'), selectedCareer.ageRequirement],
+              [t(lang, 'How to apply', 'আবেদন পদ্ধতি'), selectedCareer.applicationProcess],
+              [t(lang, 'Medical standard', 'মেডিকেল মান'), selectedCareer.medicalStandard],
+            ] as [string, string | undefined][]).map(([label, value]) => (
+              <div key={label} className="p-3 rounded-xl bg-stone-900/40 border border-stone-800">
+                <div className="text-[10px] font-mono uppercase text-stone-500">{label}</div>
+                <div className="text-stone-300 leading-relaxed mt-1">{value ?? t(lang, 'See the official circular linked below.', 'নিচের অফিসিয়াল বিজ্ঞপ্তি দেখুন।')}</div>
+              </div>
+            ))}
+          </div>
+          {selectedCareer.category === 'Commissioned Officer' && (
+            <p className="text-xs text-stone-400">
+              {t(lang, 'Preparing for ISSB?', 'ISSB প্রস্তুতি নিচ্ছেন?')}{' '}
+              <a href="https://issbbro-three.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline font-semibold">
+                {t(lang, 'Practise on ISSB Bro ↗', 'ISSB Bro-তে অনুশীলন করুন ↗')}
+              </a>
+            </p>
+          )}
 
           {/* Educational Requirements */}
           <div>

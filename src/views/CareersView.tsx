@@ -18,9 +18,11 @@ import {
   Volume2,
 } from 'lucide-react';
 import { ItemImage } from '../components/ItemImage';
+import { useLang, t } from '../utils/i18n';
 
 export const CareersView: React.FC = () => {
   const { careers, setSelectedCareer, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
+  const lang = useLang();
 
   const [activeTab, setActiveTab] = useState<'pathways' | 'simulator'>('pathways');
   const [searchQuery, setSearchQuery] = useState('');
@@ -53,7 +55,10 @@ export const CareersView: React.FC = () => {
       const matchesSearch =
         c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         c.trainingAcademy.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        c.overview.toLowerCase().includes(searchQuery.toLowerCase());
+        c.overview.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (c.overviewBn ?? '').includes(searchQuery) ||
+        (c.ageRequirement ?? '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+        c.category.toLowerCase().includes(searchQuery.toLowerCase());
 
       const matchesForce = selectedForce === 'all' || c.force === selectedForce;
       const matchesCategory = selectedCategory === 'all' || c.category === selectedCategory;
@@ -84,6 +89,15 @@ export const CareersView: React.FC = () => {
           </p>
           <p className="text-xs text-amber-200/90 mt-2 max-w-2xl leading-relaxed">
             Eligibility changes with each circular — always check the official circular linked on each pathway. Go BD Army does not take applications or collect personal data; apply only on the official portal.
+          </p>
+          <p className="text-xs text-stone-400 mt-2 max-w-2xl leading-relaxed">
+            {t(lang, 'Officer, soldier, sailor and airmen pathways in one list — age, education, physical, application, medical, selection and training on every card. Preparing for ISSB officer entry?', 'অফিসার, সৈনিক, নাবিক ও এয়ারম্যান — সব পথ এক তালিকায়; বয়স, শিক্ষা, শারীরিক, আবেদন, মেডিকেল, নির্বাচন ও প্রশিক্ষণ প্রতিটি কার্ডে। ISSB অফিসার প্রস্তুতি নিচ্ছেন?')}{' '}
+            <a href="https://issbbro-three.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-[#c5a059] hover:underline font-semibold">
+              {t(lang, 'Practise on ISSB Bro ↗', 'ISSB Bro-তে অনুশীলন করুন ↗')}
+            </a>
+          </p>
+          <p className="text-[11px] font-mono text-stone-500 mt-2" aria-live="polite">
+            {careers.length} {t(lang, 'pathways', 'পথ')} · {careers.filter((c) => c.status === 'open').length} {t(lang, 'open', 'খোলা')} · {careers.filter((c) => c.status === 'closed').length} {t(lang, 'closed', 'বন্ধ')} · {careers.filter((c) => c.status === 'check-portal').length} {t(lang, 'check portal', 'পোর্টালে দেখুন')} · {t(lang, 'links verified', 'লিংক যাচাই')} 2026-12-15
           </p>
         </div>
 
@@ -377,8 +391,11 @@ export const CareersView: React.FC = () => {
                       )}
 
                       <p className="text-xs text-stone-300 line-clamp-3 leading-relaxed mt-2.5">
-                        {career.overview}
+                        {lang === 'bn' && career.overviewBn ? career.overviewBn : career.overview}
                       </p>
+                      {lang !== 'bn' && career.overviewBn && (
+                        <p className="text-[11px] text-emerald-300/80 line-clamp-2 leading-relaxed mt-1.5">{career.overviewBn}</p>
+                      )}
 
                       {/* Training Academy & Duration */}
                       <div className="mt-4 p-3 rounded-xl bg-stone-900/60 border border-stone-800/80 text-xs space-y-1">
@@ -390,6 +407,12 @@ export const CareersView: React.FC = () => {
                           <span className="text-stone-500 font-mono">Duration:</span>
                           <span className="text-[#c5a059] font-medium">{career.trainingDuration}</span>
                         </div>
+                        {career.lastVerified && (
+                          <div className="flex items-center justify-between text-stone-300">
+                            <span className="text-stone-500 font-mono">{t(lang, 'Verified', 'যাচাই')}:</span>
+                            <span className="font-medium">{career.lastVerified}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
 

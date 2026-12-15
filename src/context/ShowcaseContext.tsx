@@ -10,6 +10,7 @@ import {
   ARCHIVAL_EXHIBITS
 } from '../data/defenseData';
 import { UNIFORMS_DATA } from '../data/uniformsData';
+import { CAREER_DEPTH } from '../data/careerDepth';
 import {
   DefenseForce,
   RankItem,
@@ -550,7 +551,7 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         badges: BADGES_DATA,
         equipment: equipmentList,
         capabilities: CAPABILITIES_DATA,
-        careers: CAREER_DATA,
+        careers: CAREER_DATA.map((c) => ({ ...c, ...CAREER_DEPTH[c.id], lastVerified: '2026-12-15' })),
         archivalExhibits: ARCHIVAL_EXHIBITS,
 
         addItem,

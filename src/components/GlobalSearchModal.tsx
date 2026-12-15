@@ -5,6 +5,7 @@ import { useLang, t } from '../utils/i18n';
 import { Search, X, Shield, Award, Users, Shirt, Plane, Compass, ArrowRight, Camera, Globe2, LayoutGrid, Network, GraduationCap, History } from 'lucide-react';
 import { ORG_NODES, TRAINING_INSTITUTIONS, HISTORY_EXPANSION, HISTORY_META } from '../data/organizationData';
 import { HISTORY_TIMELINE } from '../data/defenseData';
+import { equipmentFields, EQUIPMENT_STATUS_LABELS } from '../utils/equipmentFields';
 
 type Cat = 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career' | 'Museum' | 'Capability' | 'Archive' | 'Section' | 'Organization' | 'Training' | 'History';
 interface Result { id: string; title: string; subtitle: string; category: Cat; item: any; haystack: string }
@@ -64,8 +65,8 @@ export const GlobalSearchModal: React.FC = () => {
     ctx.posts.forEach((p) => add({ id: p.id, title: p.title, subtitle: `${p.force} · ${p.department}`, category: 'Post', item: p }, [p.force, p.department, p.description, p.rankEligibility, p.holder]));
     ctx.uniforms.forEach((u) => add({ id: u.id, title: u.name, subtitle: `${u.nativeName ?? ''} · ${u.force} · ${u.category}`, category: 'Uniform', item: u }, [u.nativeName, u.banglaSummary, u.force, u.category, u.purpose, u.description, ...(u.components ?? []), u.footwear]));
     ctx.badges.forEach((b) => add({ id: b.id, title: b.name, subtitle: `${b.nativeName ?? ''} · ${b.force} · ${b.category}`, category: 'Badge', item: b }, [b.nativeName, b.force, b.category, b.meaning, b.description, b.eligibility]));
-    ctx.equipment.forEach((e) => add({ id: e.id, title: e.name, subtitle: `${e.nativeName ?? ''} · ${e.force} · ${e.category}`, category: 'Equipment', item: e }, [e.nativeName, e.force, e.category, e.description, e.generalPurpose, e.manufacturerOrigin, e.photoDifferenceBn]));
-    ctx.careers.forEach((c) => add({ id: c.id, title: c.title, subtitle: `${c.force} · ${c.entryRoute}`, category: 'Career', item: c }, [c.force, c.trainingAcademy, c.entryRoute, c.overview, c.category]));
+    ctx.equipment.forEach((e) => add({ id: e.id, title: e.name, subtitle: `${e.nativeName ?? ''} · ${e.force} · ${e.category}`, category: 'Equipment', item: e }, [e.nativeName, e.force, e.category, e.description, e.generalPurpose, e.manufacturerOrigin, e.photoDifferenceBn, equipmentFields(e).manufacturer, equipmentFields(e).countryOfOrigin, EQUIPMENT_STATUS_LABELS[equipmentFields(e).status].en, EQUIPMENT_STATUS_LABELS[equipmentFields(e).status].bn]));
+    ctx.careers.forEach((c) => add({ id: c.id, title: c.title, subtitle: `${c.force} · ${c.entryRoute}`, category: 'Career', item: c }, [c.force, c.trainingAcademy, c.entryRoute, c.overview, c.overviewBn, c.category, c.ageRequirement]));
     ctx.capabilities.forEach((c) => add({ id: c.id, title: c.title, subtitle: `${c.force} · ${c.domain}`, category: 'Capability', item: c }, [c.force, c.domain, c.description, ...c.keyAssets, ...c.operationalHighlights]));
     ctx.archivalExhibits.forEach((x) => add({ id: x.id, title: x.title, subtitle: `${x.nativeTitle ?? ''} · ${x.force} · ${x.era}`, category: 'Archive', item: x }, [x.nativeTitle, x.force, x.era, x.category, x.curatorialSummary, x.locationOrUnit, ...x.tags]));
     ORG_NODES.forEach((o) => add({ id: o.id, title: o.name, subtitle: `${o.nameBn ?? ''} · ${o.service} · ${o.level}`, category: 'Organization', item: 'posts' }, [o.nameBn, o.service, o.level, o.summary, o.summaryBn]));
