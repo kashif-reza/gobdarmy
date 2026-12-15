@@ -89,7 +89,7 @@ export const FavoritesView: React.FC = () => {
         {favorites.length > 0 && (
           <button
             onClick={handleClearAll}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-rose-400 hover:text-rose-300 transition-colors w-fit"
+            className="min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-rose-400 hover:text-rose-300 transition-colors w-fit"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear All Saved ({favorites.length})</span>
@@ -103,7 +103,7 @@ export const FavoritesView: React.FC = () => {
           <button
             key={type}
             onClick={() => setActiveCategoryFilter(type)}
-            className={`px-3 py-1.5 rounded-lg capitalize whitespace-nowrap cursor-pointer transition-colors ${
+            className={`min-h-11 px-3 py-1.5 rounded-lg capitalize whitespace-nowrap cursor-pointer transition-colors ${
               activeCategoryFilter === type
                 ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm'
                 : 'text-stone-400 hover:text-stone-200'
@@ -163,7 +163,7 @@ export const FavoritesView: React.FC = () => {
 
                 <button
                   onClick={() => toggleFavorite(fav.id, fav.type, fav.data)}
-                  className="p-1.5 rounded-lg bg-stone-900 text-stone-400 hover:text-rose-400 transition-colors"
+                  className="min-h-11 min-w-11 p-1.5 rounded-lg bg-stone-900 text-stone-400 hover:text-rose-400 transition-colors"
                   title="Remove from favorites"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -176,7 +176,7 @@ export const FavoritesView: React.FC = () => {
                 </span>
                 <button
                   onClick={() => handleOpenItem(fav)}
-                  className="flex items-center gap-1 text-[#c5a059] hover:underline font-semibold cursor-pointer"
+                  className="min-h-11 flex items-center gap-1 text-[#c5a059] hover:underline font-semibold cursor-pointer"
                 >
                   <span>Open Item</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -198,13 +198,13 @@ export const FavoritesView: React.FC = () => {
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             <button
               onClick={() => setActiveView('ranks')}
-              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
             >
               Browse Ranks
             </button>
             <button
               onClick={() => setActiveView('equipment')}
-              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-700 text-xs text-stone-200"
             >
               Browse Equipment
             </button>

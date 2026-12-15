@@ -55,6 +55,11 @@ export const GlobalSearchModal: React.FC = () => {
 
   useEffect(() => { if (!isSearchOpen) { setQuery(''); setActiveIndex(0); } }, [isSearchOpen]);
   useEffect(() => { setActiveIndex(0); }, [query, selectedCategory]);
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    listRef.current?.querySelector('[aria-selected="true"]')
+      ?.scrollIntoView({ block: 'nearest' });
+  }, [activeIndex]);
 
   const results = useMemo<Result[]>(() => {
     const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -113,6 +118,8 @@ export const GlobalSearchModal: React.FC = () => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setActiveIndex((i) => Math.min(i + 1, results.length - 1)); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActiveIndex((i) => Math.max(i - 1, 0)); }
     else if (e.key === 'Enter' && results[activeIndex]) { e.preventDefault(); select(results[activeIndex]); }
+    else if (e.key === 'Home') { e.preventDefault(); setActiveIndex(0); }
+    else if (e.key === 'End') { e.preventDefault(); setActiveIndex(Math.max(0, results.length - 1)); }
   };
 
   const icon = (cat: Cat) => {
@@ -136,35 +143,35 @@ export const GlobalSearchModal: React.FC = () => {
   const cats = ['all', 'section', 'flag', 'faq', 'personnel', 'organization', 'training', 'history', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'capability', 'archive', 'force'];
   return (
     <ModalShell onClose={() => setIsSearchOpen(false)} align="start" label={t(lang, 'Search catalog', 'তালিকা খুঁজুন')}
-      className="relative w-full max-w-2xl bg-[#090f0c] border border-stone-700/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
-      <div className="relative flex items-center border-b border-stone-800 p-4">
+      className="relative w-full max-w-2xl bg-[#090f0c] border border-stone-700/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[calc(100dvh-1.5rem)] sm:max-h-[80dvh]">
+      <div className="relative flex items-center border-b border-stone-800 p-3 sm:p-4">
         <Search className="w-5 h-5 text-emerald-400 shrink-0 mr-3" />
-        <input ref={inputRef} type="text" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onInputKey}
+        <input ref={inputRef} type="search" enterKeyHint="search" autoComplete="off" autoCapitalize="none" spellCheck={false} value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={onInputKey}
           placeholder={t(lang, 'Search ranks, uniforms, equipment, badges, museum… English or বাংলা', 'পদমর্যাদা, ইউনিফর্ম, সরঞ্জাম, ব্যাজ, জাদুঘর খুঁজুন…')}
           aria-label={t(lang, 'Search catalog', 'তালিকা খুঁজুন')}
-          className="w-full bg-transparent text-sm text-stone-100 placeholder-stone-500 focus:outline-none" />
+          className="w-full min-w-0 min-h-11 bg-transparent text-base sm:text-sm text-stone-100 placeholder-stone-500 focus:outline-none" />
         {query && (
-          <button onClick={() => setQuery('')} className="p-1 rounded-md text-stone-400 hover:text-white mr-2" aria-label={t(lang, 'Clear search', 'খোঁজ মুছুন')}>
+          <button onClick={() => setQuery('')} className="p-1 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-md text-stone-400 hover:text-white mr-1 sm:mr-2" aria-label={t(lang, 'Clear search', 'খোঁজ মুছুন')}>
             <X className="w-4 h-4" />
           </button>
         )}
-        <button onClick={() => setIsSearchOpen(false)} className="px-2 py-1 rounded bg-stone-800 text-[11px] text-stone-300 hover:text-white">ESC</button>
+        <button onClick={() => setIsSearchOpen(false)} className="px-2 py-1 min-h-11 min-w-11 shrink-0 rounded bg-stone-800 text-[11px] text-stone-300 hover:text-white" aria-label="Close search">ESC</button>
       </div>
-      <div className="flex items-center gap-1.5 px-4 py-2.5 bg-[#0b1410] border-b border-stone-800/80 overflow-x-auto text-xs scrollbar-none">
+      <div className="flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#0b1410] border-b border-stone-800/80 overflow-x-auto overscroll-x-contain text-xs scrollbar-none">
         {cats.map((cat) => (
           <button key={cat} onClick={() => setSelectedCategory(cat)} aria-pressed={selectedCategory === cat}
-            className={`px-2.5 py-1 rounded-md capitalize whitespace-nowrap cursor-pointer transition-colors ${selectedCategory === cat ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold' : 'text-stone-400 hover:text-stone-200'}`}>
+            className={`min-h-11 px-2.5 py-1 rounded-md capitalize whitespace-nowrap cursor-pointer transition-colors ${selectedCategory === cat ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold' : 'text-stone-400 hover:text-stone-200'}`}>
             {cat === 'all' ? t(lang, 'All Results', 'সব ফলাফল') : lang === 'bn' ? ({section:'বিভাগ',flag:'পতাকা',faq:'প্রশ্নোত্তর',personnel:'পার্সোনেল',organization:'সংগঠন',training:'প্রশিক্ষণ',history:'ইতিহাস',rank:'পদমর্যাদা',post:'পদ',uniform:'ইউনিফর্ম',equipment:'সরঞ্জাম',badge:'ব্যাজ',career:'ক্যারিয়ার',capability:'সক্ষমতা',archive:'আর্কাইভ',force:'বাহিনী'} as Record<string,string>)[cat] ?? cat : cat === 'history' ? 'History' : cat === 'capability' ? 'Capabilities' : `${cat}s`}
           </button>
         ))}
       </div>
-      <div className="flex-1 overflow-y-auto p-3 space-y-1" role="listbox" aria-label={t(lang, 'Search results', 'খোঁজার ফলাফল')}>
+      <div ref={listRef} className="flex-1 overflow-y-auto overscroll-contain p-2.5 sm:p-3 space-y-1" role="listbox" aria-label={t(lang, 'Search results', 'খোঁজার ফলাফল')}>
         {query.trim() === '' ? (
           <div className="py-8 px-4 text-center">
             <div className="text-xs text-stone-500 uppercase tracking-wider mb-2 font-mono">{t(lang, 'Suggested Searches', 'প্রস্তাবিত খোঁজ')}</div>
             <div className="flex flex-wrap justify-center gap-2 max-w-lg mx-auto">
               {['General', 'মেজর', 'পতাকা', 'flag', 'FAQ', 'ARTDOC', 'COMBAN', 'BIPSOT', 'কিলো ফ্লাইট', 'জাদুঘর', 'SWADS', 'navy captain'].map((sugg) => (
-                <button key={sugg} onClick={() => setQuery(sugg)} className="px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-stone-300 border border-stone-800 transition-colors cursor-pointer">{sugg}</button>
+                <button key={sugg} onClick={() => setQuery(sugg)} className="min-h-11 px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 text-xs text-stone-300 border border-stone-800 transition-colors cursor-pointer">{sugg}</button>
               ))}
             </div>
           </div>

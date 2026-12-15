@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, ZoomIn, ZoomOut, Maximize2, Minimize2, Check, Shield, Layers } from 'lucide-react';
 import { ItemImage, ImageCredit } from '../ItemImage';
+import { ModalShell } from '../ModalShell';
 
 export const UniformViewerModal: React.FC = () => {
   const {
@@ -26,14 +27,12 @@ export const UniformViewerModal: React.FC = () => {
   const handleResetZoom = () => setZoomLevel(1);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm animate-fadeIn">
-      <div
-        className={`relative w-full bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ${
-          isFullscreen ? 'fixed inset-2 max-w-none max-h-none h-[98vh]' : 'max-w-4xl max-h-[90vh]'
-        }`}
-      >
+    <ModalShell onClose={() => { setSelectedUniform(null); setZoomLevel(1); setIsFullscreen(false); }} label={selectedUniform.name}
+      className={`relative w-full bg-[#0a120e] border border-stone-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ${
+        isFullscreen ? 'fixed inset-2 max-w-none max-h-none h-[98dvh]' : 'max-w-4xl max-h-[92dvh]'
+      }`}>
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-stone-800 bg-[#0d1712]">
+        <div className="flex items-center justify-between gap-2 p-3 sm:p-4 border-b border-stone-800 bg-[#0d1712]">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
               <span>{selectedUniform.force}</span>
@@ -47,8 +46,9 @@ export const UniformViewerModal: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+              className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
               title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+              aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'} aria-pressed={isFullscreen}
             >
               {isFullscreen ? <Minimize2 className="w-5 h-5" /> : <Maximize2 className="w-5 h-5" />}
             </button>
@@ -58,7 +58,8 @@ export const UniformViewerModal: React.FC = () => {
                 setZoomLevel(1);
                 setIsFullscreen(false);
               }}
-              className="p-1.5 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+              className="p-1.5 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded-lg text-stone-400 hover:text-white hover:bg-stone-800 transition-colors"
+              data-modal-close aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
@@ -85,7 +86,7 @@ export const UniformViewerModal: React.FC = () => {
               <button
                 onClick={handleZoomOut}
                 disabled={zoomLevel <= 1}
-                className="p-1 hover:text-emerald-400 disabled:opacity-40"
+                className="min-h-11 min-w-11 p-1 hover:text-emerald-400 disabled:opacity-40"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-4 h-4" />
@@ -96,7 +97,7 @@ export const UniformViewerModal: React.FC = () => {
               <button
                 onClick={handleZoomIn}
                 disabled={zoomLevel >= 2.5}
-                className="p-1 hover:text-emerald-400 disabled:opacity-40"
+                className="min-h-11 min-w-11 p-1 hover:text-emerald-400 disabled:opacity-40"
                 title="Zoom In"
               >
                 <ZoomIn className="w-4 h-4" />
@@ -104,7 +105,7 @@ export const UniformViewerModal: React.FC = () => {
               {zoomLevel !== 1 && (
                 <button
                   onClick={handleResetZoom}
-                  className="ml-1 text-[10px] text-[#c5a059] hover:underline"
+                  className="min-h-11 ml-1 text-[10px] text-[#c5a059] hover:underline"
                 >
                   Reset
                 </button>
@@ -218,9 +219,9 @@ export const UniformViewerModal: React.FC = () => {
               <p className="text-[11px] text-amber-300/90 leading-relaxed bg-stone-900/40 p-3 rounded-xl border border-stone-800">{selectedUniform.photoContext}</p>
             )}
             <div className="flex flex-wrap gap-2 text-xs">
-              <a href="#/ranks" onClick={() => setSelectedUniform(null)} className="px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Rank insignia · র‍্যাংক ইনসিগনিয়া →</a>
-              <a href="#/equipment" onClick={() => setSelectedUniform(null)} className="px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Related equipment · সংশ্লিষ্ট সরঞ্জাম →</a>
-              <a href="#/badges" onClick={() => setSelectedUniform(null)} className="px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Badges · ব্যাজ →</a>
+              <a href="#/ranks" onClick={() => setSelectedUniform(null)} className="min-h-11 inline-flex items-center px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Rank insignia · র‍্যাংক ইনসিগনিয়া →</a>
+              <a href="#/equipment" onClick={() => setSelectedUniform(null)} className="min-h-11 inline-flex items-center px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Related equipment · সংশ্লিষ্ট সরঞ্জাম →</a>
+              <a href="#/badges" onClick={() => setSelectedUniform(null)} className="min-h-11 inline-flex items-center px-2.5 py-1 rounded-lg bg-stone-900 border border-stone-700 text-emerald-300 hover:underline">Badges · ব্যাজ →</a>
             </div>
             <div>
               <div className="text-xs font-mono uppercase text-stone-400 mb-1">About this dress</div>
@@ -238,10 +239,10 @@ export const UniformViewerModal: React.FC = () => {
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between p-4 border-t border-stone-800 bg-[#0d1712]">
+        <div className="flex flex-wrap items-center justify-between gap-2 p-3 sm:p-4 border-t border-stone-800 bg-[#0d1712]">
           <button
             onClick={() => toggleFavorite(selectedUniform.id, 'uniform', selectedUniform)}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               favorited
                 ? 'bg-emerald-950 text-emerald-300 border-emerald-700'
                 : 'bg-stone-900 text-stone-300 border-stone-800 hover:bg-stone-800'
@@ -254,7 +255,7 @@ export const UniformViewerModal: React.FC = () => {
           <button
             onClick={() => addToCompare(selectedUniform, 'uniform')}
             disabled={comparing}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+            className={`min-h-11 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
               comparing
                 ? 'bg-stone-800 text-stone-500 border-stone-700 cursor-not-allowed'
                 : 'bg-[#c5a059] text-stone-950 font-semibold border-[#c5a059] hover:bg-[#d4af37]'
@@ -264,7 +265,6 @@ export const UniformViewerModal: React.FC = () => {
             <span>{comparing ? 'In Comparison' : 'Compare Uniform'}</span>
           </button>
         </div>
-      </div>
-    </div>
+    </ModalShell>
   );
 };

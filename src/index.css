@@ -20,107 +20,10 @@
 }
 
 /* Custom Tactical Scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #090e0b;
-}
-::-webkit-scrollbar-thumb {
-  background: #1c2b21;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2b4233;
-}
-
-/* ------------------------------------------------------------------ */
-/* Light (day) mode — added 15 Dec 2026.                               */
-/* The site was built dark-only with hard-coded stone/emerald utility  */
-/* classes. Instead of rewriting every view (and risking the liked     */
-/* dark design), light mode remaps those surface/text/border utilities */
-/* when <html class="light">. Dark mode is byte-for-byte the original. */
-/* Image overlays (absolute gradients, bg-black/..) stay dark so white */
-/* text on photos remains readable in both modes.                      */
-/* ------------------------------------------------------------------ */
-html.light body {
-  background-color: #f6f8f6;
-  color: #1c2420;
-}
-html.light ::-webkit-scrollbar-track { background: #eef2ef; }
-html.light ::-webkit-scrollbar-thumb { background: #b9c8bd; }
-html.light ::-webkit-scrollbar-thumb:hover { background: #93ab9a; }
-
-/* Surfaces */
-html.light [class*="bg-stone-950"],
-html.light [class*="bg-stone-900"],
-html.light [class*="bg-[#0"],
-html.light [class*="bg-[#121c16]"] { background-color: #ffffff; }
-html.light [class*="bg-stone-800"] { background-color: #edf2ee; }
-html.light [class*="bg-stone-700"] { background-color: #dfe8e1; }
-html.light [class*="bg-emerald-950"] { background-color: #e7f4ec; }
-html.light [class*="bg-emerald-900"] { background-color: #d3ecdd; }
-html.light [class*="bg-sky-950"],
-html.light [class*="bg-sky-900"] { background-color: #e6f1f8; }
-html.light [class*="bg-indigo-950"],
-html.light [class*="bg-indigo-900"] { background-color: #ececf8; }
-html.light [class*="bg-rose-950"] { background-color: #fbe9ec; }
-html.light [class*="bg-amber-950"],
-html.light [class*="bg-amber-900"] { background-color: #faf0dc; }
-html.light [class*="hover:bg-stone-900"]:hover,
-html.light [class*="hover:bg-stone-800"]:hover { background-color: #e3ede5; }
-
-/* Panel gradients (not photo overlays) */
-html.light [class*="bg-gradient"]:not(.absolute) {
-  --tw-gradient-from: #ffffff;
-  --tw-gradient-via: #f2f7f3;
-  --tw-gradient-to: #eef4ef;
-}
-
-/* Text */
-html.light [class*="text-stone-100"],
-html.light [class*="text-stone-200"] { color: #16211a; }
-html.light [class*="text-stone-300"] { color: #2c3a31; }
-html.light [class*="text-stone-400"] { color: #46564b; }
-html.light [class*="text-stone-500"] { color: #57685c; }
-html.light [class*="text-stone-600"] { color: #66766a; }
-html.light [class*="hover:text-white"]:hover { color: #0b3d2c; }
-html.light [class*="hover:text-stone-200"]:hover,
-html.light [class*="hover:text-stone-300"]:hover { color: #0b3d2c; }
-html.light [class*="text-emerald-200"],
-html.light [class*="text-emerald-300"],
-html.light [class*="text-emerald-400"] { color: #006a4e; }
-html.light [class*="text-[#c5a059]"] { color: #7d5f22; }
-html.light [class*="text-sky-300"],
-html.light [class*="text-sky-400"] { color: #075985; }
-html.light [class*="text-indigo-300"],
-html.light [class*="text-indigo-400"] { color: #4338ca; }
-html.light [class*="text-rose-200"],
-html.light [class*="text-rose-300"],
-html.light [class*="text-rose-400"] { color: #be123c; }
-html.light [class*="text-amber-200"],
-html.light [class*="text-amber-300"],
-html.light [class*="text-amber-400"] { color: #92400e; }
-html.light [class*="placeholder-stone-500"]::placeholder { color: #7a8a7e; }
-
-/* Borders / dividers */
-html.light [class*="border-stone-800"],
-html.light [class*="border-stone-700"],
-html.light [class*="border-stone-900"],
-html.light [class*="divide-stone-800"] { border-color: #d7e1d9; }
-html.light [class*="divide-stone-800"] > :not([hidden]) ~ :not([hidden]) { border-color: #d7e1d9; }
-html.light [class*="border-emerald-900"],
-html.light [class*="border-emerald-800"] { border-color: #a9d3bb; }
-html.light [class*="border-sky-800"] { border-color: #a8cbe0; }
-html.light [class*="border-indigo-800"] { border-color: #b9bce8; }
-html.light [class*="border-rose-800"] { border-color: #efb3c0; }
-html.light [class*="border-amber-800"] { border-color: #e5cfa3; }
-
-/* Form controls inherit readable colours in light mode */
-html.light input,
-html.light select,
-html.light textarea { color: #16211a; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #090e0b; }
+::-webkit-scrollbar-thumb { background: #1c2b21; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2b4233; }
 
 /* Bangla mode typography: Hind Siliguri / Noto Sans Bengali for Bangla
    glyphs, falling back to the existing fonts for Latin runs (no tofu). */
@@ -132,122 +35,1037 @@ html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] .fon
   letter-spacing: 0;
 }
 
-/* Light-mode QA fix (15 Dec 2026): text sitting on dark photo/gradient
-   overlays must stay light in light mode too — otherwise hero titles,
-   Bangla names, taglines and the motto box become dark-on-dark and
-   invisible. Scoped to absolute overlays and black/75 boxes only. */
-html.light .absolute [class*="text-stone-100"],
-html.light .absolute [class*="text-stone-200"],
-html.light .absolute [class*="text-stone-300"],
-html.light [class*="bg-black/75"] [class*="text-stone-100"],
-html.light [class*="bg-black/75"] [class*="text-stone-300"] { color: #f5f5f4; }
-html.light .absolute [class*="text-stone-400"],
-html.light [class*="bg-black/75"] [class*="text-stone-400"] { color: #d6d3d1; }
-html.light .absolute [class*="text-[#c5a059]"],
-html.light [class*="bg-black/75"] [class*="text-[#c5a059]"] { color: #e8c87a; }
-html.light .absolute [class*="text-emerald-300"],
-html.light .absolute [class*="text-emerald-400"] { color: #6ee7b7; }
-/* Radar HUD stays a dark panel in both modes (same theme, presentable):
-   its labels are light-on-dark by design, flipping the panel white made
-   them invisible. */
-html.light .radar-panel { background-color: #060a08 !important; }
-html.light .radar-panel [class*="bg-stone-900"] { background-color: rgba(28,25,23,0.92) !important; }
-html.light .radar-panel [class*="border-stone-700"],
-html.light .radar-panel [class*="border-stone-800"] { border-color: #44403c !important; }
-html.light .radar-panel [class*="bg-emerald-950"],
-html.light .radar-panel [class*="bg-[#090f0c]"],
-html.light .radar-panel [class*="bg-stone-800"] { background-color: rgba(6,40,28,0.92) !important; }
-html.light .radar-panel [class*="text-stone-300"],
-html.light .radar-panel [class*="text-stone-200"] { color: #e7e5e4 !important; }
-html.light .radar-panel [class*="text-stone-400"] { color: #d6d3d1 !important; }
-html.light .radar-panel [class*="text-emerald-300"],
-html.light .radar-panel [class*="text-emerald-400"] { color: #6ee7b7 !important; }
-html.light .radar-panel [class*="text-[#c5a059]"] { color: #e8c87a !important; }
+/* ================================================================== */
+/* Light (day) mode.                                                   */
+/*                                                                     */
+/* The site was built dark-only with hard-coded stone/emerald utility  */
+/* classes. Instead of rewriting every view (and risking the liked     */
+/* dark design), light mode remaps those utilities when                */
+/* <html class="light">. Every rule below is scoped to html.light, so  */
+/* dark mode is untouched. Dark is the first-visit default; light is   */
+/* only reached via the toggle / a saved gobdarmy_theme (index.html).  */
+/*                                                                     */
+/* TOKEN-BOUNDARY SELECTORS — the root-cause fix.                      */
+/* The old remap used substring selectors (class contains the gold     */
+/* text token), which also match group-hover:, hover:,                 */
+/* focus: and first-letter: variants. That made card titles gold at    */
+/* rest, hover backgrounds show at rest, hover/focus states dead       */
+/* (the remap out-specified the Tailwind variant), and the archival    */
+/* first letter gold-on-white. Every remapped token T below is now     */
+/* matched only as a whole class token, with optional /opacity:        */
+/*   :is([class~="T"], [class^="T/"], [class*=" T/"])                  */
+/* Variant tokens (hover:T, group-hover:T, focus:T, ...) are remapped  */
+/* separately, in their actual hover/focus state, further down.        */
+/*                                                                     */
+/* DARK CONTEXTS — text/surfaces that must stay light-on-dark in       */
+/* light mode too. Semantic hooks for components:                      */
+/*   .keep-dark     a chip/button sitting on a photo (photo-kind       */
+/*                  badge, favourite button, era/accession tag)        */
+/*   .photo-overlay a text container over a photo/gradient (hero       */
+/*                  title block); its descendant chips stay dark       */
+/*   .guide-panel   the Army Guide assistant (launcher + panel, and    */
+/*                  the 3D commander root): a dark island, like radar  */
+/*   .radar-panel   the tactical radar: a dark island (existing hook)  */
+/*   .insignia-well pale-gold insignia artwork well (existing hook)    */
+/* Legacy fallbacks below also cover today's un-hooked markup: a       */
+/* bg-black chip that is absolute or inside an absolute wrapper, an    */
+/* accent-950 badge that is a direct child of an absolute wrapper,     */
+/* and absolute bottom-3/4/5 text blocks over photo gradients.         */
+/* Crucially there is NO blanket ".absolute descendant" rule any       */
+/* more: that forced light text inside white panels that happen to be  */
+/* absolutely positioned (museum flip cards were white-on-white).      */
+/* ================================================================== */
 
-/* ------------------------------------------------------------------ */
-/* Light-mode completion (Phase 0, 15 Dec 2026) — audit LGT-1/IMG-5.   */
-/* Dark mode untouched: every rule below is scoped to html.light.      */
-/* ------------------------------------------------------------------ */
+/* Page edge / overscroll follows the class, overriding the inline
+   prepaint background once CSS loads (so toggling recolours it). */
+html.light { background-color: #f6f8f6 !important; color-scheme: light; }
+html.dark { background-color: #060907 !important; color-scheme: dark; }
+html.light body { background-color: #f6f8f6; color: #1c2420; }
+html.light ::-webkit-scrollbar-track { background: #eef2ef; }
+html.light ::-webkit-scrollbar-thumb { background: #b9c8bd; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #93ab9a; }
 
-/* bg-black panels/image-wells that are NOT photo overlays (.absolute) or
-   modal backdrops (.fixed) become light surfaces, so remapped dark text
-   inside them (Compare rows, guide panel, capability/modal wells) is
-   readable instead of dark-on-dark. Overlays and backdrops stay dark. */
-html.light [class*="bg-black/"]:not(.absolute):not(.fixed),
-html.light [class~="bg-black"]:not(.absolute):not(.fixed) {
-  background-color: #eef3ef;
-}
-/* Text inside those now-light panels must be dark — this overrides the
-   earlier bg-black/75 "keep text light" rule for non-overlay panels. */
-html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-100"],
-html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-200"],
-html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-300"] { color: #22302a; }
-html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-stone-400"] { color: #46564b; }
-html.light [class*="bg-black/"]:not(.absolute):not(.fixed) [class*="text-[#c5a059]"] { color: #7d5f22; }
+/* ---- Surfaces ----
+   Main panels (stone-950 / near-black hex) become white; nested
+   surfaces step down in shade so chips, inputs and progress tracks
+   stay visible on a white card instead of vanishing into it. */
+html.light :is(:is(
+  :is([class~="bg-stone-950"],[class^="bg-stone-950/"],[class*=" bg-stone-950/"])),:is([class^="bg-[#0"],[class*=" bg-[#0"])) { background-color: #ffffff; }
+html.light :is(
+  :is([class~="bg-stone-900"],[class^="bg-stone-900/"],[class*=" bg-stone-900/"]),
+  :is([class~="bg-[#121c16]"],[class^="bg-[#121c16]/"],[class*=" bg-[#121c16]/"])) { background-color: #eef3ef; }
+html.light :is(
+  :is([class~="bg-stone-800"],[class^="bg-stone-800/"],[class*=" bg-stone-800/"])) { background-color: #e0eae2; }
+html.light :is(
+  :is([class~="bg-stone-700"],[class^="bg-stone-700/"],[class*=" bg-stone-700/"]),
+  :is([class~="bg-stone-600"],[class^="bg-stone-600/"],[class*=" bg-stone-600/"])) { background-color: #cfded3; }
+html.light :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"])) { background-color: #e7f4ec; }
+html.light :is(
+  :is([class~="bg-emerald-900"],[class^="bg-emerald-900/"],[class*=" bg-emerald-900/"])) { background-color: #d3ecdd; }
+html.light :is(
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"])) { background-color: #e6f1f8; }
+html.light :is(
+  :is([class~="bg-sky-900"],[class^="bg-sky-900/"],[class*=" bg-sky-900/"])) { background-color: #d2e7f3; }
+html.light :is(
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"])) { background-color: #ececf8; }
+html.light :is(
+  :is([class~="bg-indigo-900"],[class^="bg-indigo-900/"],[class*=" bg-indigo-900/"])) { background-color: #dcdcf2; }
+html.light :is(
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-red-950"],[class^="bg-red-950/"],[class*=" bg-red-950/"])) { background-color: #fbe9ec; }
+html.light :is(
+  :is([class~="bg-rose-900"],[class^="bg-rose-900/"],[class*=" bg-rose-900/"]),
+  :is([class~="bg-red-900"],[class^="bg-red-900/"],[class*=" bg-red-900/"])) { background-color: #f6d3da; }
+html.light :is(
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-orange-950"],[class^="bg-orange-950/"],[class*=" bg-orange-950/"])) { background-color: #faf0dc; }
+html.light :is(
+  :is([class~="bg-amber-900"],[class^="bg-amber-900/"],[class*=" bg-amber-900/"]),
+  :is([class~="bg-orange-900"],[class^="bg-orange-900/"],[class*=" bg-orange-900/"])) { background-color: #f3e2bd; }
+html.light :is(
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"])) { background-color: #f0eaf8; }
+html.light :is(
+  :is([class~="bg-violet-900"],[class^="bg-violet-900/"],[class*=" bg-violet-900/"])) { background-color: #e2d6f2; }
+html.light :is(
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) { background-color: #e0f2f0; }
+html.light :is(
+  :is([class~="bg-teal-900"],[class^="bg-teal-900/"],[class*=" bg-teal-900/"])) { background-color: #c8e8e2; }
 
-/* Accent text steps the first remap missed (500/600/700 + teal/violet/cyan):
-   dark enough to read on light surfaces. */
-html.light [class*="text-emerald-500"],
-html.light [class*="text-emerald-600"],
-html.light [class*="text-emerald-700"],
-html.light [class*="text-teal-300"],
-html.light [class*="text-teal-400"],
-html.light [class*="text-teal-500"],
-html.light [class*="text-teal-600"] { color: #006a4e; }
-html.light [class*="text-sky-500"],
-html.light [class*="text-sky-600"],
-html.light [class*="text-sky-700"],
-html.light [class*="text-cyan-300"],
-html.light [class*="text-cyan-400"],
-html.light [class*="text-cyan-500"],
-html.light [class*="text-cyan-600"] { color: #075985; }
-html.light [class*="text-indigo-500"],
-html.light [class*="text-indigo-600"],
-html.light [class*="text-indigo-700"],
-html.light [class*="text-violet-300"],
-html.light [class*="text-violet-400"],
-html.light [class*="text-violet-500"],
-html.light [class*="text-violet-600"] { color: #4338ca; }
-html.light [class*="text-amber-500"],
-html.light [class*="text-amber-600"],
-html.light [class*="text-amber-700"],
-html.light [class*="text-orange-300"],
-html.light [class*="text-orange-400"],
-html.light [class*="text-orange-500"],
-html.light [class*="text-orange-600"] { color: #92400e; }
-html.light [class*="text-rose-500"],
-html.light [class*="text-rose-600"],
-html.light [class*="text-rose-700"],
-html.light [class*="text-red-300"],
-html.light [class*="text-red-400"],
-html.light [class*="text-red-500"],
-html.light [class*="text-red-600"] { color: #be123c; }
+/* Panel gradients (not photo overlays): a gradient that is itself
+   absolutely positioned sits over a photo and stays dark. */
+html.light :is([class^="bg-gradient-"],[class*=" bg-gradient-"]):not(.absolute) { --tw-gradient-from: #ffffff; --tw-gradient-via: #f2f7f3; --tw-gradient-to: #eef4ef; }
 
-/* ...but accent text sitting on a dark photo overlay stays light. */
-html.light .absolute [class*="text-sky-300"],
-html.light .absolute [class*="text-sky-400"],
-html.light .absolute [class*="text-cyan-300"],
-html.light .absolute [class*="text-cyan-400"] { color: #7dd3fc; }
-html.light .absolute [class*="text-indigo-300"],
-html.light .absolute [class*="text-indigo-400"],
-html.light .absolute [class*="text-violet-300"],
-html.light .absolute [class*="text-violet-400"] { color: #a5b4fc; }
-html.light .absolute [class*="text-amber-200"],
-html.light .absolute [class*="text-amber-300"],
-html.light .absolute [class*="text-amber-400"] { color: #fcd34d; }
-html.light .absolute [class*="text-rose-200"],
-html.light .absolute [class*="text-rose-300"],
-html.light .absolute [class*="text-rose-400"] { color: #fda4af; }
-html.light .absolute [class*="text-teal-300"],
-html.light .absolute [class*="text-teal-400"] { color: #5eead4; }
-html.light .absolute [class*="text-emerald-200"],
-html.light .absolute [class*="text-emerald-500"] { color: #6ee7b7; }
+/* ---- Text ---- */
+html.light :is(
+  :is([class~="text-stone-100"],[class^="text-stone-100/"],[class*=" text-stone-100/"]),
+  :is([class~="text-stone-200"],[class^="text-stone-200/"],[class*=" text-stone-200/"])) { color: #16211a; }
+html.light :is(
+  :is([class~="text-stone-300"],[class^="text-stone-300/"],[class*=" text-stone-300/"])) { color: #2c3a31; }
+html.light :is(
+  :is([class~="text-stone-400"],[class^="text-stone-400/"],[class*=" text-stone-400/"])) { color: #46564b; }
+html.light :is(
+  :is([class~="text-stone-500"],[class^="text-stone-500/"],[class*=" text-stone-500/"])) { color: #57685c; }
+html.light :is(
+  :is([class~="text-stone-600"],[class^="text-stone-600/"],[class*=" text-stone-600/"])) { color: #66766a; }
+html.light :is(
+  :is([class~="text-[#c5a059]"],[class^="text-[#c5a059]/"],[class*=" text-[#c5a059]/"]),
+  :is([class~="text-[#d4af37]"],[class^="text-[#d4af37]/"],[class*=" text-[#d4af37]/"])) { color: #7d5f22; }
+html.light :is(
+  :is([class~="text-emerald-200"],[class^="text-emerald-200/"],[class*=" text-emerald-200/"]),
+  :is([class~="text-emerald-300"],[class^="text-emerald-300/"],[class*=" text-emerald-300/"]),
+  :is([class~="text-emerald-400"],[class^="text-emerald-400/"],[class*=" text-emerald-400/"]),
+  :is([class~="text-emerald-500"],[class^="text-emerald-500/"],[class*=" text-emerald-500/"]),
+  :is([class~="text-emerald-600"],[class^="text-emerald-600/"],[class*=" text-emerald-600/"]),
+  :is([class~="text-emerald-700"],[class^="text-emerald-700/"],[class*=" text-emerald-700/"]),
+  :is([class~="text-teal-300"],[class^="text-teal-300/"],[class*=" text-teal-300/"]),
+  :is([class~="text-teal-400"],[class^="text-teal-400/"],[class*=" text-teal-400/"]),
+  :is([class~="text-teal-500"],[class^="text-teal-500/"],[class*=" text-teal-500/"]),
+  :is([class~="text-teal-600"],[class^="text-teal-600/"],[class*=" text-teal-600/"]),
+  :is([class~="text-[#22c55e]"],[class^="text-[#22c55e]/"],[class*=" text-[#22c55e]/"])) { color: #006a4e; }
+html.light :is(
+  :is([class~="text-sky-300"],[class^="text-sky-300/"],[class*=" text-sky-300/"]),
+  :is([class~="text-sky-400"],[class^="text-sky-400/"],[class*=" text-sky-400/"]),
+  :is([class~="text-sky-500"],[class^="text-sky-500/"],[class*=" text-sky-500/"]),
+  :is([class~="text-sky-600"],[class^="text-sky-600/"],[class*=" text-sky-600/"]),
+  :is([class~="text-sky-700"],[class^="text-sky-700/"],[class*=" text-sky-700/"]),
+  :is([class~="text-cyan-300"],[class^="text-cyan-300/"],[class*=" text-cyan-300/"]),
+  :is([class~="text-cyan-400"],[class^="text-cyan-400/"],[class*=" text-cyan-400/"]),
+  :is([class~="text-cyan-500"],[class^="text-cyan-500/"],[class*=" text-cyan-500/"]),
+  :is([class~="text-cyan-600"],[class^="text-cyan-600/"],[class*=" text-cyan-600/"]),
+  :is([class~="text-[#38bdf8]"],[class^="text-[#38bdf8]/"],[class*=" text-[#38bdf8]/"])) { color: #075985; }
+html.light :is(
+  :is([class~="text-indigo-300"],[class^="text-indigo-300/"],[class*=" text-indigo-300/"]),
+  :is([class~="text-indigo-400"],[class^="text-indigo-400/"],[class*=" text-indigo-400/"]),
+  :is([class~="text-indigo-500"],[class^="text-indigo-500/"],[class*=" text-indigo-500/"]),
+  :is([class~="text-indigo-600"],[class^="text-indigo-600/"],[class*=" text-indigo-600/"]),
+  :is([class~="text-indigo-700"],[class^="text-indigo-700/"],[class*=" text-indigo-700/"]),
+  :is([class~="text-violet-300"],[class^="text-violet-300/"],[class*=" text-violet-300/"]),
+  :is([class~="text-violet-400"],[class^="text-violet-400/"],[class*=" text-violet-400/"]),
+  :is([class~="text-violet-500"],[class^="text-violet-500/"],[class*=" text-violet-500/"]),
+  :is([class~="text-violet-600"],[class^="text-violet-600/"],[class*=" text-violet-600/"])) { color: #4338ca; }
+html.light :is(
+  :is([class~="text-rose-200"],[class^="text-rose-200/"],[class*=" text-rose-200/"]),
+  :is([class~="text-rose-300"],[class^="text-rose-300/"],[class*=" text-rose-300/"]),
+  :is([class~="text-rose-400"],[class^="text-rose-400/"],[class*=" text-rose-400/"]),
+  :is([class~="text-rose-500"],[class^="text-rose-500/"],[class*=" text-rose-500/"]),
+  :is([class~="text-rose-600"],[class^="text-rose-600/"],[class*=" text-rose-600/"]),
+  :is([class~="text-rose-700"],[class^="text-rose-700/"],[class*=" text-rose-700/"]),
+  :is([class~="text-red-300"],[class^="text-red-300/"],[class*=" text-red-300/"]),
+  :is([class~="text-red-400"],[class^="text-red-400/"],[class*=" text-red-400/"]),
+  :is([class~="text-red-500"],[class^="text-red-500/"],[class*=" text-red-500/"]),
+  :is([class~="text-red-600"],[class^="text-red-600/"],[class*=" text-red-600/"])) { color: #be123c; }
+html.light :is(
+  :is([class~="text-amber-200"],[class^="text-amber-200/"],[class*=" text-amber-200/"]),
+  :is([class~="text-amber-300"],[class^="text-amber-300/"],[class*=" text-amber-300/"]),
+  :is([class~="text-amber-400"],[class^="text-amber-400/"],[class*=" text-amber-400/"]),
+  :is([class~="text-amber-500"],[class^="text-amber-500/"],[class*=" text-amber-500/"]),
+  :is([class~="text-amber-600"],[class^="text-amber-600/"],[class*=" text-amber-600/"]),
+  :is([class~="text-amber-700"],[class^="text-amber-700/"],[class*=" text-amber-700/"]),
+  :is([class~="text-orange-300"],[class^="text-orange-300/"],[class*=" text-orange-300/"]),
+  :is([class~="text-orange-400"],[class^="text-orange-400/"],[class*=" text-orange-400/"]),
+  :is([class~="text-orange-500"],[class^="text-orange-500/"],[class*=" text-orange-500/"]),
+  :is([class~="text-orange-600"],[class^="text-orange-600/"],[class*=" text-orange-600/"])) { color: #92400e; }
+/* text-white / text-stone-950 are deliberately NOT remapped: they sit
+   on saturated emerald/gold buttons, palette swatches and photos. */
 
-/* Input placeholders: readable grey-green on white, never near-black.
-   Covers both placeholder-stone-500 and placeholder:text-stone-500. */
+/* ---- Borders, dividers, fill, placeholders, form controls ---- */
+html.light :is(
+  :is([class~="border-stone-800"],[class^="border-stone-800/"],[class*=" border-stone-800/"]),
+  :is([class~="border-stone-900"],[class^="border-stone-900/"],[class*=" border-stone-900/"])) { border-color: #d7e1d9; }
+html.light :is(
+  :is([class~="border-stone-700"],[class^="border-stone-700/"],[class*=" border-stone-700/"])) { border-color: #bccfc2; }
+html.light :is(
+  :is([class~="border-stone-600"],[class^="border-stone-600/"],[class*=" border-stone-600/"])) { border-color: #9db3a5; }
+html.light :is(
+  :is([class~="border-emerald-800"],[class^="border-emerald-800/"],[class*=" border-emerald-800/"]),
+  :is([class~="border-emerald-900"],[class^="border-emerald-900/"],[class*=" border-emerald-900/"])) { border-color: #a9d3bb; }
+html.light :is(
+  :is([class~="border-sky-800"],[class^="border-sky-800/"],[class*=" border-sky-800/"])) { border-color: #a8cbe0; }
+html.light :is(
+  :is([class~="border-indigo-800"],[class^="border-indigo-800/"],[class*=" border-indigo-800/"]),
+  :is([class~="border-violet-800"],[class^="border-violet-800/"],[class*=" border-violet-800/"])) { border-color: #b9bce8; }
+html.light :is(
+  :is([class~="border-rose-800"],[class^="border-rose-800/"],[class*=" border-rose-800/"]),
+  :is([class~="border-red-800"],[class^="border-red-800/"],[class*=" border-red-800/"])) { border-color: #efb3c0; }
+html.light :is(
+  :is([class~="border-amber-800"],[class^="border-amber-800/"],[class*=" border-amber-800/"]),
+  :is([class~="border-orange-800"],[class^="border-orange-800/"],[class*=" border-orange-800/"])) { border-color: #e5cfa3; }
+html.light :is(
+  :is([class~="border-teal-800"],[class^="border-teal-800/"],[class*=" border-teal-800/"])) { border-color: #99d5cc; }
+html.light :is(
+  :is([class~="divide-stone-800"],[class^="divide-stone-800/"],[class*=" divide-stone-800/"]),
+  :is([class~="divide-stone-700"],[class^="divide-stone-700/"],[class*=" divide-stone-700/"])) > :not([hidden]) ~ :not([hidden]) { border-color: #d7e1d9; }
+/* Filled bookmark: emerald-400 fill is too pale on a light chip.
+   fill-stone-950 (play icon on gold) stays dark. */
+html.light :is(
+  :is([class~="fill-emerald-400"],[class^="fill-emerald-400/"],[class*=" fill-emerald-400/"]),
+  :is([class~="fill-[#c5a059]"],[class^="fill-[#c5a059]/"],[class*=" fill-[#c5a059]/"])) { fill: #006a4e; }
 html.light input::placeholder,
 html.light textarea::placeholder,
-html.light [class*="placeholder:text-stone-500"]::placeholder { color: #5f7163; }
+html.light [class~="placeholder-stone-500"]::placeholder,
+html.light [class~="placeholder:text-stone-500"]::placeholder { color: #5f7163; }
+html.light input,
+html.light select,
+html.light textarea { color: #16211a; }
+
+/* ---- Variant states (hover / group-hover / focus / first-letter) ----
+   Remapped only in their real state, with enough specificity to beat
+   the resting remap above — previously hover/focus were dead in light
+   mode because the substring remap out-specified the Tailwind variant
+   and also applied the hover colour at rest. */
+html.light :is(
+  :is([class~="hover:bg-stone-700"],[class^="hover:bg-stone-700/"],[class*=" hover:bg-stone-700/"]),
+  :is([class~="hover:bg-stone-800"],[class^="hover:bg-stone-800/"],[class*=" hover:bg-stone-800/"]),
+  :is([class~="hover:bg-stone-900"],[class^="hover:bg-stone-900/"],[class*=" hover:bg-stone-900/"]),
+  :is([class~="hover:bg-[#121c16]"],[class^="hover:bg-[#121c16]/"],[class*=" hover:bg-[#121c16]/"])):hover { background-color: #dcebe0; }
+html.light :is(
+  :is([class~="hover:bg-emerald-950"],[class^="hover:bg-emerald-950/"],[class*=" hover:bg-emerald-950/"]),
+  :is([class~="hover:bg-emerald-900"],[class^="hover:bg-emerald-900/"],[class*=" hover:bg-emerald-900/"])):hover { background-color: #cdeed9; }
+html.light :is(
+  :is([class~="hover:bg-sky-950"],[class^="hover:bg-sky-950/"],[class*=" hover:bg-sky-950/"]),
+  :is([class~="hover:bg-sky-900"],[class^="hover:bg-sky-900/"],[class*=" hover:bg-sky-900/"])):hover { background-color: #cfe6f5; }
+html.light :is(
+  :is([class~="hover:bg-indigo-950"],[class^="hover:bg-indigo-950/"],[class*=" hover:bg-indigo-950/"]),
+  :is([class~="hover:bg-indigo-900"],[class^="hover:bg-indigo-900/"],[class*=" hover:bg-indigo-900/"])):hover { background-color: #d8d8f0; }
+html.light :is(
+  :is([class~="hover:bg-amber-950"],[class^="hover:bg-amber-950/"],[class*=" hover:bg-amber-950/"]),
+  :is([class~="hover:bg-amber-900"],[class^="hover:bg-amber-900/"],[class*=" hover:bg-amber-900/"])):hover { background-color: #eed9ae; }
+html.light :is(
+  :is([class~="hover:bg-rose-950"],[class^="hover:bg-rose-950/"],[class*=" hover:bg-rose-950/"]),
+  :is([class~="hover:bg-rose-900"],[class^="hover:bg-rose-900/"],[class*=" hover:bg-rose-900/"])):hover { background-color: #f6d3da; }
+html.light :is(
+  :is([class~="hover:bg-white"],[class^="hover:bg-white/"],[class*=" hover:bg-white/"])):hover { background-color: #e3ede5; }
+html.light :is(
+  :is([class~="hover:text-white"],[class^="hover:text-white/"],[class*=" hover:text-white/"]),
+  :is([class~="hover:text-stone-200"],[class^="hover:text-stone-200/"],[class*=" hover:text-stone-200/"]),
+  :is([class~="hover:text-stone-300"],[class^="hover:text-stone-300/"],[class*=" hover:text-stone-300/"])):hover { color: #0b3d2c; }
+html.light :is(
+  :is([class~="hover:text-[#c5a059]"],[class^="hover:text-[#c5a059]/"],[class*=" hover:text-[#c5a059]/"])):hover { color: #7d5f22; }
+html.light :is(
+  :is([class~="hover:text-emerald-400"],[class^="hover:text-emerald-400/"],[class*=" hover:text-emerald-400/"])):hover { color: #006a4e; }
+html.light :is(
+  :is([class~="hover:text-rose-300"],[class^="hover:text-rose-300/"],[class*=" hover:text-rose-300/"]),
+  :is([class~="hover:text-rose-400"],[class^="hover:text-rose-400/"],[class*=" hover:text-rose-400/"])):hover { color: #be123c; }
+html.light :is(
+  :is([class~="hover:border-stone-700"],[class^="hover:border-stone-700/"],[class*=" hover:border-stone-700/"])):hover { border-color: #7fae92; }
+html.light :is(
+  :is([class~="hover:border-emerald-700"],[class^="hover:border-emerald-700/"],[class*=" hover:border-emerald-700/"])):hover { border-color: #047857; }
+html.light :is(
+  :is([class~="hover:border-sky-700"],[class^="hover:border-sky-700/"],[class*=" hover:border-sky-700/"])):hover { border-color: #0369a1; }
+html.light :is(
+  :is([class~="hover:border-amber-700"],[class^="hover:border-amber-700/"],[class*=" hover:border-amber-700/"])):hover { border-color: #b45309; }
+html.light :is(
+  :is([class~="hover:border-rose-800"],[class^="hover:border-rose-800/"],[class*=" hover:border-rose-800/"])):hover { border-color: #9f1239; }
+html.light :is(
+  :is([class~="hover:border-[#c5a059]"],[class^="hover:border-[#c5a059]/"],[class*=" hover:border-[#c5a059]/"])):hover { border-color: #a8843c; }
+html.light .group:is(:hover,:focus-within) :is(
+  :is([class~="group-hover:text-[#c5a059]"],[class^="group-hover:text-[#c5a059]/"],[class*=" group-hover:text-[#c5a059]/"])) { color: #7d5f22; }
+html.light .group:is(:hover,:focus-within) :is(
+  :is([class~="group-hover:text-white"],[class^="group-hover:text-white/"],[class*=" group-hover:text-white/"])) { color: #0b3d2c; }
+html.light .group:is(:hover,:focus-within) :is(
+  :is([class~="group-hover:border-[#c5a059]"],[class^="group-hover:border-[#c5a059]/"],[class*=" group-hover:border-[#c5a059]/"])) { border-color: #a8843c; }
+/* Search/input focus: gold border must actually show in light mode
+   (the resting border remap used to swallow it). */
+html.light :is(
+  :is([class~="focus:border-[#c5a059]"],[class^="focus:border-[#c5a059]/"],[class*=" focus:border-[#c5a059]/"])):focus { border-color: #a8843c; }
+html.light [class~="first-letter:text-[#c5a059]"]::first-letter { color: #7d5f22; }
+
+/* ---- bg-black panels and image wells ----
+   A bg-black surface that is NOT on a photo becomes a light surface,
+   so its (remapped dark) text is readable: compare rows, modal image
+   wells, palette hex chip on a light swatch. Excluded, and therefore
+   kept dark with light text via the dark-context rules below:
+   modal backdrops (.fixed), chips that are absolute or inside an
+   absolute wrapper (photo badges/favourites/era tags), and anything
+   inside a semantic dark context. */
+html.light :is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])):not(.absolute):not(.fixed):not(.keep-dark):not(.absolute *):not(.keep-dark *):not(.photo-overlay *):not(.guide-panel *):not(.radar-panel *) { background-color: #eef3ef; }
+
+/* ---- Dark contexts: keep light-on-dark readable in light mode ---- */
+/* Dark-context text: semantic contexts (self + descendants), legacy
+   photo chips (self + descendants — self was the bug: a self-absolute
+   bg-black chip got dark text on black), accent badges, and absolute
+   bottom text blocks over photo gradients. */
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-stone-100"],[class^="text-stone-100/"],[class*=" text-stone-100/"]),
+  :is([class~="text-stone-200"],[class^="text-stone-200/"],[class*=" text-stone-200/"]),
+  :is([class~="text-white"],[class^="text-white/"],[class*=" text-white/"])) { color: #f5f5f4; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-stone-300"],[class^="text-stone-300/"],[class*=" text-stone-300/"])) { color: #e7e5e4; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-stone-400"],[class^="text-stone-400/"],[class*=" text-stone-400/"])) { color: #d6d3d1; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-stone-500"],[class^="text-stone-500/"],[class*=" text-stone-500/"]),
+  :is([class~="text-stone-600"],[class^="text-stone-600/"],[class*=" text-stone-600/"])) { color: #a8a29e; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-[#c5a059]"],[class^="text-[#c5a059]/"],[class*=" text-[#c5a059]/"]),
+  :is([class~="text-[#d4af37]"],[class^="text-[#d4af37]/"],[class*=" text-[#d4af37]/"])) { color: #e8c87a; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-emerald-200"],[class^="text-emerald-200/"],[class*=" text-emerald-200/"]),
+  :is([class~="text-emerald-300"],[class^="text-emerald-300/"],[class*=" text-emerald-300/"]),
+  :is([class~="text-emerald-400"],[class^="text-emerald-400/"],[class*=" text-emerald-400/"]),
+  :is([class~="text-emerald-500"],[class^="text-emerald-500/"],[class*=" text-emerald-500/"]),
+  :is([class~="text-emerald-600"],[class^="text-emerald-600/"],[class*=" text-emerald-600/"]),
+  :is([class~="text-emerald-700"],[class^="text-emerald-700/"],[class*=" text-emerald-700/"]),
+  :is([class~="text-teal-300"],[class^="text-teal-300/"],[class*=" text-teal-300/"]),
+  :is([class~="text-teal-400"],[class^="text-teal-400/"],[class*=" text-teal-400/"]),
+  :is([class~="text-teal-500"],[class^="text-teal-500/"],[class*=" text-teal-500/"]),
+  :is([class~="text-teal-600"],[class^="text-teal-600/"],[class*=" text-teal-600/"]),
+  :is([class~="text-[#22c55e]"],[class^="text-[#22c55e]/"],[class*=" text-[#22c55e]/"])) { color: #6ee7b7; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-sky-300"],[class^="text-sky-300/"],[class*=" text-sky-300/"]),
+  :is([class~="text-sky-400"],[class^="text-sky-400/"],[class*=" text-sky-400/"]),
+  :is([class~="text-sky-500"],[class^="text-sky-500/"],[class*=" text-sky-500/"]),
+  :is([class~="text-sky-600"],[class^="text-sky-600/"],[class*=" text-sky-600/"]),
+  :is([class~="text-sky-700"],[class^="text-sky-700/"],[class*=" text-sky-700/"]),
+  :is([class~="text-cyan-300"],[class^="text-cyan-300/"],[class*=" text-cyan-300/"]),
+  :is([class~="text-cyan-400"],[class^="text-cyan-400/"],[class*=" text-cyan-400/"]),
+  :is([class~="text-cyan-500"],[class^="text-cyan-500/"],[class*=" text-cyan-500/"]),
+  :is([class~="text-cyan-600"],[class^="text-cyan-600/"],[class*=" text-cyan-600/"]),
+  :is([class~="text-[#38bdf8]"],[class^="text-[#38bdf8]/"],[class*=" text-[#38bdf8]/"])) { color: #7dd3fc; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-indigo-300"],[class^="text-indigo-300/"],[class*=" text-indigo-300/"]),
+  :is([class~="text-indigo-400"],[class^="text-indigo-400/"],[class*=" text-indigo-400/"]),
+  :is([class~="text-indigo-500"],[class^="text-indigo-500/"],[class*=" text-indigo-500/"]),
+  :is([class~="text-indigo-600"],[class^="text-indigo-600/"],[class*=" text-indigo-600/"]),
+  :is([class~="text-indigo-700"],[class^="text-indigo-700/"],[class*=" text-indigo-700/"]),
+  :is([class~="text-violet-300"],[class^="text-violet-300/"],[class*=" text-violet-300/"]),
+  :is([class~="text-violet-400"],[class^="text-violet-400/"],[class*=" text-violet-400/"]),
+  :is([class~="text-violet-500"],[class^="text-violet-500/"],[class*=" text-violet-500/"]),
+  :is([class~="text-violet-600"],[class^="text-violet-600/"],[class*=" text-violet-600/"])) { color: #a5b4fc; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-rose-200"],[class^="text-rose-200/"],[class*=" text-rose-200/"]),
+  :is([class~="text-rose-300"],[class^="text-rose-300/"],[class*=" text-rose-300/"]),
+  :is([class~="text-rose-400"],[class^="text-rose-400/"],[class*=" text-rose-400/"]),
+  :is([class~="text-rose-500"],[class^="text-rose-500/"],[class*=" text-rose-500/"]),
+  :is([class~="text-rose-600"],[class^="text-rose-600/"],[class*=" text-rose-600/"]),
+  :is([class~="text-rose-700"],[class^="text-rose-700/"],[class*=" text-rose-700/"]),
+  :is([class~="text-red-300"],[class^="text-red-300/"],[class*=" text-red-300/"]),
+  :is([class~="text-red-400"],[class^="text-red-400/"],[class*=" text-red-400/"]),
+  :is([class~="text-red-500"],[class^="text-red-500/"],[class*=" text-red-500/"]),
+  :is([class~="text-red-600"],[class^="text-red-600/"],[class*=" text-red-600/"])) { color: #fda4af; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *,.absolute[class~="text-white"] *):is(
+  :is([class~="text-amber-200"],[class^="text-amber-200/"],[class*=" text-amber-200/"]),
+  :is([class~="text-amber-300"],[class^="text-amber-300/"],[class*=" text-amber-300/"]),
+  :is([class~="text-amber-400"],[class^="text-amber-400/"],[class*=" text-amber-400/"]),
+  :is([class~="text-amber-500"],[class^="text-amber-500/"],[class*=" text-amber-500/"]),
+  :is([class~="text-amber-600"],[class^="text-amber-600/"],[class*=" text-amber-600/"]),
+  :is([class~="text-amber-700"],[class^="text-amber-700/"],[class*=" text-amber-700/"]),
+  :is([class~="text-orange-300"],[class^="text-orange-300/"],[class*=" text-orange-300/"]),
+  :is([class~="text-orange-400"],[class^="text-orange-400/"],[class*=" text-orange-400/"]),
+  :is([class~="text-orange-500"],[class^="text-orange-500/"],[class*=" text-orange-500/"]),
+  :is([class~="text-orange-600"],[class^="text-orange-600/"],[class*=" text-orange-600/"])) { color: #fcd34d; }
+
+/* Dark-context surfaces: guide/radar islands and keep-dark chips keep
+   their dark surfaces (self + descendants); photo-overlay and legacy
+   bottom blocks keep descendant chips dark (their own background is
+   the photo/gradient and is left alone); legacy accent badges keep
+   their dark tint. bg-black chips keep their exact Tailwind opacity. */
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(:is(
+  :is([class~="bg-stone-950"],[class^="bg-stone-950/"],[class*=" bg-stone-950/"])),:is([class^="bg-[#0"],[class*=" bg-[#0"])) { background-color: #0a120e; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-stone-900"],[class^="bg-stone-900/"],[class*=" bg-stone-900/"]),
+  :is([class~="bg-[#121c16]"],[class^="bg-[#121c16]/"],[class*=" bg-[#121c16]/"])) { background-color: rgb(22 33 26 / 0.94); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-stone-800"],[class^="bg-stone-800/"],[class*=" bg-stone-800/"])) { background-color: #24352a; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-stone-700"],[class^="bg-stone-700/"],[class*=" bg-stone-700/"]),
+  :is([class~="bg-stone-600"],[class^="bg-stone-600/"],[class*=" bg-stone-600/"])) { background-color: #2f4638; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"])) { background-color: rgb(6 40 28 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-emerald-900"],[class^="bg-emerald-900/"],[class*=" bg-emerald-900/"])) { background-color: #064e3b; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"])) { background-color: rgb(8 47 73 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-sky-900"],[class^="bg-sky-900/"],[class*=" bg-sky-900/"])) { background-color: #0c4a6e; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"])) { background-color: rgb(30 27 75 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-indigo-900"],[class^="bg-indigo-900/"],[class*=" bg-indigo-900/"])) { background-color: #312e81; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-red-950"],[class^="bg-red-950/"],[class*=" bg-red-950/"])) { background-color: rgb(76 5 25 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-rose-900"],[class^="bg-rose-900/"],[class*=" bg-rose-900/"]),
+  :is([class~="bg-red-900"],[class^="bg-red-900/"],[class*=" bg-red-900/"])) { background-color: #881337; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-orange-950"],[class^="bg-orange-950/"],[class*=" bg-orange-950/"])) { background-color: rgb(69 26 3 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-amber-900"],[class^="bg-amber-900/"],[class*=" bg-amber-900/"]),
+  :is([class~="bg-orange-900"],[class^="bg-orange-900/"],[class*=" bg-orange-900/"])) { background-color: #78350f; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"])) { background-color: rgb(46 16 101 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-violet-900"],[class^="bg-violet-900/"],[class*=" bg-violet-900/"])) { background-color: #4c1d95; }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) { background-color: rgb(4 47 46 / 0.92); }
+html.light :is(.keep-dark,.keep-dark *,.guide-panel,.guide-panel *,.radar-panel,.radar-panel *,.photo-overlay *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *,.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="bg-teal-900"],[class^="bg-teal-900/"],[class*=" bg-teal-900/"])) { background-color: #134e4a; }
+html.light :is(.guide-panel,.radar-panel) :is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) { background-color: rgb(0 0 0 / 0.45); }
+html.light :is(.guide-panel,.radar-panel,.photo-overlay) :is([class^="bg-gradient-"],[class*=" bg-gradient-"]):not(.absolute) { --tw-gradient-from: #0c1610; --tw-gradient-via: #09120c; --tw-gradient-to: #070e0a; }
+
+/* Dark-context borders. */
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-stone-600"],[class^="border-stone-600/"],[class*=" border-stone-600/"]),
+  :is([class~="border-stone-700"],[class^="border-stone-700/"],[class*=" border-stone-700/"]),
+  :is([class~="border-stone-800"],[class^="border-stone-800/"],[class*=" border-stone-800/"]),
+  :is([class~="border-stone-900"],[class^="border-stone-900/"],[class*=" border-stone-900/"])) { border-color: #44403c; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-emerald-800"],[class^="border-emerald-800/"],[class*=" border-emerald-800/"]),
+  :is([class~="border-emerald-900"],[class^="border-emerald-900/"],[class*=" border-emerald-900/"])) { border-color: #065f46; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-sky-800"],[class^="border-sky-800/"],[class*=" border-sky-800/"])) { border-color: #075985; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-indigo-800"],[class^="border-indigo-800/"],[class*=" border-indigo-800/"]),
+  :is([class~="border-violet-800"],[class^="border-violet-800/"],[class*=" border-violet-800/"])) { border-color: #3730a3; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-rose-800"],[class^="border-rose-800/"],[class*=" border-rose-800/"]),
+  :is([class~="border-red-800"],[class^="border-red-800/"],[class*=" border-red-800/"])) { border-color: #9f1239; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-amber-800"],[class^="border-amber-800/"],[class*=" border-amber-800/"]),
+  :is([class~="border-orange-800"],[class^="border-orange-800/"],[class*=" border-orange-800/"])) { border-color: #92400e; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel,.insignia-well) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="border-teal-800"],[class^="border-teal-800/"],[class*=" border-teal-800/"])) { border-color: #115e59; }
+
+/* Dark-context hover/group-hover/fill/placeholder: islands and photo
+   chips hover like dark mode, not like a light panel. */
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:bg-stone-700"],[class^="hover:bg-stone-700/"],[class*=" hover:bg-stone-700/"]),
+  :is([class~="hover:bg-stone-800"],[class^="hover:bg-stone-800/"],[class*=" hover:bg-stone-800/"]),
+  :is([class~="hover:bg-stone-900"],[class^="hover:bg-stone-900/"],[class*=" hover:bg-stone-900/"]),
+  :is([class~="hover:bg-[#121c16]"],[class^="hover:bg-[#121c16]/"],[class*=" hover:bg-[#121c16]/"])):hover { background-color: #2b4233; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:bg-emerald-950"],[class^="hover:bg-emerald-950/"],[class*=" hover:bg-emerald-950/"]),
+  :is([class~="hover:bg-emerald-900"],[class^="hover:bg-emerald-900/"],[class*=" hover:bg-emerald-900/"])):hover { background-color: #065f46; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:bg-sky-950"],[class^="hover:bg-sky-950/"],[class*=" hover:bg-sky-950/"]),
+  :is([class~="hover:bg-sky-900"],[class^="hover:bg-sky-900/"],[class*=" hover:bg-sky-900/"])):hover { background-color: #075985; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:bg-indigo-950"],[class^="hover:bg-indigo-950/"],[class*=" hover:bg-indigo-950/"]),
+  :is([class~="hover:bg-indigo-900"],[class^="hover:bg-indigo-900/"],[class*=" hover:bg-indigo-900/"])):hover { background-color: #3730a3; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:bg-amber-950"],[class^="hover:bg-amber-950/"],[class*=" hover:bg-amber-950/"]),
+  :is([class~="hover:bg-amber-900"],[class^="hover:bg-amber-900/"],[class*=" hover:bg-amber-900/"])):hover { background-color: #92400e; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:bg-white"],[class^="hover:bg-white/"],[class*=" hover:bg-white/"])):hover { background-color: rgb(255 255 255 / 0.15); }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:text-white"],[class^="hover:text-white/"],[class*=" hover:text-white/"]),
+  :is([class~="hover:text-stone-200"],[class^="hover:text-stone-200/"],[class*=" hover:text-stone-200/"]),
+  :is([class~="hover:text-stone-300"],[class^="hover:text-stone-300/"],[class*=" hover:text-stone-300/"])):hover { color: #ffffff; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:text-[#c5a059]"],[class^="hover:text-[#c5a059]/"],[class*=" hover:text-[#c5a059]/"])):hover { color: #e8c87a; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:text-emerald-400"],[class^="hover:text-emerald-400/"],[class*=" hover:text-emerald-400/"])):hover { color: #6ee7b7; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:text-rose-300"],[class^="hover:text-rose-300/"],[class*=" hover:text-rose-300/"]),
+  :is([class~="hover:text-rose-400"],[class^="hover:text-rose-400/"],[class*=" hover:text-rose-400/"])):hover { color: #fda4af; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:border-stone-700"],[class^="hover:border-stone-700/"],[class*=" hover:border-stone-700/"])):hover { border-color: #c5a059; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:border-emerald-700"],[class^="hover:border-emerald-700/"],[class*=" hover:border-emerald-700/"])):hover { border-color: #34d399; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel),:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]),.absolute:is([class~="bottom-3"],[class~="bottom-4"],[class~="bottom-5"]) *):is(
+  :is([class~="hover:border-[#c5a059]"],[class^="hover:border-[#c5a059]/"],[class*=" hover:border-[#c5a059]/"])):hover { border-color: #e8c87a; }
+html.light :is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) .group:is(:hover,:focus-within) :is(
+  :is([class~="group-hover:text-white"],[class^="group-hover:text-white/"],[class*=" group-hover:text-white/"])),
+html.light .group:is(:hover,:focus-within) :is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) :is(
+  :is([class~="group-hover:text-white"],[class^="group-hover:text-white/"],[class*=" group-hover:text-white/"])) { color: #ffffff; }
+html.light :is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) .group:is(:hover,:focus-within) :is(
+  :is([class~="group-hover:text-[#c5a059]"],[class^="group-hover:text-[#c5a059]/"],[class*=" group-hover:text-[#c5a059]/"])),
+html.light .group:is(:hover,:focus-within) :is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) :is(
+  :is([class~="group-hover:text-[#c5a059]"],[class^="group-hover:text-[#c5a059]/"],[class*=" group-hover:text-[#c5a059]/"])) { color: #e8c87a; }
+html.light :is(:is(.keep-dark,.photo-overlay,.guide-panel,.radar-panel) *,:is(.absolute,.absolute *):is(
+  :is([class~="bg-black"],[class^="bg-black/"],[class*=" bg-black/"])) *,.absolute > :is(
+  :is([class~="bg-emerald-950"],[class^="bg-emerald-950/"],[class*=" bg-emerald-950/"]),
+  :is([class~="bg-sky-950"],[class^="bg-sky-950/"],[class*=" bg-sky-950/"]),
+  :is([class~="bg-indigo-950"],[class^="bg-indigo-950/"],[class*=" bg-indigo-950/"]),
+  :is([class~="bg-amber-950"],[class^="bg-amber-950/"],[class*=" bg-amber-950/"]),
+  :is([class~="bg-rose-950"],[class^="bg-rose-950/"],[class*=" bg-rose-950/"]),
+  :is([class~="bg-violet-950"],[class^="bg-violet-950/"],[class*=" bg-violet-950/"]),
+  :is([class~="bg-teal-950"],[class^="bg-teal-950/"],[class*=" bg-teal-950/"])) *):is(
+  :is([class~="fill-emerald-400"],[class^="fill-emerald-400/"],[class*=" fill-emerald-400/"])) { fill: #34d399; }
+html.light :is(.guide-panel,.radar-panel) input,
+html.light :is(.guide-panel,.radar-panel) select,
+html.light :is(.guide-panel,.radar-panel) textarea { color: #f5f5f4; }
+html.light :is(.guide-panel,.radar-panel) input::placeholder,
+html.light :is(.guide-panel,.radar-panel) textarea::placeholder { color: #a8a29e; }
 
 /* "No photo yet" placeholder artwork is a near-black SVG; in light mode
    invert it to a light panel with dark text/shield so placeholder cards
@@ -257,10 +1075,10 @@ html.light img[src*="equipment-no-photo"] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Phase 3 — one image system (ItemImage). Same theme, both modes:     */
-/* image wells are a deep green-black in dark, a soft green-grey in    */
-/* light, so contain-fitted uniforms/badges/schematics/placeholders    */
-/* never sit in a black hole or a glaring white box.                   */
+/* One image system (ItemImage). Same theme, both modes: image wells   */
+/* are a deep green-black in dark, a soft green-grey in light, so      */
+/* contain-fitted uniforms/badges/schematics/placeholders never sit    */
+/* in a black hole or a glaring white box.                             */
 /* ------------------------------------------------------------------ */
 .item-image { background-color: #0a120d; }
 html.light .item-image { background-color: #e9f0ea; }
@@ -281,7 +1099,7 @@ html.light .item-image--placeholder { background-color: #eef3ef; }
 .item-image--thumb .item-image__img { padding: 0; }
 .item-image__img { display: block; }
 
-/* Phase 5 shell: utilities that were used but never defined (Tailwind v4). */
+/* Shell utilities that were used but never defined (Tailwind v4). */
 .scrollbar-none { scrollbar-width: none; }
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-thin { scrollbar-width: thin; }
@@ -296,20 +1114,15 @@ html.light .item-image--placeholder { background-color: #eef3ef; }
   outline-offset: 2px;
   border-radius: 4px;
 }
+html.light :focus-visible { outline-color: #a8843c; }
 
 /* Selection readable in both modes (was white-on-pale-gold in light). */
 ::selection { background: #006a4e; color: #ffffff; }
 html.light ::selection { background: #006a4e; color: #ffffff; }
 
 /* Insignia well: pale-gold artwork needs a deep well in light mode too,
-   otherwise authentic SVG stripes wash out on white. */
+   otherwise authentic SVG stripes wash out on white. Its gold/green/sky
+   artwork colours are kept bright by the dark-context text rules above
+   (.insignia-well is a dark context); only the well itself is set here,
+   after the surface remap, so it cannot be lightened. */
 html.light .insignia-well { background-color: #12241a !important; border-color: #b9c8bd !important; }
-html.light .insignia-well .text-stone-400 { color: #d6d3d1 !important; }
-
-/* Light hover: substring remap flattened hover surfaces to the resting
-   colour; give hover a distinct, visible step. */
-html.light [class*="hover:bg-stone-900"]:hover,
-html.light [class*="hover:bg-stone-800"]:hover,
-html.light [class*="hover:bg-emerald-950"]:hover { background-color: #dcebe0 !important; }
-html.light [class*="hover:border-stone-700"]:hover,
-html.light [class*="hover:border-emerald-700"]:hover { border-color: #7fae92 !important; }

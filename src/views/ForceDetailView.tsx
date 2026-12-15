@@ -76,7 +76,7 @@ export const ForceDetailView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <button
           onClick={() => setActiveView('forces')}
-          className="flex items-center gap-1.5 text-xs text-stone-400 hover:text-white transition-colors cursor-pointer w-fit"
+          className="min-h-11 flex items-center gap-1.5 text-xs text-stone-400 hover:text-white transition-colors cursor-pointer w-fit"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to All Forces</span>
@@ -95,7 +95,7 @@ export const ForceDetailView: React.FC = () => {
               <button
                 key={svc.id}
                 onClick={() => navigateToForce(svc.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                className={`min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                   active
                     ? 'bg-[#c5a059] text-stone-950 font-bold'
                     : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
@@ -111,7 +111,7 @@ export const ForceDetailView: React.FC = () => {
             href={guide.atAGlance.officialPortal}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-800 text-xs text-[#c5a059] hover:border-[#c5a059]/60 transition-colors"
+            className="flex min-h-11 items-center gap-1 px-3 py-1.5 rounded-lg bg-stone-900 border border-stone-800 text-xs text-[#c5a059] hover:border-[#c5a059]/60 transition-colors"
           >
             <span>Official Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -121,7 +121,7 @@ export const ForceDetailView: React.FC = () => {
 
       {/* Force Header Hero Banner */}
       <div className="relative rounded-2xl overflow-hidden border border-stone-800 bg-[#090f0c]">
-        <div className="relative h-64 sm:h-80 overflow-hidden bg-stone-900">
+        <div className="relative h-[27rem] min-[420px]:h-96 sm:h-80 overflow-hidden bg-stone-900">
           <ItemImage
             variant="banner"
             src={force.bannerImage}
@@ -130,12 +130,12 @@ export const ForceDetailView: React.FC = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-black/55 to-black/20" />
 
-          <div className="absolute bottom-5 left-5 right-5 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-4">
             <div className="space-y-1 max-w-2xl">
               <div className="text-xs font-mono uppercase text-[#c5a059] tracking-wider">
                 Deep Service Guide · Bangladesh Armed Forces
               </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white font-display">
+              <h1 className="text-[1.7rem] leading-tight sm:text-4xl lg:text-5xl font-extrabold text-white font-display break-words">
                 {guide.name}
               </h1>
               <div className="text-base sm:text-lg font-display text-stone-300">{guide.nativeName}</div>
@@ -144,7 +144,7 @@ export const ForceDetailView: React.FC = () => {
               </p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-black/75 backdrop-blur-sm border border-stone-800 lg:text-right shrink-0">
+            <div className="p-3 sm:p-3.5 rounded-xl bg-black/75 backdrop-blur-sm border border-stone-800 lg:text-right shrink-0 max-w-full">
               <div className="text-[10px] font-mono text-stone-400 uppercase">Service Motto</div>
               <div className="text-xs font-semibold text-stone-100 italic mt-0.5">
                 &ldquo;{guide.atAGlance.motto}&rdquo;
@@ -157,7 +157,7 @@ export const ForceDetailView: React.FC = () => {
         </div>
 
         {/* Section Jump Strip */}
-        <div className="p-3 sm:px-5 bg-[#0c1410] border-t border-stone-800 flex items-center gap-2 overflow-x-auto text-xs scrollbar-none">
+        <div className="p-3 sm:px-5 bg-[#0c1410] border-t border-stone-800 flex items-center gap-2 overflow-x-auto overscroll-x-contain text-xs scrollbar-none">
           {[
             { id: 'guide-glance', label: '1. At a Glance' },
             { id: 'guide-have', label: '2. What We Have' },
@@ -169,7 +169,7 @@ export const ForceDetailView: React.FC = () => {
             <button
               key={sec.id}
               onClick={() => scrollToSection(sec.id)}
-              className="px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-emerald-950 text-stone-300 hover:text-[#c5a059] border border-stone-800 whitespace-nowrap transition-colors cursor-pointer"
+              className="min-h-11 px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-emerald-950 text-stone-300 hover:text-[#c5a059] border border-stone-800 whitespace-nowrap transition-colors cursor-pointer"
             >
               {sec.label}
             </button>
@@ -304,7 +304,7 @@ export const ForceDetailView: React.FC = () => {
           <div className="flex flex-wrap gap-1.5">
             <button
               onClick={() => setSelectedInventoryGroup('all')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+              className={`min-h-11 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                 selectedInventoryGroup === 'all'
                   ? 'bg-[#c5a059] text-stone-950 font-bold'
                   : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
@@ -316,7 +316,7 @@ export const ForceDetailView: React.FC = () => {
               <button
                 key={group.id}
                 onClick={() => setSelectedInventoryGroup(group.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`min-h-11 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   selectedInventoryGroup === group.id
                     ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700 font-semibold'
                     : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
@@ -588,7 +588,7 @@ export const ForceDetailView: React.FC = () => {
           </h2>
         </div>
 
-        <div className="flex items-center gap-2 border-b border-stone-800 overflow-x-auto pb-2 text-xs scrollbar-none">
+        <div className="flex items-center gap-2 border-b border-stone-800 overflow-x-auto overscroll-x-contain pb-2 text-xs scrollbar-none">
           {[
             { id: 'ranks', label: `Ranks (${forceRanks.length})`, icon: Award },
             { id: 'equipment', label: `Equipment (${forceEquipment.length})`, icon: Shield },
@@ -603,7 +603,7 @@ export const ForceDetailView: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition-all ${
+                className={`min-h-11 flex items-center gap-2 px-3.5 py-2 rounded-xl whitespace-nowrap cursor-pointer transition-all ${
                   isActive
                     ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                     : 'text-stone-400 hover:text-stone-200 hover:bg-stone-900'
@@ -631,7 +631,7 @@ export const ForceDetailView: React.FC = () => {
             </p>
             <button
               onClick={() => setActiveView('ranks')}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-xs text-[#c5a059] font-semibold cursor-pointer transition-colors"
+              className="min-h-11 flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-xs text-[#c5a059] font-semibold cursor-pointer transition-colors"
             >
               <span>Open the full Rank List · পদমর্যাদার তালিকা দেখুন</span>
               <ChevronRight className="w-3.5 h-3.5" />

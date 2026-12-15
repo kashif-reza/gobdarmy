@@ -31,7 +31,7 @@ export const ForcesView: React.FC = () => {
             <button
               key={f.id}
               onClick={() => navigateToForce(f.id)}
-              className="px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-emerald-950 border border-stone-800 hover:border-emerald-700/60 text-xs font-semibold text-stone-200 hover:text-[#c5a059] transition-colors cursor-pointer"
+              className="min-h-11 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-emerald-950 border border-stone-800 hover:border-emerald-700/60 text-xs font-semibold text-stone-200 hover:text-[#c5a059] transition-colors cursor-pointer"
             >
               {f.name.replace('Bangladesh ', '')} Guide
             </button>
@@ -132,7 +132,7 @@ export const ForcesView: React.FC = () => {
                 </span>
                 <button
                   onClick={() => navigateToForce(force.id)}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition-all cursor-pointer"
+                  className="min-h-11 flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-300 text-xs font-semibold transition-all cursor-pointer"
                 >
                   <span>Open Full Service Guide</span>
                   <ArrowRight className="w-4 h-4" />

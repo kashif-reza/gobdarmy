@@ -98,7 +98,7 @@ export const PhotoFilter: React.FC<Props> = ({ value, onChange, total, withPhoto
             key={o.key}
             onClick={() => onChange(o.key)}
             aria-pressed={value === o.key}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
+            className={`min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer transition-colors ${
               value === o.key
                 ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60 shadow-sm'
                 : 'text-stone-400 hover:text-stone-200'

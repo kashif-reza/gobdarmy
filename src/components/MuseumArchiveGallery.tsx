@@ -46,7 +46,7 @@ const CreditLine: React.FC<{ exhibit: ArchivalExhibit }> = ({ exhibit }) => (
       target="_blank"
       rel="noreferrer"
       onClick={(e) => e.stopPropagation()}
-      className="text-[#c5a059] hover:underline whitespace-nowrap"
+      className="text-[#c5a059] hover:underline whitespace-nowrap inline-block px-1 -mx-1 py-2 -my-2"
     >
       Source ↗
     </a>
@@ -104,7 +104,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
                 e.stopPropagation();
                 toggleFavorite(exhibit.id, 'exhibit', exhibit);
               }}
-              className={`p-1.5 rounded-lg border transition-colors ${
+              className={`min-h-11 min-w-11 p-1.5 rounded-lg border transition-colors ${
                 isFavorite(exhibit.id)
                   ? 'bg-[#c5a059]/20 border-[#c5a059] text-[#c5a059]'
                   : 'bg-stone-900 border-stone-800 text-stone-500 hover:text-stone-300'
@@ -128,13 +128,13 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
             />
 
             {/* Hover Inspect Overlay */}
-            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 [@media(hover:none)]:hidden">
               <button
                 onClick={(e) => {
                   e.stopPropagation();
                   onExamine(exhibit);
                 }}
-                className="px-3.5 py-1.5 rounded-lg bg-stone-900/95 border border-[#c5a059] text-xs font-semibold text-[#c5a059] flex items-center gap-1.5 shadow-xl hover:bg-[#c5a059] hover:text-stone-950 transition-colors"
+                className="min-h-11 px-3.5 py-1.5 rounded-lg bg-stone-900/95 border border-[#c5a059] text-xs font-semibold text-[#c5a059] flex items-center gap-1.5 shadow-xl hover:bg-[#c5a059] hover:text-stone-950 transition-colors"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
                 <span>Examine High-Res</span>
@@ -167,15 +167,15 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
             </div>
 
             {/* Flip Action Trigger Bar */}
-            <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between text-xs">
-              <span className="text-[11px] font-mono text-stone-500 flex items-center gap-1">
+            <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between gap-2 text-xs">
+              <span className="text-[11px] font-mono text-stone-500 flex items-center gap-1 min-w-0">
                 <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
-                <span className="truncate max-w-[130px]">{exhibit.locationOrUnit || 'Armed Forces'}</span>
+                <span className="truncate max-w-[110px] min-[420px]:max-w-[130px]">{exhibit.locationOrUnit || 'Armed Forces'}</span>
               </span>
 
               <button
                 onClick={handleFlip}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-[#c5a059]/20 text-[#c5a059] border border-stone-700/80 hover:border-[#c5a059] text-xs font-medium transition-all shadow-sm cursor-pointer"
+                className="min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900 hover:bg-[#c5a059]/20 text-[#c5a059] border border-stone-700/80 hover:border-[#c5a059] text-xs font-medium transition-all shadow-sm cursor-pointer"
                 title="Flip to read the story behind this image"
               >
                 <RotateCw className="w-3.5 h-3.5" />
@@ -200,7 +200,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
               </div>
               <button
                 onClick={handleFlip}
-                className="p-1 rounded bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors"
+                className="min-h-11 min-w-11 p-1 rounded bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors"
                 title="Flip back to image"
               >
                 <RotateCw className="w-3.5 h-3.5 text-[#c5a059]" />
@@ -243,7 +243,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
                 e.stopPropagation();
                 onExamine(exhibit);
               }}
-              className="text-xs text-[#c5a059] hover:underline font-medium flex items-center gap-1"
+              className="min-h-11 text-xs text-[#c5a059] hover:underline font-medium flex items-center gap-1"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>Full Exhibition View</span>
@@ -251,7 +251,7 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
 
             <button
               onClick={handleFlip}
-              className="px-3 py-1.5 rounded-lg bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+              className="min-h-11 px-3 py-1.5 rounded-lg bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
             >
               <RotateCw className="w-3.5 h-3.5" />
               <span>Flip Back</span>
@@ -477,12 +477,12 @@ export const MuseumArchiveGallery: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by photo title, hardware (e.g. MiG-29, SWADS, BMA, Cheetahs), accession code, or unit..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-stone-900 border border-stone-700/80 text-stone-200 placeholder:text-stone-500 text-xs sm:text-sm focus:outline-none focus:border-[#c5a059] transition-colors"
+              className="w-full min-h-11 pl-10 pr-16 py-2.5 rounded-xl bg-stone-900 border border-stone-700/80 text-stone-200 placeholder:text-stone-500 text-base sm:text-sm focus:outline-none focus:border-[#c5a059] transition-colors"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200 text-xs"
+                className="min-h-11 absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-200 text-xs"
               >
                 Clear
               </button>
@@ -493,7 +493,7 @@ export const MuseumArchiveGallery: React.FC = () => {
             <div className="flex rounded-lg bg-stone-900 p-1 border border-stone-800">
               <button
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-md text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`min-h-11 min-w-11 p-1.5 rounded-md text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-[#c5a059] text-stone-950 font-bold'
                     : 'text-stone-400 hover:text-stone-200'
@@ -505,7 +505,7 @@ export const MuseumArchiveGallery: React.FC = () => {
               </button>
               <button
                 onClick={() => setViewMode('curator')}
-                className={`p-1.5 rounded-md text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`min-h-11 min-w-11 p-1.5 rounded-md text-xs flex items-center gap-1.5 transition-colors cursor-pointer ${
                   viewMode === 'curator'
                     ? 'bg-[#c5a059] text-stone-950 font-bold'
                     : 'text-stone-400 hover:text-stone-200'
@@ -532,7 +532,7 @@ export const MuseumArchiveGallery: React.FC = () => {
                 soundEngine.playClick();
                 setSelectedForce(f.id);
               }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+              className={`min-h-11 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 selectedForce === f.id
                   ? 'bg-[#c5a059] text-stone-950 font-bold shadow-md'
                   : 'bg-stone-900 text-stone-300 hover:bg-stone-800 border border-stone-800'
@@ -544,7 +544,7 @@ export const MuseumArchiveGallery: React.FC = () => {
         </div>
 
         {/* Categories scrollable pill tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain pb-1 scrollbar-none">
           <span className="text-[11px] font-mono uppercase text-stone-500 mr-1 shrink-0">
             Category:
           </span>
@@ -555,7 +555,7 @@ export const MuseumArchiveGallery: React.FC = () => {
                 soundEngine.playClick();
                 setSelectedCategory(c.id);
               }}
-              className={`px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
+              className={`min-h-11 px-3 py-1 rounded-lg text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                 selectedCategory === c.id
                   ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/70 font-semibold'
                   : 'bg-stone-900/80 text-stone-400 hover:text-stone-200 border border-stone-800/80'
@@ -567,7 +567,7 @@ export const MuseumArchiveGallery: React.FC = () => {
         </div>
 
         {/* Era selector strip */}
-        <div className="flex items-center gap-2 overflow-x-auto pt-1 border-t border-stone-800/80 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto overscroll-x-contain pt-1 border-t border-stone-800/80 scrollbar-none">
           <span className="text-[11px] font-mono uppercase text-stone-500 mr-1 shrink-0">
             Timeline Era:
           </span>
@@ -578,7 +578,7 @@ export const MuseumArchiveGallery: React.FC = () => {
                 soundEngine.playClick();
                 setSelectedEra(era.id);
               }}
-              className={`px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap transition-colors cursor-pointer shrink-0 font-mono ${
+              className={`min-h-11 px-2.5 py-1 rounded-md text-[11px] whitespace-nowrap transition-colors cursor-pointer shrink-0 font-mono ${
                 selectedEra === era.id
                   ? 'bg-amber-950 text-amber-300 border border-amber-700/70 font-bold'
                   : 'text-stone-400 hover:text-stone-200'
@@ -604,7 +604,7 @@ export const MuseumArchiveGallery: React.FC = () => {
                 setSelectedEra('all');
                 setSearchQuery('');
               }}
-              className="text-xs text-[#c5a059] hover:underline cursor-pointer"
+              className="min-h-11 text-xs text-[#c5a059] hover:underline cursor-pointer"
             >
               Reset All Filters
             </button>
@@ -625,7 +625,7 @@ export const MuseumArchiveGallery: React.FC = () => {
                 setSelectedEra('all');
                 setSearchQuery('');
               }}
-              className="px-4 py-2 rounded-xl bg-[#c5a059] text-stone-950 font-bold text-xs"
+              className="min-h-11 px-4 py-2 rounded-xl bg-[#c5a059] text-stone-950 font-bold text-xs"
             >
               Show All {archivalExhibits.length} Exhibits
             </button>

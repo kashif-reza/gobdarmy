@@ -428,21 +428,21 @@ export const ThreeRadarCanvas: React.FC = () => {
   return (
     <div className="radar-panel relative w-full h-[480px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 overflow-hidden shadow-2xl">
       {/* Three.js Canvas Mount */}
-      <div ref={mountRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing" />
+      <div ref={mountRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-pan-y [&>canvas]:touch-pan-y" />
 
       {/* Top Telemetry Overlay (Header HUD) */}
-      <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
-        <div className="flex items-center gap-3">
+      <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-start sm:items-center justify-between gap-2 pointer-events-none z-10">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="p-1.5 rounded-lg bg-emerald-950/80 border border-emerald-800/50 text-[#c5a059]">
             <Crosshair className="w-4 h-4 text-emerald-400" />
           </div>
           <div>
             <div className="text-xs uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
-              <span>TACTICAL RADAR SURVEILLANCE GRID</span>
-              <span className="text-stone-500 font-normal">·</span>
-              <span className="text-stone-400 font-mono text-[11px]">RANGE: 320 KM</span>
+              <span className="truncate">TACTICAL RADAR SURVEILLANCE GRID</span>
+              <span className="hidden sm:inline text-stone-500 font-normal">·</span>
+              <span className="hidden sm:inline text-stone-400 font-mono text-[11px]">RANGE: 320 KM</span>
             </div>
-            <div className="text-[11px] text-stone-400 font-mono">
+            <div className="hidden min-[420px]:block text-[11px] text-stone-400 font-mono">
               INTERACTIVE 3D SECTOR COVERAGE · DRAG TO ROTATE
             </div>
           </div>
@@ -451,7 +451,7 @@ export const ThreeRadarCanvas: React.FC = () => {
         <div className="pointer-events-auto flex items-center gap-2">
           <button
             onClick={resetView}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-xs text-stone-200 transition-colors shadow-sm"
+            className="min-h-11 flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-xs text-stone-200 transition-colors shadow-sm"
             title="Reset Radar Orientation"
           >
             <RotateCcw className="w-3.5 h-3.5 text-[#c5a059]" />
@@ -462,7 +462,7 @@ export const ThreeRadarCanvas: React.FC = () => {
 
       {/* Inspector Card (when node selected) */}
       {selectedNode && (
-        <div className="absolute top-16 right-4 max-w-sm w-full bg-[#090f0c]/95 border border-emerald-800/70 p-4 rounded-xl shadow-2xl z-20 text-left backdrop-blur-none animate-fadeIn">
+        <div className="absolute top-16 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-sm sm:w-full max-h-[calc(100%-9rem)] overflow-y-auto overscroll-contain bg-[#090f0c]/95 border border-emerald-800/70 p-4 rounded-xl shadow-2xl z-20 text-left backdrop-blur-none animate-fadeIn">
           <div className="flex items-start justify-between gap-2 border-b border-stone-800/80 pb-2.5 mb-2.5">
             <div>
               <div className="text-[10px] uppercase font-mono tracking-wider text-emerald-400">
@@ -473,14 +473,14 @@ export const ThreeRadarCanvas: React.FC = () => {
             </div>
             <button
               onClick={() => setSelectedNode(null)}
-              className="text-stone-400 hover:text-white text-xs px-2 py-1 rounded bg-stone-800"
+              className="text-stone-400 hover:text-white text-xs px-2 py-1 min-h-11 min-w-11 flex items-center justify-center shrink-0 rounded bg-stone-800" aria-label="Close inspector"
             >
               ✕
             </button>
           </div>
 
           <div className="space-y-2 text-xs">
-            <div className="flex items-center justify-between text-stone-300">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 text-stone-300">
               <span className="text-stone-500">Coordinates:</span>
               <span className="font-mono text-emerald-400">{selectedNode.coordinates}</span>
             </div>
@@ -510,7 +510,7 @@ export const ThreeRadarCanvas: React.FC = () => {
         <div className="flex justify-center">
           <button
             onClick={() => setIsDockCollapsed(!isDockCollapsed)}
-            className="flex items-center gap-1 px-3 py-1 bg-stone-900/95 hover:bg-stone-800 border border-b-0 border-stone-700/80 text-[11px] text-stone-300 rounded-t-lg transition-colors cursor-pointer"
+            className="min-h-11 flex items-center gap-1 px-3 py-1 bg-stone-900/95 hover:bg-stone-800 border border-b-0 border-stone-700/80 text-[11px] text-stone-300 rounded-t-lg transition-colors cursor-pointer"
           >
             {isDockCollapsed ? (
               <>
@@ -533,31 +533,31 @@ export const ThreeRadarCanvas: React.FC = () => {
               <span className="text-[11px] text-stone-400 uppercase font-mono mr-1">Sector:</span>
               <button
                 onClick={() => focusSector('all')}
-                className="px-2.5 py-1 text-xs rounded bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
+                className="min-h-11 px-2.5 py-1 text-xs rounded bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
               >
                 All Grid
               </button>
               <button
                 onClick={() => focusSector('dhaka')}
-                className="px-2.5 py-1 text-xs rounded bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-800/50 transition-colors"
+                className="min-h-11 px-2.5 py-1 text-xs rounded bg-emerald-950 hover:bg-emerald-900 text-emerald-300 border border-emerald-800/50 transition-colors"
               >
                 Dhaka GHQ
               </button>
               <button
                 onClick={() => focusSector('chattogram')}
-                className="px-2.5 py-1 text-xs rounded bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-800/50 transition-colors"
+                className="min-h-11 px-2.5 py-1 text-xs rounded bg-sky-950 hover:bg-sky-900 text-sky-300 border border-sky-800/50 transition-colors"
               >
                 Navy Fleet
               </button>
               <button
                 onClick={() => focusSector('baf')}
-                className="px-2.5 py-1 text-xs rounded bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-800/50 transition-colors"
+                className="min-h-11 px-2.5 py-1 text-xs rounded bg-indigo-950 hover:bg-indigo-900 text-indigo-300 border border-indigo-800/50 transition-colors"
               >
                 Air Intercept
               </button>
               <button
                 onClick={() => focusSector('un')}
-                className="px-2.5 py-1 text-xs rounded bg-amber-950 hover:bg-amber-900 text-amber-300 border border-amber-800/50 transition-colors"
+                className="min-h-11 px-2.5 py-1 text-xs rounded bg-amber-950 hover:bg-amber-900 text-amber-300 border border-amber-800/50 transition-colors"
               >
                 UN Vector
               </button>
@@ -568,19 +568,19 @@ export const ThreeRadarCanvas: React.FC = () => {
               <span className="text-stone-400 text-[11px] font-mono">Sweep:</span>
               <button
                 onClick={() => setRadarSpeed(0.5)}
-                className={`px-2 py-0.5 rounded text-[11px] ${radarSpeed === 0.5 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
+                className={`min-h-11 px-2 py-0.5 rounded text-[11px] ${radarSpeed === 0.5 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
               >
                 0.5×
               </button>
               <button
                 onClick={() => setRadarSpeed(1.0)}
-                className={`px-2 py-0.5 rounded text-[11px] ${radarSpeed === 1.0 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
+                className={`min-h-11 px-2 py-0.5 rounded text-[11px] ${radarSpeed === 1.0 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
               >
                 1.0×
               </button>
               <button
                 onClick={() => setRadarSpeed(2.0)}
-                className={`px-2 py-0.5 rounded text-[11px] ${radarSpeed === 2.0 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
+                className={`min-h-11 px-2 py-0.5 rounded text-[11px] ${radarSpeed === 2.0 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
               >
                 2.0×
               </button>

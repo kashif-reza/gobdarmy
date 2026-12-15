@@ -57,7 +57,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         )}
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
-          className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer ml-auto"
+          className="min-h-11 min-w-11 p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer ml-auto"
           title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
           aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
@@ -70,7 +70,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         {/* Main Dashboard */}
         <button
           onClick={() => setActiveView('dashboard')}
-          className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+          className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
             activeView === 'dashboard'
               ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
               : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -95,7 +95,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
               if (el) el.scrollIntoView({ behavior: 'smooth' });
             }
           }}
-          className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-stone-300 hover:bg-stone-900 hover:text-white"
+          className="min-h-11 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer text-stone-300 hover:bg-stone-900 hover:text-white"
           title="3D Army Guide — Commander Tanvir"
         >
           <div className="flex items-center gap-3">
@@ -112,7 +112,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         {/* Cinematic Personnel Experience */}
         <button
           onClick={() => setActiveView('personnel')}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+          className={`min-h-11 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
             activeView === 'personnel'
               ? 'bg-[#c5a059]/20 text-[#c5a059] border border-[#c5a059]/60 font-semibold'
               : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -133,7 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
         {/* Historical Archive & Museum Gallery */}
         <button
           onClick={() => setActiveView('archive')}
-          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+          className={`min-h-11 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
             activeView === 'archive'
               ? 'bg-[#c5a059]/20 text-[#c5a059] border border-[#c5a059]/60 font-semibold'
               : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -161,7 +161,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           <div className="space-y-0.5 mt-1">
             <button
               onClick={() => handleForceClick('army')}
-              className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'force-detail' && selectedForceId === 'army'
                   ? 'bg-emerald-950 text-emerald-300 font-semibold border border-emerald-800/50'
                   : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
@@ -174,7 +174,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => handleForceClick('navy')}
-              className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'force-detail' && selectedForceId === 'navy'
                   ? 'bg-sky-950 text-sky-300 font-semibold border border-sky-800/50'
                   : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
@@ -187,7 +187,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => handleForceClick('air-force')}
-              className={`w-full flex items-center gap-3 px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'force-detail' && selectedForceId === 'air-force'
                   ? 'bg-indigo-950 text-indigo-300 font-semibold border border-indigo-800/50'
                   : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'
@@ -210,7 +210,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           <div className="space-y-0.5 mt-1">
             <button
               onClick={() => setActiveView('ranks')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'ranks'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -223,7 +223,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('posts')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'posts'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -236,7 +236,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('uniforms')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'uniforms'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -249,7 +249,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('badges')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'badges'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -262,7 +262,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('equipment')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'equipment'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -275,7 +275,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('capabilities')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'capabilities'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -288,7 +288,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('history')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'history'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -301,7 +301,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('careers')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'careers'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -314,7 +314,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('simulator')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'simulator'
                   ? 'bg-rose-950/80 text-rose-200 border border-rose-700 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -336,7 +336,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
         <button
           onClick={() => setActiveView('explore')}
-          className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+          className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
             activeView === 'explore'
               ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
               : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -357,7 +357,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           <div className="space-y-0.5 mt-1">
             <button
               onClick={() => setActiveView('compare')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'compare'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -377,7 +377,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('favorites')}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'favorites'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-300 hover:bg-stone-900 hover:text-white'
@@ -397,7 +397,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
 
             <button
               onClick={() => setActiveView('about')}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
+              className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs transition-colors cursor-pointer ${
                 activeView === 'about'
                   ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
                   : 'text-stone-400 hover:bg-stone-900 hover:text-stone-200'

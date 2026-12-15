@@ -1521,7 +1521,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   // WebGL fallback — the guide text still works; only the 3D scene is gone
   if (webglError) {
     return (
-      <div className={`relative w-full ${heightClass} flex flex-col items-center justify-center gap-3 rounded-2xl bg-[#090f0c] border border-stone-800 p-6 text-center shadow-2xl`}>
+      <div className={`guide-panel relative w-full ${heightClass} flex flex-col items-center justify-center gap-3 rounded-2xl bg-[#090f0c] border border-stone-800 p-6 text-center shadow-2xl`}>
         <Shield className="w-10 h-10 text-[#c5a059]" />
         <p className="text-sm font-semibold text-stone-100">3D Army Guide unavailable on this device</p>
         <p className="text-xs text-stone-400 leading-relaxed max-w-sm">
@@ -1537,11 +1537,11 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   }
 
   return (
-    <div className={`relative w-full ${effectiveHeightClass} flex flex-col rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-2xl`}>
+    <div className={`guide-panel relative w-full ${effectiveHeightClass} flex flex-col rounded-2xl bg-[#090f0c] border border-stone-800 overflow-hidden shadow-2xl`}>
       {/* 3D Canvas Mount Point */}
       <div
         ref={mountRef}
-        className="w-full flex-1 cursor-grab active:cursor-grabbing select-none"
+        className="w-full flex-1 cursor-grab active:cursor-grabbing select-none touch-pan-y [&>canvas]:touch-pan-y"
         title="Click and drag to rotate Commander 360°"
       />
 
@@ -1576,20 +1576,21 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         <div className="flex items-center gap-1.5 pointer-events-auto">
           <button
             onClick={toggleAudio}
-            className={`p-1.5 rounded-lg border backdrop-blur-md transition-colors cursor-pointer ${
+            className={`min-h-11 min-w-11 p-1.5 rounded-lg border backdrop-blur-md transition-colors cursor-pointer ${
               isAudioMuted
                 ? 'bg-rose-950/80 border-rose-800 text-rose-300'
                 : 'bg-[#070b09]/80 border-stone-800 text-stone-300 hover:text-white'
             }`}
             title={isAudioMuted ? 'Unmute Audio' : 'Mute Tactical Audio'}
+            aria-label={isAudioMuted ? 'Unmute audio' : 'Mute audio'} aria-pressed={isAudioMuted}
           >
             {isAudioMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
 
           <button
             onClick={handleResetRotation}
-            className="p-1.5 rounded-lg bg-[#070b09]/80 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white backdrop-blur-md transition-colors cursor-pointer"
-            title="Reset to Front View"
+            className="min-h-11 min-w-11 p-1.5 rounded-lg bg-[#070b09]/80 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white backdrop-blur-md transition-colors cursor-pointer"
+            title="Reset to Front View" aria-label="Reset to front view"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -1598,9 +1599,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
       {/* Active Gesture Prompt Badge */}
       <div className="absolute bottom-16 sm:bottom-14 left-3 right-3 pointer-events-none flex justify-center">
-        <div className="px-3 py-1 rounded-full bg-black/75 border border-stone-800/80 backdrop-blur-md text-[11px] font-mono text-stone-300 flex items-center gap-2">
+        <div className="max-w-full px-3 py-1 rounded-full bg-black/75 border border-stone-800/80 backdrop-blur-md text-[11px] font-mono text-stone-300 flex items-center gap-2">
           <Radio className="w-3.5 h-3.5 text-[#c5a059]" />
-          <span>{activeGestureNote}</span>
+          <span className="min-w-0 break-words text-center">{activeGestureNote}</span>
         </div>
       </div>
 
@@ -1621,7 +1622,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                   }
                 }}
                 disabled={a.name === 'salute' && isSaluting}
-                className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                className={`min-h-11 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
                   animation === a.name && !isSaluting
                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
                     : a.name === 'salute' && isSaluting
@@ -1639,7 +1640,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                 triggerAnimation('idle');
                 setActiveGestureNote('Commander standing at attention');
               }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+              className={`min-h-11 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
                 stance === 'attention'
                   ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
                   : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'
@@ -1669,7 +1670,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                     : 'Equipped 1 Para-Commando Brigade Ballistic Helmet'
                 );
               }}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              className="min-h-11 flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
               title="Toggle Headgear: Service Beret / Tactical Commando Helmet"
             >
               <Shield className="w-3.5 h-3.5 text-[#c5a059]" />
@@ -1685,12 +1686,13 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                 setEyewear(!eyewear);
                 soundEngine.playGearToggle();
               }}
-              className={`p-1.5 rounded-lg border transition-colors cursor-pointer ${
+              className={`min-h-11 min-w-11 p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 eyewear
                   ? 'bg-[#c5a059]/20 border-[#c5a059]/60 text-[#c5a059]'
                   : 'bg-stone-900 border-stone-800 text-stone-400 hover:text-stone-200'
               }`}
               title={eyewear ? 'Remove Ballistic Eyewear' : 'Equip Ballistic Eyewear'}
+              aria-label={eyewear ? 'Remove ballistic eyewear' : 'Equip ballistic eyewear'} aria-pressed={eyewear}
             >
               <Eye className="w-3.5 h-3.5" />
             </button>
@@ -1706,8 +1708,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                 if (compact && onExpandChange) onExpandChange(next);
                 soundEngine.playClick();
               }}
-              className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              className="min-h-11 min-w-11 p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
               title={isExpanded ? 'Shrink 3D view' : 'Expand 3D view'}
+              aria-label={isExpanded ? 'Shrink 3D view' : 'Expand 3D view'} aria-pressed={isExpanded}
             >
               {isExpanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
             </button>

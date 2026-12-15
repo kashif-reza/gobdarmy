@@ -242,7 +242,7 @@ export const ExploreView: React.FC = () => {
                 {b.href ? (
                   <a href={b.href} target="_blank" rel="noreferrer" className="text-xs text-[#c5a059] font-semibold hover:underline">ISSB Bro-তে অনুশীলন করুন ↗</a>
                 ) : (
-                  <button onClick={() => setActiveView(b.view!)} className="text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">বিস্তারিত দেখুন →</button>
+                  <button onClick={() => setActiveView(b.view!)} className="min-h-11 text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">বিস্তারিত দেখুন →</button>
                 )}
               </article>
             ))}
@@ -259,12 +259,12 @@ export const ExploreView: React.FC = () => {
         <div className="relative">
           <Search className="w-4 h-4 text-emerald-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t(lang, 'Search topics, e.g. peacekeeping, bases, corps, PSO…', 'বিষয় খুঁজুন, যেমন শান্তিরক্ষা, ঘাঁটি, কোর, PSO…')}
-            className="w-full pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]" />
+            className="w-full min-h-11 pl-10 pr-4 py-2 bg-stone-900/80 border border-stone-700 rounded-xl text-base sm:text-xs text-stone-200 placeholder-stone-500 focus:outline-none focus:border-[#c5a059]" />
         </div>
         <div className="flex flex-wrap gap-1.5 text-xs">
           {['all', 'Army', 'Navy', 'Air Force', 'Joint'].map((s) => (
             <button key={s} onClick={() => setService(s)}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${service === s ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200'}`}>
+              className={`min-h-11 px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${service === s ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200'}`}>
               {s === 'all' ? t(lang, 'All Services', 'সব বাহিনী') : s}
             </button>
           ))}
@@ -284,9 +284,9 @@ export const ExploreView: React.FC = () => {
             )}
             <div className="mt-auto pt-2 border-t border-stone-800 flex items-center justify-between gap-2">
               {c.goTo ? (
-                <button onClick={() => setActiveView(c.goTo!)} className="text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">{c.goLabel} →</button>
+                <button onClick={() => setActiveView(c.goTo!)} className="min-h-11 inline-flex items-center text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">{c.goLabel} →</button>
               ) : <span />}
-              <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="text-[10px] text-stone-500 hover:text-emerald-400 inline-flex items-center gap-1">
+              <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="min-h-11 text-[10px] text-stone-500 hover:text-emerald-400 inline-flex items-center gap-1 px-1 -mr-1">
                 Source <ExternalLink className="w-3 h-3" />
               </a>
             </div>
@@ -302,12 +302,12 @@ export const ExploreView: React.FC = () => {
           {t(lang,
             `${TRAINING_INSTITUTIONS.length} publicly documented academies, staff colleges, specialist/technical/medical schools and universities — filter by service and type, or use the search above. Organization hierarchy (${ORG_NODES.length} nodes) lives in Posts & Roles.`,
             `${TRAINING_INSTITUTIONS.length}টি নথিভুক্ত একাডেমি, স্টাফ কলেজ, বিশেষায়িত/কারিগরি/মেডিকেল স্কুল ও বিশ্ববিদ্যালয় — বাহিনী ও ধরন অনুযায়ী ফিল্টার করুন।`)}
-          {' '}<button onClick={() => setActiveView('posts')} className="text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Open Organization Explorer →', 'সংগঠন এক্সপ্লোরার খুলুন →')}</button>
+          {' '}<button onClick={() => setActiveView('posts')} className="min-h-11 text-[#c5a059] font-semibold hover:underline cursor-pointer">{t(lang, 'Open Organization Explorer →', 'সংগঠন এক্সপ্লোরার খুলুন →')}</button>
         </p>
         <div className="flex flex-wrap gap-1.5 text-xs" aria-label="Training service filter">
           {['all', 'Joint', 'Army', 'Navy', 'Air Force'].map((sv) => (
             <button key={sv} onClick={() => setTrainService(sv)} aria-pressed={trainService === sv}
-              className={`px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${trainService === sv ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200 border border-stone-800'}`}>
+              className={`min-h-11 px-3 py-1.5 rounded-lg cursor-pointer transition-colors ${trainService === sv ? 'bg-emerald-950 text-[#c5a059] font-semibold border border-emerald-700/60' : 'text-stone-400 hover:text-stone-200 border border-stone-800'}`}>
               {sv === 'all' ? t(lang, 'All services', 'সব বাহিনী') : sv} ({sv === 'all' ? TRAINING_INSTITUTIONS.length : TRAINING_INSTITUTIONS.filter((x) => x.service === sv).length})
             </button>
           ))}
@@ -315,7 +315,7 @@ export const ExploreView: React.FC = () => {
         <div className="flex flex-wrap gap-1.5 text-xs" aria-label="Training type filter">
           {['all', ...Array.from(new Set(TRAINING_INSTITUTIONS.map((x) => x.type)))].map((ty) => (
             <button key={ty} onClick={() => setTrainType(ty)} aria-pressed={trainType === ty}
-              className={`px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${trainType === ty ? 'bg-stone-800 text-[#c5a059] font-medium' : 'text-stone-400 hover:text-stone-300'}`}>
+              className={`min-h-11 px-2.5 py-1 rounded-lg cursor-pointer transition-colors ${trainType === ty ? 'bg-stone-800 text-[#c5a059] font-medium' : 'text-stone-400 hover:text-stone-300'}`}>
               {ty === 'all' ? t(lang, 'All types', 'সব ধরন') : ty}
             </button>
           ))}
@@ -368,7 +368,7 @@ export const ExploreView: React.FC = () => {
               ['Bangladesh Air Force', 'https://www.baf.mil.bd/'],
               ['Armed Forces Division', 'https://www.afd.gov.bd/'],
             ].map(([label, url]) => (
-              <li key={url}><a href={url} target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline inline-flex items-center gap-1">{label} <ExternalLink className="w-3 h-3" /></a></li>
+              <li key={url}><a href={url} target="_blank" rel="noreferrer" className="min-h-11 text-emerald-400 hover:underline inline-flex items-center gap-1">{label} <ExternalLink className="w-3 h-3" /></a></li>
             ))}
           </ul>
         </div>

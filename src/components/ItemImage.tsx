@@ -56,6 +56,95 @@ interface Props {
 const CONTAIN_VARIANTS: ItemImageVariant[] = ['uniform', 'badge', 'detail'];
 const PADDED_KINDS: PhotoKind[] = ['schematic', 'illustration', 'placeholder'];
 
+/**
+ * Responsive widths per slot. Catalogue cards render ~300–450px wide, so
+ * shipping every Wikimedia photo at its stored width=1024 wastes most of
+ * the bytes on mobile; thumbs/badges need far less again.
+ */
+const SRCSET_WIDTHS: Record<ItemImageVariant, number[]> = {
+  thumb: [96, 192, 320],
+  badge: [160, 320, 480, 640],
+  uniform: [240, 400, 640, 800],
+  equipment: [320, 480, 640, 800, 1024],
+  museum: [320, 480, 640, 800, 1024],
+  portrait: [320, 480, 640, 800, 1024],
+  banner: [480, 768, 1024],
+  detail: [480, 768, 1024],
+};
+
+const SRCSET_SIZES: Record<ItemImageVariant, string> = {
+  thumb: '96px',
+  badge: '(max-width: 640px) 40vw, 240px',
+  uniform: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
+  equipment: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
+  museum: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
+  portrait: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px',
+  banner: '(max-width: 1024px) 100vw, 1024px',
+  detail: '(max-width: 768px) 100vw, 800px',
+};
+
+/**
+ * Build a srcSet ONLY for Wikimedia URLs whose thumbnail width can be
+ * rewritten mechanically and safely:
+ *  - upload.wikimedia.org .../thumb/.../<N>px-<file>  -> swap N
+ *  - commons.wikimedia.org/wiki/Special:FilePath/<file>?width=N -> swap N
+ *    (the form 104 of the catalogue photos actually use)
+ * Widths are capped at the stored width, so we never request a larger
+ * rendition than the site already shipped. Anything else (local files,
+ * other hosts, unparseable URLs) returns undefined and the original src
+ * is used untouched.
+ */
+function wikimediaSrcSet(
+  src: string | undefined,
+  variant: ItemImageVariant
+): string | undefined {
+  if (!src) return undefined;
+  let url: URL;
+  try {
+    url = new URL(src);
+  } catch {
+    return undefined;
+  }
+  if (url.protocol !== 'https:') return undefined;
+  // A literal comma/space would corrupt srcSet candidate parsing.
+  if (/[,\s]/.test(url.pathname)) return undefined;
+
+  const widthsFor = (cap: number) => {
+    const widths = SRCSET_WIDTHS[variant].filter((w) => w < cap);
+    widths.push(cap);
+    return widths;
+  };
+
+  if (url.hostname === 'upload.wikimedia.org') {
+    // .../thumb/<h>/<hh>/<file>/<N>px-<file>[.png] — only the final segment.
+    const match = url.pathname.match(/^(.*\/thumb\/.+\/)(\d+)px-([^/]+)$/);
+    if (!match) return undefined;
+    const [, prefix, widthText, rest] = match;
+    const cap = Number(widthText);
+    if (!Number.isFinite(cap) || cap <= 0) return undefined;
+    return widthsFor(cap)
+      .map((w) => `${url.origin}${prefix}${w}px-${rest}${url.search} ${w}w`)
+      .join(', ');
+  }
+
+  if (
+    url.hostname === 'commons.wikimedia.org' &&
+    url.pathname.startsWith('/wiki/Special:FilePath/')
+  ) {
+    const cap = Number(url.searchParams.get('width'));
+    if (!Number.isFinite(cap) || cap <= 0) return undefined;
+    return widthsFor(cap)
+      .map((w) => {
+        const variantUrl = new URL(url);
+        variantUrl.searchParams.set('width', String(w));
+        return `${variantUrl.toString()} ${w}w`;
+      })
+      .join(', ');
+  }
+
+  return undefined;
+}
+
 export const ItemImage: React.FC<Props> = ({
   src,
   alt,
@@ -77,6 +166,7 @@ export const ItemImage: React.FC<Props> = ({
   const effectiveKind: PhotoKind = showPlaceholder ? 'placeholder' : resolvedKind;
   const contain = CONTAIN_VARIANTS.includes(variant) || PADDED_KINDS.includes(effectiveKind);
   const focal = variant === 'portrait' ? 'object-top' : 'object-center';
+  const srcSet = showPlaceholder ? undefined : wikimediaSrcSet(src, variant);
 
   return (
     <div
@@ -85,6 +175,8 @@ export const ItemImage: React.FC<Props> = ({
     >
       <img
         src={showPlaceholder ? NO_PHOTO_SRC : src}
+        srcSet={srcSet}
+        sizes={srcSet ? SRCSET_SIZES[variant] : undefined}
         alt={alt}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
