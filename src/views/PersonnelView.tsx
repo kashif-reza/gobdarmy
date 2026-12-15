@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Anchor, ArrowLeft, ChevronRight, ExternalLink, Info, Plane, Play,
   RotateCcw, Shield, SkipForward, Sparkles, X,
@@ -19,6 +19,9 @@ import {
  * character via personnelData.model3d — V1 generates no new 3D assets.
  */
 
+const Personnel3DExplorer = React.lazy(() =>
+  import('../components/Personnel3DExplorer').then((m) => ({ default: m.Personnel3DExplorer })));
+
 const SERVICE_ICON = { 'Bangladesh Army': Shield, 'Bangladesh Navy': Anchor, 'Bangladesh Air Force': Plane } as const;
 
 const EVIDENCE_LABEL: Record<PersonnelHotspot['evidence'], [string, string]> = {
@@ -33,6 +36,7 @@ export const PersonnelView: React.FC = () => {
   const [characterId, setCharacterId] = useState<PersonnelCharacter['id'] | null>(null);
   const [step, setStep] = useState(0);
   const [hotspotId, setHotspotId] = useState<string | null>(null);
+  const [mode, setMode] = useState<'photo' | '3d'>('photo');
 
   const character = useMemo(
     () => PERSONNEL_CHARACTERS.find((c) => c.id === characterId) ?? null,
@@ -41,10 +45,10 @@ export const PersonnelView: React.FC = () => {
   const hotspot = character?.hotspots.find((h) => h.id === hotspotId) ?? null;
   const lastStep = character ? character.dialogue.length - 1 : 0;
 
-  const openCharacter = (id: PersonnelCharacter['id']) => {
-    setCharacterId(id); setStep(0); setHotspotId(null);
+  const openCharacter = (id: PersonnelCharacter['id'], openMode: 'photo' | '3d' = 'photo') => {
+    setCharacterId(id); setStep(0); setHotspotId(null); setMode(openMode);
   };
-  const backToSelection = () => { setCharacterId(null); setStep(0); setHotspotId(null); };
+  const backToSelection = () => { setCharacterId(null); setStep(0); setHotspotId(null); setMode('photo'); };
 
   /** Open the EXISTING 3D experience (dashboard section) — never rebuilt here. */
   const open3D = useCallback(() => {
@@ -151,10 +155,16 @@ export const PersonnelView: React.FC = () => {
 
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button
-              onClick={open3D}
+              onClick={() => openCharacter('army-soldier', '3d')}
               className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af6e] text-[#161006] font-extrabold text-sm tracking-wide cursor-pointer"
             >
               3D CHARACTER INSPECTION <ChevronRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={open3D}
+              className="px-6 py-3 rounded-xl border border-stone-700 text-stone-200 hover:border-[#c5a059]/70 text-sm font-semibold cursor-pointer"
+            >
+              {t(lang, 'Commander Tanvir 3D Guide', 'কমান্ডার তানভীর 3D গাইড')}
             </button>
             <button
               onClick={() => setActiveView('uniforms')}
@@ -179,6 +189,29 @@ export const PersonnelView: React.FC = () => {
             <ArrowLeft className="w-4 h-4" /> {t(lang, 'All personnel', 'সব সদস্য')}
           </button>
 
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            {PERSONNEL_CHARACTERS.map((c) => (
+              <button key={c.id} onClick={() => openCharacter(c.id, mode)}
+                aria-pressed={c.id === character.id}
+                className="px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors"
+                style={c.id === character.id
+                  ? { background: c.accent, color: '#06110b', borderColor: c.accent }
+                  : { color: '#e7e5e4', borderColor: '#44403c' }}>
+                {t(lang, c.service.replace('Bangladesh ', '').toUpperCase(), c.serviceBn)}
+              </button>
+            ))}
+            <span className="flex-1" />
+            {(['photo', '3d'] as const).map((m) => (
+              <button key={m} onClick={() => setMode(m)} aria-pressed={mode === m}
+                className="px-4 py-2 rounded-xl text-xs font-extrabold tracking-wide cursor-pointer border transition-colors"
+                style={mode === m
+                  ? { background: '#c5a059', color: '#161006', borderColor: '#c5a059' }
+                  : { color: '#e7e5e4', borderColor: '#44403c' }}>
+                {m === 'photo' ? t(lang, 'PHOTO DIALOGUE', 'ছবির সংলাপ') : t(lang, '3D EXPLORER 2.0', '3D এক্সপ্লোরার 2.0')}
+              </button>
+            ))}
+          </div>
+
           <div className="relative rounded-3xl overflow-hidden border border-stone-800" style={{ background: '#050807' }}>
             {/* Animated environmental backdrop: the same credited photo, blurred + slow zoom */}
             <img
@@ -193,6 +226,15 @@ export const PersonnelView: React.FC = () => {
             <div className="relative grid grid-cols-1 lg:grid-cols-2">
               {/* LEFT: character + hotspots */}
               <div className="relative min-h-[520px] lg:min-h-[640px]">
+                {mode === '3d' ? (
+                  <Suspense fallback={
+                    <div className="absolute inset-0 flex items-center justify-center text-xs" style={{ color: 'rgba(255,255,255,.8)' }}>
+                      {t(lang, 'Loading 3D character…', '3D চরিত্র লোড হচ্ছে…')}
+                    </div>
+                  }>
+                    <Personnel3DExplorer character={character} selectedId={hotspotId} onSelect={setHotspotId} />
+                  </Suspense>
+                ) : (<>
                 <img
                   src={personnelPhoto(character).image}
                   alt={`${character.designation} — ${personnelPhoto(character).name}`}
@@ -221,6 +263,7 @@ export const PersonnelView: React.FC = () => {
                   </button>
                 ))}
 
+                </>)}
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                   <div className="text-[10px] font-mono font-bold tracking-[0.25em]" style={{ color: character.accent }}>
                     {t(lang, character.service.toUpperCase(), character.serviceBn)}
@@ -346,10 +389,15 @@ export const PersonnelView: React.FC = () => {
                     </button>
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1">
-                    <button onClick={open3D}
+                    <button onClick={() => setMode(mode === '3d' ? 'photo' : '3d')}
                       className="px-4 py-2.5 rounded-xl font-extrabold text-xs tracking-wide cursor-pointer"
                       style={{ background: character.accent, color: '#06110b' }}>
-                      3D CHARACTER INSPECTION
+                      {mode === '3d' ? t(lang, 'PHOTO DIALOGUE', 'ছবির সংলাপ') : '3D CHARACTER INSPECTION'}
+                    </button>
+                    <button onClick={open3D}
+                      className="px-4 py-2.5 rounded-xl font-bold text-xs cursor-pointer hover:bg-white/10"
+                      style={{ border: '1px solid rgba(255,255,255,.3)', color: '#fff' }}>
+                      {t(lang, 'Commander Tanvir 3D', 'কমান্ডার তানভীর 3D')}
                     </button>
                     <button
                       onClick={() => navigateToForce(
@@ -368,7 +416,7 @@ export const PersonnelView: React.FC = () => {
                   </div>
                   <p className="text-[10px] leading-relaxed" style={{ color: 'rgba(255,255,255,.55)' }}>
                     {t(lang,
-                      'Illustrative guide persona — the photograph shows real, credited personnel, not this character. Markers are guide positions on the photo, not a technical diagram.',
+                      'Illustrative guide persona — the photograph shows real, credited personnel, not this character. Markers are guide positions on the photo, not a technical diagram. The 3D figure is a procedural illustrative model in documented uniform colours — not a scanned person and not official insignia artwork.',
                       'উদাহরণমূলক গাইড চরিত্র — ছবিতে আসল, কৃতিত্বপ্রাপ্ত সদস্য আছেন, এই চরিত্র নন। মার্কারগুলো ছবির ওপর গাইড অবস্থান, কারিগরি নকশা নয়।')}
                   </p>
                 </div>
