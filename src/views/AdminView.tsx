@@ -65,7 +65,7 @@ export const AdminView: React.FC = () => {
         <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
         <div className="leading-relaxed">
           <span className="font-semibold text-amber-300">Local Sandbox Mode: </span>
-          This admin console operates within client localStorage for demonstration and review. It is decoupled from any production military database. Changes persist on this browser until restored.
+          This editor is not linked from public navigation (direct #/admin link only) and operates within client localStorage for demonstration and review. It is decoupled from any production database. Additions and deletions persist on this browser — deletions stay deleted after reload — until you restore the published catalogue.
         </div>
       </div>
 

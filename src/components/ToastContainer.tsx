@@ -8,7 +8,7 @@ export const ToastContainer: React.FC = () => {
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    <div aria-live="polite" className="fixed bottom-24 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
       {toasts.map((toast) => (
         <div
           key={toast.id}
@@ -22,7 +22,7 @@ export const ToastContainer: React.FC = () => {
 
           <button
             onClick={() => removeToast(toast.id)}
-            className="text-stone-400 hover:text-white transition-colors p-1"
+            className="text-stone-400 hover:text-white transition-colors p-1" aria-label="Dismiss notification"
           >
             <X className="w-3.5 h-3.5" />
           </button>

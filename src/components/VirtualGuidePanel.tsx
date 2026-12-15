@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { soundEngine } from '../utils/audio';
 import { SIMULATOR_QUESTIONS } from '../data/simulatorData';
+import { useLang, t } from '../utils/i18n';
 
 interface GuideDialogueContext {
   title: string;
@@ -54,8 +55,13 @@ export const VirtualGuidePanel: React.FC = () => {
     setSelectedRank,
     setSelectedEquipment,
     ranks,
-    equipment
+    equipment,
+    uniforms,
+    archivalExhibits,
+    setSelectedUniform,
+    setSelectedExhibit
   } = useShowcase();
+  const lang = useLang();
 
   const [isOpen, setIsOpen] = useState<boolean>(() => {
     // Start minimised for new visitors so the panel never covers page
@@ -126,14 +132,23 @@ export const VirtualGuidePanel: React.FC = () => {
   // When activeView changes, the commander reacts: matching animation +
   // subtle tactical radio cue if open. Never the same greeting twice —
   // the briefing text below is already contextual per view.
+  const prevViewRef = useRef(activeView);
   useEffect(() => {
-    setHasUnreadAlert(true);
+    if (prevViewRef.current === activeView) return;
+    prevViewRef.current = activeView;
+    if (!isOpen) setHasUnreadAlert(true);
     playGuideAnimation(animationForView(activeView));
-    if (isOpen) {
-      soundEngine.playRadioChirp();
-    }
+    if (isOpen) soundEngine.playRadioChirp();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeView, isOpen]);
+  }, [activeView]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') handleToggleOpen(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen]);
 
   // Save minimize state to localStorage
   const handleToggleOpen = () => {
@@ -156,12 +171,12 @@ export const VirtualGuidePanel: React.FC = () => {
           title: 'Central Command Dashboard',
           salutation: 'Greetings, citizen. Commander Tanvir reporting for duty.',
           briefing:
-            'Welcome to GO BD ARMY. This tactical portal showcases the structure, equipment, uniforms, and historical legacy of Bangladesh Army, Navy, and Air Force. Use the 3D Radar to inspect defensive telemetry or launch the ISSB exam simulator.',
+            'Welcome to GO BD ARMY. This tactical portal showcases the structure, equipment, uniforms, and historical legacy of Bangladesh Army, Navy, and Air Force. Use the 3D Army Guide or launch the ISSB exam simulator.',
           recommendedActions: [
             {
-              label: 'Explore 3D Defense Radar',
+              label: 'Open 3D Army Guide',
               action: () => {
-                const el = document.getElementById('defense-radar-section');
+                const el = document.getElementById('army-guide-section');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
                 else setActiveView('dashboard');
               },
@@ -189,16 +204,16 @@ export const VirtualGuidePanel: React.FC = () => {
           title: 'Historical Archive & Museum Gallery',
           salutation: 'Entering the Bangladesh Military Museum Curatorial Wing.',
           briefing:
-            'Here are 28 authenticated high-resolution photographs detailing our military history from 1971 to modern frontline assets. Flip any card into 3D view to read verified curatorial notes and technical provenance.',
+            'Here are 28 credited photographs detailing military history from 1971 to modern assets, each with source and licence. Open any card to read its curatorial notes.',
           recommendedActions: [
             {
-              label: 'View BAF MiG-29 Multi-Role Fighter',
-              action: () => setActiveView('archive'),
+              label: 'View a museum exhibit',
+              action: () => { const x = archivalExhibits.find((e) => /mig-29/i.test(e.title)) ?? archivalExhibits[0]; if (x) setSelectedExhibit(x); },
               icon: <Plane className="w-3.5 h-3.5 text-indigo-400" />
             },
             {
-              label: 'Inspect Historic Small Arms & Rifles',
-              action: () => setActiveView('archive'),
+              label: 'Inspect historic small arms exhibit',
+              action: () => { const x = archivalExhibits.find((e) => /rifle|small arms/i.test(`${e.title} ${e.category}`)) ?? archivalExhibits[1] ?? archivalExhibits[0]; if (x) setSelectedExhibit(x); },
               icon: <Shield className="w-3.5 h-3.5 text-emerald-400" />
             }
           ],
@@ -273,8 +288,8 @@ export const VirtualGuidePanel: React.FC = () => {
             'Explore the Ceremonial Dress (Service No. 1), Working Dress (Khaki), and Digital Woodland Camouflage worn on frontline drills, counter-terrorism, and UN Peacekeeping missions.',
           recommendedActions: [
             {
-              label: 'Examine Commando Combat Camouflage',
-              action: () => setActiveView('uniforms'),
+              label: 'Examine combat camouflage uniform',
+              action: () => { const u = uniforms.find((x) => /woodland|combat/i.test(x.name)) ?? uniforms[0]; if (u) setSelectedUniform(u); },
               icon: <Shield className="w-3.5 h-3.5 text-emerald-400" />
             }
           ],
@@ -405,7 +420,7 @@ export const VirtualGuidePanel: React.FC = () => {
                 GO BD ARMY
               </div>
               <div className="text-xs font-bold text-stone-100 flex items-center gap-1.5">
-                <span>ARMY GUIDE</span>
+                <span>{t(lang, 'ARMY GUIDE', 'আর্মি গাইড')}</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               </div>
             </div>
@@ -425,7 +440,7 @@ export const VirtualGuidePanel: React.FC = () => {
               <div>
                 <div className="text-xs font-bold font-display text-stone-100 flex items-center gap-1.5">
                   <span>ARMY GUIDE // COMMANDER</span>
-                  <span className="px-1.5 py-0.2 rounded text-[9px] bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
+                  <span className="px-1.5 py-0.5 rounded text-[9px] bg-emerald-950 text-emerald-300 font-mono border border-emerald-800">
                     LIVE
                   </span>
                 </div>
@@ -437,19 +452,12 @@ export const VirtualGuidePanel: React.FC = () => {
 
             <div className="flex items-center gap-1">
               <button
-                onClick={handleToggleOpen}
-                className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
-                title="Minimize Guide Assistant"
-              >
-                <ChevronDown className="w-4 h-4" />
-              </button>
-              <button
                 onClick={() => {
                   setActiveTab('briefing');
                   handleToggleOpen();
                 }}
                 className="p-1.5 rounded-lg bg-stone-900 hover:bg-stone-800 text-stone-400 hover:text-stone-200 transition-colors cursor-pointer"
-                title="Close Guide Assistant"
+                title={t(lang, 'Minimise guide', 'গাইড ছোট করুন')} aria-label={t(lang, 'Minimise guide', 'গাইড ছোট করুন')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -469,7 +477,7 @@ export const VirtualGuidePanel: React.FC = () => {
                   : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
-              Intel Briefing
+              {t(lang, 'Intel Briefing', 'ব্রিফিং')}
             </button>
             <button
               onClick={() => {
@@ -483,7 +491,7 @@ export const VirtualGuidePanel: React.FC = () => {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-[#c5a059]" />
-              <span>3D Operator</span>
+              <span>{t(lang, '3D Operator', '3D অপারেটর')}</span>
             </button>
             <button
               onClick={() => {
@@ -496,7 +504,7 @@ export const VirtualGuidePanel: React.FC = () => {
                   : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
-              Field Q&A
+              {t(lang, 'Field Q&A', 'প্রশ্নোত্তর')}
             </button>
           </div>
 
@@ -590,7 +598,7 @@ export const VirtualGuidePanel: React.FC = () => {
                   <div className="p-3 rounded-xl bg-black/40 border border-stone-800/80 space-y-2 text-[11px]">
                     <div className="font-mono text-emerald-400 flex items-center gap-1.5">
                       <Shield className="w-3.5 h-3.5" />
-                      <span>Verified Defense Fact</span>
+                      <span>{t(lang, 'Verified Defense Fact', 'যাচাই করা তথ্য')}</span>
                     </div>
                     <ul className="space-y-1 text-stone-400 list-disc list-inside">
                       {intel.intelTips.map((tip, idx) => (
@@ -685,7 +693,7 @@ export const VirtualGuidePanel: React.FC = () => {
           <div className="p-3 bg-[#0a120e] border-t border-stone-800/80 flex items-center justify-between text-[11px] text-stone-400 font-mono">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              <span>Armed Forces Public Intel</span>
+              <span>{t(lang, 'Armed Forces Public Intel', 'সশস্ত্র বাহিনীর সর্বজনীন তথ্য')}</span>
             </div>
             <button
               onClick={() => {
@@ -698,7 +706,7 @@ export const VirtualGuidePanel: React.FC = () => {
               className="text-[#c5a059] hover:underline cursor-pointer flex items-center gap-1"
             >
               <UserCheck className="w-3.5 h-3.5" />
-              <span>Salute</span>
+              <span>{t(lang, 'Salute', 'সালাম')}</span>
             </button>
           </div>
         </aside>
