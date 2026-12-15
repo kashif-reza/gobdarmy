@@ -40,17 +40,22 @@ export const UniformsView: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [photoFilter, setPhotoFilter] = useState<PhotoFilterValue>('all');
 
+  // Student learning order: everyday service first, then working/combat,
+  // ceremonial, cadet, specialist, mess, PT, peacekeeping, guides last.
   const categories: UniformCategory[] = [
-    'Combat & Field Dress',
     'Service / Office Dress',
-    'Ceremonial / Full Dress',
+    'Combat & Field Dress',
     'Naval Working Dress',
+    'Ceremonial / Full Dress',
     'Cadet / Training Dress',
+    'Specialist / Flight Suit',
+    'Mess Dress',
+    'PT / Sports Dress',
     'Peacekeeping Dress',
     'Headgear & Insignia',
-    'Mess Dress',
-    'Specialist / Flight Suit',
   ];
+  const CATEGORY_ORDER = new Map(categories.map((c, i) => [c, i]));
+  const FORCE_ORDER: Record<string, number> = { 'Bangladesh Army': 0, 'Bangladesh Navy': 1, 'Bangladesh Air Force': 2, 'Joint / Armed Forces': 3 };
 
   const filteredUniforms = useMemo(() => {
     return uniforms.filter((u) => {
@@ -62,6 +67,12 @@ export const UniformsView: React.FC = () => {
         u.purpose.toLowerCase().includes(q) ||
         u.force.toLowerCase().includes(q) ||
         u.category.toLowerCase().includes(q) ||
+        (u.headgear || '').toLowerCase().includes(q) ||
+        (u.footwear || '').toLowerCase().includes(q) ||
+        (u.photoContext || '').toLowerCase().includes(q) ||
+        (u.components || []).some((c) => c.toLowerCase().includes(q)) ||
+        (u.variations || []).some((c) => c.toLowerCase().includes(q)) ||
+        u.wearOccasions.some((c) => c.toLowerCase().includes(q)) ||
         u.colors.some((c) => c.toLowerCase().includes(q));
 
       const matchesForce = selectedForce === 'all' || u.force === selectedForce;
@@ -70,7 +81,12 @@ export const UniformsView: React.FC = () => {
       const kind = photoKind(u);
       const matchesPhoto = photoFilter === 'all' || (photoFilter === 'with' ? kind !== 'none' : kind === 'none');
       return matchesSearch && matchesForce && matchesCategory && matchesPhoto;
-    });
+    }).sort((a, b) =>
+      // Guides/comparison last; then category learning order; then service.
+      Number(a.entryKind === 'guide') - Number(b.entryKind === 'guide') ||
+      (CATEGORY_ORDER.get(a.category) ?? 99) - (CATEGORY_ORDER.get(b.category) ?? 99) ||
+      (FORCE_ORDER[a.force] ?? 9) - (FORCE_ORDER[b.force] ?? 9) ||
+      a.name.localeCompare(b.name));
   }, [uniforms, searchQuery, selectedForce, selectedCategory, photoFilter]);
 
   const handleReset = () => {
@@ -94,7 +110,7 @@ export const UniformsView: React.FC = () => {
           Interactive gallery of operational combat patterns, formal service uniforms, ceremonial dresses, and aviation flight gear worn across the Bangladesh Armed Forces.
         </p>
         <p className="text-xs text-stone-500 mt-2">
-          Showing {filteredUniforms.length} of {uniforms.length} uniforms · ইউনিফর্ম ক্যাটালগ — প্রতিটি পোশাকের বাংলা নাম ও সারসংক্ষেপ, উৎস ও ছবির কৃতিত্ব দেওয়া আছে। যেখানে ফ্রি লাইসেন্সের ছবি যাচাই করা যায়নি, সেখানে ভুল ছবি না দিয়ে স্পষ্ট প্লেসহোল্ডার দেওয়া হয়েছে।
+          Showing {filteredUniforms.length} of {uniforms.length} entries ({uniforms.filter((u) => u.entryKind !== 'guide').length} uniforms + {uniforms.filter((u) => u.entryKind === 'guide').length} guides) · ইউনিফর্ম ক্যাটালগ — প্রতিটি পোশাকের বাংলা নাম ও সারসংক্ষেপ, উৎস ও ছবির কৃতিত্ব দেওয়া আছে। যেখানে ফ্রি লাইসেন্সের ছবি যাচাই করা যায়নি, সেখানে ভুল ছবি না দিয়ে স্পষ্ট প্লেসহোল্ডার দেওয়া হয়েছে।
         </p>
         <p className="text-xs text-stone-500 mt-1" aria-live="polite">
           {(Object.keys(KIND_LABEL) as PhotoKind[])
@@ -194,6 +210,29 @@ export const UniformsView: React.FC = () => {
         </div>
       </div>
 
+      {/* Student learning path */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg">
+        <h2 className="text-lg font-bold text-stone-100 font-display">Start here · এখান থেকে শুরু করুন</h2>
+        <p className="text-xs text-stone-400 mt-1 leading-relaxed">Learn in this order: 1 Service dress of the three services → 2 Combat/working dress → 3 Ceremonial → 4 Cadet (BMA · BNA · BAFA) → 5 Specialist & mess → 6 PT & peacekeeping → 7 Guides last (beret colours, rank placement, Rajpath comparison). প্রতিটি কার্ডে ছবির প্রসঙ্গ লেখা আছে — প্যারেড প্রদর্শনীকে অভিযান বলে চালানো হয়নি।</p>
+      </section>
+
+      {/* Cross-service comparison — sourced summary, details in each entry */}
+      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg overflow-x-auto">
+        <h2 className="text-xl font-bold text-stone-100 font-display">Compare the three services · তিন বাহিনীর তুলনা</h2>
+        <p className="text-xs text-stone-400 mt-1">Instant recognition: Army dark green + woodland · Navy whites + blue digital · Air Force sky/Prussian blue. No public dress regulation exists, so component details are photo/source-based and flagged where unverified.</p>
+        <table className="w-full text-xs mt-4 min-w-[640px]">
+          <thead><tr className="text-left text-stone-400 border-b border-stone-800"><th className="py-2 pr-3">Order</th><th className="py-2 pr-3">Army</th><th className="py-2 pr-3">Navy</th><th className="py-2">Air Force</th></tr></thead>
+          <tbody className="text-stone-300">
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Service</td><td className="py-2 pr-3">Dark-green tunic, red-banded peaked cap, shoulder boards</td><td className="py-2 pr-3">Whites, gold shoulder boards, white-topped peaked cap</td><td className="py-2">Dark-blue tunic / light-blue shirt, light-blue-on-black stripes</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Combat</td><td className="py-2 pr-3">Woodland BDU, corps beret/helmet, tactical vest</td><td className="py-2 pr-3">Blue-grey digital camo (SWADS), navy-blue sea working rig</td><td className="py-2">Blue-grey digital camo, beret/helmet, ground-combat kit</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Ceremonial</td><td className="py-2 pr-3">Parade dress, medals, white belt/gloves in some contingents</td><td className="py-2 pr-3">All-whites, white cap/helmet, sword, white gloves</td><td className="py-2">Light-blue parade shirt tones, dark trousers (described from parade photo)</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Cadet</td><td className="py-2 pr-3">BMA parade dress, olive-green tones (described from photo)</td><td className="py-2 pr-3">BNA whites, dark navy appointments (described from photo)</td><td className="py-2">BAFA light/dark blue tones (described from photo)</td></tr>
+            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Mess</td><td className="py-2 pr-3">Mess kit exists (BIPSOT) — colours not publicly documented</td><td className="py-2 pr-3">Mess undress: monkey jacket, bow tie; red sea rig: cummerbund</td><td className="py-2">Not publicly documented</td></tr>
+            <tr><td className="py-2 pr-3 font-semibold text-stone-100">PT / Sports</td><td className="py-2 pr-3" colSpan={3}>Tracksuit + canvas PT shoes confirmed by DGDP tender — colour not publicly documented, not guessed</td></tr>
+          </tbody>
+        </table>
+      </section>
+
       {/* Uniforms Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredUniforms.map((uniform) => {
@@ -218,7 +257,7 @@ export const UniformsView: React.FC = () => {
                   className="absolute inset-0"
                 />
                 <span className="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/20 text-stone-100">
-                  {KIND_LABEL[photoKind(uniform)]}
+                  {KIND_LABEL[photoKind(uniform)]}{uniform.entryKind === 'guide' ? ' · Guide · নির্দেশিকা' : ''}
                 </span>
 
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
@@ -257,6 +296,9 @@ export const UniformsView: React.FC = () => {
                   {uniform.banglaSummary && (
                     <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-1.5">{uniform.banglaSummary}</p>
                   )}
+                  {uniform.photoContext && (
+                    <p className="text-[11px] text-amber-300/90 leading-relaxed mt-2">{uniform.photoContext}</p>
+                  )}
                   {photoKind(uniform) !== 'none' && (
                       <ImageCredit credit={uniform.imageCredit} kind={ITEM_KIND[photoKind(uniform)]} src={uniform.image} className="mt-2" />
                   )}
@@ -291,19 +333,6 @@ export const UniformsView: React.FC = () => {
         })}
       </div>
 
-      {/* Cross-service comparison — sourced summary, details in each entry */}
-      <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-5 shadow-lg overflow-x-auto">
-        <h2 className="text-xl font-bold text-stone-100 font-display">Compare the three services · তিন বাহিনীর তুলনা</h2>
-        <p className="text-xs text-stone-400 mt-1">Instant recognition: Army dark green + woodland · Navy whites + blue digital · Air Force sky/Prussian blue. No public dress regulation exists, so component details are photo/source-based and flagged where unverified.</p>
-        <table className="w-full text-xs mt-4 min-w-[640px]">
-          <thead><tr className="text-left text-stone-400 border-b border-stone-800"><th className="py-2 pr-3">Order</th><th className="py-2 pr-3">Army</th><th className="py-2 pr-3">Navy</th><th className="py-2">Air Force</th></tr></thead>
-          <tbody className="text-stone-300">
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Service</td><td className="py-2 pr-3">Dark-green tunic, red-banded peaked cap, shoulder boards</td><td className="py-2 pr-3">Whites, gold shoulder boards; dark reefer with gold sleeve stripes</td><td className="py-2">Dark-blue tunic / light-blue shirt, light-blue-on-black stripes</td></tr>
-            <tr className="border-b border-stone-800/60"><td className="py-2 pr-3 font-semibold text-stone-100">Combat</td><td className="py-2 pr-3">Woodland BDU, corps beret/helmet, tactical vest</td><td className="py-2 pr-3">Blue-grey digital camo (SWADS), navy-blue sea working rig</td><td className="py-2">Blue-grey digital camo, beret/helmet, ground-combat kit</td></tr>
-            <tr><td className="py-2 pr-3 font-semibold text-stone-100">Ceremonial</td><td className="py-2 pr-3">Parade dress, medals, white belt/gloves in some contingents</td><td className="py-2 pr-3">All-whites, white cap/helmet, sword, white gloves</td><td className="py-2">Light-blue parade shirt, dark trousers, white belt/gloves/gaiters</td></tr>
-          </tbody>
-        </table>
-      </section>
       {filteredUniforms.length === 0 && (
         <p className="text-sm text-stone-400">No uniform matches — try a different search or reset filters. কোনো ইউনিফর্ম মিলল না।</p>
       )}
