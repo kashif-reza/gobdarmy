@@ -3,6 +3,9 @@ import { useShowcase } from '../context/ShowcaseContext';
 import { UniformCategory } from '../types/tactical';
 import { Search, RotateCcw, Eye, SlidersHorizontal, Shirt, ChevronRight } from 'lucide-react';
 import { PhotoFilterValue } from '../components/PhotoFilter';
+import { ItemImage, ImageCredit } from '../components/ItemImage';
+import type { PhotoKind as ItemPhotoKind } from '../types/tactical';
+const ITEM_KIND: Record<PhotoKind, ItemPhotoKind> = { 'bangladesh-photo': 'bangladesh', representative: 'representative', schematic: 'schematic', illustration: 'illustration', none: 'placeholder' };
 
 /**
  * Honest photo-kind classification (view-level; audit 2026-12-15).
@@ -198,21 +201,22 @@ export const UniformsView: React.FC = () => {
           return (
             <div
               key={uniform.id}
-              className="group rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden shadow-lg transition-all flex flex-col justify-between"
+              className="group h-full rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden shadow-lg transition-all flex flex-col justify-between"
             >
               {/* Image Preview with Hover Affordance */}
               <div
                 onClick={() => setSelectedUniform(uniform)}
-                className="relative h-56 overflow-hidden bg-black/60 cursor-pointer"
+                className="relative aspect-[4/3] overflow-hidden cursor-pointer"
+                title="Full uniform shown — headgear to boots, not cropped"
               >
-                <img
-                loading="lazy"
+                <ItemImage
+                  variant="uniform"
                   src={uniform.image}
-                  alt={uniform.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  kind={ITEM_KIND[photoKind(uniform)]}
+                  credit={uniform.imageCredit}
+                  alt={uniform.nativeName ? `${uniform.name} · ${uniform.nativeName}` : uniform.name}
+                  className="absolute inset-0"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
                 <span className="absolute top-3 left-3 text-[10px] font-mono px-2 py-0.5 rounded bg-black/60 backdrop-blur-sm border border-white/20 text-stone-100">
                   {KIND_LABEL[photoKind(uniform)]}
                 </span>
@@ -253,8 +257,8 @@ export const UniformsView: React.FC = () => {
                   {uniform.banglaSummary && (
                     <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-1.5">{uniform.banglaSummary}</p>
                   )}
-                  {uniform.imageCredit && photoKind(uniform) !== 'none' && (
-                      <p className="text-[10px] text-stone-500 mt-2">{photoKind(uniform) === 'illustration' ? 'Illustration' : photoKind(uniform) === 'schematic' ? 'Schematic' : 'Photo'}: {uniform.imageCredit}</p>
+                  {photoKind(uniform) !== 'none' && (
+                      <ImageCredit credit={uniform.imageCredit} kind={ITEM_KIND[photoKind(uniform)]} src={uniform.image} className="mt-2" />
                   )}
                 </div>
 

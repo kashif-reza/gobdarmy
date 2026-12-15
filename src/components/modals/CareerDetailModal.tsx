@@ -1,6 +1,7 @@
 import React from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, ExternalLink, GraduationCap, Activity, Award, CheckCircle2, AlertCircle, SlidersHorizontal } from 'lucide-react';
+import { ItemImage } from '../ItemImage';
 
 export const CareerDetailModal: React.FC = () => {
   const {
@@ -45,12 +46,11 @@ export const CareerDetailModal: React.FC = () => {
           {/* Realistic Training Facility Image */}
           {selectedCareer.image && (
             <div className="rounded-xl overflow-hidden bg-black/60 border border-stone-800 aspect-video flex items-center justify-center">
-              <img
-                loading="lazy"
+              <ItemImage
+                variant="banner"
                 src={selectedCareer.image}
                 alt={selectedCareer.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full"
               />
             </div>
           )}

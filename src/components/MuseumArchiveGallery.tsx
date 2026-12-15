@@ -2,6 +2,9 @@ import React, { useState, useMemo } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { ArchivalExhibit } from '../data/archivalData';
 import { soundEngine } from '../utils/audio';
+import { ItemImage } from './ItemImage';
+import type { PhotoKind } from '../types/tactical';
+const ITEM_KIND: Record<ArchivalExhibit['photoKind'], PhotoKind> = { 'bd-photo': 'bangladesh', 'museum-photo': 'bangladesh', document: 'illustration' };
 import {
   RotateCw,
   Search,
@@ -113,14 +116,15 @@ const ArchivalFlipCard: React.FC<ArchivalFlipCardProps> = ({ exhibit, onExamine 
 
           {/* Photo Frame with Fine Archival Mount */}
           <div className="relative flex-1 bg-stone-950 overflow-hidden flex items-center justify-center p-2.5">
-            <img
+            <ItemImage
+              variant="museum"
               src={exhibit.image}
-              alt={`${exhibit.title} (${KIND_LABEL[exhibit.photoKind]}: ${exhibit.photoCredit})`}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover rounded-lg group-hover:scale-105 transition-transform duration-500 shadow-md"
+              kind={ITEM_KIND[exhibit.photoKind]}
+              credit={exhibit.photoCredit}
+              alt={exhibit.nativeTitle ? `${exhibit.title} · ${exhibit.nativeTitle}` : exhibit.title}
+              className="w-full h-full rounded-lg shadow-md"
+              imgClassName="group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-transparent to-transparent opacity-80" />
 
             {/* Hover Inspect Overlay */}
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
@@ -646,12 +650,14 @@ export const MuseumArchiveGallery: React.FC = () => {
               >
                 {/* Photo frame */}
                 <div className="lg:col-span-5 relative rounded-xl overflow-hidden bg-black aspect-video max-h-64 flex items-center justify-center border border-stone-800">
-                  <img
+                  <ItemImage
+                    variant="museum"
                     src={item.image}
-                    alt={`${item.title} (${KIND_LABEL[item.photoKind]}: ${item.photoCredit})`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    kind={ITEM_KIND[item.photoKind]}
+                    credit={item.photoCredit}
+                    alt={item.nativeTitle ? `${item.title} · ${item.nativeTitle}` : item.title}
+                    className="absolute inset-0"
+                    imgClassName="group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 px-2 py-0.5 rounded bg-black/80 font-mono text-[10px] text-[#c5a059] border border-[#c5a059]/40">
                     {item.accessionNumber}

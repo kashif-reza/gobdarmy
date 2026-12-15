@@ -17,6 +17,7 @@ import {
   Play,
   Volume2,
 } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 export const CareersView: React.FC = () => {
   const { careers, setSelectedCareer, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
@@ -303,12 +304,12 @@ export const CareersView: React.FC = () => {
                       onClick={() => setSelectedCareer(career)}
                       className="relative h-48 sm:h-52 overflow-hidden bg-black/60 cursor-pointer"
                     >
-                      <img
-                loading="lazy"
+                      <ItemImage
+                        variant="banner"
                         src={career.image}
                         alt={career.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full"
+                        imgClassName="group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-black/30 to-transparent" />
                       <div className="absolute top-3 right-3">

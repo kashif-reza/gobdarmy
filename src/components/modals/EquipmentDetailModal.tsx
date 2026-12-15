@@ -1,6 +1,7 @@
 import React from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { X, Bookmark, SlidersHorizontal, Shield, Wrench, CheckCircle2, Factory } from 'lucide-react';
+import { ItemImage, ImageCredit } from '../ItemImage';
 
 export const EquipmentDetailModal: React.FC = () => {
   const {
@@ -44,12 +45,11 @@ export const EquipmentDetailModal: React.FC = () => {
           {/* Image & Quick Overview */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
             <div className="md:col-span-5 rounded-xl overflow-hidden border border-stone-800 bg-black/50 aspect-video md:aspect-square flex items-center justify-center">
-              <img
-                loading="lazy"
+              <ItemImage
+                variant="detail"
                 src={selectedEquipment.image}
                 alt={selectedEquipment.name}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full"
               />
             </div>
             <div className="md:col-span-7 space-y-3">
@@ -109,7 +109,7 @@ export const EquipmentDetailModal: React.FC = () => {
           <div className="text-[11px] text-stone-500 font-mono border-t border-stone-800 pt-3 space-y-1">
             <div>Source: {selectedEquipment.source}</div>
             {selectedEquipment.photoDifference && <div className="text-amber-300/90">Difference / পার্থক্য: {selectedEquipment.photoDifference}{selectedEquipment.photoDifferenceBn ? ` · ${selectedEquipment.photoDifferenceBn}` : ''}</div>}
-            {selectedEquipment.photoCredit && <div>Photo: {selectedEquipment.photoCredit}</div>}
+            <ImageCredit credit={selectedEquipment.photoCredit} kind={selectedEquipment.photoKind} src={selectedEquipment.image} />
             {selectedEquipment.lastVerified && <div>Verified: {selectedEquipment.lastVerified}</div>}
             {selectedEquipment.sourceUrl && (
               <div>

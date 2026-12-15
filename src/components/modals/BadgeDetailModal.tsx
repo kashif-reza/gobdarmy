@@ -2,6 +2,7 @@ import React from 'react';
 import { useShowcase } from '../../context/ShowcaseContext';
 import { InsigniaView } from '../InsigniaView';
 import { X, Bookmark, Award, Shield, CheckCircle, ArrowRight } from 'lucide-react';
+import { ItemImage, ImageCredit } from '../ItemImage';
 
 export const BadgeDetailModal: React.FC = () => {
   const {
@@ -51,18 +52,14 @@ export const BadgeDetailModal: React.FC = () => {
           {/* Medal photo */}
           {selectedBadge.image && (
             <div>
-              <div className="rounded-xl bg-stone-100 p-4 flex items-center justify-center max-h-80 overflow-hidden">
-                <img
-                  src={selectedBadge.image}
-                  alt={`${selectedBadge.name} medal`}
-                  className="max-h-72 max-w-full object-contain"
-                />
-              </div>
-              {selectedBadge.imageCredit && (
-                <div className="text-[10px] text-stone-500 font-mono mt-1.5 leading-relaxed">
-                  Photo: {selectedBadge.imageCredit}
-                </div>
-              )}
+              <ItemImage
+                variant="badge"
+                src={selectedBadge.image}
+                credit={selectedBadge.imageCredit}
+                alt={selectedBadge.nativeName ? `${selectedBadge.name} · ${selectedBadge.nativeName}` : selectedBadge.name}
+                className="rounded-xl w-full aspect-[16/10] max-h-80"
+              />
+              <ImageCredit credit={selectedBadge.imageCredit} src={selectedBadge.image} className="mt-1.5" />
             </div>
           )}
 

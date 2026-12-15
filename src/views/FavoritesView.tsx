@@ -12,6 +12,7 @@ import {
   Compass,
   ArrowRight,
 } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 export const FavoritesView: React.FC = () => {
   const {
@@ -127,12 +128,11 @@ export const FavoritesView: React.FC = () => {
                   {fav.type === 'rank' && <InsigniaView rank={fav.data} size="md" />}
                   {fav.type === 'badge' && <InsigniaView badge={fav.data} size="md" />}
                   {(fav.type === 'equipment' || fav.type === 'uniform' || fav.type === 'exhibit') && (
-                    <img
-                loading="lazy"
+                    <ItemImage
+                      variant="thumb"
                       src={fav.data.image}
                       alt={fav.data.name || fav.data.title}
-                      referrerPolicy="no-referrer"
-                      className="w-14 h-14 object-cover rounded-xl bg-black border border-stone-800"
+                      className="w-14 h-14 rounded-xl bg-black border border-stone-800"
                     />
                   )}
                   {fav.type === 'post' && (

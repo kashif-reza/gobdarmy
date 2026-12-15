@@ -5,6 +5,9 @@ import { BadgeCategory } from '../types/tactical';
 import { InsigniaView } from '../components/InsigniaView';
 import { Search, RotateCcw, Bookmark, ChevronRight, Award, Shield } from 'lucide-react';
 import { PhotoFilterValue } from '../components/PhotoFilter';
+import { ItemImage, ImageCredit } from '../components/ItemImage';
+import type { PhotoKind as ItemPhotoKind } from '../types/tactical';
+const ITEM_KIND: Record<PhotoKind, ItemPhotoKind> = { 'bangladesh-photo': 'bangladesh', representative: 'representative', schematic: 'schematic', illustration: 'illustration', none: 'placeholder' };
 
 /**
  * Honest photo-kind classification (view-level, because core badges live
@@ -198,7 +201,7 @@ export const BadgesView: React.FC = () => {
           return (
             <div
               key={badge.id}
-              className="group rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 p-5 shadow-lg transition-all flex flex-col justify-between space-y-4"
+              className="group h-full rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 p-5 shadow-lg transition-all flex flex-col justify-between space-y-4"
             >
               <div>
                 {!badge.image && (
@@ -211,19 +214,15 @@ export const BadgesView: React.FC = () => {
                     <span className="inline-block text-[10px] font-mono px-2 py-0.5 mb-2 rounded bg-stone-900 border border-stone-700 text-stone-300">
                       {KIND_LABEL[photoKind(badge)]}
                     </span>
-                    <div className="rounded-xl bg-stone-100 p-3 flex items-center justify-center h-40 overflow-hidden">
-                      <img
-                        src={badge.image}
-                        alt={`${badge.name} medal`}
-                        loading="lazy"
-                        className="max-h-full max-w-full object-contain"
-                      />
-                    </div>
-                    {badge.imageCredit && (
-                      <div className="text-[10px] text-stone-500 font-mono mt-1.5 leading-relaxed">
-                        {photoKind(badge) === 'illustration' ? 'Illustration' : photoKind(badge) === 'schematic' ? 'Schematic' : 'Photo'}: {badge.imageCredit}
-                      </div>
-                    )}
+                    <ItemImage
+                      variant="badge"
+                      src={badge.image}
+                      kind={ITEM_KIND[photoKind(badge)]}
+                      credit={badge.imageCredit}
+                      alt={badge.nativeName ? `${badge.name} · ${badge.nativeName}` : badge.name}
+                      className="rounded-xl aspect-[16/10] w-full"
+                    />
+                    <ImageCredit credit={badge.imageCredit} kind={ITEM_KIND[photoKind(badge)]} src={badge.image} className="mt-1.5" />
                   </div>
                 )}
                 <div className="flex items-start justify-between gap-3">

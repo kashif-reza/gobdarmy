@@ -5,6 +5,7 @@ import { EquipmentCategory } from '../types/tactical';
 import { Search, RotateCcw, SlidersHorizontal, Shield, ChevronRight, Bookmark } from 'lucide-react';
 import { PhotoFilter, PhotoFilterValue, PhotoKindBadge, PHOTO_KIND_LABELS, hasRealPhoto, matchesPhotoFilter, photoKindOf } from '../components/PhotoFilter';
 import type { PhotoKind } from '../types/tactical';
+import { ItemImage, ImageCredit } from '../components/ItemImage';
 
 export const EquipmentView: React.FC = () => {
   const { equipment, setSelectedEquipment, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
@@ -226,21 +227,22 @@ export const EquipmentView: React.FC = () => {
           return (
             <div
               key={eq.id}
-              className="group rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden shadow-lg transition-all flex flex-col justify-between"
+              className="group h-full rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden shadow-lg transition-all flex flex-col justify-between"
             >
               {/* Image Preview */}
               <div
                 onClick={() => setSelectedEquipment(eq)}
-                className="relative h-48 overflow-hidden bg-black/60 cursor-pointer"
+                className="relative aspect-[16/10] overflow-hidden cursor-pointer"
               >
-                <img
-                loading="lazy"
+                <ItemImage
+                  variant="equipment"
                   src={eq.image}
-                  alt={eq.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  kind={photoKindOf(eq)}
+                  credit={eq.photoCredit}
+                  alt={eq.nativeName ? `${eq.name} · ${eq.nativeName}` : eq.name}
+                  className="absolute inset-0"
+                  imgClassName="group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
 
                 <div className="absolute top-3 left-3">
                   <PhotoKindBadge item={eq} />
@@ -289,11 +291,7 @@ export const EquipmentView: React.FC = () => {
                       Difference / পার্থক্য: {lang === 'bn' && eq.photoDifferenceBn ? eq.photoDifferenceBn : eq.photoDifference}
                     </div>
                   )}
-                  {eq.photoCredit && (
-                    <div className="text-[10px] leading-relaxed">
-                      {photoKindOf(eq) === 'schematic' || photoKindOf(eq) === 'illustration' ? 'Image' : 'Photo'}: {eq.photoCredit}
-                    </div>
-                  )}
+                  <ImageCredit credit={eq.photoCredit} kind={photoKindOf(eq)} src={eq.image} />
                 </div>
 
                 {/* Footer Controls */}

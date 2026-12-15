@@ -23,6 +23,7 @@ import {
   Plane,
   CheckCircle2,
 } from 'lucide-react';
+import { ItemImage } from '../components/ItemImage';
 
 export const ForceDetailView: React.FC = () => {
   const {
@@ -121,11 +122,11 @@ export const ForceDetailView: React.FC = () => {
       {/* Force Header Hero Banner */}
       <div className="relative rounded-2xl overflow-hidden border border-stone-800 bg-[#090f0c]">
         <div className="relative h-64 sm:h-80 overflow-hidden bg-stone-900">
-          <img
+          <ItemImage
+            variant="banner"
             src={force.bannerImage}
             alt={force.name}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
+            className="w-full h-full"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-black/55 to-black/20" />
 
@@ -217,12 +218,12 @@ export const ForceDetailView: React.FC = () => {
               <div className="text-[11px] font-mono uppercase text-stone-500">Service Chief</div>
               <div className="flex items-start gap-3">
                 {force.chief.portrait && (
-                  <img
-                    src={force.chief.portrait}
-                    alt={`Portrait of ${force.chief.rank} ${force.chief.name}`}
-                    loading="lazy"
-                    className="w-20 h-24 object-cover object-top rounded-xl border border-stone-700 shrink-0"
-                  />
+                  <ItemImage
+            variant="portrait"
+            src={force.chief.portrait}
+            alt={`Portrait of ${force.chief.rank} ${force.chief.name}`}
+            className="w-20 h-24 rounded-xl border border-stone-700 shrink-0"
+          />
                 )}
                 <div className="space-y-1 min-w-0">
                   <div className="text-sm font-semibold text-stone-100">
@@ -346,13 +347,12 @@ export const ForceDetailView: React.FC = () => {
                   >
                     <div>
                       <div className="aspect-video bg-black/70 overflow-hidden relative">
-                        <img
-                          loading="lazy"
-                          src={item.image}
-                          alt={item.name}
-                          referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
-                        />
+                        <ItemImage
+            variant="equipment"
+            src={item.image}
+            alt={item.name}
+            className="w-full h-full"
+          />
                         <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-black/80 border border-stone-700 text-[10px] font-mono text-[#c5a059]">
                           {item.service}
                         </div>
@@ -373,7 +373,7 @@ export const ForceDetailView: React.FC = () => {
                     </div>
 
                     <div className="px-4 py-2.5 bg-stone-950/60 border-t border-stone-800/80 text-[11px] text-stone-500 space-y-0.5">
-                      <div className="truncate">Photo: {item.photoCredit}</div>
+                      <div className="break-words">Photo: {item.photoCredit}</div>
                       <div className="truncate font-mono">Source: {item.source}</div>
                     </div>
                   </div>
@@ -472,13 +472,12 @@ export const ForceDetailView: React.FC = () => {
             >
               <div>
                 <div className="aspect-video bg-black/70 overflow-hidden relative">
-                  <img
-                    loading="lazy"
-                    src={card.image}
-                    alt={card.title}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                  <ItemImage
+            variant="banner"
+            src={card.image}
+            alt={card.title}
+            className="w-full h-full"
+          />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#090f0c] via-black/30 to-transparent" />
                   <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
                     <span className="px-2.5 py-0.5 rounded-md bg-emerald-950/90 border border-emerald-700/60 text-[10px] font-mono text-emerald-300 uppercase">
@@ -650,13 +649,13 @@ export const ForceDetailView: React.FC = () => {
                 className="group rounded-xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden cursor-pointer transition-all flex flex-col justify-between"
               >
                 <div className="h-44 overflow-hidden bg-black/60">
-                  <img
-                    loading="lazy"
-                    src={eq.image}
-                    alt={eq.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                  <ItemImage
+            variant="equipment"
+            src={eq.image}
+            alt={eq.name}
+            className="w-full h-full"
+            imgClassName="group-hover:scale-105 transition-transform duration-300"
+          />
                 </div>
                 <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
@@ -687,13 +686,13 @@ export const ForceDetailView: React.FC = () => {
                 className="group rounded-xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden cursor-pointer transition-all"
               >
                 <div className="h-48 overflow-hidden bg-black/60">
-                  <img
-                    loading="lazy"
-                    src={uni.image}
-                    alt={uni.name}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                  <ItemImage
+            variant="uniform"
+            src={uni.image}
+            alt={uni.name}
+            className="w-full h-full"
+            imgClassName="group-hover:scale-105 transition-transform duration-300"
+          />
                 </div>
                 <div className="p-4 space-y-2">
                   <div className="text-[10px] font-mono text-emerald-400 uppercase">{uni.category}</div>

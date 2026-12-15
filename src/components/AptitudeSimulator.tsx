@@ -18,6 +18,7 @@ import {
   Eye,
   Maximize2,
 } from 'lucide-react';
+import { ItemImage } from './ItemImage';
 
 interface AptitudeSimulatorProps {
   onClose?: () => void;
@@ -301,12 +302,12 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
             {/* Left: Realistic Military Reference Image if present */}
             {currentQ.image && (
               <div className="lg:col-span-5 relative rounded-2xl overflow-hidden bg-black/60 border border-stone-800 group aspect-video sm:aspect-4/3 flex items-center justify-center">
-                <img
-                loading="lazy"
+                <ItemImage
+                  variant="equipment"
                   src={currentQ.image}
                   alt={currentQ.question}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full"
+                  imgClassName="group-hover:scale-105 transition-transform duration-500"
                 />
                 <button
                   onClick={() => setEnlargedImage(currentQ.image || null)}
@@ -544,13 +545,12 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md animate-fadeIn cursor-pointer"
         >
           <div className="max-w-4xl max-h-[90vh] rounded-2xl overflow-hidden border border-stone-700 bg-black">
-            <img
-                loading="lazy"
-              src={enlargedImage}
-              alt="Enlarged Reference"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-contain"
-            />
+            <ItemImage
+                  variant="detail"
+                  src={enlargedImage}
+                  alt="Enlarged Reference"
+                  className="w-full h-full"
+                />
           </div>
         </div>
       )}

@@ -16,6 +16,7 @@ import {
   FileText,
   Info
 } from 'lucide-react';
+import { ItemImage } from '../ItemImage';
 
 export const ArchivalExhibitModal: React.FC = () => {
   const {
@@ -127,12 +128,13 @@ export const ArchivalExhibitModal: React.FC = () => {
               <div className="lg:col-span-7 space-y-3">
                 <div className="relative rounded-xl overflow-hidden bg-black/90 border border-stone-800 shadow-inner p-2 sm:p-3 group">
                   <div className="relative overflow-hidden rounded-lg flex items-center justify-center bg-stone-950 min-h-[320px] max-h-[500px]">
-                    <img
+                    <ItemImage
+                      variant="detail"
                       src={selectedExhibit.image}
                       alt={selectedExhibit.title}
-                      referrerPolicy="no-referrer"
-                      style={{ transform: `scale(${zoomLevel})` }}
-                      className="max-h-[480px] w-auto max-w-full object-contain transition-transform duration-300"
+                      className="w-full max-h-[480px]"
+                      imgClassName="transition-transform duration-300"
+                      imgStyle={{ transform: `scale(${zoomLevel})` }}
                     />
 
                     {/* Subtle aesthetic museum lighting vignette */}
