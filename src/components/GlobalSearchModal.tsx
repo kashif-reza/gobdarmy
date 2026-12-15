@@ -7,8 +7,9 @@ import { ORG_NODES, TRAINING_INSTITUTIONS, HISTORY_EXPANSION, HISTORY_META } fro
 import { HISTORY_TIMELINE } from '../data/defenseData';
 import { equipmentFields, EQUIPMENT_STATUS_LABELS } from '../utils/equipmentFields';
 import { FLAGS, FAQS } from '../data/flagsFaqData';
+import { PERSONNEL_CHARACTERS } from '../data/personnelData';
 
-type Cat = 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career' | 'Museum' | 'Capability' | 'Archive' | 'Section' | 'Organization' | 'Training' | 'History' | 'Flag' | 'FAQ';
+type Cat = 'Force' | 'Rank' | 'Post' | 'Uniform' | 'Badge' | 'Equipment' | 'Career' | 'Museum' | 'Capability' | 'Archive' | 'Section' | 'Organization' | 'Training' | 'History' | 'Flag' | 'FAQ' | 'Personnel';
 interface Result { id: string; title: string; subtitle: string; category: Cat; item: any; haystack: string }
 
 const SECTIONS: { view: ViewSection; en: string; bn: string; extra: string }[] = [
@@ -75,13 +76,18 @@ export const GlobalSearchModal: React.FC = () => {
     TRAINING_INSTITUTIONS.forEach((x) => add({ id: x.id, title: x.name, subtitle: `${x.nameBn ?? ''} · ${x.service} · ${x.type} · ${x.who}`, category: 'Training', item: 'explore' }, [x.nameBn, x.service, x.type, x.who, x.purpose]));
     [...HISTORY_TIMELINE.map((e) => ({ ...e, ...(HISTORY_META[e.id] ?? {}) })), ...HISTORY_EXPANSION].forEach((e) =>
       add({ id: e.id, title: e.title, subtitle: `${e.titleBn ?? ''} · ${e.date} · ${e.era ?? ''}`, category: 'History', item: 'history' }, [e.titleBn, e.date, e.era, e.service, e.description]));
+    PERSONNEL_CHARACTERS.forEach((c) => {
+      add({ id: c.id, title: lang === 'bn' ? c.designationBn : c.designation, subtitle: `${c.service} · ${c.serviceBn}`, category: 'Personnel', item: 'personnel' }, [c.designation, c.designationBn, c.service, c.serviceBn, c.tagline, c.taglineBn]);
+      c.hotspots.forEach((h) => add({ id: `${c.id}-${h.id}`, title: lang === 'bn' ? h.nameBn : h.name, subtitle: `${c.designation} · ${h.name}`, category: 'Personnel', item: 'personnel' }, [h.name, h.nameBn, h.purpose, h.description, c.service]));
+    });
     FLAGS.forEach((f) => add({ id: f.id, title: lang === 'bn' ? f.nameBn : f.name, subtitle: `${f.name} · ${f.nameBn} · ${f.service}`, category: 'Flag', item: 'explore' }, [f.name, f.nameBn, f.service, f.description, f.descriptionBn, 'flag ensign পতাকা']));
     FAQS.forEach((f) => add({ id: f.id, title: lang === 'bn' ? f.qBn : f.q, subtitle: `${f.q} · ${f.qBn}`, category: 'FAQ', item: f.view ?? 'about' }, [f.q, f.qBn, f.a, f.aBn, 'faq question প্রশ্ন']));
     SECTIONS.forEach((s) => add({ id: `section-${s.view}`, title: t(lang, s.en, s.bn), subtitle: `${s.en} · ${s.bn}`, category: 'Section', item: s.view }, [s.en, s.bn, s.extra]));
 
     // Tokenised AND matching: "navy captain" finds the Navy Captain.
     const matched = all.filter((r) => tokens.every((tok) => r.haystack.includes(tok)));
-    return selectedCategory === 'all' ? matched : matched.filter((r) => r.category.toLowerCase() === selectedCategory);
+    const filtered = selectedCategory === 'all' ? matched : matched.filter((r) => r.category.toLowerCase() === selectedCategory);
+    return filtered.slice(0, 60);
   }, [query, selectedCategory, ctx, lang]);
 
   if (!isSearchOpen) return null;
@@ -99,7 +105,7 @@ export const GlobalSearchModal: React.FC = () => {
       case 'Archive': ctx.setSelectedExhibit(res.item); break;
       case 'Capability': ctx.setActiveView('capabilities'); break;
       case 'Museum': ctx.setActiveView('archive'); break;
-      case 'Section': case 'Organization': case 'Training': case 'History': case 'Flag': case 'FAQ': ctx.setActiveView(res.item as ViewSection); break;
+      case 'Section': case 'Organization': case 'Training': case 'History': case 'Flag': case 'FAQ': case 'Personnel': ctx.setActiveView(res.item as ViewSection); break;
     }
   };
 
@@ -127,7 +133,7 @@ export const GlobalSearchModal: React.FC = () => {
     }
   };
 
-  const cats = ['all', 'section', 'flag', 'faq', 'organization', 'training', 'history', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'capability', 'archive', 'force'];
+  const cats = ['all', 'section', 'flag', 'faq', 'personnel', 'organization', 'training', 'history', 'rank', 'post', 'uniform', 'equipment', 'badge', 'career', 'capability', 'archive', 'force'];
   return (
     <ModalShell onClose={() => setIsSearchOpen(false)} align="start" label={t(lang, 'Search catalog', 'তালিকা খুঁজুন')}
       className="relative w-full max-w-2xl bg-[#090f0c] border border-stone-700/90 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[80vh]">
@@ -148,7 +154,7 @@ export const GlobalSearchModal: React.FC = () => {
         {cats.map((cat) => (
           <button key={cat} onClick={() => setSelectedCategory(cat)} aria-pressed={selectedCategory === cat}
             className={`px-2.5 py-1 rounded-md capitalize whitespace-nowrap cursor-pointer transition-colors ${selectedCategory === cat ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold' : 'text-stone-400 hover:text-stone-200'}`}>
-            {cat === 'all' ? t(lang, 'All Results', 'সব ফলাফল') : `${cat}s`}
+            {cat === 'all' ? t(lang, 'All Results', 'সব ফলাফল') : lang === 'bn' ? ({section:'বিভাগ',flag:'পতাকা',faq:'প্রশ্নোত্তর',personnel:'পার্সোনেল',organization:'সংগঠন',training:'প্রশিক্ষণ',history:'ইতিহাস',rank:'পদমর্যাদা',post:'পদ',uniform:'ইউনিফর্ম',equipment:'সরঞ্জাম',badge:'ব্যাজ',career:'ক্যারিয়ার',capability:'সক্ষমতা',archive:'আর্কাইভ',force:'বাহিনী'} as Record<string,string>)[cat] ?? cat : cat === 'history' ? 'History' : cat === 'capability' ? 'Capabilities' : `${cat}s`}
           </button>
         ))}
       </div>
