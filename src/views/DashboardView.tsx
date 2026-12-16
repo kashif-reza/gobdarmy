@@ -47,6 +47,13 @@ const ArmyGuideCommander3D = lazy(() =>
     default: m.ArmyGuideCommander3D,
   }))
 );
+// Same procedural Personnel models used in #/personnel — lazy so the
+// dashboard only loads this chunk when the Commander section is reached.
+const Personnel3DExplorer = lazy(() =>
+  import('../components/Personnel3DExplorer').then((m) => ({
+    default: m.Personnel3DExplorer,
+  }))
+);
 
 /**
  * Gate a heavy animated 3D panel so its chunk + WebGL scene only start
@@ -152,6 +159,12 @@ export const DashboardView: React.FC = () => {
 
   const [commanderSalutes, setCommanderSalutes] = useState<number>(0);
   const [personnelOpen, setPersonnelOpen] = useState(false);
+  // Commander Tanvir section also hosts the three Personnel force models.
+  // One shared stage: only one heavy 3D scene mounts at a time.
+  const [dashboardModel, setDashboardModel] = useState<'tanvir' | (typeof PERSONNEL_CHARACTERS)[number]['id']>('tanvir');
+  const [dashboardHotspot, setDashboardHotspot] = useState<string | null>(null);
+  const dashboardCharacter = PERSONNEL_CHARACTERS.find((c) => c.id === dashboardModel);
+  const dashboardHotspotData = dashboardCharacter?.hotspots.find((h) => h.id === dashboardHotspot);
 
   // One featured rank per force — the previous level filter picked Army ranks only.
   const featuredRanks = ['army-general', 'navy-admiral', 'air-chief-marshal']
@@ -420,7 +433,7 @@ export const DashboardView: React.FC = () => {
 
       {/* 2. Interactive 3D Army Guide Commander Feature */}
       <section id="army-guide-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 p-6 lg:p-8 shadow-2xl relative overflow-hidden">
+        <div className="guide-panel rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 p-4 sm:p-6 lg:p-8 shadow-2xl relative overflow-hidden">
           {/* Subtle background glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -439,26 +452,69 @@ export const DashboardView: React.FC = () => {
                 </span>
               </div>
 
+              {/* Model switcher: Commander Tanvir + the three Personnel
+                  force models, one shared stage (one 3D mount at a time). */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label={t(lang, 'Choose 3D model', '3D মডেল বেছে নিন')}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={dashboardModel === 'tanvir'}
+                  onClick={() => { setDashboardModel('tanvir'); setDashboardHotspot(null); }}
+                  className={`min-h-11 px-2 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${dashboardModel === 'tanvir' ? 'bg-[#c5a059] text-[#161006] border-[#c5a059]' : 'bg-stone-900/70 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
+                >
+                  {t(lang, 'COMMANDER TANVIR', 'কমান্ডার তানভীর')}
+                </button>
+                {PERSONNEL_CHARACTERS.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={dashboardModel === c.id}
+                    onClick={() => { setDashboardModel(c.id); setDashboardHotspot(null); }}
+                    className={`min-h-11 px-2 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold tracking-wide cursor-pointer border transition-colors ${dashboardModel === c.id ? 'text-[#06110b]' : 'bg-stone-900/70 text-stone-200 border-stone-700 hover:border-[#c5a059]'}`}
+                    style={dashboardModel === c.id ? { background: c.accent, borderColor: c.accent } : undefined}
+                  >
+                    {t(lang, c.service.replace('Bangladesh ', '').toUpperCase(), c.serviceBn)}
+                  </button>
+                ))}
+              </div>
+
               <Gated3D
-                label="Interactive 3D Army Guide — Commander Tanvir"
+                label={dashboardCharacter ? t(lang, `Interactive 3D ${dashboardCharacter.designation}`, `ইন্টারঅ্যাক্টিভ 3D ${dashboardCharacter.designationBn}`) : 'Interactive 3D Army Guide — Commander Tanvir'}
                 placeholderClassName="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800"
               >
                 <Suspense
                   fallback={
                     <div className="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
-                      Loading 3D Army Guide…
+                      {t(lang, 'Loading 3D model…', '3D মডেল লোড হচ্ছে…')}
                     </div>
                   }
                 >
-                  <ArmyGuideCommander3D
-                    initialStance="at-ease"
-                    initialHeadgear="beret"
-                    heightClass="h-[460px] sm:h-[480px]"
-                    showControls={true}
-                    onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
-                  />
+                  {dashboardCharacter ? (
+                    <div className="relative h-[460px] sm:h-[480px] rounded-2xl overflow-hidden border border-stone-800" style={{ background: '#050807' }}>
+                      <Personnel3DExplorer
+                        key={dashboardCharacter.id}
+                        character={dashboardCharacter}
+                        selectedId={dashboardHotspot}
+                        onSelect={setDashboardHotspot}
+                      />
+                    </div>
+                  ) : (
+                    <ArmyGuideCommander3D
+                      initialStance="at-ease"
+                      initialHeadgear="beret"
+                      heightClass="h-[460px] sm:h-[480px]"
+                      showControls={true}
+                      onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
+                    />
+                  )}
                 </Suspense>
               </Gated3D>
+              <p className="text-[11px] leading-relaxed text-stone-500">
+                {t(lang,
+                  'Procedural illustrative 3D guide models — not photoreal scans and not the real people in the Personnel photographs. Documented uniform colours only; no invented insignia.',
+                  'প্রসিডিউরাল ইলাস্ট্রেটিভ 3D গাইড মডেল — ফটোরিয়াল স্ক্যান নয় এবং পার্সোনেল ছবির আসল ব্যক্তি নন। শুধু নথিভুক্ত ইউনিফর্মের রঙ; কোনো বানানো ইনসিগনিয়া নয়।')}
+              </p>
             </div>
 
             {/* Right 5 Cols: Tactical Intelligence Briefing & Actions */}
@@ -466,38 +522,69 @@ export const DashboardView: React.FC = () => {
               <div className="space-y-2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-800 text-[11px] font-mono text-emerald-300">
                   <Shield className="w-3.5 h-3.5 text-[#c5a059]" />
-                  <span>OFFICER IN FOCUS // BMA COMMISSION</span>
+                  <span>{dashboardCharacter ? t(lang, "PERSONNEL IN FOCUS // THREE FORCES 3D", "কর্মী ফোকাসে // তিন বাহিনীর 3D") : "OFFICER IN FOCUS // BMA COMMISSION"}</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display">
-                  ARMY GUIDE <span className="text-[#c5a059]">//</span> COMMANDER TANVIR
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-stone-100 font-display break-words">
+                  {dashboardCharacter ? (
+                    <>{t(lang, dashboardCharacter.service.replace('Bangladesh ', '').toUpperCase(), dashboardCharacter.serviceBn)} <span className="text-[#c5a059]">//</span> 3D PERSONNEL</>
+                  ) : (
+                    <>ARMY GUIDE <span className="text-[#c5a059]">//</span> COMMANDER TANVIR</>
+                  )}
                 </h2>
                 <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
-                  Your tactical digital mentor throughout the Go BD Army showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.
+                  {dashboardCharacter
+                    ? t(lang, dashboardCharacter.tagline, dashboardCharacter.taglineBn)
+                    : 'Your tactical digital mentor throughout the Go BD Army showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.'}
                 </p>
               </div>
 
-              {/* Commander Speech Bubble with Audio */}
+              {/* Commander speech / selected Personnel hotspot briefing */}
               <div className="p-4 rounded-2xl bg-[#09110c] border border-emerald-900/80 space-y-2 shadow-inner">
-                <div className="flex items-center justify-between text-xs font-mono text-[#c5a059]">
-                  <div className="flex items-center gap-2">
-                    <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
-                    <span className="font-bold">TACTICAL COMMS DISPATCH</span>
+                <div className="flex items-center justify-between gap-2 text-xs font-mono text-[#c5a059]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Radio className="w-4 h-4 shrink-0 text-emerald-400 animate-pulse" />
+                    <span className="font-bold break-words">
+                      {dashboardCharacter
+                        ? t(lang, dashboardCharacter.designation.toUpperCase(), dashboardCharacter.designationBn)
+                        : 'TACTICAL COMMS DISPATCH'}
+                    </span>
                   </div>
-                  <button
-                    onClick={() => soundEngine.playRadioChirp()}
-                    className="p-1 rounded bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer text-[10px]"
-                    title="Play Comms Transmission Squelch"
-                  >
-                    Audio Squelch
-                  </button>
+                  {!dashboardCharacter && (
+                    <button
+                      onClick={() => soundEngine.playRadioChirp()}
+                      className="min-h-11 shrink-0 px-2 rounded bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer text-[10px]"
+                      title="Play Comms Transmission Squelch"
+                    >
+                      Audio Squelch
+                    </button>
+                  )}
                 </div>
-                <p className="text-xs text-stone-300 italic leading-relaxed">
-                  "Stand firm, be disciplined, and remain ever vigilant in service of the Motherland. Whether serving in the riverine delta, coastal EEZ, or deployed under the UN flag, our commitment is absolute."
-                </p>
-                <div className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-800/80 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span>Duty Station: AHQ Dhaka Cantonment</span>
-                  <span className="text-emerald-400 whitespace-nowrap tabular-nums">Salutes Exchanged: {commanderSalutes}</span>
-                </div>
+                {dashboardCharacter ? (
+                  <>
+                    <p className="text-xs text-stone-300 leading-relaxed">
+                      {dashboardHotspotData
+                        ? `${t(lang, dashboardHotspotData.name, dashboardHotspotData.nameBn)} — ${dashboardHotspotData.description}`
+                        : t(lang, 'Tap a numbered marker on the model to inspect documented kit, or open the full Personnel Explorer for photo dialogue and every hotspot.', 'নথিভুক্ত কিট দেখতে মডেলের নম্বরযুক্ত মার্কারে ট্যাপ করুন, অথবা ছবির সংলাপ ও সব হটস্পটের জন্য পূর্ণ পার্সোনেল এক্সপ্লোরার খুলুন।')}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setActiveView('personnel')}
+                      className="min-h-11 w-full px-4 py-2 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-100 border border-emerald-700/60 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      {t(lang, 'Open Personnel Explorer', 'পার্সোনেল এক্সপ্লোরার খুলুন')}
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-xs text-stone-300 italic leading-relaxed">
+                      "Stand firm, be disciplined, and remain ever vigilant in service of the Motherland. Whether serving in the riverine delta, coastal EEZ, or deployed under the UN flag, our commitment is absolute."
+                    </p>
+                    <div className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-800/80 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span>Duty Station: AHQ Dhaka Cantonment</span>
+                      <span className="text-emerald-400 whitespace-nowrap tabular-nums">Salutes Exchanged: {commanderSalutes}</span>
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Quick Launch Action Cards */}
