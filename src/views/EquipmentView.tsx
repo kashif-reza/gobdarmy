@@ -1,16 +1,17 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { useLang, t } from '../utils/i18n';
 import { EquipmentCategory } from '../types/tactical';
 import { Search, RotateCcw, SlidersHorizontal, Shield, ChevronRight, Bookmark } from 'lucide-react';
 import { PhotoFilter, PhotoFilterValue, PhotoKindBadge, PHOTO_KIND_LABELS, hasRealPhoto, matchesPhotoFilter, photoKindOf } from '../components/PhotoFilter';
 import type { PhotoKind } from '../types/tactical';
-import { ItemImage, ImageCredit } from '../components/ItemImage';
+import { ItemImage } from '../components/ItemImage';
+import { EquipmentLayer2, Layer2Sheet } from '../components/TwoLayerDetail';
 import { equipmentFields, EQUIPMENT_STATUSES, EQUIPMENT_STATUS_LABELS } from '../utils/equipmentFields';
 import type { EquipmentStatus } from '../types/tactical';
 
 export const EquipmentView: React.FC = () => {
-  const { equipment, setSelectedEquipment, addToCompare, isComparing, toggleFavorite, isFavorite } = useShowcase();
+  const { equipment, addToCompare, isComparing, toggleFavorite, isFavorite, routeItemId, openItemRoute, closeItemRoute } = useShowcase();
   const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -19,6 +20,15 @@ export const EquipmentView: React.FC = () => {
   const [sortBy, setSortBy] = useState<'name' | 'force' | 'category'>('name');
   const [photoFilter, setPhotoFilter] = useState<PhotoFilterValue>('all');
   const [selectedStatus, setSelectedStatus] = useState<'all' | EquipmentStatus>('all');
+  const [showFilters, setShowFilters] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(36);
+  const [selectedId, setSelectedId] = useState<string | null>(routeItemId);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  useEffect(() => { setVisibleCount(36); }, [searchQuery, selectedForce, selectedCategory, photoFilter, selectedStatus, sortBy]);
+  useEffect(() => {
+    if (routeItemId) { setSelectedId(routeItemId); if (window.innerWidth < 1024) setSheetOpen(true); }
+    else setSheetOpen(false);
+  }, [routeItemId]);
 
   const categories: EquipmentCategory[] = [
     'Aviation & Combat Aircraft',
@@ -100,6 +110,8 @@ export const EquipmentView: React.FC = () => {
     );
   }, [equipment, searchQuery, selectedForce, selectedCategory, sortBy, photoFilter, selectedStatus]);
 
+  const selected = equipment.find((e) => e.id === selectedId) ?? filteredEquipment[0] ?? equipment[0];
+  const openLayer2 = (id: string) => { setSelectedId(id); openItemRoute('equipment', id); if (window.innerWidth < 1024) setSheetOpen(true); };
   const handleReset = () => {
     setSearchQuery('');
     setSelectedForce('all');
@@ -120,7 +132,7 @@ export const EquipmentView: React.FC = () => {
           {t(lang, 'Equipment & Fleet Explorer', 'সরঞ্জাম ও নৌবহর')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
-          {t(lang, 'What weapons, systems and equipment do we have? One list, each item once — small arms, artillery, missiles, tanks, ships, aircraft, radar and support systems, from open sources. Planned/on-order types are not shown as in service — use the status filter: Current / Historical / Retired / Proposed-reported / Unconfirmed.', 'আমাদের কী অস্ত্র, সিস্টেম ও সরঞ্জাম আছে? একটাই তালিকা, প্রতিটি একবার — ছোট অস্ত্র, কামান, ক্ষেপণাস্ত্র, ট্যাংক, জাহাজ, বিমান, রাডার ও সহায়ক সিস্টেম।')}
+          {t(lang, 'Layer 1: recognise each item in seconds. Tap for Layer 2 full details. One list, each item once; planned types are never shown as in service.', 'স্তর ১: প্রতিটি আইটেম দ্রুত চিনুন। পূর্ণ বিবরণের জন্য স্তর ২ খুলুন। একটাই তালিকা, প্রতিটি একবার।')}
         </p>
       </div>
 
@@ -162,6 +174,8 @@ export const EquipmentView: React.FC = () => {
           </div>
         </div>
 
+        <button type="button" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters} className="lg:hidden min-h-11 w-full flex items-center justify-center gap-2 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-200 cursor-pointer"><SlidersHorizontal className="w-4 h-4 text-[#c5a059]" />{t(lang, showFilters ? 'Hide filters' : 'Filters', showFilters ? 'ফিল্টার লুকান' : 'ফিল্টার')}</button>
+        <div className={`${showFilters ? 'block' : 'hidden'} lg:block space-y-4`}>
         <PhotoFilter value={photoFilter} onChange={setPhotoFilter} total={equipment.length} withPhoto={equipment.filter(hasRealPhoto).length} noun="equipment items" />
 
         {/* Service-status filter (Phase 7) */}
@@ -241,9 +255,10 @@ export const EquipmentView: React.FC = () => {
             ))}
           </div>
         </div>
+        </div>
       </div>
 
-      {/* Equipment Grid */}
+      {/* Equipment Grid — Layer 1 list + Layer 2 detail (laptop) */}
       {filteredEquipment.length === 0 ? (
         <div className="py-20 text-center text-stone-500 bg-[#090f0c] border border-stone-800 rounded-2xl p-8 space-y-3">
           <Shield className="w-10 h-10 mx-auto text-stone-600 opacity-60" />
@@ -259,18 +274,20 @@ export const EquipmentView: React.FC = () => {
           </button>
         </div>
       ) : (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredEquipment.map((eq) => {
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_370px] lg:items-start lg:gap-6">
+      <div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {filteredEquipment.slice(0, visibleCount).map((eq) => {
           const comparing = isComparing(eq.id);
           const favorited = isFavorite(eq.id);
           return (
             <div
               key={eq.id}
-              className="group h-full rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 overflow-hidden shadow-lg transition-all flex flex-col justify-between"
+              className={`group h-full rounded-2xl bg-[#090f0c] border overflow-hidden shadow-lg transition-all flex flex-col justify-between ${selected?.id === eq.id ? 'border-[#c5a059]' : 'border-stone-800 hover:border-stone-700'}`}
             >
               {/* Image Preview */}
               <div
-                onClick={() => setSelectedEquipment(eq)}
+                onClick={() => openLayer2(eq.id)}
                 className="relative aspect-[16/10] overflow-hidden cursor-pointer"
               >
                 <ItemImage
@@ -306,7 +323,7 @@ export const EquipmentView: React.FC = () => {
               </div>
 
               {/* Body */}
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
+              <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-[10px] font-mono uppercase text-emerald-400">{eq.force} · {eq.category}</span>
@@ -315,26 +332,18 @@ export const EquipmentView: React.FC = () => {
                     </span>
                   </div>
                   <h3
-                    onClick={() => setSelectedEquipment(eq)}
+                    onClick={() => openLayer2(eq.id)}
                     className="text-lg font-bold text-stone-100 group-hover:text-[#c5a059] transition-colors font-display cursor-pointer mt-0.5"
                   >
                     {eq.name}
                   </h3>
                   {eq.nativeName && <div className="text-xs text-emerald-300/90 mt-0.5">{eq.nativeName}</div>}
-                  <p className="text-xs text-stone-400 line-clamp-2 leading-relaxed mt-2">
+                  <p className="text-sm text-stone-400 line-clamp-2 leading-relaxed mt-2">
                     {eq.generalPurpose}
                   </p>
                 </div>
 
-                <div className="text-[11px] font-mono text-stone-500 pt-2 border-t border-stone-800 space-y-1">
-                  <div>{equipmentFields(eq).manufacturer} · {equipmentFields(eq).countryOfOrigin}</div>
-                  {eq.photoDifference && (
-                    <div className="text-[10px] leading-relaxed text-amber-300/90">
-                      Difference / পার্থক্য: {lang === 'bn' && eq.photoDifferenceBn ? eq.photoDifferenceBn : eq.photoDifference}
-                    </div>
-                  )}
-                  <ImageCredit credit={eq.photoCredit} kind={photoKindOf(eq)} src={eq.image} />
-                </div>
+                <p className="text-[11px] text-stone-500 truncate" title={eq.photoCredit}>{eq.photoCredit ? eq.photoCredit.split('—')[0].trim() : t(lang, 'No verified free photo yet', 'যাচাই করা মুক্ত ছবি নেই')}</p>
 
                 {/* Footer Controls */}
                 <div className="pt-2 border-t border-stone-800/80 flex items-center justify-between text-xs">
@@ -352,10 +361,10 @@ export const EquipmentView: React.FC = () => {
                   </button>
 
                   <button
-                    onClick={() => setSelectedEquipment(eq)}
+                    onClick={() => openLayer2(eq.id)}
                     className="min-h-11 flex items-center gap-1 text-[#c5a059] hover:underline font-semibold cursor-pointer"
                   >
-                    <span>Specs</span>
+                    <span>{t(lang, 'Details', 'বিবরণ')}</span>
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
@@ -364,6 +373,19 @@ export const EquipmentView: React.FC = () => {
           );
         })}
       </div>
+      {visibleCount < filteredEquipment.length && (
+        <button type="button" onClick={() => setVisibleCount((n) => n + 36)} className="min-h-11 w-full mt-5 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-100 cursor-pointer">
+          {t(lang, `Show more (${filteredEquipment.length - visibleCount} remaining)`, `আরও দেখুন (${filteredEquipment.length - visibleCount}টি বাকি)`)}
+        </button>
+      )}
+      </div>
+      {selected && <aside className="hidden lg:block sticky top-4" aria-label={t(lang, 'Equipment details', 'সরঞ্জামের বিবরণ')}><EquipmentLayer2 item={selected} /></aside>}
+      </div>
+      )}
+      {sheetOpen && selected && (
+        <Layer2Sheet label={selected.name} onClose={closeItemRoute}>
+          <EquipmentLayer2 item={selected} onClose={closeItemRoute} />
+        </Layer2Sheet>
       )}
     </div>
   );

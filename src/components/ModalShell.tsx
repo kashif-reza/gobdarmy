@@ -9,7 +9,7 @@ export const ModalShell: React.FC<{
   onClose: () => void;
   label: string;
   className?: string;
-  align?: 'center' | 'start';
+  align?: 'center' | 'start' | 'end';
   children: React.ReactNode;
 }> = ({ onClose, label, className = '', align = 'center', children }) => {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -64,7 +64,7 @@ export const ModalShell: React.FC<{
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex ${align === 'start' ? 'items-start pt-3 sm:pt-16' : 'items-center'} justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn overscroll-contain`}
+      className={`fixed inset-0 z-50 flex ${align === 'start' ? 'items-start pt-3 sm:pt-16' : align === 'end' ? 'items-end sm:items-center p-0 sm:p-4' : 'items-center'} justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn overscroll-contain`}
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

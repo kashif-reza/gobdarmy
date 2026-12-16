@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useShowcase } from '../context/ShowcaseContext';
 import { InsigniaView } from '../components/InsigniaView';
 import { RankCategory, RankItem } from '../types/tactical';
 import { INSIGNIA_COUNTS } from '../data/rankInsigniaData';
 import { useLang, t } from '../utils/i18n';
+import { RankLayer2, Layer2Sheet } from '../components/TwoLayerDetail';
 import {
   Search,
   SlidersHorizontal,
@@ -28,13 +29,22 @@ const GROUPS: [string, string, RankCategory, number, number][] = [
 ];
 
 export const RanksView: React.FC = () => {
-  const { ranks, setSelectedRank, setActiveView, addToCompare, isComparing, compareItems } = useShowcase();
+  const { ranks, setActiveView, addToCompare, isComparing, compareItems, routeItemId, openItemRoute, closeItemRoute } = useShowcase();
   const lang = useLang();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedForce, setSelectedForce] = useState<string>('all');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [sortOrder, setSortOrder] = useState<'hierarchy-desc' | 'hierarchy-asc'>('hierarchy-desc');
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedId, setSelectedId] = useState<string | null>(routeItemId);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  useEffect(() => {
+    if (routeItemId) { setSelectedId(routeItemId); if (window.innerWidth < 1024) setSheetOpen(true); }
+    else setSheetOpen(false);
+  }, [routeItemId]);
+  const selected = ranks.find((r) => r.id === selectedId) ?? ranks.find((r) => r.id === 'army-general') ?? ranks[0];
+  const openLayer2 = (r: RankItem) => { setSelectedId(r.id); openItemRoute('ranks', r.id); if (window.innerWidth < 1024) setSheetOpen(true); };
 
   const categories: RankCategory[] = [
     'Commissioned Officer',
@@ -74,7 +84,7 @@ export const RanksView: React.FC = () => {
     r ? (
       <span className="flex items-center gap-1.5">
         <button
-          onClick={() => setSelectedRank(r)}
+          onClick={() => openLayer2(r)}
           className="flex min-h-11 items-center gap-2 text-left hover:text-[#c5a059] cursor-pointer min-w-0"
           title={`${r.name} — ${r.careerLevel}. ${t(lang, 'Click for details', 'বিস্তারিত দেখুন')}`}
         >
@@ -130,8 +140,8 @@ export const RanksView: React.FC = () => {
       </div>
 
       {/* Short intro for ISSB students */}
-      <section className="p-4 rounded-2xl bg-[#090f0c] border border-stone-800 shadow-lg">
-        <h2 className="text-sm font-bold text-stone-100 font-display">How ranks work · পদমর্যাদা কীভাবে কাজ করে</h2>
+      <details className="p-4 rounded-2xl bg-[#090f0c] border border-stone-800 shadow-lg group">
+        <summary className="min-h-11 flex items-center text-sm font-bold text-stone-100 font-display cursor-pointer">{t(lang, "How ranks work — tap to open", "পদমর্যাদা কীভাবে কাজ করে — খুলতে ট্যাপ করুন")}</summary>
         <p className="text-xs text-stone-400 mt-1 leading-relaxed max-w-3xl">
           Commissioned officers lead and command. Junior commissioned / warrant officers are senior
           specialists between officers and soldiers. Non-commissioned officers lead small teams, and
@@ -144,7 +154,7 @@ export const RanksView: React.FC = () => {
           সদস্যরা প্রশিক্ষিত সৈনিক, নাবিক ও বিমানসেনা। একই সারির পদগুলো সমমর্যাদার — ভিন্ন বাহিনীতে
           একই স্তর, শুধু নাম আলাদা।
         </p>
-      </section>
+      </details>
 
       {/* Control Bar: Search & Interactive Filters — these filter the list below */}
       <div className="p-4 rounded-2xl bg-[#090f0c] border border-stone-800 space-y-4 shadow-lg">
@@ -185,7 +195,8 @@ export const RanksView: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80">
+        <button type="button" onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters} className="lg:hidden min-h-11 w-full flex items-center justify-center gap-2 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-200 cursor-pointer"><SlidersHorizontal className="w-4 h-4 text-[#c5a059]" />{t(lang, showFilters ? 'Hide filters' : 'Filters', showFilters ? 'ফিল্টার লুকান' : 'ফিল্টার')}</button>
+        <div className={`${showFilters ? 'flex' : 'hidden'} lg:flex flex-col md:flex-row items-start md:items-center justify-between gap-3 pt-3 border-t border-stone-800/80`}>
           <div className="flex flex-wrap items-center gap-1.5 bg-stone-900/60 p-1 rounded-xl border border-stone-800 text-xs">
             {['all', ...FORCES].map((f) => {
               const label = f === 'all' ? t(lang, 'All Forces', 'সব বাহিনী') : t(lang, f.replace('Bangladesh ', ''), f === 'Bangladesh Army' ? 'সেনাবাহিনী' : f === 'Bangladesh Navy' ? 'নৌবাহিনী' : 'বিমান বাহিনী');
@@ -239,6 +250,7 @@ export const RanksView: React.FC = () => {
 
       {/* The single rank list — Wikipedia-style equivalence table, senior to junior */}
       {visibleCount > 0 ? (
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_350px] lg:items-start lg:gap-6">
         <section className="rounded-2xl bg-[#090f0c] border border-stone-800 p-4 sm:p-5 shadow-lg">
           <h2 className="text-xl font-bold text-stone-100 font-display">Rank List — Army · Navy · Air Force · পদমর্যাদার তালিকা</h2>
           <p className="text-xs text-stone-400 mt-1 max-w-3xl">
@@ -247,6 +259,20 @@ export const RanksView: React.FC = () => {
             row aligns the three services by equivalence. Click a rank for details; use the small compare button to add it to comparison. Sources: Military ranks of Bangladesh (Wikipedia, CC BY-SA, paraphrased) +
             official service rank pages, checked 2026-12-15.
           </p>
+          {/* Phone Layer 1: stacked cards, no sideways table */}
+          <div className="sm:hidden mt-4 space-y-5">
+            {groups.map(([group, groupBn, cat, from, to]) => {
+              if (selectedCategory !== 'all' && selectedCategory !== cat) return null;
+              const rows = ranks.filter((r) => r.category === cat && r.hierarchyLevel >= from && r.hierarchyLevel <= to && matches(r))
+                .sort((a,b) => sortOrder === 'hierarchy-asc' ? b.hierarchyLevel - a.hierarchyLevel : a.hierarchyLevel - b.hierarchyLevel);
+              if (!rows.length) return null;
+              return <div key={group}><h3 className="text-sm font-bold text-emerald-400 font-display">{group} · {groupBn}</h3>
+                <div className="mt-2 divide-y divide-stone-800 rounded-xl border border-stone-800 overflow-hidden">
+                  {rows.map((r) => <div key={r.id} className={`flex items-center gap-2 p-2 ${selected?.id===r.id?'bg-emerald-950/40':''}`}>{cell(r)}<span className="ml-auto text-[11px] text-stone-400 text-right shrink-0">{r.force.replace('Bangladesh ','')}<span className="block">{r.careerLevel}</span></span></div>)}
+                </div></div>;
+            })}
+          </div>
+          <div className="hidden sm:block">
           {groups.map(([group, groupBn, cat, from, to]) => {
             if (selectedCategory !== 'all' && selectedCategory !== cat) return null;
             const inGroup = (r: RankItem) =>
@@ -269,9 +295,6 @@ export const RanksView: React.FC = () => {
             return (
               <div key={group} className="mt-5">
                 <h3 className="text-sm font-bold text-emerald-400 font-display">{group} · {groupBn}</h3>
-                {visibleForces.length > 1 && (
-                  <p className="text-[11px] text-stone-500 mt-1 sm:hidden">{t(lang, 'Scroll sideways to see all three services →', 'তিন বাহিনী দেখতে পাশে স্ক্রল করুন →')}</p>
-                )}
                 <div className="overflow-x-auto overscroll-x-contain -mx-4 px-4 sm:mx-0 sm:px-0">
                 <table className={`w-full text-xs mt-2 ${visibleForces.length > 1 ? 'min-w-[680px]' : ''}`}>
                   <caption className="sr-only">{group} — {visibleForces.join(', ')}</caption>
@@ -303,12 +326,15 @@ export const RanksView: React.FC = () => {
               </div>
             );
           })}
+          </div>
           <p className="text-[11px] text-stone-500 mt-4">
             Navy has one extra junior-officer step (Midshipman → Acting Sub Lieutenant → Sub Lieutenant), so
             junior-officer rows align by equivalence, not by identical count. NATO OF/OR codes are not shown
             where official Bangladeshi sources do not state them.
           </p>
         </section>
+        {selected && <aside className="hidden lg:block sticky top-4" aria-label={t(lang,'Rank details','পদের বিবরণ')}><RankLayer2 item={selected} onSelect={openLayer2} /></aside>}
+        </div>
       ) : (
         <div className="py-16 text-center text-stone-500 bg-[#090f0c] border border-stone-800 rounded-2xl">
           <Award className="w-10 h-10 mx-auto mb-3 opacity-40 text-stone-400" />
@@ -324,6 +350,7 @@ export const RanksView: React.FC = () => {
           </button>
         </div>
       )}
+      {sheetOpen && selected && <Layer2Sheet label={`${selected.name} — ${selected.nativeName}`} onClose={closeItemRoute}><RankLayer2 item={selected} onSelect={openLayer2} onClose={closeItemRoute} /></Layer2Sheet>}
     </div>
   );
 };

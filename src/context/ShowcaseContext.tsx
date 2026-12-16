@@ -83,7 +83,7 @@ const VIEW_HASHES: Record<ViewSection, string> = {
   about: '#/about',
 };
 
-function parseHash(): { view: ViewSection; forceId?: string } {
+function parseHash(): { view: ViewSection; forceId?: string; itemId?: string } {
   const raw = window.location.hash.replace(/^#\/?/, '');
   const [seg, param] = raw.split('/');
   if (!seg) return { view: 'dashboard' };
@@ -91,7 +91,7 @@ function parseHash(): { view: ViewSection; forceId?: string } {
     return { view: 'force-detail', forceId: param };
   }
   if ((Object.keys(VIEW_HASHES) as ViewSection[]).includes(seg as ViewSection)) {
-    return { view: seg as ViewSection };
+    return { view: seg as ViewSection, itemId: param ? decodeURIComponent(param) : undefined };
   }
   return { view: 'dashboard' };
 }
@@ -105,6 +105,9 @@ interface ShowcaseContextType {
   // Navigation
   activeView: ViewSection;
   setActiveView: (view: ViewSection) => void;
+  routeItemId: string | null;
+  openItemRoute: (view: ViewSection, id: string) => void;
+  closeItemRoute: () => void;
   selectedForceId: string;
   setSelectedForceId: (id: string) => void;
   navigateToForce: (forceId: string) => void;
@@ -225,20 +228,37 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [initialHash] = useState(parseHash);
   const [activeView, setActiveViewState] = useState<ViewSection>(initialHash.view);
   const [selectedForceId, setSelectedForceId] = useState<string>(initialHash.forceId ?? 'army');
+  const [routeItemId, setRouteItemId] = useState<string | null>(initialHash.itemId ?? null);
 
   // Keep the URL hash in step with the view (pushState: no hashchange loop),
   // and honour the browser back/forward buttons via the hashchange event.
   const setActiveView = (view: ViewSection) => {
     if (view === activeView) scrollMainToTop();
+    setRouteItemId(null);
     setActiveViewState(view);
     const hash = hashFor(view, selectedForceId);
     if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+  };
+
+  const openItemRoute = (view: ViewSection, id: string) => {
+    setActiveViewState(view);
+    setRouteItemId(id);
+    const hash = `${VIEW_HASHES[view]}/${encodeURIComponent(id)}`;
+    if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+  };
+  const closeItemRoute = () => {
+    if (routeItemId && window.history.length > 1) window.history.back();
+    else {
+      setRouteItemId(null);
+      window.history.replaceState(null, '', VIEW_HASHES[activeView]);
+    }
   };
 
   useEffect(() => {
     const onHashChange = () => {
       const parsed = parseHash();
       setActiveViewState(parsed.view);
+      setRouteItemId(parsed.itemId ?? null);
       if (parsed.forceId) setSelectedForceId(parsed.forceId);
     };
     window.addEventListener('hashchange', onHashChange);
@@ -507,6 +527,9 @@ export const ShowcaseProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       value={{
         activeView,
         setActiveView,
+        routeItemId,
+        openItemRoute,
+        closeItemRoute,
         selectedForceId,
         setSelectedForceId,
         navigateToForce,

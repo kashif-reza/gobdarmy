@@ -179,58 +179,67 @@ export const DashboardView: React.FC = () => {
             website and is not affiliated with or endorsed by the Bangladesh Armed Forces.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              onClick={() => setActiveView('forces')}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
-            >
-              <span>{t(lang, 'Explore All Forces', 'সব বাহিনী দেখুন')}</span>
-              <ArrowRight className="w-4 h-4" />
+          {/* Layer 1 — three clear doors, not a wall of terms */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left" aria-label={t(lang, 'Choose your path', 'আপনার পথ বেছে নিন')}>
+            <button type="button" onClick={() => setActiveView('careers')} className="min-h-11 rounded-2xl border border-[#c5a059]/60 bg-[#c5a059]/10 hover:bg-[#c5a059]/20 p-4 cursor-pointer">
+              <span className="block text-base font-bold text-stone-100">{t(lang, 'I want to join', 'আমি যোগ দিতে চাই')}</span>
+              <span className="block text-sm text-stone-400 mt-1 leading-relaxed">{t(lang, 'Officer, soldier, sailor & airman pathways — open, closed or check portal.', 'অফিসার, সৈনিক, নাবিক ও বিমানসেনা — খোলা, বন্ধ বা পোর্টাল দেখুন।')}</span>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#e8cf8f]">{t(lang, 'Careers', 'ক্যারিয়ার')} <ArrowRight className="w-4 h-4" /></span>
             </button>
-
-            <button
-              onClick={() => {
-                const el = document.getElementById('army-guide-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer"
-            >
-              <UserCheck className="w-4 h-4 text-[#c5a059]" />
-              <span>{t(lang, 'Meet 3D Army Guide', '3D আর্মি গাইডের সঙ্গে পরিচিত হোন')}</span>
+            <button type="button" onClick={() => setActiveView('explore')} className="min-h-11 rounded-2xl border border-emerald-700/60 bg-emerald-950/50 hover:bg-emerald-900/60 p-4 cursor-pointer">
+              <span className="block text-base font-bold text-stone-100">{t(lang, 'I want to understand', 'আমি বুঝতে চাই')}</span>
+              <span className="block text-sm text-stone-400 mt-1 leading-relaxed">{t(lang, 'Three forces, ranks, uniforms and equipment — one guided journey.', 'তিন বাহিনী, পদ, ইউনিফর্ম ও সরঞ্জাম — এক নির্দেশিত যাত্রা।')}</span>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-emerald-200">{t(lang, 'Explore journey', 'যাত্রা শুরু করুন')} <ArrowRight className="w-4 h-4" /></span>
             </button>
+            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 rounded-2xl border border-stone-700 bg-stone-900/80 hover:bg-stone-800 p-4">
+              <span className="block text-base font-bold text-stone-100">{t(lang, 'I am preparing for ISSB', 'আমি ISSB প্রস্তুতি নিচ্ছি')}</span>
+              <span className="block text-sm text-stone-400 mt-1 leading-relaxed">{t(lang, 'Practise and prepare on ISSB Bro, our connected preparation platform.', 'সংযুক্ত প্রস্তুতি প্ল্যাটফর্ম ISSB Bro-তে অনুশীলন করুন।')}</span>
+              <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-stone-100">ISSB Bro ↗</span>
+            </a>
+          </div>
 
-            <button
-              type="button"
-              onClick={() => setPersonnelOpen(true)}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059]/15 hover:bg-[#c5a059]/25 text-[#e8cf8f] border border-[#c5a059]/60 text-sm font-semibold transition-colors cursor-pointer"
-            >
-              <Users className="w-4 h-4" />
-              <span>{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-3">
+            <button type="button" onClick={() => setIsSearchOpen(true)} className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm cursor-pointer">
+              <Search className="w-4 h-4 text-emerald-400" />{t(lang, 'Search anything', 'যেকোনো কিছু খুঁজুন')}<kbd className="hidden sm:inline text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">⌘K</kbd>
             </button>
-
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm transition-colors cursor-pointer"
-            >
-              <Search className="w-4 h-4 text-emerald-400" />
-              <span>{t(lang, 'Search Catalog', 'তালিকা খুঁজুন')}</span>
-              <kbd className="text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">⌘K</kbd>
+            <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#c5a059]/15 hover:bg-[#c5a059]/25 text-[#e8cf8f] border border-[#c5a059]/60 text-sm font-semibold cursor-pointer">
+              <Users className="w-4 h-4" />{t(lang, 'Personnel', 'কর্মী পরিচিতি')}
             </button>
           </div>
         </div>
 
-        {/* Start here — one clear journey for a first-time student */}
+        {/* Layer 2 — every section & term, organised and expandable.
+            Nothing removed: laptop shows the groups, phone opens on tap. */}
         <div className="max-w-4xl mx-auto px-4 mt-6">
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="font-mono uppercase tracking-wider text-stone-500">{t(lang, 'Start here:', 'এখান থেকে শুরু করুন:')}</span>
-            {([['explore','1 · Explore Journey'],['forces','2 · Three Forces'],['ranks','3 · Ranks'],['equipment','4 · Weapons & Equipment'],['careers','5 · Careers & ISSB']] as const).map(([view,label]) => (
-              <button key={view} onClick={() => setActiveView(view)} className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-stone-200 cursor-pointer">{label}</button>
-            ))}
-            <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#c5a059]/15 hover:bg-[#c5a059]/25 border border-[#c5a059]/60 text-[#e8cf8f] font-semibold cursor-pointer"><Users className="w-3.5 h-3.5" />{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</button>
-            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold">6 · Prepare on ISSB Bro ↗</a>
-          </div>
+          <details className="rounded-2xl border border-stone-800 bg-[#090f0c] p-4" open={typeof window !== 'undefined' && window.innerWidth >= 1024}>
+            <summary className="min-h-11 flex items-center justify-between gap-3 cursor-pointer text-sm font-bold text-stone-100">
+              <span>{t(lang, 'All sections & terms', 'সব বিভাগ ও বিষয়')}</span>
+              <span className="text-xs font-normal text-stone-400">{t(lang, 'Layer 2 · tap to open / close', 'স্তর ২ · খুলতে / বন্ধ করতে ট্যাপ করুন')}</span>
+            </summary>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
+              {([
+                [t(lang, 'Understand', 'বুঝুন'), [['explore','Explore Journey'],['forces','Three Forces'],['history','History'],['archive','Museum & Archive'],['capabilities','Capabilities'],['about','About & FAQ']]],
+                [t(lang, 'Identify', 'চিনুন'), [['ranks','Ranks'],['uniforms','Uniforms'],['badges','Badges & Medals'],['equipment','Weapons & Equipment'],['posts','Posts & Organization'],['personnel','Personnel']]],
+                [t(lang, 'Prepare', 'প্রস্তুত হোন'), [['careers','Careers & ISSB'],['simulator','Exam Simulator'],['compare','Compare'],['favorites','Favorites']]],
+              ] as const).map(([group, links]) => (
+                <div key={group}>
+                  <h2 className="text-xs font-mono uppercase tracking-wider text-[#c5a059] mb-2">{group}</h2>
+                  <div className="flex flex-col">
+                    {links.map(([view, label]) => (
+                      <button key={view} type="button" onClick={() => setActiveView(view)} className="min-h-11 flex items-center justify-between gap-2 px-2 rounded-lg text-sm text-stone-200 hover:bg-stone-800 cursor-pointer text-left">
+                        <span>{label}</span><ChevronRight className="w-4 h-4 text-stone-500" />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2 pt-4 border-t border-stone-800 mt-2">
+              <button type="button" onClick={() => document.getElementById('army-guide-section')?.scrollIntoView({ behavior: 'smooth' })} className="min-h-11 inline-flex items-center gap-2 px-3 rounded-xl bg-emerald-950 text-emerald-200 border border-emerald-700/60 text-sm cursor-pointer"><UserCheck className="w-4 h-4 text-[#c5a059]" />{t(lang, 'Meet 3D Army Guide', '3D আর্মি গাইড')}</button>
+              <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center px-3 rounded-xl bg-stone-900 border border-stone-700 text-sm text-stone-100">Prepare on ISSB Bro ↗</a>
+            </div>
+          </details>
         </div>
-
 
         {/* Personnel — cinematic 3D / radar-surveillance entry (user request):
             the three verified character photos inside a technical radar frame,
