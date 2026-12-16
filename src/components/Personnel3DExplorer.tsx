@@ -290,7 +290,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     } catch { setFailed(true); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     mount.appendChild(renderer.domElement);
     renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab';
 
@@ -377,10 +377,15 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     el.addEventListener('wheel', onWheel, { passive: false });
 
     const v = new THREE.Vector3(); const world = new THREE.Vector3();
-    let raf = 0; const clock = new THREE.Clock();
+    let raf = 0;
+    // Own timing (THREE.Clock is deprecated in this three version and
+    // warned in the console on every mount).
+    let lastNow = performance.now(); let time = 0;
     const tick = () => {
       raf = requestAnimationFrame(tick);
-      const dt = Math.min(clock.getDelta(), 0.05); const time = clock.elapsedTime;
+      const nowMs = performance.now();
+      const dt = Math.min((nowMs - lastNow) / 1000, 0.05);
+      lastNow = nowMs; time += dt;
       const s = stateRef.current;
       if (s.auto && !selectedRef.current) s.targetRotY += dt * 0.22;
       const k = 1 - Math.pow(0.0018, dt); // smooth cinematic easing
@@ -391,8 +396,10 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
       figure.position.y = Math.sin(time * 1.4) * 0.018; // breathing idle
       figure.rotation.z = Math.sin(time * 0.7) * 0.008; // subtle sway
       dust.rotation.y = time * 0.02;
-      const blink = (time % 3.7) > 3.58 ? 0.12 : 1; // eyelid blink
-      for (const eye of (figure.userData.eyes ?? []) as THREE.Mesh[]) eye.scale.y = blink;
+      const blinkTarget = (time % 3.7) > 3.58 ? 0.12 : 1; // eyelid blink
+      for (const eye of (figure.userData.eyes ?? []) as THREE.Mesh[]) {
+        eye.scale.y = THREE.MathUtils.damp(eye.scale.y, blinkTarget, 30, dt);
+      }
       plinth.rotation.y = s.rotY * 0.25;
       camera.position.set(0, s.look.y + 0.55, s.dist);
       camera.lookAt(s.look);

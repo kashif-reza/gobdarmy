@@ -86,14 +86,18 @@ export const VirtualGuidePanel: React.FC = () => {
   // Contextual animation for the 3D commander, driven by navigation.
   // `nonce` re-triggers the same animation when the visitor returns to
   // a view they already visited.
-  const [guideAnim, setGuideAnim] = useState<{ name: GuideAnimation; nonce: number }>({
+  const [guideAnim, setGuideAnim] = useState<{ name: GuideAnimation; nonce: number; silent?: boolean }>({
     name: 'welcome',
     nonce: 0,
+    silent: true,
   });
   const guideAnimNonce = useRef(0);
-  const playGuideAnimation = (name: GuideAnimation) => {
+  // Contextual (navigation) animations are silent by default: a radio
+  // chirp/click on every view change sounded like speaker errors.
+  // Only direct button presses pass silent=false.
+  const playGuideAnimation = (name: GuideAnimation, silent = true) => {
     guideAnimNonce.current += 1;
-    setGuideAnim({ name, nonce: guideAnimNonce.current });
+    setGuideAnim({ name, nonce: guideAnimNonce.current, silent });
   };
 
   // Which animation fits the view the visitor just opened?
@@ -633,8 +637,10 @@ export const VirtualGuidePanel: React.FC = () => {
                     <button
                       key={a.name}
                       onClick={() => {
-                        playGuideAnimation(a.name);
-                        soundEngine.playClick();
+                        // Direct press: sound on. triggerAnimation
+                        // already plays the cue — the old extra
+                        // playClick() here stacked two sounds.
+                        playGuideAnimation(a.name, false);
                       }}
                       className={`min-h-11 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
                         guideAnim.name === a.name
@@ -704,8 +710,9 @@ export const VirtualGuidePanel: React.FC = () => {
                 // The old handler only opened the 3D tab and played a
                 // sound — it never triggered the salute animation.
                 setActiveTab('3d-avatar');
-                playGuideAnimation('salute');
-                soundEngine.playSaluteAcknowledge();
+                // Sound on (direct press); triggerAnimation plays the
+                // salute cue itself — no second stacked acknowledge.
+                playGuideAnimation('salute', false);
               }}
               className="text-[#c5a059] hover:underline cursor-pointer flex min-h-11 items-center gap-1 px-2 -mr-2"
             >

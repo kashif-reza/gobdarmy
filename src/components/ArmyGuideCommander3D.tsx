@@ -35,8 +35,13 @@ interface ArmyGuideCommander3DProps {
   heightClass?: string;
   onSaluteComplete?: () => void;
   interactiveTracking?: boolean;
-  /** Driven by the guide panel: changing `nonce` re-triggers the animation. */
-  externalAnimation?: { name: GuideAnimation; nonce: number };
+  /**
+   * Driven by the guide panel: changing `nonce` re-triggers the animation.
+   * `silent` = contextual/navigation trigger: animate, but make no sound.
+   * Only a direct button press should chirp/click — navigation used to
+   * fire a radio chirp on every view change, which sounded like errors.
+   */
+  externalAnimation?: { name: GuideAnimation; nonce: number; silent?: boolean };
   /** Pause the render loop (e.g. panel minimised). */
   paused?: boolean;
   /** Compact (floating-panel) instance: let the panel grow when expanded. */
@@ -124,6 +129,18 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Blinking (eyes are hidden behind the sunglasses when eyewear is on)
     nextBlinkAt: 2.5,
     blinkProgress: -1, // -1 = eyes open
+    // Smoothness state (2026-12-16 fix): every visible channel is
+    // damped toward its target instead of snapping when the
+    // animation name changes. idleWeight fades sway/weight-shift/
+    // orbit in and out; speakWeight fades the mouth; pose holds the
+    // currently displayed pose so a mid-gesture retrigger cross-fades
+    // from where the arms actually are, never back through idle.
+    idleWeight: 1,
+    speakWeight: 0,
+    briefingWeight: 0,
+    mouthOpen: 0,
+    pose: null as null | Record<string, number>,
+    saluteTimeout: 0 as ReturnType<typeof setTimeout> | 0,
     // Slow idle orbit — pauses for a while after the visitor drags
     lastDragAt: -10,
     orbitPhase: 0,
@@ -165,7 +182,13 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
   // Trigger any guide animation through the state machine. Timed
   // animations cross-fade back to idle when their duration ends.
-  const triggerAnimation = useCallback((name: GuideAnimation) => {
+  // `silent` is for contextual/navigation triggers: the pose still
+  // plays, but no speaker cue fires (see externalAnimation).
+  const triggerAnimation = useCallback((name: GuideAnimation, silent = false) => {
+    // A salute already holding must not restart: resetting
+    // saluteWeight to 0 mid-hold dropped the arm and raised it again
+    // (visible jerk) and double-counted Salutes Exchanged.
+    if (name === 'salute' && animRef.current.saluteActive) return;
     const meta = GUIDE_ANIMATIONS.find((a) => a.name === name);
     animRef.current.animation = name;
     animRef.current.animTime = 0;
@@ -183,20 +206,29 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       // override (below) wins while saluteWeight > 0.
       animRef.current.saluteActive = true;
       animRef.current.saluteStartedAt = performance.now();
-      animRef.current.saluteWeight = 0;
+      // Do not reset saluteWeight: if a previous salute is still
+      // ramping out, continue from its current weight, no snap.
       setIsSaluting(true);
-      soundEngine.playSaluteAcknowledge();
-      setTimeout(() => {
+      if (!silent) soundEngine.playSaluteAcknowledge();
+      if (animRef.current.saluteTimeout) clearTimeout(animRef.current.saluteTimeout);
+      animRef.current.saluteTimeout = setTimeout(() => {
+        animRef.current.saluteTimeout = 0;
         if (onSaluteComplete) onSaluteComplete();
       }, 2000);
-    } else {
-      // Deliberately do NOT clear the salute latch here: a competing
-      // gesture arriving mid-salute must not pull the arm down.
-      setIsSaluting(false);
+    } else if (!silent) {
+      // Deliberately do NOT clear the salute latch or isSaluting here:
+      // a competing gesture arriving mid-salute must not pull the arm
+      // down or re-enable the Salute button early. The latch clears
+      // both when its hold ends.
       if (name === 'welcome' || name === 'goodbye') soundEngine.playRadioChirp();
-      else soundEngine.playClick();
+      else if (name !== 'idle') soundEngine.playClick();
     }
   }, [onSaluteComplete]);
+
+  // Never fire the salute counter after unmount (tab switch).
+  useEffect(() => () => {
+    if (animRef.current.saluteTimeout) clearTimeout(animRef.current.saluteTimeout);
+  }, []);
 
   // Trigger Salute (kept for the Dashboard / footer callers)
   const triggerSalute = useCallback(() => {
@@ -211,7 +243,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     if (!externalAnimation) return;
     if (externalAnimation.nonce === lastExternalNonce.current) return;
     lastExternalNonce.current = externalAnimation.nonce;
-    triggerAnimation(externalAnimation.name);
+    triggerAnimation(externalAnimation.name, externalAnimation.silent);
   }, [externalAnimation, triggerAnimation]);
 
   // Helper to generate procedural BD woodland camo texture.
@@ -435,7 +467,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.2;
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(renderer.domElement);
 
     // Environment Lighting
@@ -1357,9 +1389,12 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     const resizeObserver = new ResizeObserver(() => handleResize());
     resizeObserver.observe(container);
 
-    // Animation Loop
+    // Animation Loop. Own time accumulation: THREE.Clock's
+    // getElapsedTime() internally calls getDelta() again, which
+    // stole time from the next frame's delta and made easing uneven.
     let animationFrameId: number;
-    let clock = new THREE.Clock();
+    let lastNow = performance.now();
+    let time = 0;
     let firstFrame = true;
 
     // Pause rendering when the tab is hidden (saves battery + CPU)
@@ -1454,28 +1489,51 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       headX: 0, headY: 0, torsoLean: 0,
     };
 
+    // Quintic smootherstep: zero velocity AND zero acceleration at
+    // both ends, so pose envelopes start/stop without a visible kick
+    // (the old cubic smoothstep still kicked at envelope ends).
     const smoothstep = (t: number) => {
       const x = THREE.MathUtils.clamp(t, 0, 1);
-      return x * x * (3 - 2 * x);
+      return x * x * x * (x * (x * 6 - 15) + 10);
     };
+    // Frame-rate independent critically-damped smoothing.
+    const damp = THREE.MathUtils.damp;
 
     const animate = () => {
       animationFrameId = requestAnimationFrame(animate);
+
+      const nowMs = performance.now();
+      const rawDelta = (nowMs - lastNow) / 1000;
+      lastNow = nowMs;
 
       // Hidden tab or paused panel: keep the loop alive but skip work
       if (tabHidden || pausedRef.current) {
         // Freeze the salute clock while paused, so a salute triggered
         // just before the panel is minimised or the tab switched does
         // not expire unseen while the loop is skipped.
-        const pausedDelta = clock.getDelta();
         if (animRef.current.saluteActive) {
-          animRef.current.saluteStartedAt += pausedDelta * 1000;
+          animRef.current.saluteStartedAt += rawDelta * 1000;
         }
         return;
       }
 
-      const delta = Math.min(clock.getDelta(), 0.05);
-      const time = clock.getElapsedTime();
+      // Clamp only true hitches; damp() is stable at any delta, and a
+      // 0.05 clamp made slow phones run the gesture in slow motion
+      // while the wall-clock salute finished on time (desync jerk).
+      const delta = Math.min(rawDelta, 0.1);
+      time += delta;
+      const a = animRef.current;
+      // Fade idle behaviours and speech in/out — never snap them.
+      a.idleWeight = damp(a.idleWeight, a.animation === 'idle' && !a.saluteActive ? 1 : 0, 3.5, delta);
+      const speakingTarget =
+        a.animation === 'explain' || a.animation === 'welcome' || a.stance === 'briefing' ? 1 : 0;
+      a.speakWeight = damp(a.speakWeight, speakingTarget, 5, delta);
+      a.briefingWeight = damp(
+        a.briefingWeight,
+        a.stance === 'briefing' && a.animation === 'idle' ? 1 : 0,
+        4,
+        delta
+      );
 
       // Visibility of headgear based on current state
       beretGroup.visible = animRef.current.headgear === 'beret';
@@ -1493,16 +1551,15 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       // during the salute, when the head comes straight to the front.
       leftArmGroup.position.y = 1.51 + breath * 0.45;
       rightArmGroup.position.y = 1.51 + breath * 0.45;
-      commanderRoot.position.x =
-        animRef.current.animation === 'idle' && animRef.current.saluteWeight === 0
-          ? Math.sin(time * 0.4) * 0.008
-          : 0;
-      // Mouth moves while briefing/welcoming (speech), still otherwise
-      const speaking =
-        animRef.current.animation === 'explain' ||
-        animRef.current.animation === 'welcome' ||
-        animRef.current.stance === 'briefing';
-      mouth.scale.y = speaking ? 1 + Math.abs(Math.sin(time * 9)) * 1.6 : 1;
+      commanderRoot.position.x = Math.sin(time * 0.4) * 0.008 * a.idleWeight;
+      // Mouth moves while briefing/welcoming (speech), still otherwise.
+      // Old: |sin(t*9)|*1.6 snapped on/off at full amplitude (~2.9Hz
+      // chatter, 2.6x scale) — looked like an error. Now the open
+      // amount is damped and faded by speakWeight, gentler rate/depth.
+      const mouthTarget =
+        a.speakWeight * (0.45 + 0.35 * Math.sin(time * 7.3) + 0.2 * Math.sin(time * 11.7));
+      a.mouthOpen = damp(a.mouthOpen, Math.max(0, mouthTarget), 14, delta);
+      mouth.scale.y = 1 + a.mouthOpen * 0.9;
 
       // 1b. Blinking — every 2–5.5s the eyelids close for ~0.14s
       if (animRef.current.blinkProgress < 0 && time >= animRef.current.nextBlinkAt) {
@@ -1521,83 +1578,76 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       leftEyeGroup.scale.y = eyeScaleY;
       rightEyeGroup.scale.y = eyeScaleY;
 
-      // 2. Smooth Head Tracking Lerp (+ gentle idle sway)
-      // Frame-rate independent easing: same feel at 30/60/120Hz.
-      const headK = 1 - Math.exp(-delta * 6.5);
-      animRef.current.currentHeadRotY = THREE.MathUtils.lerp(
-        animRef.current.currentHeadRotY,
-        animRef.current.targetHeadRotY,
-        headK
-      );
-      animRef.current.currentHeadRotX = THREE.MathUtils.lerp(
-        animRef.current.currentHeadRotX,
-        animRef.current.targetHeadRotX,
-        headK
-      );
-      const idleSwayY =
-        animRef.current.animation === 'idle' ? Math.sin(time * 0.5) * 0.04 : 0;
-      const idleSwayX =
-        animRef.current.animation === 'idle' ? Math.sin(time * 0.33) * 0.02 : 0;
+      // 2. Smooth Head Tracking (+ gentle idle sway). damp() is
+      // frame-rate independent: same feel at 30/60/120Hz.
+      a.currentHeadRotY = damp(a.currentHeadRotY, a.targetHeadRotY, 6.5, delta);
+      a.currentHeadRotX = damp(a.currentHeadRotX, a.targetHeadRotX, 6.5, delta);
+      // Sway fades with idleWeight instead of snapping to 0 the frame
+      // an animation starts (that snap was a visible head jerk).
+      const idleSwayY = Math.sin(time * 0.5) * 0.04 * a.idleWeight;
+      const idleSwayX = Math.sin(time * 0.33) * 0.02 * a.idleWeight;
       const saluteDiscipline = 1 - animRef.current.saluteWeight;
       headMeshGroup.rotation.y =
         (animRef.current.currentHeadRotY + idleSwayY) * saluteDiscipline;
       headMeshGroup.rotation.x =
         (animRef.current.currentHeadRotX + idleSwayX) * saluteDiscipline;
 
-      // Base Y rotation lerp from dragging + slow idle orbit
-      animRef.current.baseGroupRotY = THREE.MathUtils.lerp(
-        animRef.current.baseGroupRotY,
-        animRef.current.targetGroupRotY,
-        1 - Math.exp(-delta * 8)
-      );
+      // Base Y rotation from dragging + slow idle orbit (faded by
+      // idleWeight so starting a gesture does not snap the orbit).
+      a.baseGroupRotY = damp(a.baseGroupRotY, a.targetGroupRotY, 8, delta);
       const nowSec = Date.now() / 1000;
       const orbitTarget =
-        animRef.current.animation === 'idle' && nowSec - animRef.current.lastDragAt > 4
-          ? Math.sin(time * 0.22) * 0.09
-          : 0;
-      animRef.current.orbitPhase = THREE.MathUtils.lerp(
-        animRef.current.orbitPhase,
-        orbitTarget,
-        1 - Math.exp(-delta * 1.8)
-      );
+        nowSec - a.lastDragAt > 4 ? Math.sin(time * 0.22) * 0.09 * a.idleWeight : 0;
+      a.orbitPhase = damp(a.orbitPhase, orbitTarget, 1.8, delta);
       commanderRoot.rotation.y =
         animRef.current.baseGroupRotY + animRef.current.orbitPhase;
 
-      // 3. Animation state machine — advance timed animations, blend
-      // poses with a smoothstep envelope, then cross-fade back to idle.
-      const a = animRef.current;
-      let pose: Pose =
-        a.stance === 'attention' ? ATTENTION_POSE : IDLE_POSE;
+      // 3. Animation state machine — compute the DESIRED pose for this
+      // frame, then damp every displayed channel toward it.
+      //
+      // Smoothness rules (2026-12-16 fix for "activities not smooth,
+      // many errors"):
+      //  - Gesture oscillation phase comes from animTime (starts at 0
+      //    on trigger), never the global clock — the old sin(time*5.5)
+      //    wave began at a random phase/amplitude every welcome.
+      //  - A mid-gesture retrigger cross-fades from the pose currently
+      //    on screen (a.pose is damped, never reset), instead of the
+      //    old envelope restart that swung arms back through idle.
+      //  - Envelope is quintic over 0.55s in / 0.55s out; head and
+      //    torso channels are damped like the arms (they used to be
+      //    added raw, so the head kicked at every transition).
+      const base = a.stance === 'attention' ? ATTENTION_POSE : IDLE_POSE;
+      let pose: Pose = base;
       let blend = 0;
       if (a.animation !== 'idle') {
         a.animTime += delta;
         const dur = a.animDuration;
         if (Number.isFinite(dur) && a.animTime >= dur) {
-          // Timed animation finished — return to idle
+          // Timed animation finished — envelope already returned the
+          // pose to base, so switching to idle here is invisible.
           a.animation = 'idle';
           a.animTime = 0;
-          a.isSaluting = false;
           a.saluteProgress = 0;
-          setIsSaluting(false);
           setAnimation('idle');
           setActiveGestureNote('Commander standing at ease');
         } else {
-          const envIn = smoothstep(a.animTime / 0.4);
+          const envIn = smoothstep(a.animTime / 0.55);
           const envOut = Number.isFinite(dur)
-            ? smoothstep((dur - a.animTime) / 0.4)
+            ? smoothstep((dur - a.animTime) / 0.55)
             : 1;
           blend = Math.min(envIn, envOut);
-          if (a.animation === 'salute') {
-            a.saluteProgress = blend;
-            pose = SALUTE_POSE;
-          } else {
-            pose = ANIMATION_POSES[a.animation as Exclude<GuideAnimation, 'idle' | 'salute'>];
-          }
+          pose =
+            a.animation === 'salute'
+              ? SALUTE_POSE
+              : ANIMATION_POSES[a.animation as Exclude<GuideAnimation, 'idle' | 'salute'>];
+          if (a.animation === 'salute') a.saluteProgress = blend;
         }
       }
-      if (a.stance === 'briefing' && a.animation === 'idle') {
+      // Briefing stance eases into the explain pose via briefingWeight
+      // (damped above) instead of blend snapping to 1.
+      if (a.briefingWeight > 0.001 && a.animation === 'idle') {
         pose = ANIMATION_POSES.explain;
-        blend = 1;
+        blend = Math.max(blend, a.briefingWeight);
       }
 
       // Dedicated salute latch (see animRef): re-arm if the generic
@@ -1609,9 +1659,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         a.saluteStartedAt = performance.now();
       }
       // Salute hold driven by wall clock, not by the shared animTime,
-      // so it survives any later contextual animation. Ramp in 0.35s,
-      // hold at full pose, ramp out in the last 0.4s of the 3.2s —
-      // full pose is therefore held for ~2.45s.
+      // so it survives any later contextual animation. Quintic ramp
+      // in 0.5s, hold at full pose, ramp out in the last 0.55s of the
+      // 3.2s — full pose held ~2.15s, arm never kicks.
       const SALUTE_DURATION_S = 3.2;
       if (a.saluteActive) {
         const saluteElapsed = (performance.now() - a.saluteStartedAt) / 1000;
@@ -1622,111 +1672,68 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
           setIsSaluting(false);
         } else {
           a.saluteWeight = Math.min(
-            smoothstep(saluteElapsed / 0.35),
-            smoothstep((SALUTE_DURATION_S - saluteElapsed) / 0.4)
+            smoothstep(saluteElapsed / 0.5),
+            smoothstep((SALUTE_DURATION_S - saluteElapsed) / 0.55)
           );
         }
-      } else {
-        a.saluteWeight = 0;
+      } else if (a.saluteWeight !== 0) {
+        a.saluteWeight = damp(a.saluteWeight, 0, 8, delta);
+        if (a.saluteWeight < 0.001) a.saluteWeight = 0;
       }
 
-      // Gesture oscillation layered on top of the pose (wave / explain).
-      // Wave moves the forearm about its Z axis: measured on the new
-      // wave pose, ±0.45 on rForeZ swings the hand ±0.23 sideways — the
-      // largest lateral swing of the three forearm axes.
-      const gesture = Math.sin(time * 2.4) * 0.12;
-      const wave = Math.sin(time * 5.5) * 0.45;
-      let target: Pose = pose;
-      if (blend > 0 && a.animation === 'welcome') {
-        target = { ...pose, rForeZ: pose.rForeZ + wave * blend };
-      } else if (blend > 0 && a.animation === 'goodbye') {
-        target = { ...pose, rForeZ: pose.rForeZ + wave * blend };
-      } else if (blend > 0 && a.animation === 'explain') {
-        target = {
-          ...pose,
-          rForeX: pose.rForeX + gesture * blend,
-          lForeX: pose.lForeX - gesture * 0.7 * blend,
-        };
-      }
-
-      // Salute override: blend the character's RIGHT arm toward the
-      // salute pose by saluteWeight, AFTER the generic pose is chosen.
-      // That arm is the group at x=-0.39, driven by the lArm/lFore
-      // fields (see the mirror note on SALUTE_POSE); the other arm is
-      // blended back to its at-attention rest pose, so no competing
-      // gesture can raise the wrong arm mid-salute. At full weight
-      // the arm is unambiguously at the right temple whatever else
-      // the state machine is doing (welcome / explain / point
-      // included) — this is what the previous fix lacked: its pose
-      // was correct, but nothing protected it from being overwritten
-      // before render. Latch timing/weight logic is unchanged.
-      if (a.saluteWeight > 0) {
-        const w = a.saluteWeight;
-        target = {
-          ...target,
-          rArmX: THREE.MathUtils.lerp(target.rArmX, SALUTE_POSE.rArmX, w),
-          rArmZ: THREE.MathUtils.lerp(target.rArmZ, SALUTE_POSE.rArmZ, w),
-          rArmY: THREE.MathUtils.lerp(target.rArmY, SALUTE_POSE.rArmY, w),
-          rForeX: THREE.MathUtils.lerp(target.rForeX, SALUTE_POSE.rForeX, w),
-          rForeZ: THREE.MathUtils.lerp(target.rForeZ, SALUTE_POSE.rForeZ, w),
-          rForeY: THREE.MathUtils.lerp(target.rForeY, SALUTE_POSE.rForeY, w),
-          lArmX: THREE.MathUtils.lerp(target.lArmX, SALUTE_POSE.lArmX, w),
-          lArmZ: THREE.MathUtils.lerp(target.lArmZ, SALUTE_POSE.lArmZ, w),
-          lArmY: THREE.MathUtils.lerp(target.lArmY, SALUTE_POSE.lArmY, w),
-          lForeX: THREE.MathUtils.lerp(target.lForeX, SALUTE_POSE.lForeX, w),
-          lForeZ: THREE.MathUtils.lerp(target.lForeZ, SALUTE_POSE.lForeZ, w),
-          lForeY: THREE.MathUtils.lerp(target.lForeY, SALUTE_POSE.lForeY, w),
-        };
-      }
-
-      // Eased cross-fade toward the target pose (frame-rate independent)
-      const k = 1 - Math.exp(-delta * 9);
-      const base = a.stance === 'attention' ? ATTENTION_POSE : IDLE_POSE;
+      // Desired pose = base mixed toward the animation pose by the
+      // envelope, plus gesture oscillation phased from animTime.
       const mix = (idleVal: number, targetVal: number) =>
         THREE.MathUtils.lerp(idleVal, targetVal, blend);
-      rightArmGroup.rotation.x = THREE.MathUtils.lerp(
-        rightArmGroup.rotation.x, mix(base.rArmX, target.rArmX), k
-      );
-      rightArmGroup.rotation.z = THREE.MathUtils.lerp(
-        rightArmGroup.rotation.z, mix(base.rArmZ, target.rArmZ), k
-      );
-      rightArmGroup.rotation.y = THREE.MathUtils.lerp(
-        rightArmGroup.rotation.y, mix(base.rArmY, target.rArmY), k
-      );
-      rightForearmGroup.rotation.x = THREE.MathUtils.lerp(
-        rightForearmGroup.rotation.x, mix(base.rForeX, target.rForeX), k
-      );
-      rightForearmGroup.rotation.z = THREE.MathUtils.lerp(
-        rightForearmGroup.rotation.z, mix(base.rForeZ, target.rForeZ), k
-      );
-      rightForearmGroup.rotation.y = THREE.MathUtils.lerp(
-        rightForearmGroup.rotation.y, mix(base.rForeY, target.rForeY), k
-      );
-      leftArmGroup.rotation.x = THREE.MathUtils.lerp(
-        leftArmGroup.rotation.x, mix(base.lArmX, target.lArmX), k
-      );
-      leftArmGroup.rotation.z = THREE.MathUtils.lerp(
-        leftArmGroup.rotation.z, mix(base.lArmZ, target.lArmZ), k
-      );
-      leftArmGroup.rotation.y = THREE.MathUtils.lerp(
-        leftArmGroup.rotation.y, mix(base.lArmY, target.lArmY), k
-      );
-      leftForearmGroup.rotation.x = THREE.MathUtils.lerp(
-        leftForearmGroup.rotation.x, mix(base.lForeX, target.lForeX), k
-      );
-      leftForearmGroup.rotation.z = THREE.MathUtils.lerp(
-        leftForearmGroup.rotation.z, mix(base.lForeZ, target.lForeZ), k
-      );
-      leftForearmGroup.rotation.y = THREE.MathUtils.lerp(
-        leftForearmGroup.rotation.y, mix(base.lForeY, target.lForeY), k
-      );
-      // Head follows the pose on top of mouse tracking (set in §2 above)
-      headMeshGroup.rotation.y += mix(0, target.headY);
-      headMeshGroup.rotation.x += mix(0, target.headX);
-      torsoGroup.rotation.x = THREE.MathUtils.lerp(
-        torsoGroup.rotation.x, mix(0, target.torsoLean), k
-      );
+      const desired: Pose = {
+        rArmX: mix(base.rArmX, pose.rArmX), rArmZ: mix(base.rArmZ, pose.rArmZ),
+        rArmY: mix(base.rArmY, pose.rArmY), rForeX: mix(base.rForeX, pose.rForeX),
+        rForeZ: mix(base.rForeZ, pose.rForeZ), rForeY: mix(base.rForeY, pose.rForeY),
+        lArmX: mix(base.lArmX, pose.lArmX), lArmZ: mix(base.lArmZ, pose.lArmZ),
+        lArmY: mix(base.lArmY, pose.lArmY), lForeX: mix(base.lForeX, pose.lForeX),
+        lForeZ: mix(base.lForeZ, pose.lForeZ), lForeY: mix(base.lForeY, pose.lForeY),
+        headX: mix(0, pose.headX), headY: mix(0, pose.headY),
+        torsoLean: mix(0, pose.torsoLean),
+      };
+      if (blend > 0 && (a.animation === 'welcome' || a.animation === 'goodbye')) {
+        // Wave: ~1.2Hz, moderate swing, phase 0 at trigger. The old
+        // global-clock ±0.45rad at 0.875Hz flapped frantically.
+        desired.rForeZ += Math.sin(a.animTime * 7.5) * 0.32 * blend;
+        desired.rForeX += Math.sin(a.animTime * 7.5 + 0.6) * 0.08 * blend;
+      } else if (blend > 0 && a.animation === 'explain') {
+        const gesture = Math.sin(a.animTime * 3.2) * 0.1 * blend;
+        desired.rForeX += gesture;
+        desired.lForeX -= gesture * 0.7;
+      }
 
+      // Salute override: blend toward the salute pose by saluteWeight
+      // AFTER the generic pose is chosen, so no competing gesture can
+      // raise the wrong arm mid-salute (see SALUTE_POSE mirror note).
+      if (a.saluteWeight > 0) {
+        const w = a.saluteWeight;
+        (Object.keys(desired) as (keyof Pose)[]).forEach((key) => {
+          desired[key] = THREE.MathUtils.lerp(desired[key], SALUTE_POSE[key], w);
+        });
+      }
+
+      // Damp the displayed pose toward desired. Lambda ~7 gives a
+      // ~0.45s settle with no overshoot at any frame rate; the wave
+      // channel gets a faster lambda so the wave is not filtered out.
+      if (!a.pose) a.pose = { ...desired };
+      const shown = a.pose as unknown as Pose;
+      (Object.keys(desired) as (keyof Pose)[]).forEach((key) => {
+        const lambda = key === 'rForeZ' && (a.animation === 'welcome' || a.animation === 'goodbye') ? 16 : 7;
+        shown[key] = damp(shown[key], desired[key], lambda, delta);
+      });
+
+      rightArmGroup.rotation.set(shown.rArmX, shown.rArmY, shown.rArmZ);
+      rightForearmGroup.rotation.set(shown.rForeX, shown.rForeY, shown.rForeZ);
+      leftArmGroup.rotation.set(shown.lArmX, shown.lArmY, shown.lArmZ);
+      leftForearmGroup.rotation.set(shown.lForeX, shown.lForeY, shown.lForeZ);
+      // Head pose on top of mouse tracking (set in §2 above), damped.
+      headMeshGroup.rotation.y += shown.headY;
+      headMeshGroup.rotation.x += shown.headX;
+      torsoGroup.rotation.x = shown.torsoLean;
       // Render
       renderer.render(scene, camera);
       if (firstFrame) {
