@@ -326,8 +326,9 @@ export const CareersView: React.FC = () => {
                           <Bookmark className={`w-3.5 h-3.5 ${favorited ? 'fill-emerald-400' : ''}`} />
                         </button>
                       </div>
-                      <div className="absolute bottom-3 left-4 text-xs font-mono text-[#c5a059]">
-                        {career.trainingAcademy.split(',')[0]}
+                      <div className="absolute bottom-3 left-4 right-4">
+                        <div className="text-xs font-mono text-[#c5a059]">{career.trainingAcademy.split(',')[0]}</div>
+                        {career.imageCredit && <div className="text-[10px] leading-snug text-stone-300 mt-0.5">{career.imageCredit}</div>}
                       </div>
                     </div>
                   )}

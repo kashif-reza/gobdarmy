@@ -38,7 +38,7 @@ export const DEFENSE_FORCES: DefenseForce[] = [
       portraitCredit: 'Press Information Department, Bangladesh (public domain) — via Wikimedia Commons',
     },
     officialColors: ['#164e31', '#991b1b', '#d4af37'],
-    bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024',
+    bannerImage: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024',
     overview: 'The Bangladesh Army is the land warfare branch of the Bangladesh Armed Forces. Founded during the 1971 Bangladesh Liberation War from patriotic Bengali officers and soldiers of the Mukti Bahini, it maintains sovereignty over national land borders and has been a leading contributor to United Nations peacekeeping operations globally.',
     role: 'Defense of territorial integrity, internal security support, national strategic infrastructure development, and international UN peacekeeping operations.',
     keyBases: ['Dhaka Cantonment', 'Bogura Cantonment', 'Cumilla Cantonment', 'Chattogram Cantonment', 'Jashore Cantonment', 'Savar Cantonment (9th Division)', 'Ramu Cantonment (10th Division)', 'Sylhet Cantonment (17th Division)', 'Rangpur Cantonment (66th Division)', 'Ghatail Cantonment (19th Division)'],
@@ -2455,7 +2455,8 @@ export const CAREER_DATA: CareerPathway[] = [
     title: 'Bangladesh Military Academy (BMA) Regular Long Course',
     force: 'Bangladesh Army',
     category: 'Commissioned Officer',
-    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024',
+    imageCredit: 'Lal Shôbuz Bengal Tigers, CC BY-SA 4.0 — via Wikimedia Commons (BMA passing-out parade colour guard/cadets, 2023)',
     entryRoute: 'Direct Cadet Entry via ISSB',
     overview: 'The premier entry route to receive a permanent regular commission as an officer in the Bangladesh Army. Cadets undergo rigorous military leadership, tactical discipline, academic undergraduate degrees (BSc/BSS under Bangladesh University of Professionals), and physical endurance training at BMA Bhatiary, Chattogram.',
     eligibilityEducation: [

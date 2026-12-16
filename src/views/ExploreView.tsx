@@ -235,13 +235,13 @@ export const ExploreView: React.FC = () => {
     '4': equipImg('equip-mig-29'),
     '5': uniformImg('uniform-para-commando-maroon-beret'),
     '6': exhibitImg('exhibit-surrender-1971'),
-    '7': uniformImg('uniform-bna-cadet-parade'),
+    '7': uniformImg('uniform-bma-cadet-parade'),
     '8': uniformImg('uniform-bafa-cadet'),
   };
   const cardImages: Record<string, CardImg | undefined> = {
     'Army at a glance': exhibitImg('exhibit-armoured-column-parade'),
     'Army history in one timeline': exhibitImg('exhibit-mukti-bahini-1971'),
-    'Army organisation & formations': exhibitImg('exhibit-bma-president-parade'),
+    'Army organisation & formations': uniformImg('uniform-army-parade-ceremonial'),
     'Army corps & branches': exhibitImg('exhibit-army-commandos-parade'),
     'Women in the Army': exhibitImg('exhibit-female-soldiers-parade'),
     'Navy at a glance': equipImg('equip-bns-prottoy'),

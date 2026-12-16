@@ -14,7 +14,7 @@ import { Search } from 'lucide-react';
  */
 
 const HERO_IMAGE =
-  'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024';
+  'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024';
 
 const ERAS = ['all', 'Roots', 'Liberation War', 'Build-up', 'Peacekeeping & Service', 'Modernization', 'People & Institutions'] as const;
 const ERA_BN: Record<string, string> = {

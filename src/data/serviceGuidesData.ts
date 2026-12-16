@@ -251,8 +251,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
           'Bangladesh Military Academy (BMA) in Bhatiary, Chattogram trains officer cadets in leadership, military tactics, and university degrees before commissioning.',
         highlightStat: '3-year BMA Long Course with BUP degree',
         image:
-          'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_Commissioning_Parade_76th_BMA_Long_Course_2018-12-08_%28PID-0041236%29.jpg?width=1024',
-        photoCredit: 'Press Information Department, Bangladesh (Public Domain)',
+          'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024',
+        photoCredit: 'Lal Shôbuz Bengal Tigers, CC BY-SA 4.0 — via Wikimedia Commons (BMA passing-out parade colour guard/cadets, 2023)',
         source: 'Bangladesh Army / Wikipedia — Bangladesh Military Academy',
       },
     ],

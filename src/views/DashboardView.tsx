@@ -231,7 +231,7 @@ export const DashboardView: React.FC = () => {
     equipment: equipImg('equip-mig-29'),
     posts: uniformImg('uniform-para-commando-maroon-beret'),
     personnel: personnelImg,
-    careers: uniformImg('uniform-bna-cadet-parade'),
+    careers: uniformImg('uniform-joint-contingent-rajpath'),
     simulator: uniformImg('uniform-baf-flight-suit'),
     compare: equipImg('equip-bns-prottoy'),
     favorites: equipImg('equip-yak-130'),

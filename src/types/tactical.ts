@@ -251,6 +251,7 @@ export interface CareerPathway {
   force: ForceType;
   category: 'Commissioned Officer' | 'Specialist Entry' | 'Soldier / Sailor / Airman' | 'Female Officer Stream';
   image?: string;
+  imageCredit?: string;
   entryRoute: string;
   overview: string;
   /** Bangla summary (Phase 7). Long criteria stay in English + official circular. */
