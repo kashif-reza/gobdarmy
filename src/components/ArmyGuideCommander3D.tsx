@@ -66,8 +66,8 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   // top edge and the boots ~17–20% above the bottom edge.
   const framingFor = (isCompact: boolean): { pos: [number, number, number]; lookY: number } =>
     isCompact
-      ? { pos: [0, 1.48, 4.7], lookY: 0.95 }
-      : { pos: [0, 1.48, 4.4], lookY: 0.98 };
+      ? { pos: [0, 1.5, 5.05], lookY: 0.98 }
+      : { pos: [0, 1.5, 4.8], lookY: 1.0 };
   const [stance, setStance] = useState<CommanderStance>(initialStance);
   const [headgear, setHeadgear] = useState<HeadgearType>(initialHeadgear);
   const [eyewear, setEyewear] = useState<boolean>(true);
@@ -230,11 +230,11 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
         return seed / 4294967296;
       };
       // Base MSU Green #18453B
-      ctx.fillStyle = '#18453B';
+      ctx.fillStyle = '#1d3a2c';
       ctx.fillRect(0, 0, 512, 512);
 
       // Large woodland blotches (layered, soft-edged)
-      const colors = ['#78866B', '#5d6b52', '#18453B', '#555555', '#0F0F0F', '#3d4a38'];
+      const colors = ['#55663f', '#43543a', '#1d3a2c', '#3a3a34', '#101410', '#2e4030', '#6b5a3e'];
       for (let i = 0; i < 130; i++) {
         ctx.fillStyle = colors[i % colors.length];
         ctx.globalAlpha = 0.55 + rand() * 0.4;
@@ -448,6 +448,10 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // fill from the camera side so the eyes and moustache are readable.
     const ambientLight = new THREE.AmbientLight(0x1a2e22, 1.2);
     scene.add(ambientLight);
+    // Sky/ground hemisphere so shadowed cloth keeps a green bounce
+    // instead of going flat black.
+    const hemiLight = new THREE.HemisphereLight(0xbfd8c8, 0x1a241c, 0.55);
+    scene.add(hemiLight);
 
     const keyLight = new THREE.DirectionalLight(0xfffaed, 2.2);
     keyLight.position.set(2.5, 4.0, 3.0);
@@ -457,6 +461,12 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       keyLight.shadow.mapSize.height = 1024;
       keyLight.shadow.bias = -0.001;
       keyLight.shadow.radius = 4;
+      keyLight.shadow.camera.left = -1.6;
+      keyLight.shadow.camera.right = 1.6;
+      keyLight.shadow.camera.top = 2.6;
+      keyLight.shadow.camera.bottom = -0.4;
+      keyLight.shadow.camera.near = 0.5;
+      keyLight.shadow.camera.far = 12;
     }
     scene.add(keyLight);
 
@@ -464,7 +474,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     fillLight.position.set(-2.5, 2.0, 1.5);
     scene.add(fillLight);
 
-    const faceFillLight = new THREE.DirectionalLight(0xffe8c8, 0.9);
+    const faceFillLight = new THREE.DirectionalLight(0xffe8c8, 0.65);
     faceFillLight.position.set(0.6, 1.9, 3.5);
     scene.add(faceFillLight);
 
@@ -504,16 +514,43 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     const flagTexture = createFlagTexture();
     const cheetahBadgeTexture = createCheetahBadgeTexture();
 
-    const skinMat = new THREE.MeshStandardMaterial({
-      color: 0x9e6c4e,
-      roughness: 0.65,
-      metalness: 0.05,
+    // Skin: physical material with a soft sheen so the face reads as
+    // skin under the key light instead of matte plastic. Still a
+    // procedural guide figure — detailed, not a photoreal scan.
+    const skinMat = new THREE.MeshPhysicalMaterial({
+      color: 0x7c4f33,
+      roughness: 0.58,
+      metalness: 0.0,
+      sheen: 0.35,
+      sheenRoughness: 0.6,
+      sheenColor: new THREE.Color(0xb57a52),
+      envMapIntensity: 0.55,
+    });
+    const skinShadowMat = new THREE.MeshStandardMaterial({
+      color: 0x7d5138, roughness: 0.7, metalness: 0.0, envMapIntensity: 0.4,
+    });
+    const lipMat = new THREE.MeshStandardMaterial({
+      color: 0x6e4038, roughness: 0.55, metalness: 0.0, envMapIntensity: 0.5,
+    });
+    const stitchMat = new THREE.MeshStandardMaterial({
+      color: 0x2c3a2e, roughness: 0.9, metalness: 0.0,
+    });
+    const webbingMat = new THREE.MeshStandardMaterial({
+      color: 0x1d241e, roughness: 0.92, metalness: 0.05, envMapIntensity: 0.35,
+    });
+    const laceMat = new THREE.MeshStandardMaterial({
+      color: 0x050505, roughness: 0.85, metalness: 0.0,
     });
 
     const camoUniformMat = new THREE.MeshStandardMaterial({
       map: camoTexture,
-      roughness: 0.8,
-      metalness: 0.1,
+      // The camo canvas doubles as a bump map: its weave threads give
+      // the cloth a fabric grain under raking light at zero extra cost.
+      bumpMap: camoTexture,
+      bumpScale: 0.6,
+      roughness: 0.88,
+      metalness: 0.02,
+      envMapIntensity: 0.45,
     });
 
     const tacticalVestMat = new THREE.MeshStandardMaterial({
@@ -523,8 +560,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     });
 
     const beretMat = new THREE.MeshStandardMaterial({
-      color: 0x18453b, // Vector 3 MSU Green
-      roughness: 0.85,
+      color: 0x1f5c46, // bottle-green beret, lifted for dark-stage contrast
+      roughness: 0.95,
+      envMapIntensity: 0.35,
       metalness: 0.05,
     });
 
@@ -642,11 +680,11 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
     // Knee pads
     const padGeo = new THREE.BoxGeometry(0.14, 0.15, 0.08);
-    const leftPad = new THREE.Mesh(padGeo, blackGearMat);
+    const leftPad = new THREE.Mesh(padGeo, webbingMat);
     leftPad.position.set(-0.19, 0.56, 0.11);
     lowerBodyGroup.add(leftPad);
 
-    const rightPad = new THREE.Mesh(padGeo, blackGearMat);
+    const rightPad = new THREE.Mesh(padGeo, webbingMat);
     rightPad.position.set(0.19, 0.56, 0.11);
     lowerBodyGroup.add(rightPad);
 
@@ -660,18 +698,20 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     const beltGeo = new THREE.CylinderGeometry(0.3, 0.3, 0.1, 24);
     const belt = new THREE.Mesh(beltGeo, blackGearMat);
     belt.position.y = 0.02;
+    belt.scale.set(1.02, 1, 0.78);
     torsoGroup.add(belt);
 
     // Belt buckle (gold, front centre)
     const buckleGeo = new THREE.BoxGeometry(0.09, 0.06, 0.02);
     const buckle = new THREE.Mesh(buckleGeo, goldAccentMat);
-    buckle.position.set(0, 0.02, 0.3);
+    buckle.position.set(0, 0.02, 0.245);
     torsoGroup.add(buckle);
 
     // Shirt collar
     const collarGeo = new THREE.CylinderGeometry(0.14, 0.17, 0.07, 16);
     const collar = new THREE.Mesh(collarGeo, camoUniformMat);
     collar.position.y = 0.64;
+    collar.scale.set(1, 1, 0.82);
     torsoGroup.add(collar);
 
     // Shoulder boards (epaulettes) — plain green boards with one gold
@@ -695,7 +735,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     const pocketGeo = new THREE.BoxGeometry(0.13, 0.1, 0.02);
     for (const px of [-0.16, 0.16]) {
       const pocket = new THREE.Mesh(pocketGeo, camoUniformMat);
-      pocket.position.set(px, 0.14, 0.19);
+      pocket.position.set(px, 0.14, 0.21);
       torsoGroup.add(pocket);
     }
 
@@ -708,13 +748,16 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     const shirtGeo = new THREE.CylinderGeometry(0.34, 0.29, 0.62, 20);
     const shirt = new THREE.Mesh(shirtGeo, camoUniformMat);
     shirt.position.y = 0.34;
+    // Elliptical torso (wider than deep, like a real chest) — with a
+    // round cylinder the vest/webbing were buried inside the shirt.
+    shirt.scale.set(1.02, 1, 0.72);
     shirt.castShadow = true;
     torsoGroup.add(shirt);
 
     // Tactical Plate Carrier (Vest)
-    const vestFrontGeo = new THREE.BoxGeometry(0.48, 0.44, 0.32);
+    const vestFrontGeo = new THREE.BoxGeometry(0.48, 0.44, 0.2);
     const vestFront = new THREE.Mesh(vestFrontGeo, tacticalVestMat);
-    vestFront.position.set(0, 0.36, 0.02);
+    vestFront.position.set(0, 0.36, 0.15);
     vestFront.castShadow = true;
     torsoGroup.add(vestFront);
 
@@ -722,7 +765,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     for (let p = -1; p <= 1; p++) {
       const magGeo = new THREE.BoxGeometry(0.11, 0.18, 0.08);
       const mag = new THREE.Mesh(magGeo, blackGearMat);
-      mag.position.set(p * 0.14, 0.28, 0.19);
+      mag.position.set(p * 0.14, 0.28, 0.27);
       torsoGroup.add(mag);
     }
 
@@ -740,13 +783,13 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // Rank Epaulet Insignia Tabs (Lieutenant Colonel / Major badge on chest center)
     const rankTabGeo = new THREE.BoxGeometry(0.1, 0.1, 0.02);
     const rankTab = new THREE.Mesh(rankTabGeo, blackGearMat);
-    rankTab.position.set(0, 0.48, 0.19);
+    rankTab.position.set(0, 0.48, 0.26);
     torsoGroup.add(rankTab);
 
     const rankPipGeo = new THREE.CylinderGeometry(0.02, 0.02, 0.01, 8);
     const rankPip = new THREE.Mesh(rankPipGeo, goldAccentMat);
     rankPip.rotation.x = Math.PI / 2;
-    rankPip.position.set(0, 0.48, 0.205);
+    rankPip.position.set(0, 0.48, 0.275);
     torsoGroup.add(rankPip);
 
     commanderRoot.add(torsoGroup);
@@ -964,10 +1007,10 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     beretGroup.position.set(0, 0.14, -0.02);
 
     const beretCrownGeo = new THREE.SphereGeometry(0.19, 20, 14);
-    beretCrownGeo.scale(1.15, 0.45, 1.15);
+    beretCrownGeo.scale(1.28, 0.58, 1.28);
     const beretCrown = new THREE.Mesh(beretCrownGeo, beretMat);
     beretCrown.rotation.z = -0.18; // Classic military beret tilt
-    beretCrown.position.set(0.02, 0.05, 0);
+    beretCrown.position.set(0.02, 0.065, 0);
     beretGroup.add(beretCrown);
 
     // Gold Army Emblem Badge on Beret Front-Left
@@ -1009,6 +1052,229 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
 
     headGroup.add(headMeshGroup);
     commanderRoot.add(headGroup);
+
+    // ================================================================
+    // DETAIL PASS (16 Dec 2026) — realism detailing on the existing
+    // procedural figure: face structure, gloved fingers, uniform
+    // seams/webbing, boot laces/tread, beret drape, contact shadow.
+    // Shared geometries/materials and low segment counts keep the
+    // mobile cost small; still one scene, mounted only when visible.
+    // Documented colours only; no invented insignia (plain badge
+    // backing disc, no emblem drawn).
+    // ================================================================
+    const detailSphere = new THREE.SphereGeometry(1, 14, 10);
+    const detailBox = new THREE.BoxGeometry(1, 1, 1);
+    const detailCyl = new THREE.CylinderGeometry(1, 1, 1, 10);
+    const addDetail = (
+      parent: THREE.Object3D,
+      geo: THREE.BufferGeometry,
+      mat: THREE.Material,
+      x: number, y: number, z: number,
+      sx: number, sy: number, sz: number,
+      rx = 0, ry = 0, rz = 0,
+    ) => {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      m.scale.set(sx, sy, sz);
+      m.rotation.set(rx, ry, rz);
+      m.castShadow = true;
+      parent.add(m);
+      return m;
+    };
+
+    headMeshGroup.scale.setScalar(1.08);
+    leftShoulder.scale.set(0.92, 1.05, 0.92);
+    rightShoulder.scale.set(0.92, 1.05, 0.92);
+    // --- Face structure over the base sphere ---
+    // Cheekbones + tapered jaw/chin so the head is not a plain ball.
+    for (const side of [-1, 1]) {
+      addDetail(headMeshGroup, detailSphere, skinMat, side * 0.085, -0.015, 0.105, 0.055, 0.045, 0.045);
+      // Ears (partly under the headset cups)
+      addDetail(headMeshGroup, detailSphere, skinMat, side * 0.148, 0.005, 0.005, 0.02, 0.038, 0.028);
+      addDetail(headMeshGroup, detailSphere, skinShadowMat, side * 0.16, 0.005, 0.01, 0.008, 0.02, 0.016);
+      // Sideburn + short hair above the ear, under the beret line
+      addDetail(headMeshGroup, detailBox, hairMat, side * 0.142, 0.075, 0.03, 0.018, 0.07, 0.05);
+      // Brow ridge shadow + tapered brow segments (inner lower)
+      addDetail(headMeshGroup, detailBox, skinShadowMat, side * 0.058, 0.072, 0.138, 0.06, 0.014, 0.02);
+      addDetail(headMeshGroup, detailBox, hairMat, side * 0.04, 0.088, 0.15, 0.04, 0.011, 0.012, 0, 0, side * -0.1);
+      addDetail(headMeshGroup, detailBox, hairMat, side * 0.078, 0.092, 0.142, 0.036, 0.01, 0.012, 0, side * 0.25, side * 0.14);
+      // Upper eyelid line
+      addDetail(headMeshGroup, detailBox, skinShadowMat, side * 0.058, 0.062, 0.148, 0.045, 0.007, 0.01);
+      // Pupil + catchlight inside the existing iris
+      addDetail(headMeshGroup, detailSphere, laceMat, side * 0.058, 0.045, 0.158, 0.006, 0.006, 0.004);
+      addDetail(headMeshGroup, detailSphere, eyeWhiteMat, side * 0.052, 0.052, 0.16, 0.0028, 0.0028, 0.002);
+      // Nose wing + nostril shadow
+      addDetail(headMeshGroup, detailSphere, skinMat, side * 0.026, -0.018, 0.155, 0.02, 0.016, 0.02);
+      addDetail(headMeshGroup, detailSphere, skinShadowMat, side * 0.014, -0.032, 0.16, 0.007, 0.005, 0.006);
+      // Moustache wing sweeping from centre to corner
+      addDetail(headMeshGroup, detailBox, hairMat, side * 0.032, -0.05, 0.152, 0.055, 0.014, 0.016, 0, side * 0.18, side * -0.16);
+    }
+    // Chin + jaw taper + philtrum + lips (upper/lower, natural tone)
+    addDetail(headMeshGroup, detailSphere, skinMat, 0, -0.145, 0.085, 0.055, 0.04, 0.05);
+    addDetail(headMeshGroup, detailSphere, skinMat, 0, -0.115, 0.06, 0.085, 0.055, 0.07);
+    addDetail(headMeshGroup, detailBox, skinShadowMat, 0, -0.062, 0.152, 0.012, 0.018, 0.008);
+    addDetail(headMeshGroup, detailSphere, lipMat, 0, -0.082, 0.148, 0.032, 0.009, 0.012);
+    addDetail(headMeshGroup, detailSphere, lipMat, 0, -0.096, 0.144, 0.028, 0.011, 0.012);
+    // Short hair at the back of the head (visible when rotated)
+    addDetail(headMeshGroup, detailSphere, hairMat, 0, 0.045, -0.085, 0.145, 0.15, 0.09);
+    // Adam's apple + trapezius slope into the collar
+    addDetail(headGroup, detailSphere, skinMat, 0, 0.045, 0.095, 0.03, 0.035, 0.03);
+    for (const side of [-1, 1]) {
+      addDetail(headGroup, detailSphere, camoUniformMat, side * 0.12, -0.06, -0.01, 0.11, 0.04, 0.09, 0, 0, side * -0.35);
+    }
+
+    // --- Sunglasses: bridge, rims, temple arms to the ears ---
+    addDetail(sunglassesGroup, detailBox, blackGearMat, 0, 0.028, 0.045, 0.05, 0.012, 0.012);
+    for (const side of [-1, 1]) {
+      addDetail(sunglassesGroup, detailBox, blackGearMat, side * 0.062, 0.032, 0.04, 0.105, 0.012, 0.014);
+      addDetail(sunglassesGroup, detailBox, blackGearMat, side * 0.062, -0.032, 0.04, 0.105, 0.01, 0.014);
+      addDetail(sunglassesGroup, detailBox, blackGearMat, side * 0.135, 0.012, -0.07, 0.012, 0.014, 0.2);
+      // Lens highlight streak
+      addDetail(sunglassesGroup, detailBox, eyeWhiteMat, side * 0.045, 0.012, 0.043, 0.05, 0.006, 0.002, 0, 0, side * -0.5);
+    }
+    // Headset cushion rings + mic foam ball
+    for (const side of [-1, 1]) {
+      const cushion = new THREE.Mesh(new THREE.TorusGeometry(0.04, 0.013, 8, 18), webbingMat);
+      cushion.rotation.y = Math.PI / 2;
+      cushion.position.set(side * 0.185, 0.01, 0);
+      headMeshGroup.add(cushion);
+    }
+    addDetail(headMeshGroup, detailSphere, webbingMat, -0.045, -0.115, 0.155, 0.02, 0.02, 0.02);
+
+    // --- Beret: head band, side drape fold, top stalk, plain backing ---
+    const beretBand = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.17, 0.045, 24), webbingMat);
+    beretBand.position.set(0, 0.005, 0);
+    beretBand.rotation.z = -0.06;
+    beretGroup.add(beretBand);
+    addDetail(beretGroup, detailSphere, beretMat, 0.13, 0.015, -0.02, 0.11, 0.045, 0.13, 0, 0, -0.28);
+    addDetail(beretGroup, detailCyl, beretMat, 0.02, 0.145, -0.02, 0.012, 0.03, 0.012);
+    const badgeBacking = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, 0.01, 16), webbingMat);
+    badgeBacking.rotation.x = Math.PI / 2 - 0.25;
+    badgeBacking.position.set(-0.1, 0.02, 0.145);
+    beretGroup.add(badgeBacking);
+
+    // --- Gloved hands: palm taper, four fingers, thumb, knuckles ---
+    // Fingers extend along the forearm axis beyond the glove box, so
+    // the salute reads as a flat hand at the temple.
+    const fingerGeo = new THREE.CapsuleGeometry(0.011, 0.045, 3, 8);
+    const makeHand = (forearm: THREE.Group, thumbSide: number) => {
+      addDetail(forearm, detailSphere, blackGearMat, 0, -0.4, 0, 0.042, 0.035, 0.038);
+      const lengths = [0.85, 1, 0.95, 0.75];
+      for (let f = 0; f < 4; f++) {
+        const fx = -0.03 + f * 0.02;
+        const finger = new THREE.Mesh(fingerGeo, blackGearMat);
+        finger.position.set(fx, -0.455 - (lengths[f] - 0.85) * 0.03, 0.004);
+        finger.scale.set(1, lengths[f], 1);
+        finger.castShadow = true;
+        forearm.add(finger);
+        addDetail(forearm, detailSphere, webbingMat, fx, -0.425, 0.012, 0.012, 0.01, 0.012);
+      }
+      const thumb = new THREE.Mesh(fingerGeo, blackGearMat);
+      thumb.position.set(thumbSide * 0.048, -0.42, 0.018);
+      thumb.rotation.z = thumbSide * -0.55;
+      thumb.scale.set(1.1, 0.8, 1.1);
+      thumb.castShadow = true;
+      forearm.add(thumb);
+      // Glove wrist strap + cuff seam
+      addDetail(forearm, detailCyl, webbingMat, 0, -0.295, 0, 0.078, 0.035, 0.078);
+    };
+    makeHand(leftForearmGroup, 1);
+    makeHand(rightForearmGroup, -1);
+    // Sleeve cuffs + elbow pads
+    for (const forearm of [leftForearmGroup, rightForearmGroup]) {
+      addDetail(forearm, detailCyl, camoUniformMat, 0, -0.26, 0, 0.082, 0.05, 0.082);
+      addDetail(forearm, detailSphere, webbingMat, 0, -0.02, -0.065, 0.06, 0.07, 0.035);
+      addDetail(forearm, detailBox, stitchMat, 0, -0.14, 0.075, 0.006, 0.26, 0.006);
+    }
+
+    // --- Torso: vest webbing, pouch flaps, stitching, belt loops ---
+    for (let row = 0; row < 3; row++) {
+      addDetail(torsoGroup, detailBox, webbingMat, 0, 0.545 - row * 0.055, 0.255, 0.44, 0.026, 0.012);
+      for (let slot = 0; slot < 6; slot++) {
+        addDetail(torsoGroup, detailBox, stitchMat, -0.19 + slot * 0.076, 0.545 - row * 0.055, 0.262, 0.008, 0.028, 0.004);
+      }
+    }
+    for (let p = -1; p <= 1; p++) {
+      addDetail(torsoGroup, detailBox, webbingMat, p * 0.14, 0.385, 0.305, 0.115, 0.045, 0.02);
+      addDetail(torsoGroup, detailBox, stitchMat, p * 0.14, 0.28, 0.315, 0.006, 0.16, 0.004);
+      addDetail(torsoGroup, detailBox, blackGearMat, p * 0.14, 0.345, 0.32, 0.035, 0.03, 0.012);
+    }
+    // Vest side cummerbund straps + shoulder strap pads
+    for (const side of [-1, 1]) {
+      addDetail(torsoGroup, detailBox, webbingMat, side * 0.255, 0.3, 0.02, 0.03, 0.2, 0.3);
+      addDetail(torsoGroup, detailBox, webbingMat, side * 0.17, 0.6, 0.02, 0.11, 0.035, 0.3);
+      // Shirt pocket flap button + chest seam
+      addDetail(torsoGroup, detailCyl, blackGearMat, side * 0.16, 0.16, 0.225, 0.012, 0.008, 0.012, Math.PI / 2);
+      addDetail(torsoGroup, detailBox, stitchMat, side * 0.24, 0.34, 0.16, 0.006, 0.5, 0.006, 0, side * 0.5);
+    }
+    // Belt loops + buckle frame bars
+    for (let i = 0; i < 8; i++) {
+      const ang = (i / 8) * Math.PI * 2 + 0.2;
+      addDetail(torsoGroup, detailBox, webbingMat, Math.sin(ang) * 0.31, 0.02, Math.cos(ang) * 0.24, 0.035, 0.11, 0.015, 0, ang);
+    }
+    addDetail(torsoGroup, detailBox, goldAccentMat, 0, 0.02, 0.26, 0.012, 0.05, 0.008);
+
+    // --- Legs: cargo pockets, knee straps, creases, bloused cuffs ---
+    for (const side of [-1, 1]) {
+      addDetail(lowerBodyGroup, detailBox, camoUniformMat, side * 0.31, 0.72, 0, 0.05, 0.17, 0.16);
+      addDetail(lowerBodyGroup, detailBox, webbingMat, side * 0.338, 0.79, 0, 0.012, 0.045, 0.16);
+      addDetail(lowerBodyGroup, detailBox, stitchMat, side * 0.19, 0.78, 0.125, 0.007, 0.42, 0.007);
+      addDetail(lowerBodyGroup, detailBox, webbingMat, side * 0.19, 0.47, 0.1, 0.17, 0.03, 0.06);
+      addDetail(lowerBodyGroup, detailCyl, camoUniformMat, side * 0.19, 0.27, 0, 0.125, 0.07, 0.125);
+    }
+
+    // --- Boots: shaft, tongue, criss-cross laces, heel, tread ---
+    for (const side of [-1, 1]) {
+      const bx = side * 0.19;
+      addDetail(lowerBodyGroup, detailCyl, bootMat, bx, 0.24, 0.02, 0.095, 0.16, 0.095);
+      addDetail(lowerBodyGroup, detailBox, webbingMat, bx, 0.2, 0.13, 0.09, 0.2, 0.03, -0.18);
+      addDetail(lowerBodyGroup, detailBox, bootSoleMat, bx, 0.035, -0.09, 0.17, 0.07, 0.09);
+      for (let i = 0; i < 4; i++) {
+        const ly = 0.13 + i * 0.045;
+        const lz = 0.185 - i * 0.012;
+        addDetail(lowerBodyGroup, detailCyl, laceMat, bx, ly, lz, 0.007, 0.11, 0.007, 0, 0, Math.PI / 2 - 0.5);
+        addDetail(lowerBodyGroup, detailCyl, laceMat, bx, ly, lz, 0.007, 0.11, 0.007, 0, 0, Math.PI / 2 + 0.5);
+        addDetail(lowerBodyGroup, detailSphere, goldAccentMat, bx - 0.045, ly, lz - 0.005, 0.009, 0.009, 0.006);
+        addDetail(lowerBodyGroup, detailSphere, goldAccentMat, bx + 0.045, ly, lz - 0.005, 0.009, 0.009, 0.006);
+      }
+      // Toe-cap seam + sole tread blocks
+      addDetail(lowerBodyGroup, detailBox, stitchMat, bx, 0.115, 0.2, 0.15, 0.008, 0.01, 0.3);
+      for (let t = 0; t < 5; t++) {
+        addDetail(lowerBodyGroup, detailBox, bootSoleMat, bx, 0.008, -0.1 + t * 0.07, 0.18, 0.018, 0.04);
+      }
+    }
+
+    // --- Soft contact shadow so the boots sit on the pedestal ---
+    const shadowCanvas = document.createElement('canvas');
+    shadowCanvas.width = 256;
+    shadowCanvas.height = 256;
+    const sctx = shadowCanvas.getContext('2d');
+    if (sctx) {
+      const grad = sctx.createRadialGradient(128, 128, 10, 128, 128, 126);
+      grad.addColorStop(0, 'rgba(0,0,0,0.55)');
+      grad.addColorStop(0.6, 'rgba(0,0,0,0.28)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 256, 256);
+    }
+    const contactShadow = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.5, 1.5),
+      new THREE.MeshBasicMaterial({
+        map: new THREE.CanvasTexture(shadowCanvas),
+        transparent: true,
+        depthWrite: false,
+      })
+    );
+    contactShadow.rotation.x = -Math.PI / 2;
+    contactShadow.position.y = 0.012;
+    scene.add(contactShadow);
+
+    // Shadow-casting for the whole figure (patches stay unlit planes)
+    commanderRoot.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        (obj as THREE.Mesh).castShadow = true;
+      }
+    });
 
     // Mouse Tracking Event Listener
     const handlePointerMove = (e: MouseEvent) => {
@@ -1219,9 +1485,24 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       // 1. Natural Idle Breathing (sinusoidal chest expansion)
       const breath = Math.sin(time * 1.8) * 0.015;
       torsoGroup.position.y = 0.99 + breath;
-      shirt.scale.set(1 + breath * 0.8, 1, 1 + breath * 1.2);
+      shirt.scale.set(1.02 + breath * 0.8, 1, 0.72 + breath * 1.2);
       vestFront.scale.set(1 + breath * 0.6, 1, 1 + breath * 0.8);
       headGroup.position.y = 1.65 + breath * 0.6;
+      // Shoulders rise a touch with the breath; gentle idle weight
+      // shift so the stance never looks frozen. Both stop mattering
+      // during the salute, when the head comes straight to the front.
+      leftArmGroup.position.y = 1.51 + breath * 0.45;
+      rightArmGroup.position.y = 1.51 + breath * 0.45;
+      commanderRoot.position.x =
+        animRef.current.animation === 'idle' && animRef.current.saluteWeight === 0
+          ? Math.sin(time * 0.4) * 0.008
+          : 0;
+      // Mouth moves while briefing/welcoming (speech), still otherwise
+      const speaking =
+        animRef.current.animation === 'explain' ||
+        animRef.current.animation === 'welcome' ||
+        animRef.current.stance === 'briefing';
+      mouth.scale.y = speaking ? 1 + Math.abs(Math.sin(time * 9)) * 1.6 : 1;
 
       // 1b. Blinking — every 2–5.5s the eyelids close for ~0.14s
       if (animRef.current.blinkProgress < 0 && time >= animRef.current.nextBlinkAt) {
@@ -1241,28 +1522,33 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       rightEyeGroup.scale.y = eyeScaleY;
 
       // 2. Smooth Head Tracking Lerp (+ gentle idle sway)
+      // Frame-rate independent easing: same feel at 30/60/120Hz.
+      const headK = 1 - Math.exp(-delta * 6.5);
       animRef.current.currentHeadRotY = THREE.MathUtils.lerp(
         animRef.current.currentHeadRotY,
         animRef.current.targetHeadRotY,
-        0.08
+        headK
       );
       animRef.current.currentHeadRotX = THREE.MathUtils.lerp(
         animRef.current.currentHeadRotX,
         animRef.current.targetHeadRotX,
-        0.08
+        headK
       );
       const idleSwayY =
         animRef.current.animation === 'idle' ? Math.sin(time * 0.5) * 0.04 : 0;
       const idleSwayX =
         animRef.current.animation === 'idle' ? Math.sin(time * 0.33) * 0.02 : 0;
-      headMeshGroup.rotation.y = animRef.current.currentHeadRotY + idleSwayY;
-      headMeshGroup.rotation.x = animRef.current.currentHeadRotX + idleSwayX;
+      const saluteDiscipline = 1 - animRef.current.saluteWeight;
+      headMeshGroup.rotation.y =
+        (animRef.current.currentHeadRotY + idleSwayY) * saluteDiscipline;
+      headMeshGroup.rotation.x =
+        (animRef.current.currentHeadRotX + idleSwayX) * saluteDiscipline;
 
       // Base Y rotation lerp from dragging + slow idle orbit
       animRef.current.baseGroupRotY = THREE.MathUtils.lerp(
         animRef.current.baseGroupRotY,
         animRef.current.targetGroupRotY,
-        0.1
+        1 - Math.exp(-delta * 8)
       );
       const nowSec = Date.now() / 1000;
       const orbitTarget =
@@ -1272,7 +1558,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       animRef.current.orbitPhase = THREE.MathUtils.lerp(
         animRef.current.orbitPhase,
         orbitTarget,
-        0.03
+        1 - Math.exp(-delta * 1.8)
       );
       commanderRoot.rotation.y =
         animRef.current.baseGroupRotY + animRef.current.orbitPhase;
@@ -1565,11 +1851,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
             <span className="text-[#c5a059] font-bold">ARMY GUIDE</span>
             {!compact && ' // COMMANDER'}
           </div>
-          {!compact && (
-            <span className="text-[10px] text-stone-500 font-mono hidden sm:inline">
-              · BANGLADESH ARMY
-            </span>
-          )}
+{/* Pill kept short so it never covers the beret/head. */}
         </div>
 
         {/* Audio Mute & Reset View triggers */}
