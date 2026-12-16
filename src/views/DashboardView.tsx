@@ -30,6 +30,10 @@ import {
 import { ItemImage } from '../components/ItemImage';
 import { ModalShell } from '../components/ModalShell';
 import { PERSONNEL_CHARACTERS, personnelPhoto } from '../data/personnelData';
+import { PhotoKindBadge, PHOTO_KIND_LABELS } from '../components/PhotoFilter';
+import { rankInsignia } from '../data/rankInsigniaData';
+import { FLAGS } from '../data/flagsFaqData';
+import type { PhotoKind } from '../types/tactical';
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
@@ -134,6 +138,7 @@ export const DashboardView: React.FC = () => {
     ranks,
     equipment,
     uniforms,
+    badges,
     capabilities,
     archivalExhibits,
     setSelectedExhibit,
@@ -154,6 +159,77 @@ export const DashboardView: React.FC = () => {
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
   const featuredEquipment = equipment.slice(0, 3);
   const previewArchivalExhibits = archivalExhibits.slice(0, 4);
+
+  // Front-page card images (user request): every door / section card carries
+  // a proper image taken from its own catalogue entry, so the honest
+  // photo-kind chip and author + licence credit travel with it and can
+  // never drift. Exact Bangladesh photos first; the one illustration
+  // (Bir Sreshtho medal) is labelled illustration, never passed as a photo.
+  interface CardImg { src: string; alt: string; credit: string; kind: PhotoKind }
+  const shortCredit = (c?: string) => (c ?? '').split('—')[0].trim();
+  const equipImg = (id: string): CardImg | undefined => {
+    const e = equipment.find((x) => x.id === id);
+    return e ? { src: e.image, alt: e.name, credit: shortCredit(e.photoCredit), kind: e.photoKind } : undefined;
+  };
+  const uniformImg = (id: string): CardImg | undefined => {
+    const u = uniforms.find((x) => x.id === id);
+    return u ? { src: u.image, alt: u.name, credit: shortCredit(u.imageCredit), kind: 'bangladesh' } : undefined;
+  };
+  const exhibitImg = (id: string): CardImg | undefined => {
+    const x = archivalExhibits.find((e) => e.id === id) as
+      | (typeof archivalExhibits)[number] & { photoCredit?: string }
+      | undefined;
+    return x ? { src: x.image, alt: x.title, credit: shortCredit(x.photoCredit), kind: 'bangladesh' } : undefined;
+  };
+  const badgeImg = (id: string): CardImg | undefined => {
+    const b = badges.find((x) => x.id === id);
+    return b?.image ? { src: b.image, alt: b.name, credit: shortCredit(b.imageCredit), kind: 'illustration' } : undefined;
+  };
+  const flagImg = (id: string): CardImg | undefined => {
+    const f = FLAGS.find((x) => x.id === id);
+    return f ? { src: f.image, alt: f.name, credit: `${f.credit}, ${f.licence}`, kind: 'illustration' } : undefined;
+  };
+  const rankImg = (force: string, name: string): CardImg | undefined => {
+    const r = rankInsignia(force, name);
+    return r.status === 'available' && r.url
+      ? { src: r.url, alt: `${name} rank insignia`, credit: `${r.author}, ${r.licence}`, kind: 'illustration' }
+      : undefined;
+  };
+  const personnelImg = ((): CardImg | undefined => {
+    const c = PERSONNEL_CHARACTERS[0];
+    const photo = c ? personnelPhoto(c) : undefined;
+    return photo ? { src: photo.image, alt: photo.name, credit: shortCredit(photo.imageCredit), kind: 'bangladesh' } : undefined;
+  })();
+  const doorImages: Record<'join' | 'understand' | 'issb', CardImg | undefined> = {
+    join: uniformImg('uniform-bma-cadet-parade'),
+    understand: equipImg('equip-bns-somudra-joy'),
+    issb: uniformImg('uniform-bafa-cadet'),
+  };
+  const sectionImages: Record<string, CardImg | undefined> = {
+    explore: exhibitImg('exhibit-jatiyo-smriti-soudho'),
+    forces: equipImg('equip-durjoy-tank'),
+    history: exhibitImg('exhibit-surrender-1971'),
+    archive: exhibitImg('exhibit-osmani-jeep-museum'),
+    capabilities: equipImg('equip-fm90-missile'),
+    about: flagImg('flag-national'),
+    ranks: rankImg('Bangladesh Army', 'General'),
+    uniforms: uniformImg('uniform-army-combat-camo'),
+    badges: badgeImg('badge-bir-sreshtho'),
+    equipment: equipImg('equip-mig-29'),
+    posts: uniformImg('uniform-para-commando-maroon-beret'),
+    personnel: personnelImg,
+    careers: uniformImg('uniform-bna-cadet-parade'),
+    simulator: uniformImg('uniform-baf-flight-suit'),
+    compare: equipImg('equip-bns-prottoy'),
+    favorites: equipImg('equip-yak-130'),
+  };
+  const DoorImage: React.FC<{ img?: CardImg }> = ({ img }) =>
+    img ? (
+      <span className="relative block">
+        <ItemImage src={img.src} alt={img.alt} variant="banner" kind={img.kind} credit={img.credit} className="h-28 sm:h-32 w-full" />
+        <span className="absolute left-2 top-2"><PhotoKindBadge item={{ image: img.src, photoKind: img.kind }} /></span>
+      </span>
+    ) : null;
 
   return (
     <div className="space-y-16 py-6 pb-20">
@@ -181,20 +257,32 @@ export const DashboardView: React.FC = () => {
 
           {/* Layer 1 — three clear doors, not a wall of terms */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left" aria-label={t(lang, 'Choose your path', 'আপনার পথ বেছে নিন')}>
-            <button type="button" onClick={() => setActiveView('careers')} className="min-h-11 rounded-2xl border border-[#c5a059]/60 bg-[#c5a059]/10 hover:bg-[#c5a059]/20 p-4 cursor-pointer">
+            <button type="button" onClick={() => setActiveView('careers')} className="min-h-11 overflow-hidden rounded-2xl border border-[#c5a059]/60 bg-[#c5a059]/10 hover:bg-[#c5a059]/20 cursor-pointer">
+              <DoorImage img={doorImages.join} />
+              <span className="block p-4">
               <span className="block text-base font-bold text-stone-100">{t(lang, 'I want to join', 'আমি যোগ দিতে চাই')}</span>
               <span className="block text-sm text-stone-400 mt-1 leading-relaxed">{t(lang, 'Officer, soldier, sailor & airman pathways — open, closed or check portal.', 'অফিসার, সৈনিক, নাবিক ও বিমানসেনা — খোলা, বন্ধ বা পোর্টাল দেখুন।')}</span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#e8cf8f]">{t(lang, 'Careers', 'ক্যারিয়ার')} <ArrowRight className="w-4 h-4" /></span>
+              {doorImages.join && <span className="block text-[11px] text-stone-500 mt-2">{PHOTO_KIND_LABELS[doorImages.join.kind].en} · {doorImages.join.alt} — {doorImages.join.credit}</span>}
+              </span>
             </button>
-            <button type="button" onClick={() => setActiveView('explore')} className="min-h-11 rounded-2xl border border-emerald-700/60 bg-emerald-950/50 hover:bg-emerald-900/60 p-4 cursor-pointer">
+            <button type="button" onClick={() => setActiveView('explore')} className="min-h-11 overflow-hidden rounded-2xl border border-emerald-700/60 bg-emerald-950/50 hover:bg-emerald-900/60 cursor-pointer">
+              <DoorImage img={doorImages.understand} />
+              <span className="block p-4">
               <span className="block text-base font-bold text-stone-100">{t(lang, 'I want to understand', 'আমি বুঝতে চাই')}</span>
               <span className="block text-sm text-stone-400 mt-1 leading-relaxed">{t(lang, 'Three forces, ranks, uniforms and equipment — one guided journey.', 'তিন বাহিনী, পদ, ইউনিফর্ম ও সরঞ্জাম — এক নির্দেশিত যাত্রা।')}</span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-emerald-200">{t(lang, 'Explore journey', 'যাত্রা শুরু করুন')} <ArrowRight className="w-4 h-4" /></span>
+              {doorImages.understand && <span className="block text-[11px] text-stone-500 mt-2">{PHOTO_KIND_LABELS[doorImages.understand.kind].en} · {doorImages.understand.alt} — {doorImages.understand.credit}</span>}
+              </span>
             </button>
-            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 rounded-2xl border border-stone-700 bg-stone-900/80 hover:bg-stone-800 p-4">
+            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 overflow-hidden rounded-2xl border border-stone-700 bg-stone-900/80 hover:bg-stone-800">
+              <DoorImage img={doorImages.issb} />
+              <span className="block p-4">
               <span className="block text-base font-bold text-stone-100">{t(lang, 'I am preparing for ISSB', 'আমি ISSB প্রস্তুতি নিচ্ছি')}</span>
               <span className="block text-sm text-stone-400 mt-1 leading-relaxed">{t(lang, 'Practise and prepare on ISSB Bro, our connected preparation platform.', 'সংযুক্ত প্রস্তুতি প্ল্যাটফর্ম ISSB Bro-তে অনুশীলন করুন।')}</span>
               <span className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-stone-100">ISSB Bro ↗</span>
+              {doorImages.issb && <span className="block text-[11px] text-stone-500 mt-2">{PHOTO_KIND_LABELS[doorImages.issb.kind].en} · {doorImages.issb.alt} — {doorImages.issb.credit}</span>}
+              </span>
             </a>
           </div>
 
@@ -225,11 +313,19 @@ export const DashboardView: React.FC = () => {
                 <div key={group}>
                   <h2 className="text-xs font-mono uppercase tracking-wider text-[#c5a059] mb-2">{group}</h2>
                   <div className="flex flex-col">
-                    {links.map(([view, label]) => (
-                      <button key={view} type="button" onClick={() => setActiveView(view)} className="min-h-11 flex items-center justify-between gap-2 px-2 rounded-lg text-sm text-stone-200 hover:bg-stone-800 cursor-pointer text-left">
-                        <span>{label}</span><ChevronRight className="w-4 h-4 text-stone-500" />
+                    {links.map(([view, label]) => {
+                      const img = sectionImages[view];
+                      return (
+                      <button key={view} type="button" onClick={() => setActiveView(view)} className="min-h-11 flex items-center gap-3 px-2 py-1.5 rounded-lg text-sm text-stone-200 hover:bg-stone-800 cursor-pointer text-left">
+                        {img && <ItemImage src={img.src} alt={img.alt} variant="thumb" kind={img.kind} credit={img.credit} className="w-14 h-11 shrink-0 rounded-lg" />}
+                        <span className="flex-1 min-w-0">
+                          <span className="block font-medium leading-snug">{label}</span>
+                          {img && <span className="block text-[10px] leading-snug text-stone-500 truncate" title={`${img.alt} — ${img.credit}`}>{PHOTO_KIND_LABELS[img.kind].en} · {img.credit}</span>}
+                        </span>
+                        <ChevronRight className="w-4 h-4 shrink-0 text-stone-500" />
                       </button>
-                    ))}
+                      );
+                    })}
                   </div>
                 </div>
               ))}

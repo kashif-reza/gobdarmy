@@ -2,6 +2,7 @@ import React from 'react';
 import { RankItem, BadgeItem } from '../types/tactical';
 import { rankInsignia } from '../data/rankInsigniaData';
 import { useLang, t } from '../utils/i18n';
+import { ImageOff, Ban } from 'lucide-react';
 
 interface InsigniaViewProps {
   rank?: RankItem;
@@ -185,8 +186,14 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
   return (
     <div className={`flex flex-col items-center gap-1 ${className}`}>
       <div
-        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-1 shadow-inner shrink-0 ${rankWellSize}`}
+        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] p-1 shadow-inner shrink-0 ${rankWellSize} ${
+          insignia.status === 'unavailable'
+            ? 'border-2 border-dashed border-amber-500/80 bg-amber-950/40'
+            : 'border border-stone-800'
+        }`}
         title={`${rank.name} — ${credit}`}
+        role={insignia.status === 'available' ? undefined : 'img'}
+        aria-label={insignia.status === 'available' ? undefined : `${rank.name} — ${credit}`}
       >
         {insignia.status === 'available' && insignia.url ? (
           <img
@@ -196,11 +203,26 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
             decoding="async"
             className="max-w-full max-h-full object-contain"
           />
+        ) : insignia.status === 'none' ? (
+          <span className="flex flex-col items-center gap-1 text-center px-0.5">
+            <Ban className="w-4 h-4 text-stone-300" aria-hidden="true" />
+            <span className="text-[10px] leading-tight font-bold text-stone-100">
+              {t(lang, 'No insignia worn', 'পদচিহ্ন পরা হয় না')}
+            </span>
+          </span>
         ) : (
-          <span className="text-center text-[9px] leading-tight font-mono text-stone-400 px-0.5">
-            {insignia.status === 'none'
-              ? t(lang, 'No insignia', 'পদচিহ্ন নেই')
-              : t(lang, 'Image unavailable', 'ছবি নেই')}
+          /* Unavailable must be unmissable, never an empty-looking well:
+             e.g. Air Chief Marshal — no Bangladesh-specific insignia file
+             exists (Wikipedia borrows a British RAF stand-in, never shown
+             here), so the honest state itself is the visible badge. */
+          <span className="flex flex-col items-center gap-1 text-center px-0.5">
+            <ImageOff className="w-5 h-5 text-amber-300" aria-hidden="true" />
+            <span className="text-[10px] leading-tight font-bold text-amber-100">
+              {t(lang, 'Badge image unavailable', 'ব্যাজের ছবি পাওয়া যায়নি')}
+            </span>
+            <span className="text-[9px] leading-tight font-mono text-amber-200/90">
+              {t(lang, 'not invented', 'বানানো নয়')}
+            </span>
           </span>
         )}
       </div>
