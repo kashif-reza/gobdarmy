@@ -125,8 +125,8 @@ export const RanksView: React.FC = () => {
           </p>
           <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
             {t(lang,
-              `Authentic insignia: ${INSIGNIA_COUNTS.available} of ${INSIGNIA_COUNTS.total} ranks show researched Bangladesh insignia (Wikimedia Commons, credited); ${INSIGNIA_COUNTS.none} ranks wear no insignia; ${INSIGNIA_COUNTS.unavailable} have no verified Bangladesh file and are labelled unavailable — never invented.`,
-              `আসল পদচিহ্ন: ${INSIGNIA_COUNTS.total}টি পদের মধ্যে ${INSIGNIA_COUNTS.available}টিতে গবেষণাভিত্তিক বাংলাদেশি পদচিহ্ন (উইকিমিডিয়া কমন্স, কৃতিত্বসহ); ${INSIGNIA_COUNTS.none}টি পদে পদচিহ্ন নেই; ${INSIGNIA_COUNTS.unavailable}টির যাচাই করা ফাইল নেই — বানানো নয়, “পাওয়া যায়নি” লেখা আছে।`)}
+              `Insignia: ${INSIGNIA_COUNTS.available} of ${INSIGNIA_COUNTS.total} ranks show researched Bangladesh insignia (Wikimedia Commons, credited); ${INSIGNIA_COUNTS.schematic} Air Force officers show labelled schematics of the documented light-blue-on-black band pattern (no Bangladesh file exists; RAF stand-ins never shown); ${INSIGNIA_COUNTS.none} ranks wear no insignia; ${INSIGNIA_COUNTS.unavailable} are labelled unavailable — never invented.`,
+              `পদচিহ্ন: ${INSIGNIA_COUNTS.total}টি পদের মধ্যে ${INSIGNIA_COUNTS.available}টিতে গবেষণাভিত্তিক বাংলাদেশি পদচিহ্ন (উইকিমিডিয়া কমন্স, কৃতিত্বসহ); বিমান বাহিনীর ${INSIGNIA_COUNTS.schematic}জন অফিসারের ক্ষেত্রে নথিভুক্ত হালকা-নীল/কালো ব্যান্ডের নকশা (SCHEMATIC লেখা আছে); ${INSIGNIA_COUNTS.none}টি পদে পদচিহ্ন নেই; ${INSIGNIA_COUNTS.unavailable}টি “পাওয়া যায়নি” — বানানো নয়।`)}
           </p>
         </div>
 

@@ -209,7 +209,7 @@ export const FAQS: FaqEntry[] = [
     id: 'faq-ranks-insignia',
     q: 'Are the rank insignia authentic? Why are some unavailable?',
     qBn: 'পদচিহ্নগুলো কি আসল? কিছু কেন পাওয়া যায়নি?',
-    a: '38 of 53 ranks show researched insignia illustrations from Wikimedia Commons, credited to their authors with licence and file-page links. 3 ranks genuinely wear no insignia. 12 are labelled unavailable — including all Air Force commissioned officers, because open sources only offer British RAF stand-ins, which must not be presented as Bangladesh Air Force insignia. Nothing is invented.',
+    a: '38 of 53 ranks show researched insignia illustrations from Wikimedia Commons, credited to their authors with licence and file-page links. The 10 Bangladesh Air Force commissioned officers show clearly labelled schematics drawn from the documented light-blue-on-black sleeve/shoulder band pattern, because no Bangladesh-specific insignia file exists and British RAF stand-ins must not be presented as BAF insignia. 3 ranks genuinely wear no insignia and 2 Navy ranks are labelled unavailable. Nothing is invented.',
     aBn: '৫৩টি পদের ৩৮টিতে উইকিমিডিয়া কমন্সের গবেষণাভিত্তিক পদচিহ্ন চিত্র আছে, লেখক ও লাইসেন্সের কৃতিত্বসহ। ৩টি পদে সত্যিই কোনো পদচিহ্ন নেই। ১২টি “পাওয়া যায়নি” লেখা — বিমান বাহিনীর সব কমিশন্ড অফিসারসহ, কারণ খোলা সূত্রে শুধু ব্রিটিশ RAF-এর বিকল্প ছবি আছে, যা বাংলাদেশ বিমান বাহিনীর বলে দেখানো যাবে না। কিছুই বানানো নয়।',
     view: 'ranks',
   },
