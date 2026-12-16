@@ -4,6 +4,11 @@ import { useLang, setLang, t } from '../utils/i18n';
 import { Search, ExternalLink, Compass, BookOpen, GraduationCap, MapPin, Globe2, HeartHandshake, Languages, Newspaper } from 'lucide-react';
 import { TRAINING_INSTITUTIONS, ORG_NODES } from '../data/organizationData';
 import { FlagsSection } from '../components/FlagsSection';
+import { ItemImage } from '../components/ItemImage';
+import { PhotoKindBadge, PHOTO_KIND_LABELS } from '../components/PhotoFilter';
+import { rankInsignia } from '../data/rankInsigniaData';
+import { FLAGS } from '../data/flagsFaqData';
+import type { PhotoKind } from '../types/tactical';
 
 /**
  * Complete Guide / Explore — added 15 Dec 2026.
@@ -176,7 +181,7 @@ const JOURNEY: { step: string; title: string; body: string; view?: ViewSection; 
 ];
 
 export const ExploreView: React.FC = () => {
-  const { setActiveView, equipment, badges, posts, uniforms } = useShowcase();
+  const { setActiveView, equipment, badges, posts, uniforms, archivalExhibits } = useShowcase();
   const lang = useLang();
   const [q, setQ] = useState('');
   const [service, setService] = useState('all');
@@ -185,6 +190,93 @@ export const ExploreView: React.FC = () => {
   const filtered = useMemo(() => CARDS.filter((c) =>
     (service === 'all' || c.service === service) &&
     (c.title + c.topic + c.body).toLowerCase().includes(q.toLowerCase())), [q, service]);
+
+  // Card background images (user request): journey + showcase cards carry a
+  // proper image as background, taken from its own catalogue entry so the
+  // honest photo-kind chip and author + licence credit travel with it and
+  // can never drift. Exact Bangladesh photos first; medal / flag / rank
+  // insignia are labelled illustration, never passed as photos. Text sits
+  // on a dark gradient overlay (photo-overlay) so it stays readable on
+  // phone and in Day mode; the credit line is part of the card.
+  interface CardImg { src: string; alt: string; credit: string; kind: PhotoKind }
+  const shortCredit = (c?: string) => (c ?? '').split('—')[0].trim();
+  const equipImg = (id: string): CardImg | undefined => {
+    const e = equipment.find((x) => x.id === id);
+    return e?.image ? { src: e.image, alt: e.name, credit: shortCredit(e.photoCredit), kind: e.photoKind } : undefined;
+  };
+  const uniformImg = (id: string): CardImg | undefined => {
+    const u = uniforms.find((x) => x.id === id);
+    return u?.image ? { src: u.image, alt: u.name, credit: shortCredit(u.imageCredit), kind: 'bangladesh' } : undefined;
+  };
+  const exhibitImg = (id: string): CardImg | undefined => {
+    const x = archivalExhibits.find((e) => e.id === id) as
+      | (typeof archivalExhibits)[number] & { photoCredit?: string }
+      | undefined;
+    return x?.image ? { src: x.image, alt: x.title, credit: shortCredit(x.photoCredit), kind: 'bangladesh' } : undefined;
+  };
+  const badgeImg = (id: string): CardImg | undefined => {
+    const b = badges.find((x) => x.id === id);
+    return b?.image ? { src: b.image, alt: b.name, credit: shortCredit(b.imageCredit), kind: 'illustration' } : undefined;
+  };
+  const flagImg = (id: string): CardImg | undefined => {
+    const f = FLAGS.find((x) => x.id === id);
+    return f ? { src: f.image, alt: f.name, credit: `${f.credit}, ${f.licence}`, kind: 'illustration' } : undefined;
+  };
+  const rankImg = (force: string, name: string): CardImg | undefined => {
+    const r = rankInsignia(force, name);
+    return r.status === 'available' && r.url
+      ? { src: r.url, alt: `${name} rank insignia`, credit: `${r.author}, ${r.licence}`, kind: 'illustration' }
+      : undefined;
+  };
+  const journeyImages: Record<string, CardImg | undefined> = {
+    '1': uniformImg('uniform-joint-contingent-rajpath'),
+    '2': equipImg('equip-bns-somudra-joy'),
+    '3': uniformImg('uniform-army-service-dress'),
+    '4': equipImg('equip-mig-29'),
+    '5': uniformImg('uniform-para-commando-maroon-beret'),
+    '6': exhibitImg('exhibit-surrender-1971'),
+    '7': uniformImg('uniform-bna-cadet-parade'),
+    '8': uniformImg('uniform-bafa-cadet'),
+  };
+  const cardImages: Record<string, CardImg | undefined> = {
+    'Army at a glance': exhibitImg('exhibit-armoured-column-parade'),
+    'Army history in one timeline': exhibitImg('exhibit-mukti-bahini-1971'),
+    'Army organisation & formations': exhibitImg('exhibit-bma-president-parade'),
+    'Army corps & branches': exhibitImg('exhibit-army-commandos-parade'),
+    'Women in the Army': exhibitImg('exhibit-female-soldiers-parade'),
+    'Navy at a glance': equipImg('equip-bns-prottoy'),
+    'Navy history & diplomacy': exhibitImg('exhibit-navy-fleet-carat-2011'),
+    'Naval bases & establishments': exhibitImg('exhibit-swads-rhib-padra'),
+    'Air Force at a glance': equipImg('equip-f7bgi'),
+    'Air Force history': exhibitImg('exhibit-baf-mig21-gate-guard'),
+    'BAF bases & installations': exhibitImg('exhibit-baf-airmen-c130b'),
+    'Ranks of all three services': rankImg('Bangladesh Army', 'General'),
+    'Equipment & inventory': equipImg('equip-durjoy-tank'),
+    'Awards, medals & badges': badgeImg('badge-bir-sreshtho'),
+    'UN peacekeeping': exhibitImg('exhibit-peacekeepers-mali'),
+    'Disaster response & aid to civil authority': badgeImg('badge-mahaplaban-1998'),
+    'Future modernisation — planned, not in service': equipImg('equip-gm-403m'),
+    'Photos: with photo / without photo — and legal image sources': flagImg('flag-national'),
+    'Bangladesh Military Museum': exhibitImg('exhibit-military-museum-front'),
+  };
+  const CardBackground: React.FC<{ img?: CardImg }> = ({ img }) =>
+    img ? (
+      <>
+        <span aria-hidden="true" className="absolute inset-0 block">
+          <ItemImage src={img.src} alt={img.alt} variant="banner" kind={img.kind} credit={img.credit}
+            className="w-full h-full" imgClassName="opacity-75" />
+        </span>
+        <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/30" />
+        <span className="absolute right-2 top-2 z-10"><PhotoKindBadge item={{ image: img.src, photoKind: img.kind }} /></span>
+      </>
+    ) : null;
+  const CardCredit: React.FC<{ img?: CardImg }> = ({ img }) =>
+    img ? (
+      <span className="block text-[10px] leading-snug text-stone-400">
+        {lang === 'bn' ? PHOTO_KIND_LABELS[img.kind].bn : PHOTO_KIND_LABELS[img.kind].en} · {img.alt} — {img.credit}
+      </span>
+    ) : null;
+
   const glossary = GLOSSARY.filter((g) => g.join(' ').toLowerCase().includes(q.toLowerCase()));
 
   return (
@@ -207,23 +299,33 @@ export const ExploreView: React.FC = () => {
         <h2 className="text-lg font-bold text-stone-100 font-display">{t(lang, 'Your journey — curiosity to ISSB preparation', 'আপনার যাত্রা — কৌতূহল থেকে ISSB প্রস্তুতি')}</h2>
         <p className="text-xs text-stone-400">Follow the steps in order, or jump anywhere with search. Shared topics (1971 history, rank equivalence, peacekeeping, Forces Goal 2030) live once and are linked from each service — no repeated copy-paste.</p>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {JOURNEY.map((j) => (
-            <li key={j.step}>
+          {JOURNEY.map((j) => {
+            const img = journeyImages[j.step];
+            const inner = (
+              <>
+                <CardBackground img={img} />
+                <span className="relative z-10 flex h-full flex-col gap-1 p-3.5 pt-9 photo-overlay">
+                  <span className="text-[10px] font-mono text-[#e8cf8f]">STEP {j.step}</span>
+                  <span className="text-sm font-bold text-stone-100 leading-snug">{j.title}{j.href ? ' ↗' : ''}</span>
+                  <span className="text-xs text-stone-300 leading-relaxed">{j.body}</span>
+                  <span className="mt-auto pt-2"><CardCredit img={img} /></span>
+                </span>
+              </>
+            );
+            return (
+            <li key={j.step} className="h-full">
               {j.href ? (
-                <a href={j.href} target="_blank" rel="noreferrer" className="block h-full rounded-xl bg-emerald-950 border border-emerald-700/60 p-3.5 hover:border-[#c5a059] transition-colors">
-                  <div className="text-[10px] font-mono text-[#c5a059]">STEP {j.step}</div>
-                  <div className="text-xs font-bold text-stone-100 mt-1">{j.title} ↗</div>
-                  <div className="text-[11px] text-stone-400 mt-1 leading-relaxed">{j.body}</div>
+                <a href={j.href} target="_blank" rel="noreferrer" className="keep-dark relative block h-full min-h-40 overflow-hidden rounded-xl bg-emerald-950 border border-emerald-700/60 hover:border-[#c5a059] transition-colors">
+                  {inner}
                 </a>
               ) : (
-                <button onClick={() => setActiveView(j.view!)} className="block w-full h-full text-left rounded-xl bg-stone-900/60 border border-stone-800 p-3.5 hover:border-emerald-700/60 transition-colors cursor-pointer">
-                  <div className="text-[10px] font-mono text-[#c5a059]">STEP {j.step}</div>
-                  <div className="text-xs font-bold text-stone-100 mt-1">{j.title}</div>
-                  <div className="text-[11px] text-stone-400 mt-1 leading-relaxed">{j.body}</div>
+                <button onClick={() => setActiveView(j.view!)} className="keep-dark relative block w-full h-full min-h-40 overflow-hidden text-left rounded-xl bg-stone-900 border border-stone-800 hover:border-emerald-700/60 transition-colors cursor-pointer">
+                  {inner}
                 </button>
               )}
             </li>
-          ))}
+            );
+          })}
         </ol>
       </nav>
 
@@ -273,24 +375,28 @@ export const ExploreView: React.FC = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((c) => (
-          <article key={c.title} className="rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 p-5 shadow-lg flex flex-col gap-3">
-            <div className="text-[10px] font-mono uppercase text-emerald-400">{c.service} · {c.topic}</div>
-            <h2 className="text-lg font-bold text-stone-100 font-display">{c.title}</h2>
-            <p className="text-xs text-stone-300 leading-relaxed">{c.body}</p>
+          <article key={c.title} className="keep-dark relative overflow-hidden rounded-2xl bg-[#090f0c] border border-stone-800 hover:border-stone-700 shadow-lg flex flex-col">
+            <CardBackground img={cardImages[c.title]} />
+            <div className="relative z-10 flex flex-1 flex-col gap-3 p-5 pt-11 photo-overlay">
+            <div className="text-[10px] font-mono uppercase text-emerald-300">{c.service} · {c.topic}</div>
+            <h2 className="text-lg font-bold text-stone-100 font-display leading-snug">{c.title}</h2>
+            <p className="text-sm text-stone-200 leading-relaxed">{c.body}</p>
             {c.bullets && (
-              <ul className="text-xs text-stone-400 space-y-1 list-disc pl-4">
+              <ul className="text-xs text-stone-300 space-y-1 list-disc pl-4">
                 {c.bullets.map((b) => <li key={b}>{b}</li>)}
               </ul>
             )}
-            <div className="mt-auto pt-2 border-t border-stone-800 flex items-center justify-between gap-2">
+            <div className="mt-auto pt-2 border-t border-white/20 flex items-center justify-between gap-2">
               {c.goTo ? (
                 <button onClick={() => setActiveView(c.goTo!)} className="min-h-11 inline-flex items-center text-xs text-[#c5a059] font-semibold hover:underline cursor-pointer">{c.goLabel} →</button>
               ) : <span />}
-              <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="min-h-11 text-[10px] text-stone-500 hover:text-emerald-400 inline-flex items-center gap-1 px-1 -mr-1">
+              <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="min-h-11 text-[10px] text-stone-300 hover:text-emerald-300 inline-flex items-center gap-1 px-1 -mr-1">
                 Source <ExternalLink className="w-3 h-3" />
               </a>
             </div>
-            <div className="text-[10px] text-stone-500">{c.source} · Verified 2026-12-15</div>
+            <div className="text-[10px] text-stone-400">{c.source} · Verified 2026-12-15</div>
+            <CardCredit img={cardImages[c.title]} />
+            </div>
           </article>
         ))}
         {filtered.length === 0 && <p className="text-sm text-stone-400">{t(lang, 'No topic matches — try a different search.', 'কোনো বিষয় মেলেনি — অন্য শব্দে খুঁজুন।')}</p>}
