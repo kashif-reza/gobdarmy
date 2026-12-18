@@ -76,7 +76,7 @@ export const CompareView: React.FC = () => {
           </p>
           {compareType === 'rank' && (
             <p className="text-[11px] text-stone-500 mt-2 max-w-2xl">
-              Rank insignia shown here are researched Bangladesh illustrations from Wikimedia Commons, credited in each rank detail; 12 ranks have no verified file and are labelled unavailable — never invented.
+              Rank insignia shown here are researched Bangladesh illustrations from Wikimedia Commons, credited in each rank detail; 10 Air Force officers show labelled schematics of the documented band pattern (not official, never RAF stand-ins); 2 ranks are labelled unavailable — never invented.
             </p>
           )}
         </div>

@@ -49,7 +49,7 @@ export const RankDetailModal: React.FC = () => {
           <div className="flex items-center gap-4">
             <div className="flex flex-col items-center gap-1">
               <InsigniaView rank={selectedRank} size={enlarged ? 'xl' : 'lg'} />
-              {insignia.status === 'available' && (
+              {(insignia.status === 'available' || insignia.status === 'schematic') && (
                 <button onClick={() => setEnlarged(!enlarged)} aria-pressed={enlarged}
                   className="min-h-11 flex items-center gap-1 text-[10px] text-stone-400 hover:text-[#c5a059] cursor-pointer">
                   {enlarged ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
@@ -107,7 +107,9 @@ export const RankDetailModal: React.FC = () => {
                   {insignia.filePage && <> · <a href={insignia.filePage} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">{t(lang, 'File page ↗', 'ফাইল পৃষ্ঠা ↗')}</a></>}
                   {insignia.caution && <span className="block text-amber-400/90">{t(lang, 'Caution: file description uses a neighbouring rank name; mapped by the Wikipedia rank template.', 'সতর্কতা: ফাইলের বর্ণনায় পাশের পদের নাম আছে; উইকিপিডিয়া টেমপ্লেট অনুযায়ী মিলানো।')}</span>}
                 </>
-              ) : insignia.status === 'none'
+              ) : insignia.status === 'schematic'
+                ? <>{t(lang, 'Schematic — documented light-blue-on-black sleeve/shoulder band pattern, drawn in-house; not official insignia and not a British RAF file. Ceremonial star/device shoulder boards are a different dress item and are not shown.', 'নকশা — নথিভুক্ত হালকা-নীল/কালো ব্যান্ডের ধরন; অফিসিয়াল পদচিহ্ন নয়, ব্রিটিশ RAF ফাইলও নয়।')}{insignia.pattern && <span className="block">{insignia.pattern}</span>}</>
+              : insignia.status === 'none'
                 ? t(lang, 'This rank authentically wears no insignia.', 'এই পদে সত্যিই কোনো পদচিহ্ন নেই।')
                 : t(lang, 'No verified Bangladesh insignia file is available for this rank, so none is shown — a foreign or invented badge would mislead.', 'এই পদের যাচাই করা বাংলাদেশি পদচিহ্নের ফাইল নেই, তাই দেখানো হয়নি — বিদেশি বা বানানো ব্যাজ বিভ্রান্ত করত।')}
             </p>

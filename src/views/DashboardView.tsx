@@ -801,7 +801,7 @@ export const DashboardView: React.FC = () => {
               <div>
                 <h3 className="text-lg font-bold text-stone-100 font-display">Featured Rank Insignias</h3>
                 <div className="text-xs text-stone-400">Commissioned hierarchy across the forces</div>
-                <div className="text-[10px] text-stone-500 leading-snug">Researched Bangladesh insignia for 38 of 53 ranks, credited; 12 unavailable and never invented</div>
+                <div className="text-[10px] text-stone-500 leading-snug">Researched Bangladesh insignia for 38 of 53 ranks, credited; 10 Air Force officers show labelled schematics; 2 unavailable, never invented</div>
               </div>
               <button
                 onClick={() => setActiveView('ranks')}
