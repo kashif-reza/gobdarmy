@@ -1,12 +1,14 @@
 /**
  * Phase 8 — Flags & FAQ (15 Dec 2026).
- * Flag files verified per-file on Wikimedia Commons 2026-12-15: author,
+ * Flag files verified per-file on Wikimedia Commons 2026-12-15, credits/licences re-verified 2026-12-18: author,
  * licence and file page are credited on every card. Descriptions and dates
  * paraphrased from Wikipedia "Flag of Bangladesh" / "List of Bangladeshi
  * flags" (CC BY-SA). No official symbolism is invented for service flags —
  * where no sourced symbolism exists, only the design is described.
- * Display uses Commons 500px thumbnails (the Armed Forces SVG original is
- * ~394 KB); the file page link always points to the original.
+ * Display uses Commons 500px thumbnails — a standard Wikimedia width
+ * (the Armed Forces SVG original is ~394 KB); ItemImage must only
+ * generate standard-width srcSet candidates or Wikimedia returns 400.
+ * The file page link always points to the original.
  */
 
 export interface FlagEntry {
@@ -48,7 +50,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'Public domain (PD-Bangladesh / PD-shape)',
     filePage: filePage('Flag_of_Bangladesh.svg'),
     sourceUrl: 'https://en.wikipedia.org/wiki/Flag_of_Bangladesh',
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'flag-armed-forces',
@@ -66,7 +68,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'CC BY 3.0',
     filePage: filePage('Bangladesh_Armed_Forces_Flag.svg'),
     sourceUrl: LIST,
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'flag-army',
@@ -84,7 +86,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'CC BY-SA 2.5',
     filePage: filePage('Flag_of_the_Bangladesh_Army.svg'),
     sourceUrl: LIST,
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'flag-naval-ensign',
@@ -102,7 +104,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'Public domain (PD-self)',
     filePage: filePage('Naval_Ensign_of_Bangladesh.svg'),
     sourceUrl: LIST,
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'flag-air-force-ensign',
@@ -120,7 +122,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'Public domain (PD-self)',
     filePage: filePage('Air_Force_Ensign_of_Bangladesh.svg'),
     sourceUrl: LIST,
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'flag-civil-ensign',
@@ -138,7 +140,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'Public domain (PD-self)',
     filePage: filePage('Civil_Ensign_of_Bangladesh.svg'),
     sourceUrl: LIST,
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
   {
     id: 'flag-coast-guard-ensign',
@@ -156,7 +158,7 @@ export const FLAGS: FlagEntry[] = [
     licence: 'Public domain (PD-self)',
     filePage: filePage('Ensign_of_the_Bangladesh_Coast_Guard.svg'),
     sourceUrl: LIST,
-    lastVerified: '2026-12-15',
+    lastVerified: '2026-12-18',
   },
 ];
 

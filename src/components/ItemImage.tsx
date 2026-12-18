@@ -57,19 +57,28 @@ const CONTAIN_VARIANTS: ItemImageVariant[] = ['uniform', 'badge', 'detail'];
 const PADDED_KINDS: PhotoKind[] = ['schematic', 'illustration', 'placeholder'];
 
 /**
+ * Wikimedia production only serves direct thumbnails at its standard
+ * widths; arbitrary widths such as 160/320/480 now return HTTP 400.
+ * Keep every generated candidate on this ladder (verified 2026-12-18).
+ */
+export const WIKIMEDIA_STANDARD_WIDTHS = [
+  20, 40, 60, 120, 250, 330, 500, 960, 1280, 1920, 3840,
+] as const;
+
+/**
  * Responsive widths per slot. Catalogue cards render ~300–450px wide, so
  * shipping every Wikimedia photo at its stored width=1024 wastes most of
  * the bytes on mobile; thumbs/badges need far less again.
  */
 const SRCSET_WIDTHS: Record<ItemImageVariant, number[]> = {
-  thumb: [96, 192, 320],
-  badge: [160, 320, 480, 640],
-  uniform: [240, 400, 640, 800],
-  equipment: [320, 480, 640, 800, 1024],
-  museum: [320, 480, 640, 800, 1024],
-  portrait: [320, 480, 640, 800, 1024],
-  banner: [480, 768, 1024],
-  detail: [480, 768, 1024],
+  thumb: [60, 120, 250],
+  badge: [120, 250, 330, 500],
+  uniform: [250, 330, 500, 960],
+  equipment: [330, 500, 960, 1280],
+  museum: [330, 500, 960, 1280],
+  portrait: [330, 500, 960, 1280],
+  banner: [500, 960, 1280],
+  detail: [500, 960, 1280],
 };
 
 const SRCSET_SIZES: Record<ItemImageVariant, string> = {
@@ -83,46 +92,102 @@ const SRCSET_SIZES: Record<ItemImageVariant, string> = {
   detail: '(max-width: 768px) 100vw, 800px',
 };
 
-/**
- * Build a srcSet ONLY for Wikimedia URLs whose thumbnail width can be
- * rewritten mechanically and safely:
- *  - upload.wikimedia.org .../thumb/.../<N>px-<file>  -> swap N
- *  - commons.wikimedia.org/wiki/Special:FilePath/<file>?width=N -> swap N
- *    (the form 104 of the catalogue photos actually use)
- * Widths are capped at the stored width, so we never request a larger
- * rendition than the site already shipped. Anything else (local files,
- * other hosts, unparseable URLs) returns undefined and the original src
- * is used untouched.
- */
-function wikimediaSrcSet(
-  src: string | undefined,
-  variant: ItemImageVariant
-): string | undefined {
+const WIKIMEDIA_THUMB_HOSTS = new Set([
+  'upload.wikimedia.org',
+  'thumb.wikimedia.org',
+]);
+
+function parseHttpsUrl(src: string | undefined): URL | undefined {
   if (!src) return undefined;
-  let url: URL;
   try {
-    url = new URL(src);
+    const url = new URL(src);
+    return url.protocol === 'https:' ? url : undefined;
   } catch {
     return undefined;
   }
-  if (url.protocol !== 'https:') return undefined;
+}
+
+function standardWidthAtOrBelow(width: number): number | undefined {
+  let result: number | undefined;
+  for (const standard of WIKIMEDIA_STANDARD_WIDTHS) {
+    if (standard > width) break;
+    result = standard;
+  }
+  return result;
+}
+
+/**
+ * Normalize a stored Wikimedia thumbnail URL to a width Wikimedia will
+ * actually serve. This is also the fallback src if a srcSet candidate
+ * fails: e.g. a stored 1024px thumb becomes the valid 960px rendition,
+ * while the flags' stored 500px SVG thumbnails stay unchanged.
+ */
+export function normalizeWikimediaThumbSrc(
+  src: string | undefined
+): string | undefined {
+  const url = parseHttpsUrl(src);
+  if (!url) return src;
+
+  if (WIKIMEDIA_THUMB_HOSTS.has(url.hostname)) {
+    const match = url.pathname.match(/^(.*\/thumb\/.+\/)(\d+)px-([^/]+)$/);
+    if (!match) return src;
+    const [, prefix, widthText, rest] = match;
+    const standard = standardWidthAtOrBelow(Number(widthText));
+    if (!standard) return src;
+    return `${url.origin}${prefix}${standard}px-${rest}${url.search}`;
+  }
+
+  if (
+    url.hostname === 'commons.wikimedia.org' &&
+    url.pathname.startsWith('/wiki/Special:FilePath/')
+  ) {
+    const width = Number(url.searchParams.get('width'));
+    const standard = standardWidthAtOrBelow(width);
+    if (!standard) return src;
+    const normalized = new URL(url);
+    normalized.searchParams.set('width', String(standard));
+    return normalized.toString();
+  }
+
+  return src;
+}
+
+/**
+ * Build a srcSet ONLY for Wikimedia URLs whose thumbnail width can be
+ * rewritten mechanically and safely:
+ *  - upload/thumb.wikimedia.org .../thumb/.../<N>px-<file> -> swap N
+ *  - commons.wikimedia.org/wiki/Special:FilePath/<file>?width=N -> swap N
+ *    (the form most catalogue photos actually use)
+ * Candidates are standard Wikimedia widths at or below the stored width,
+ * so we never request a larger rendition than the site already shipped
+ * and never emit a width Wikimedia rejects with HTTP 400. Anything else
+ * (local files, other hosts, unparseable URLs) returns undefined and the
+ * normalized/original src is used.
+ */
+export function wikimediaSrcSet(
+  src: string | undefined,
+  variant: ItemImageVariant
+): string | undefined {
+  const url = parseHttpsUrl(src);
+  if (!url) return undefined;
   // A literal comma/space would corrupt srcSet candidate parsing.
   if (/[,\s]/.test(url.pathname)) return undefined;
 
-  const widthsFor = (cap: number) => {
-    const widths = SRCSET_WIDTHS[variant].filter((w) => w < cap);
-    widths.push(cap);
-    return widths;
-  };
+  const widthsFor = (cap: number) =>
+    SRCSET_WIDTHS[variant].filter(
+      (w) => w <= cap && WIKIMEDIA_STANDARD_WIDTHS.includes(w as never)
+    );
 
-  if (url.hostname === 'upload.wikimedia.org') {
+  if (WIKIMEDIA_THUMB_HOSTS.has(url.hostname)) {
     // .../thumb/<h>/<hh>/<file>/<N>px-<file>[.png] — only the final segment.
     const match = url.pathname.match(/^(.*\/thumb\/.+\/)(\d+)px-([^/]+)$/);
     if (!match) return undefined;
     const [, prefix, widthText, rest] = match;
     const cap = Number(widthText);
     if (!Number.isFinite(cap) || cap <= 0) return undefined;
-    return widthsFor(cap)
+    const widths = widthsFor(cap);
+    if (widths.length === 0) return undefined;
+    return widths
       .map((w) => `${url.origin}${prefix}${w}px-${rest}${url.search} ${w}w`)
       .join(', ');
   }
@@ -133,7 +198,9 @@ function wikimediaSrcSet(
   ) {
     const cap = Number(url.searchParams.get('width'));
     if (!Number.isFinite(cap) || cap <= 0) return undefined;
-    return widthsFor(cap)
+    const widths = widthsFor(cap);
+    if (widths.length === 0) return undefined;
+    return widths
       .map((w) => {
         const variantUrl = new URL(url);
         variantUrl.searchParams.set('width', String(w));
@@ -157,16 +224,24 @@ export const ItemImage: React.FC<Props> = ({
   onClick,
   imgStyle,
 }) => {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [src]);
+  // Fallback ladder: responsive candidate -> normalized original src ->
+  // honest placeholder. A single bad srcSet width must not hide a valid
+  // credited image (the D1 flag failure), and a genuinely broken image
+  // still ends at the placeholder instead of a broken-image icon.
+  const [fallbackStage, setFallbackStage] = useState<'srcset' | 'src' | 'placeholder'>('srcset');
+  useEffect(() => setFallbackStage('srcset'), [src]);
 
   const resolvedKind: PhotoKind =
     kind ?? photoKindOf({ image: src, photoCredit: credit });
-  const showPlaceholder = !src || failed;
+  const showPlaceholder = !src || fallbackStage === 'placeholder';
   const effectiveKind: PhotoKind = showPlaceholder ? 'placeholder' : resolvedKind;
   const contain = CONTAIN_VARIANTS.includes(variant) || PADDED_KINDS.includes(effectiveKind);
   const focal = variant === 'portrait' ? 'object-top' : 'object-center';
-  const srcSet = showPlaceholder ? undefined : wikimediaSrcSet(src, variant);
+  const normalizedSrc = normalizeWikimediaThumbSrc(src);
+  const srcSet =
+    showPlaceholder || fallbackStage !== 'srcset'
+      ? undefined
+      : wikimediaSrcSet(src, variant);
 
   return (
     <div
@@ -174,7 +249,7 @@ export const ItemImage: React.FC<Props> = ({
       className={`item-image item-image--${variant} item-image--${effectiveKind} relative overflow-hidden ${className}`}
     >
       <img
-        src={showPlaceholder ? NO_PHOTO_SRC : src}
+        src={showPlaceholder ? NO_PHOTO_SRC : normalizedSrc}
         srcSet={srcSet}
         sizes={srcSet ? SRCSET_SIZES[variant] : undefined}
         alt={alt}
@@ -183,7 +258,9 @@ export const ItemImage: React.FC<Props> = ({
         referrerPolicy="no-referrer"
         style={imgStyle}
         onError={() => {
-          if (!failed) setFailed(true);
+          setFallbackStage((stage) =>
+            stage === 'srcset' && srcSet ? 'src' : 'placeholder'
+          );
         }}
         className={`item-image__img w-full h-full ${contain ? 'object-contain' : 'object-cover'} ${focal} ${imgClassName}`}
       />

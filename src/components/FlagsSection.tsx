@@ -19,8 +19,8 @@ export const FlagsSection: React.FC = () => {
       </h2>
       <p className="text-xs text-stone-400 leading-relaxed max-w-3xl">
         {t(lang,
-          'National, Armed Forces, Army, naval and Air Force flags — plus the red civil ensign and Coast Guard ensign, labelled so they are never confused with the white naval ensign. Images via Wikimedia Commons, credited per file; descriptions paraphrased from Wikipedia (CC BY-SA), verified 2026-12-15. Official-insignia use remains subject to applicable restrictions.',
-          'জাতীয়, সশস্ত্র বাহিনী, সেনা, নৌ ও বিমান বাহিনীর পতাকা — সঙ্গে লাল বেসামরিক ও কোস্ট গার্ড এনসাইন, যাতে সাদা নৌ এনসাইনের সঙ্গে গুলিয়ে না যায়। ছবি উইকিমিডিয়া কমন্স থেকে, প্রতিটি ফাইলে কৃতিত্বসহ; বিবরণ উইকিপিডিয়া (CC BY-SA) থেকে নিজের ভাষায়, যাচাই ২০২৬-১২-১৫।')}
+          'National, Armed Forces, Army, naval and Air Force flags — plus the red civil ensign and Coast Guard ensign, labelled so they are never confused with the white naval ensign. Images via Wikimedia Commons, credited per file; descriptions paraphrased from Wikipedia (CC BY-SA), verified 2026-12-18. Official-insignia use remains subject to applicable restrictions.',
+          'জাতীয়, সশস্ত্র বাহিনী, সেনা, নৌ ও বিমান বাহিনীর পতাকা — সঙ্গে লাল বেসামরিক ও কোস্ট গার্ড এনসাইন, যাতে সাদা নৌ এনসাইনের সঙ্গে গুলিয়ে না যায়। ছবি উইকিমিডিয়া কমন্স থেকে, প্রতিটি ফাইলে কৃতিত্বসহ; বিবরণ উইকিপিডিয়া (CC BY-SA) থেকে নিজের ভাষায়, যাচাই ২০২৬-১২-১৮।')}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {FLAGS.map((f) => (
