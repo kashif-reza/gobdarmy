@@ -154,68 +154,96 @@ export const DashboardView: React.FC = () => {
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
   const featuredEquipment = equipment.slice(0, 3);
   const previewArchivalExhibits = archivalExhibits.slice(0, 4);
+  // Mockup V1.1 photography-first hero/services/collections: existing
+  // catalogue Bangladesh photos only, credit shown on every card.
+  const heroItem = equipment.find((e) => e.id === 'equip-durjoy-tank') ?? equipment[0];
+  const serviceCards = [
+    { forceId: 'army', item: equipment.find((e) => e.id === 'equip-durjoy-tank') },
+    { forceId: 'navy', item: equipment.find((e) => e.id === 'equip-bns-prottoy') },
+    { forceId: 'air-force', item: equipment.find((e) => e.id === 'equip-mig-29') },
+  ].map((c) => ({ ...c, force: forces.find((f) => f.id === c.forceId) })).filter((c) => c.item && c.force);
+  const collectionCards = [
+    { view: 'equipment' as const, label: t(lang, 'Equipment', 'সরঞ্জাম'), sub: t(lang, '147 records', '১৪৭টি রেকর্ড'), image: heroItem?.image, credit: heroItem?.photoCredit, alt: heroItem?.name },
+    { view: 'history' as const, label: t(lang, 'History', 'ইতিহাস'), sub: t(lang, '47 milestones', '৪৭টি মাইলফলক'), image: archivalExhibits[0]?.image, credit: archivalExhibits[0]?.photoCredit, alt: archivalExhibits[0]?.title },
+    { view: 'uniforms' as const, label: t(lang, 'Uniforms', 'ইউনিফর্ম'), sub: t(lang, '23 entries', '২৩টি এন্ট্রি'), image: uniforms[0]?.image, credit: uniforms[0]?.imageCredit, alt: uniforms[0]?.name },
+    { view: 'archive' as const, label: t(lang, 'Museum', 'জাদুঘর'), sub: t(lang, '28 credited photos', '২৮টি কৃতিত্বসহ ছবি'), image: archivalExhibits[1]?.image, credit: archivalExhibits[1]?.photoCredit, alt: archivalExhibits[1]?.title },
+  ];
 
   return (
     <div className="space-y-16 py-6 pb-20">
-      {/* 1. Hero Section */}
+      {/* 1. Hero — photography-first (mockup V1.1), existing credited photo */}
       <section className="relative">
-        <div className="max-w-4xl mx-auto text-center space-y-4 px-4 mb-8">
-          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] sm:text-xs font-mono tracking-[0.16em] sm:tracking-widest text-[#c5a059] uppercase leading-relaxed text-center">
-            <span>{t(lang, 'Bangladesh Armed Forces', 'বাংলাদেশ সশস্ত্র বাহিনী')}</span>
-            <span>·</span>
-            <span>{t(lang, 'Digital Encyclopedia & Defense Museum', 'ডিজিটাল বিশ্বকোষ ও প্রতিরক্ষা জাদুঘর')}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="keep-dark relative overflow-hidden rounded-3xl border border-stone-800 bg-[#0b100f] shadow-2xl">
+            {heroItem && (
+              <div className="absolute inset-0" aria-hidden="true">
+                <ItemImage src={heroItem.image} alt={heroItem.name} variant="banner" credit={heroItem.photoCredit}
+                  className="h-full w-full" imgClassName="opacity-70" />
+              </div>
+            )}
+            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#060907] via-[#060907]/55 to-transparent" />
+            <div className="relative flex min-h-[420px] sm:min-h-[480px] flex-col justify-end p-5 sm:p-8 lg:p-10 max-w-3xl">
+              <div className="text-[11px] sm:text-xs font-mono tracking-[0.16em] uppercase text-[#e8cf8f]">
+                {t(lang, 'Bangladesh Armed Forces · Digital Museum', 'বাংলাদেশ সশস্ত্র বাহিনী · ডিজিটাল জাদুঘর')}
+              </div>
+              <h1 className="mt-2 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-100 tracking-tight font-display text-balance">
+                {t(lang, 'Discover the Strength, History & Spirit of Bangladesh Armed Forces', 'বাংলাদেশ সশস্ত্র বাহিনীর শক্তি, ইতিহাস ও চেতনা আবিষ্কার করুন')}
+              </h1>
+              <p className="mt-3 text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl">
+                {t(lang, 'Explore visually. Discover naturally. Understand deeply — ranks, uniforms, equipment, history and careers in one place.', 'দেখে ঘুরুন, স্বাভাবিকভাবে আবিষ্কার করুন, গভীরভাবে বুঝুন — পদমর্যাদা, ইউনিফর্ম, সরঞ্জাম, ইতিহাস ও ক্যারিয়ার এক জায়গায়।')}
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <button onClick={() => setActiveView('explore')} className="min-h-11 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm cursor-pointer">
+                  <span>{t(lang, 'Start Exploring', 'ঘুরে দেখা শুরু করুন')}</span><ArrowRight className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/50 hover:bg-black/70 text-[#e8cf8f] border border-[#c5a059]/60 text-sm font-semibold cursor-pointer">
+                  <Users className="w-4 h-4" /><span>{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</span>
+                </button>
+                <button onClick={() => setIsSearchOpen(true)} className="min-h-11 flex items-center gap-2 px-5 py-2.5 rounded-xl bg-black/50 hover:bg-black/70 text-stone-100 border border-stone-600 text-sm cursor-pointer">
+                  <Search className="w-4 h-4 text-emerald-400" /><span>{t(lang, 'Search Catalog', 'তালিকা খুঁজুন')}</span>
+                </button>
+              </div>
+              <p className="mt-4 text-[11px] text-stone-400 max-w-xl leading-relaxed">
+                {t(lang, 'Independent educational project — not an official website, not affiliated with or endorsed by the Bangladesh Armed Forces.', 'স্বাধীন শিক্ষামূলক প্রকল্প — অফিসিয়াল ওয়েবসাইট নয়, বাংলাদেশ সশস্ত্র বাহিনীর সঙ্গে সম্পৃক্ত বা অনুমোদিত নয়।')}
+                {heroItem?.photoCredit ? <> · {heroItem.name}: {heroItem.photoCredit}</> : null}
+              </p>
+            </div>
           </div>
+        </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-100 tracking-tight font-display text-balance">
-            GO BD <span className="text-[#c5a059]">ARMY</span>
-          </h1>
+        {/* Explore the Forces — large photography cards */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-stone-100 font-display">{t(lang, 'Explore the Forces', 'বাহিনীগুলো ঘুরে দেখুন')}</h2>
+          <div className="mt-4 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {serviceCards.map(({ forceId, item, force }, i) => (
+              <button key={forceId} onClick={() => navigateToForce(forceId)}
+                className={`keep-dark group relative overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${i === 2 ? 'col-span-2 lg:col-span-1' : ''}`}>
+                <ItemImage src={item!.image} alt={item!.name} variant="banner" credit={item!.photoCredit}
+                  className="aspect-[4/3] lg:aspect-[16/10] w-full" imgClassName="group-hover:scale-105 transition-transform duration-500" />
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-3 pt-10">
+                  <span className="block text-lg sm:text-xl font-bold text-stone-100 font-display">{t(lang, force!.name, force!.nativeName)}</span>
+                  <span className="block text-[11px] text-stone-300">{item!.name} · {item!.photoCredit}</span>
+                  <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-[#e8cf8f]">{t(lang, 'Explore', 'দেখুন')}<ArrowRight className="w-3.5 h-3.5" /></span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
 
-          <p className="text-base sm:text-lg text-stone-400 max-w-2xl mx-auto leading-relaxed text-balance">
-            {t(lang, "Explore the Structure, Strength, and Identity of Bangladesh's Defense Forces. An interactive catalog of ranks, uniforms, insignia, equipment, and verified strategic capabilities.", 'বাংলাদেশ প্রতিরক্ষা বাহিনীর কাঠামো, শক্তি ও পরিচয় ঘুরে দেখুন। পদমর্যাদা, ইউনিফর্ম, পদচিহ্ন, সরঞ্জাম ও যাচাই করা কৌশলগত সক্ষমতার ইন্টারঅ্যাক্টিভ তালিকা।')}
-          </p>
-
-          <p className="text-xs text-stone-500 max-w-xl mx-auto leading-relaxed">
-            Go BD Army is an independent educational project. It is not an official
-            website and is not affiliated with or endorsed by the Bangladesh Armed Forces.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              onClick={() => setActiveView('forces')}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-lg hover:shadow-[#c5a059]/20 cursor-pointer"
-            >
-              <span>{t(lang, 'Explore All Forces', 'সব বাহিনী দেখুন')}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => {
-                const el = document.getElementById('army-guide-section');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-950 hover:bg-emerald-900 text-emerald-200 border border-emerald-700/60 text-sm font-semibold transition-colors cursor-pointer"
-            >
-              <UserCheck className="w-4 h-4 text-[#c5a059]" />
-              <span>{t(lang, 'Meet 3D Army Guide', '3D আর্মি গাইডের সঙ্গে পরিচিত হোন')}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPersonnelOpen(true)}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#c5a059]/15 hover:bg-[#c5a059]/25 text-[#e8cf8f] border border-[#c5a059]/60 text-sm font-semibold transition-colors cursor-pointer"
-            >
-              <Users className="w-4 h-4" />
-              <span>{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</span>
-            </button>
-
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="min-h-11 flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-stone-900/90 hover:bg-stone-800 text-stone-200 border border-stone-700/80 text-sm transition-colors cursor-pointer"
-            >
-              <Search className="w-4 h-4 text-emerald-400" />
-              <span>{t(lang, 'Search Catalog', 'তালিকা খুঁজুন')}</span>
-              <kbd className="text-[10px] bg-stone-800 px-1.5 py-0.5 rounded text-stone-400 font-mono">⌘K</kbd>
-            </button>
+        {/* Discover Collections */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10">
+          <h2 className="text-2xl sm:text-3xl font-bold text-stone-100 font-display">{t(lang, 'Discover Collections', 'সংগ্রহ আবিষ্কার করুন')}</h2>
+          <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            {collectionCards.map((c) => (
+              <button key={c.view} onClick={() => setActiveView(c.view)}
+                className="keep-dark group relative overflow-hidden rounded-2xl border border-stone-800 bg-stone-950 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                {c.image && <ItemImage src={c.image} alt={c.alt ?? c.label} variant="banner" credit={c.credit} className="aspect-[4/3] w-full" imgClassName="group-hover:scale-105 transition-transform duration-500" />}
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 pb-3 pt-10">
+                  <span className="block text-base sm:text-lg font-bold text-stone-100 font-display">{c.label}</span>
+                  <span className="block text-[11px] text-stone-300">{c.sub}{c.credit ? ` · ${c.credit}` : ''}</span>
+                </span>
+              </button>
+            ))}
           </div>
         </div>
 
