@@ -9,12 +9,10 @@ export const ThreeRadarCanvas: React.FC = () => {
   const [selectedNode, setSelectedNode] = useState<typeof RADAR_TELEMETRY_NODES[0] | null>(null);
   const [isDockCollapsed, setIsDockCollapsed] = useState(false);
   const [radarSpeed, setRadarSpeed] = useState<number>(1.0);
-  const [activeFilter, setActiveFilter] = useState<'all' | 'army' | 'navy' | 'air'>('all');
 
   // Mutable refs for Three.js state
   const stateRef = useRef({
     speed: 1.0,
-    activeFilter: 'all',
     targetCameraPos: new THREE.Vector3(0, 3.5, 4.5),
     targetLookAt: new THREE.Vector3(0, 0, 0),
   });
@@ -22,10 +20,6 @@ export const ThreeRadarCanvas: React.FC = () => {
   useEffect(() => {
     stateRef.current.speed = radarSpeed;
   }, [radarSpeed]);
-
-  useEffect(() => {
-    stateRef.current.activeFilter = activeFilter;
-  }, [activeFilter]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -438,12 +432,12 @@ export const ThreeRadarCanvas: React.FC = () => {
           </div>
           <div>
             <div className="text-xs uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
-              <span className="truncate">TACTICAL RADAR SURVEILLANCE GRID</span>
+              <span className="truncate">EDUCATIONAL RADAR VISUALIZATION</span>
               <span className="hidden sm:inline text-stone-500 font-normal">·</span>
-              <span className="hidden sm:inline text-stone-400 font-mono text-[11px]">RANGE: 320 KM</span>
+              <span className="hidden sm:inline text-stone-400 font-mono text-[11px]">NOT LIVE TRACKING · লাইভ ট্র্যাকিং নয়</span>
             </div>
             <div className="hidden min-[420px]:block text-[11px] text-stone-400 font-mono">
-              INTERACTIVE 3D SECTOR COVERAGE · DRAG TO ROTATE
+              INTERACTIVE 3D SECTOR MODEL · DRAG TO ROTATE · শিক্ষামূলক মডেল
             </div>
           </div>
         </div>
