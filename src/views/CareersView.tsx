@@ -329,6 +329,11 @@ export const CareersView: React.FC = () => {
                       <div className="absolute bottom-3 left-4 text-xs font-mono text-[#c5a059]">
                         {career.trainingAcademy.split(',')[0]}
                       </div>
+                      {career.imageCredit && (
+                        <div className="absolute bottom-3 right-3 max-w-[60%] text-right text-[10px] leading-snug text-stone-300/90">
+                          {career.imageCredit}
+                        </div>
+                      )}
                     </div>
                   )}
 

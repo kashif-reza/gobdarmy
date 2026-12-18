@@ -239,8 +239,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'Maintains land deterrence along national frontiers and builds strategic roads and bridges in remote terrain through the Corps of Engineers.',
         highlightStat: '1,000+ km of hill-tract and border roads built by SWO',
-        image: '/src/assets/images/cadet_issb_training_1793861251673.jpg',
-        photoCredit: 'Showcase Archive Asset',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024',
+        photoCredit: 'Lal Shôbuz Bengal Tigers, CC BY-SA 4.0 — BMA passing-out parade cadets shown; border/infrastructure works are not pictured, via Wikimedia Commons',
         source: 'Special Works Organization / Army Headquarters',
       },
       {
@@ -366,8 +366,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
             name: 'BNS Shadhinota (Type 056 Corvette)',
             role: 'Modern stealth-shaped corvette carrying C-802A anti-ship missiles, air-defence missiles, and a 76mm main gun.',
             service: 'Bangladesh Navy',
-            image: '/src/assets/images/force_bangladesh_navy_1793808501000.jpg',
-            photoCredit: 'Showcase Archive Asset',
+            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/BNS_Prottoy_during_Bongosagar_exercise_with_Indian_Navy.jpg?width=1024',
+            photoCredit: 'Indian Navy, GODL-India — sister ship BNS Prottoy (F112) shown; BNS Shadhinota (F111) is not pictured, via Wikimedia Commons',
             source: 'Wikipedia — List of active ships of the Bangladesh Navy',
           },
           {
@@ -535,8 +535,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'Located at Patenga, Chattogram, BNA prepares naval officer cadets in navigation, seamanship, marine engineering, and naval warfare. Training is a high priority across the Navy, centred on ships: NHQ/DNT, the administrative authorities, training ships and establishments, with OSTG and SMWT auditors. Specialist routes run through the School of Maritime Warfare & Tactics and the School of Logistics & Management; sailors train at the New Entry Training School (NETS).',
         highlightStat: 'BNA Patenga, Chattogram · Sailors train at NETS',
-        image: '/src/assets/images/navy_bridge_command_1793861251418.jpg',
-        photoCredit: 'Showcase Archive Asset',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/BNS_Prottoy_during_Bongosagar_exercise_with_Indian_Navy.jpg?width=1024',
+        photoCredit: 'Indian Navy, GODL-India — BNS Prottoy at sea shown; BNA cadets are not pictured, via Wikimedia Commons',
         source: 'Bangladesh Naval Academy / navy.mil.bd',
       },
     ],
@@ -813,8 +813,8 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         summary:
           'Bangladesh Air Force Academy (BAFA) in Jashore trains future pilots, engineers, and air-defence officers in flight science and leadership.',
         highlightStat: 'BAF Academy, Jashore',
-        image: '/src/assets/images/baf_cockpit_simulator_1793861251680.jpg',
-        photoCredit: 'Showcase Archive Asset',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/MiG-29_Fulcrum_Bangladesh_Air_Force_%28264%29_VGHS.jpg?width=1024',
+        photoCredit: 'Md Shaifuzzaman Ayon, CC BY-SA 4.0 — BAF MiG-29 shown; BAFA cadets are not pictured, via Wikimedia Commons',
         source: 'Wikipedia — Bangladesh Air Force Academy',
       },
     ],
