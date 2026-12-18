@@ -93,7 +93,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-2 min-[420px]:gap-2.5 text-left focus:outline-none group shrink-0 min-h-11"
             aria-label="Go BD Army — go to dashboard"
           >
-            <div className="hidden min-[420px]:flex w-8 h-8 shrink-0 rounded-lg bg-emerald-950 border border-emerald-700/60 items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
+            <div className="flex w-8 h-8 shrink-0 rounded-lg bg-emerald-950 border border-emerald-700/60 items-center justify-center text-[#c5a059] group-hover:border-[#c5a059] transition-colors">
               <Shield className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="text-[15px] min-[360px]:text-lg sm:text-xl font-bold tracking-tight min-[360px]:tracking-wider text-stone-100 font-display whitespace-nowrap">
@@ -180,7 +180,7 @@ export const Navbar: React.FC = () => {
             {/* Day / dark theme toggle */}
             <button
               onClick={() => { const next = theme === 'light' ? 'dark' : 'light'; setTheme(next); try { localStorage.setItem('gobdarmy_theme', next); } catch { /* private mode */ } }}
-              className="flex items-center justify-center gap-1.5 min-h-11 min-w-11 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              className="hidden sm:flex items-center justify-center gap-1.5 min-h-11 min-w-11 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
               title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light (day) mode'}
               aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
               aria-pressed={theme === 'light'}
@@ -192,7 +192,7 @@ export const Navbar: React.FC = () => {
             {/* Language toggle English / বাংলা */}
             <button
               onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
-              className="flex items-center justify-center gap-1.5 min-h-11 min-w-11 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
+              className="hidden sm:flex items-center justify-center gap-1.5 min-h-11 min-w-11 p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer"
               title={lang === 'bn' ? 'Switch to English' : 'বাংলায় দেখুন'}
               aria-label={lang === 'bn' ? 'Switch to English' : 'Switch to Bangla'}
               aria-pressed={lang === 'bn'}
@@ -219,6 +219,16 @@ export const Navbar: React.FC = () => {
           <button onClick={() => { setMobileMenuOpen(false); setIsSearchOpen(true); }} className="w-full min-h-11 flex items-center gap-2 px-3 py-2 mb-3 rounded-lg bg-stone-900 border border-stone-700/80 text-sm text-stone-300">
             <Search className="w-4 h-4 text-emerald-400" />{t(lang, 'Search Catalog', 'তালিকা খুঁজুন')}
           </button>
+          <div className="mb-3 grid grid-cols-2 gap-2 sm:hidden">
+            <button onClick={() => { const next = theme === 'light' ? 'dark' : 'light'; setTheme(next); try { localStorage.setItem('gobdarmy_theme', next); } catch { /* private mode */ } }} aria-pressed={theme === 'light'}
+              className="min-h-11 flex items-center justify-center gap-2 rounded-lg bg-stone-900 border border-stone-700/80 text-sm text-stone-200">
+              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}{theme === 'light' ? t(lang,'Dark','রাত') : t(lang,'Day','দিন')}
+            </button>
+            <button onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')} aria-pressed={lang === 'bn'}
+              className="min-h-11 flex items-center justify-center gap-2 rounded-lg bg-stone-900 border border-stone-700/80 text-sm text-stone-200">
+              <Languages className="w-4 h-4" />{lang === 'bn' ? 'English' : 'বাংলা'}
+            </button>
+          </div>
           {drawerGroups.map((group) => (
             <div key={group.heading} className="mb-3">
               <div className="px-3 pb-1 text-[11px] font-mono uppercase tracking-wider text-[#c5a059]">{group.heading}</div>
@@ -242,7 +252,8 @@ export const Navbar: React.FC = () => {
         <div className="grid grid-cols-5">
           {bottomLinks.map(({ label, view, Icon }) => (
             <button key={view} aria-current={activeView === view ? 'page' : undefined} onClick={() => handleNavClick(view)}
-              className={`min-h-14 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${activeView === view ? 'text-[#c5a059]' : 'text-stone-400'}`}>
+              className={`relative min-h-14 flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${activeView === view ? 'text-[#c5a059]' : 'text-stone-400'}`}>
+              {activeView === view && <span aria-hidden="true" className="absolute top-0 h-0.5 w-8 rounded-full bg-[#c5a059]" />}
               <Icon className="w-5 h-5" />{label}
             </button>
           ))}
