@@ -1143,3 +1143,17 @@ html.light .insignia-well { background-color: #12241a !important; border-color: 
 @media (prefers-reduced-motion: reduce) {
   .radar-spot-ping { animation: none; opacity: 0; }
 }
+
+/* Top 100 infrastructure map: subtle educational sweep rotating over the
+   Bangladesh map (owner map-first design, 19 Dec 2026). Parent pauses it
+   off-screen / on owner pause; reduced-motion removes it entirely. */
+@keyframes gobd-map-sweep {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.gobd-map-sweep {
+  animation: gobd-map-sweep 14s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gobd-map-sweep { animation: none; opacity: 0; }
+}

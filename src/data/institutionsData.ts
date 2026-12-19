@@ -1,10 +1,10 @@
 /**
- * Publicly documented Bangladesh Armed Forces infrastructure dataset (54 records).
+ * Publicly documented Bangladesh Armed Forces infrastructure dataset (125 records).
  * Researched 2026-12-19, official sources first; see
  * gobdarmy-infra-research-2026-12-19.md. Geographic safety: broad
  * division/area only. No coordinates, addresses, layouts, entry points,
  * readiness or asset locations — enforced by institutionsData.test.ts.
- * Dataset is under update and not yet complete. Where an official Bangla
+ * Next tier added 2026-12-19: nursing colleges, BAIUST, 19 individual CMHs, Shaheen/BN colleges, 12 cadet colleges and 26 cantonment presence records (grouped records split). Dataset is under update and not yet complete. Where an official Bangla
  * name was not confirmed in research, nameBn is a plain transliteration.
  */
 export type InstitutionService = 'army' | 'navy' | 'air-force' | 'joint' | 'independent-organisation';
@@ -575,37 +575,6 @@ export const INSTITUTIONS: InstitutionRecord[] = [
     "lastVerifiedAt": "2026-12-19",
     "publicAccessibility": "appointment-required",
     "accessibilityNotes": "Appointment-required. Broad region only; not presented as a public visitor site unless stated."
-  },
-  {
-    "id": "cantonment-network",
-    "officialName": "Cantonment network (institutional presence, grouped record)",
-    "nameBn": "সেনানিবাসসমূহ",
-    "alternativeNames": [
-      "সেনানিবাসসমূহ"
-    ],
-    "service": "army",
-    "category": "cantonment-presence",
-    "institutionType": "cantonment",
-    "region": "nationwide-online",
-    "districtOrBroadArea": "Nationwide (multiple cantonment areas)",
-    "shortDescription": "Where officers and soldiers work, train and live; grouped broad-area record only, no individual layout/entry/readiness.",
-    "shortDescriptionBn": "যেখানে অফিসার ও সৈনিকরা কাজ, প্রশিক্ষণ ও বসবাস করেন — দলবদ্ধ বিস্তৃত এলাকার রেকর্ড।",
-    "fullDescription": "Where officers and soldiers work, train and live; grouped broad-area record only, no individual layout/entry/readiness. Broad areas listed officially: Dhaka, Mymensingh, Tangail, Gazipur, Bogura, Rangpur, Nilphamari, Dinajpur, Natore, Rajshahi, Jashore, Khulna, Cumilla, Sylhet, Chattogram, Bandarban, Khagrachhari, Rangamati, Kaptai and Cox's Bazar areas. Grouped record only — no individual layout, entry or readiness information.",
-    "historicalContext": null,
-    "officialWebsite": null,
-    "sourceReferences": [
-      {
-        "title": "Official source",
-        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
-        "publisher": "Official",
-        "accessedAt": "2026-12-19",
-        "official": true
-      }
-    ],
-    "verificationStatus": "verified",
-    "lastVerifiedAt": "2026-12-19",
-    "publicAccessibility": "restricted",
-    "accessibilityNotes": "Restricted. Broad region only; not presented as a public visitor site unless stated."
   },
   {
     "id": "afmi",
@@ -1226,37 +1195,6 @@ export const INSTITUTIONS: InstitutionRecord[] = [
     "accessibilityNotes": "Restricted (admission only). Broad region only; not presented as a public visitor site unless stated."
   },
   {
-    "id": "cadet-colleges",
-    "officialName": "Cadet Colleges of Bangladesh (12, grouped system record)",
-    "nameBn": "ক্যাডেট কলেজসমূহ",
-    "alternativeNames": [
-      "ক্যাডেট কলেজসমূহ"
-    ],
-    "service": "army",
-    "category": "education-training",
-    "institutionType": "education",
-    "region": "nationwide-online",
-    "districtOrBroadArea": "Nationwide (8 divisions)",
-    "shortDescription": "Residential military-style secondary/higher-secondary colleges (9 boys, 3 girls) under Ministry of Defence / Army governing body.",
-    "shortDescriptionBn": "আবাসিক সামরিক-ধাঁচের মাধ্যমিক/উচ্চমাধ্যমিক কলেজসমূহ (৯টি ছেলেদের, ৩টি মেয়েদের)।",
-    "fullDescription": "Residential military-style secondary/higher-secondary colleges (9 boys, 3 girls) under Ministry of Defence / Army governing body. Broad divisions: Chattogram, Khulna, Dhaka, Rajshahi, Sylhet, Rangpur, Barishal and Mymensingh. Grouped system record.",
-    "historicalContext": null,
-    "officialWebsite": null,
-    "sourceReferences": [
-      {
-        "title": "Official source",
-        "url": "https://www.army.mil.bd/cadetcollege",
-        "publisher": "Official",
-        "accessedAt": "2026-12-19",
-        "official": true
-      }
-    ],
-    "verificationStatus": "verified",
-    "lastVerifiedAt": "2026-12-19",
-    "publicAccessibility": "restricted",
-    "accessibilityNotes": "Restricted (admission only). Broad region only; not presented as a public visitor site unless stated."
-  },
-  {
     "id": "mcsk",
     "officialName": "Military Collegiate School Khulna (MCSK)",
     "nameBn": "মিলিটারি কলেজিয়েট স্কুল খুলনা",
@@ -1737,5 +1675,2293 @@ export const INSTITUTIONS: InstitutionRecord[] = [
     "lastVerifiedAt": "2026-12-19",
     "publicAccessibility": "not-applicable",
     "accessibilityNotes": "Not-applicable (online). Broad region only; not presented as a public visitor site unless stated."
+  },
+  {
+    "id": "anc-cumilla",
+    "officialName": "Army Nursing College, Cumilla",
+    "nameBn": "আর্মি নার্সিং কলেজ, কুমিল্লা",
+    "alternativeNames": [
+      "ANCC"
+    ],
+    "service": "army",
+    "category": "medical-welfare",
+    "institutionType": "nursing-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cumilla area",
+    "shortDescription": "Army-run BSc in Nursing college, BUP-affiliated.",
+    "shortDescriptionBn": "সেনাবাহিনী পরিচালিত বিএসসি ইন নার্সিং কলেজ, বিইউপি অধিভুক্ত।",
+    "fullDescription": "Four-year BSc in Nursing programme run by Bangladesh Army and affiliated with Bangladesh University of Professionals (BUP).",
+    "historicalContext": "Established 22 March 2015.",
+    "officialWebsite": "https://anccumilla.com/at-a-glance/",
+    "sourceReferences": [
+      {
+        "title": "BUP affiliated institute",
+        "url": "https://bup.edu.bd/affiliate-institute/33",
+        "publisher": "Bangladesh University of Professionals",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "Institution at a glance",
+        "url": "https://anccumilla.com/at-a-glance/",
+        "publisher": "Army Nursing College Cumilla",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "anc-rangpur",
+    "officialName": "Army Nursing College, Rangpur",
+    "nameBn": "আর্মি নার্সিং কলেজ, রংপুর",
+    "alternativeNames": [
+      "ANCR",
+      "Rangpur Army Nursing College",
+      "RANC"
+    ],
+    "service": "army",
+    "category": "medical-welfare",
+    "institutionType": "nursing-college",
+    "region": "rangpur",
+    "districtOrBroadArea": "Rangpur area",
+    "shortDescription": "Army-run BSc in Nursing college, BUP-affiliated.",
+    "shortDescriptionBn": "সেনাবাহিনী পরিচালিত বিএসসি ইন নার্সিং কলেজ, বিইউপি অধিভুক্ত।",
+    "fullDescription": "Four-year BSc in Nursing programme run by Bangladesh Army and affiliated with Bangladesh University of Professionals (BUP). Army site also uses the name Rangpur Army Nursing College (RANC).",
+    "historicalContext": "Established January 2015.",
+    "officialWebsite": "https://ancr.edu.bd/?p=38",
+    "sourceReferences": [
+      {
+        "title": "BUP affiliated institute",
+        "url": "https://bup.edu.bd/affiliate-institute/18",
+        "publisher": "Bangladesh University of Professionals",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "Army nursing colleges",
+        "url": "https://www.army.mil.bd/NursingCollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baiust",
+    "officialName": "Bangladesh Army International University of Science and Technology (BAIUST)",
+    "nameBn": "বাংলাদেশ আর্মি ইন্টারন্যাশনাল ইউনিভার্সিটি অব সায়েন্স এন্ড টেকনোলজি (বাইউস্ট)",
+    "alternativeNames": [
+      "BAIUST"
+    ],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "university",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cumilla area",
+    "shortDescription": "Army-sponsored private university for science, engineering, business and humanities.",
+    "shortDescriptionBn": "বিজ্ঞান, প্রকৌশল, ব্যবসা ও মানবিকে সেনাবাহিনী পৃষ্ঠপোষকতায় বেসরকারি বিশ্ববিদ্যালয়।",
+    "fullDescription": "Private university sponsored under Bangladesh Army / Army Welfare Trust offering higher education and research in science, engineering, technology, business and humanities.",
+    "historicalContext": "Academic session began 2015; permanent campus inaugurated 19 June 2024.",
+    "officialWebsite": "https://baiust.ac.bd",
+    "sourceReferences": [
+      {
+        "title": "BAIUST official",
+        "url": "https://baiust.ac.bd",
+        "publisher": "BAIUST",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Open to public applicants by admission; campus access controlled. Broad region only."
+  },
+  {
+    "id": "cmh-chattogram",
+    "officialName": "Combined Military Hospital, Chattogram",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, চট্টগ্রাম",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-bogura",
+    "officialName": "Combined Military Hospital, Bogura",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, বগুড়া",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Bogura area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-jashore",
+    "officialName": "Combined Military Hospital, Jashore",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, যশোর",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "khulna",
+    "districtOrBroadArea": "Jashore area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-cumilla",
+    "officialName": "Combined Military Hospital, Cumilla",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, কুমিল্লা",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cumilla area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-rangpur",
+    "officialName": "Combined Military Hospital, Rangpur",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, রংপুর",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "rangpur",
+    "districtOrBroadArea": "Rangpur area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-ghatail",
+    "officialName": "Combined Military Hospital, Ghatail",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, ঘাটাইল",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "dhaka",
+    "districtOrBroadArea": "Tangail area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-savar",
+    "officialName": "Combined Military Hospital, Savar",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, সাভার",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-ramu",
+    "officialName": "Combined Military Hospital, Ramu",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, রামু",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cox's Bazar area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-jalalabad",
+    "officialName": "Combined Military Hospital, Jalalabad",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, জালালাবাদ",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "sylhet",
+    "districtOrBroadArea": "Sylhet area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-saidpur",
+    "officialName": "Combined Military Hospital, Saidpur",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, সৈয়দপুর",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "rangpur",
+    "districtOrBroadArea": "Nilphamari area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-momenshahi",
+    "officialName": "Combined Military Hospital, Momenshahi",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, মোমেনশাহী",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "mymensingh",
+    "districtOrBroadArea": "Mymensingh area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-qadirabad",
+    "officialName": "Combined Military Hospital, Qadirabad",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, কাদিরাবাদ",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Natore area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-rajshahi",
+    "officialName": "Combined Military Hospital, Rajshahi",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, রাজশাহী",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Rajshahi area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-rajendrapur",
+    "officialName": "Combined Military Hospital, Rajendrapur",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, রাজেন্দ্রপুর",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "dhaka",
+    "districtOrBroadArea": "Gazipur area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-jahanabad",
+    "officialName": "Combined Military Hospital, Jahanabad",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, জাহানাবাদ",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "khulna",
+    "districtOrBroadArea": "Khulna area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-alikadam",
+    "officialName": "Combined Military Hospital, Alikadam",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, আলীকদম",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram Hill Tracts area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-dighinala",
+    "officialName": "Combined Military Hospital, Dighinala",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, দীঘিনালা",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram Hill Tracts area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-ruma",
+    "officialName": "Combined Military Hospital, Ruma",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, রুমা",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram Hill Tracts area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "cmh-bhatiary",
+    "officialName": "Combined Military Hospital, Bhatiary",
+    "nameBn": "সম্মিলিত সামরিক হাসপাতাল, ভাটিয়ারী",
+    "alternativeNames": [],
+    "service": "joint",
+    "category": "medical-welfare",
+    "institutionType": "military-hospital",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram area",
+    "shortDescription": "Military hospital for entitled Armed Forces personnel and families.",
+    "shortDescriptionBn": "অধিকারপ্রাপ্ত সশস্ত্র বাহিনীর সদস্য ও পরিবারের জন্য সামরিক হাসপাতাল।",
+    "fullDescription": "One of the Combined Military Hospitals listed by the Directorate General of Medical Services (DGMS), providing medical care mainly to entitled Armed Forces personnel, families and other entitled categories. Individual beds, specialties and history are not stated here — not confirmed from an official per-hospital source.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "DGMS CMH list",
+        "url": "https://dgmsbd.net/cmhs-institution",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "DGMS entitlement list",
+        "url": "https://dgmsbd.net/entitlement-list",
+        "publisher": "Directorate General of Medical Services",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "appointment-required",
+    "accessibilityNotes": "Entitlement-based treatment, not general public walk-in. Broad region only; Bangla place spelling is transliteration pending official Bangla source."
+  },
+  {
+    "id": "baf-shaheen-dhaka",
+    "officialName": "BAF Shaheen College Dhaka",
+    "nameBn": "বিএএফ শাহীন কলেজ, ঢাকা",
+    "alternativeNames": [],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Air Force-run school and college education.",
+    "shortDescriptionBn": "বিমান বাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college run under Bangladesh Air Force supervision, following national education board rules. Grades, seats and admission dates change — check the official site.",
+    "historicalContext": null,
+    "officialWebsite": "https://www.bafsd.edu.bd",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://www.bafsd.edu.bd",
+        "publisher": "BAF Shaheen College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baf-shaheen-chattogram",
+    "officialName": "BAF Shaheen College Chattogram",
+    "nameBn": "বিএএফ শাহীন কলেজ, চট্টগ্রাম",
+    "alternativeNames": [],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram area",
+    "shortDescription": "Air Force-run school and college education.",
+    "shortDescriptionBn": "বিমান বাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college run under Bangladesh Air Force supervision, following national education board rules. Grades, seats and admission dates change — check the official site.",
+    "historicalContext": null,
+    "officialWebsite": "https://bafsc.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://bafsc.edu.bd/",
+        "publisher": "BAF Shaheen College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baf-shaheen-jashore",
+    "officialName": "BAF Shaheen College Jashore",
+    "nameBn": "বিএএফ শাহীন কলেজ, যশোর",
+    "alternativeNames": [],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "khulna",
+    "districtOrBroadArea": "Jashore area",
+    "shortDescription": "Air Force-run school and college education.",
+    "shortDescriptionBn": "বিমান বাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college run under Bangladesh Air Force supervision, following national education board rules. Grades, seats and admission dates change — check the official site.",
+    "historicalContext": null,
+    "officialWebsite": "https://bafsj.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://bafsj.edu.bd/",
+        "publisher": "BAF Shaheen College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baf-shaheen-shamshernagar",
+    "officialName": "Bangladesh Air Force Shaheen College Shamshernagar",
+    "nameBn": "বিএএফ শাহীন কলেজ শমশেরনগর",
+    "alternativeNames": [],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "sylhet",
+    "districtOrBroadArea": "Moulvibazar area",
+    "shortDescription": "Air Force-run school and college education.",
+    "shortDescriptionBn": "বিমান বাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college run under Bangladesh Air Force supervision, following national education board rules. Grades, seats and admission dates change — check the official site.",
+    "historicalContext": null,
+    "officialWebsite": "https://www.bafss.edu.bd",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://www.bafss.edu.bd",
+        "publisher": "BAF Shaheen College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baf-shaheen-pahar-kanchanpur",
+    "officialName": "BAF Shaheen College Paharkanchanpur",
+    "nameBn": "বিএএফ শাহীন কলেজ পাহাড়কাঞ্চনপুর",
+    "alternativeNames": [],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "dhaka",
+    "districtOrBroadArea": "Tangail area",
+    "shortDescription": "Air Force-run school and college education.",
+    "shortDescriptionBn": "বিমান বাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college run under Bangladesh Air Force supervision, following national education board rules. Grades, seats and admission dates change — check the official site.",
+    "historicalContext": null,
+    "officialWebsite": "https://www.bafspkp.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://www.bafspkp.edu.bd/",
+        "publisher": "BAF Shaheen College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baf-shaheen-bogura",
+    "officialName": "BAF Shaheen College Bogura",
+    "nameBn": "বিএএফ শাহীন কলেজ বগুড়া",
+    "alternativeNames": [],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Bogura area",
+    "shortDescription": "Air Force-run school and college education.",
+    "shortDescriptionBn": "বিমান বাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college run under Bangladesh Air Force supervision, following national education board rules. Grades, seats and admission dates change — check the official site.",
+    "historicalContext": null,
+    "officialWebsite": "https://bafsb.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://bafsb.edu.bd/",
+        "publisher": "BAF Shaheen College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "baf-shaheen-english-medium",
+    "officialName": "BAF Shaheen English Medium College (SEMC)",
+    "nameBn": "বিএএফ শাহীন ইংরেজি মাধ্যম কলেজ",
+    "alternativeNames": [
+      "SEMC"
+    ],
+    "service": "air-force",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Air Force-supervised English-medium education, Cambridge curriculum.",
+    "shortDescriptionBn": "বিমান বাহিনীর তত্ত্বাবধানে কেমব্রিজ পাঠ্যক্রমে ইংরেজি মাধ্যম শিক্ষা।",
+    "fullDescription": "English-medium institution supervised by Bangladesh Air Force following the Cambridge International Curriculum. Older Shaheen lists call it English Medium School; current official site says College.",
+    "historicalContext": null,
+    "officialWebsite": "https://bafsemc.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Institution official site",
+        "url": "https://bafsemc.edu.bd/",
+        "publisher": "BAF Shaheen English Medium College",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "bn-college-dhaka",
+    "officialName": "Noubahini College, Dhaka",
+    "nameBn": "নৌবাহিনী কলেজ ঢাকা",
+    "alternativeNames": [],
+    "service": "navy",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Navy-run school and college education.",
+    "shortDescriptionBn": "নৌবাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college campus in the Bangladesh Navy education network (Dhaka, Chattogram, Khulna, Mongla, Kaptai and Patuakhali campuses listed officially). Admission details change — check official sources.",
+    "historicalContext": "Renamed Noubahini College, Dhaka in 2022; formerly BN School and College Dhaka.",
+    "officialWebsite": "https://bncd.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Navy education network (NMCC)",
+        "url": "https://nmcc.edu.bd/about/about-navy",
+        "publisher": "Navy Medical College Chattogram",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "Institution official site",
+        "url": "https://bncd.edu.bd/",
+        "publisher": "Bangladesh Navy school/college",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "bn-college-chattogram",
+    "officialName": "Bangladesh Noubahini School and College, Chattogram",
+    "nameBn": "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, চট্টগ্রাম",
+    "alternativeNames": [],
+    "service": "navy",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram area",
+    "shortDescription": "Navy-run school and college education.",
+    "shortDescriptionBn": "নৌবাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college campus in the Bangladesh Navy education network (Dhaka, Chattogram, Khulna, Mongla, Kaptai and Patuakhali campuses listed officially). Admission details change — check official sources.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Navy education network (NMCC)",
+        "url": "https://nmcc.edu.bd/about/about-navy",
+        "publisher": "Navy Medical College Chattogram",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "bn-college-khulna",
+    "officialName": "Bangladesh Noubahini School and College Khulna",
+    "nameBn": "বাংলাদেশ নৌবাহিনী স্কুল এন্ড কলেজ, খুলনা",
+    "alternativeNames": [],
+    "service": "navy",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "khulna",
+    "districtOrBroadArea": "Khulna area",
+    "shortDescription": "Navy-run school and college education.",
+    "shortDescriptionBn": "নৌবাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college campus in the Bangladesh Navy education network (Dhaka, Chattogram, Khulna, Mongla, Kaptai and Patuakhali campuses listed officially). Admission details change — check official sources.",
+    "historicalContext": null,
+    "officialWebsite": "https://www.bncollegekhulna.edu.bd/",
+    "sourceReferences": [
+      {
+        "title": "Navy education network (NMCC)",
+        "url": "https://nmcc.edu.bd/about/about-navy",
+        "publisher": "Navy Medical College Chattogram",
+        "accessedAt": "2026-12-19",
+        "official": true
+      },
+      {
+        "title": "Institution official site",
+        "url": "https://www.bncollegekhulna.edu.bd/",
+        "publisher": "Bangladesh Navy school/college",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "bn-college-mongla",
+    "officialName": "Bangladesh Noubahini School and College Mongla",
+    "nameBn": "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, মোংলা",
+    "alternativeNames": [],
+    "service": "navy",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "khulna",
+    "districtOrBroadArea": "Bagerhat area",
+    "shortDescription": "Navy-run school and college education.",
+    "shortDescriptionBn": "নৌবাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college campus in the Bangladesh Navy education network (Dhaka, Chattogram, Khulna, Mongla, Kaptai and Patuakhali campuses listed officially). Admission details change — check official sources.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Navy education network (NMCC)",
+        "url": "https://nmcc.edu.bd/about/about-navy",
+        "publisher": "Navy Medical College Chattogram",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "bn-college-kaptai",
+    "officialName": "Bangladesh Noubahini School and College Kaptai",
+    "nameBn": "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, কাপ্তাই",
+    "alternativeNames": [],
+    "service": "navy",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Rangamati area",
+    "shortDescription": "Navy-run school and college education.",
+    "shortDescriptionBn": "নৌবাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college campus in the Bangladesh Navy education network (Dhaka, Chattogram, Khulna, Mongla, Kaptai and Patuakhali campuses listed officially). Admission details change — check official sources.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Navy education network (NMCC)",
+        "url": "https://nmcc.edu.bd/about/about-navy",
+        "publisher": "Navy Medical College Chattogram",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "bn-college-patuakhali",
+    "officialName": "Bangladesh Navy School and College Patuakhali",
+    "nameBn": "বাংলাদেশ নৌবাহিনী স্কুল ও কলেজ, পটুয়াখালী",
+    "alternativeNames": [],
+    "service": "navy",
+    "category": "education-training",
+    "institutionType": "school-college",
+    "region": "barishal",
+    "districtOrBroadArea": "Patuakhali area",
+    "shortDescription": "Navy-run school and college education.",
+    "shortDescriptionBn": "নৌবাহিনী পরিচালিত স্কুল ও কলেজ শিক্ষা।",
+    "fullDescription": "School and college campus in the Bangladesh Navy education network (Dhaka, Chattogram, Khulna, Mongla, Kaptai and Patuakhali campuses listed officially). Admission details change — check official sources.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Navy education network (NMCC)",
+        "url": "https://nmcc.edu.bd/about/about-navy",
+        "publisher": "Navy Medical College Chattogram",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Admission/enrolled students only; not a public visitor site. Broad region only."
+  },
+  {
+    "id": "cadet-college-faujdarhat",
+    "officialName": "Faujdarhat Cadet College",
+    "nameBn": "ফৌজদারহাট ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://fcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-mirzapur",
+    "officialName": "Mirzapur Cadet College",
+    "nameBn": "মির্জাপুর ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "dhaka",
+    "districtOrBroadArea": "Tangail area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://mcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-jhenaidah",
+    "officialName": "Jhenaidah Cadet College",
+    "nameBn": "ঝিনাইদহ ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "khulna",
+    "districtOrBroadArea": "Jhenaidah area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://jcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-rajshahi",
+    "officialName": "Rajshahi Cadet College",
+    "nameBn": "রাজশাহী ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Rajshahi area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://rcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-cumilla",
+    "officialName": "Cumilla Cadet College",
+    "nameBn": "কুমিল্লা ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cumilla area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://ccc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-rangpur",
+    "officialName": "Rangpur Cadet College",
+    "nameBn": "রংপুর ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "rangpur",
+    "districtOrBroadArea": "Rangpur area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://ccr.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-sylhet",
+    "officialName": "Sylhet Cadet College",
+    "nameBn": "সিলেট ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "sylhet",
+    "districtOrBroadArea": "Sylhet area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://scc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-barishal",
+    "officialName": "Barishal Cadet College",
+    "nameBn": "বরিশাল ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "barishal",
+    "districtOrBroadArea": "Barishal area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://bcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-pabna",
+    "officialName": "Pabna Cadet College",
+    "nameBn": "পাবনা ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Pabna area",
+    "shortDescription": "Residential boys cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক ছেলেদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Boys college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://pcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-mymensingh-girls",
+    "officialName": "Mymensingh Girls' Cadet College",
+    "nameBn": "ময়মনসিংহ গার্লস ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "mymensingh",
+    "districtOrBroadArea": "Mymensingh area",
+    "shortDescription": "Residential girls cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক মেয়েদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Girls college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://mgcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-feni-girls",
+    "officialName": "Feni Girls' Cadet College",
+    "nameBn": "ফেনী গার্লস ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "chattogram",
+    "districtOrBroadArea": "Feni area",
+    "shortDescription": "Residential girls cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক মেয়েদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Girls college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://fgcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cadet-college-joypurhat-girls",
+    "officialName": "Joypurhat Girls' Cadet College",
+    "nameBn": "জয়পুরহাট গার্লস ক্যাডেট কলেজ",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "education-training",
+    "institutionType": "cadet-college",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Joypurhat area",
+    "shortDescription": "Residential girls cadet college under Army supervision.",
+    "shortDescriptionBn": "সেনাবাহিনীর তত্ত্বাবধানে আবাসিক মেয়েদের ক্যাডেট কলেজ।",
+    "fullDescription": "One of the 12 cadet colleges of Bangladesh (9 boys, 3 girls): residential secondary and higher-secondary education with military-style discipline under Army supervision. Girls college. Admission is through the official cadet college admission process.",
+    "historicalContext": null,
+    "officialWebsite": "https://jgcc.army.mil.bd/",
+    "sourceReferences": [
+      {
+        "title": "Army cadet colleges list",
+        "url": "https://www.army.mil.bd/cadetcollege",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Residential institution; admission only, no public visiting information published. Broad region only. College website linked from official Army list; live check pending."
+  },
+  {
+    "id": "cantonment-dhaka",
+    "officialName": "Dhaka Cantonment",
+    "nameBn": "ঢাকা সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-mirpur",
+    "officialName": "Mirpur Cantonment",
+    "nameBn": "মিরপুর সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-postogola",
+    "officialName": "Postogola Cantonment",
+    "nameBn": "পোস্তগোলা সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-savar",
+    "officialName": "Savar Cantonment",
+    "nameBn": "সাভার সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "dhaka",
+    "districtOrBroadArea": "Dhaka area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-mymensingh",
+    "officialName": "Mymensingh Cantonment",
+    "nameBn": "ময়মনসিংহ সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "mymensingh",
+    "districtOrBroadArea": "Mymensingh area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-ghatail",
+    "officialName": "Ghatail Cantonment",
+    "nameBn": "ঘাটাইল সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "dhaka",
+    "districtOrBroadArea": "Tangail area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-rajendrapur",
+    "officialName": "Rajendrapur Cantonment",
+    "nameBn": "রাজেন্দ্রপুর সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "dhaka",
+    "districtOrBroadArea": "Gazipur area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-bogura",
+    "officialName": "Bogura Cantonment",
+    "nameBn": "বগুড়া সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Bogura area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-jahangirabad",
+    "officialName": "Jahangirabad Cantonment",
+    "nameBn": "জাহাঙ্গীরাবাদ সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Bogura area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-rangpur",
+    "officialName": "Rangpur Cantonment",
+    "nameBn": "রংপুর সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rangpur",
+    "districtOrBroadArea": "Rangpur area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-saidpur",
+    "officialName": "Saidpur Cantonment",
+    "nameBn": "সৈয়দপুর সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rangpur",
+    "districtOrBroadArea": "Nilphamari area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-kholahati",
+    "officialName": "Kholahati Cantonment",
+    "nameBn": "খোলাহাটি সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rangpur",
+    "districtOrBroadArea": "Dinajpur area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-qadirabad",
+    "officialName": "Qadirabad Cantonment",
+    "nameBn": "কাদিরাবাদ সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Natore area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-rajshahi",
+    "officialName": "Rajshahi Cantonment",
+    "nameBn": "রাজশাহী সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "rajshahi",
+    "districtOrBroadArea": "Rajshahi area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-jashore",
+    "officialName": "Jashore Cantonment",
+    "nameBn": "যশোর সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "khulna",
+    "districtOrBroadArea": "Jashore area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-jahanabad",
+    "officialName": "Jahanabad Cantonment",
+    "nameBn": "জাহানাবাদ সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "khulna",
+    "districtOrBroadArea": "Khulna area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-cumilla",
+    "officialName": "Cumilla Cantonment",
+    "nameBn": "কুমিল্লা সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cumilla area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-jalalabad",
+    "officialName": "Jalalabad Cantonment",
+    "nameBn": "জালালাবাদ সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "sylhet",
+    "districtOrBroadArea": "Sylhet area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-chattogram",
+    "officialName": "Chattogram Cantonment",
+    "nameBn": "চট্টগ্রাম সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Chattogram area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-bandarban",
+    "officialName": "Bandarban Cantonment",
+    "nameBn": "বান্দরবান সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Bandarban area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-khagrachhari",
+    "officialName": "Khagrachhari Cantonment",
+    "nameBn": "খাগড়াছড়ি সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Khagrachhari area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-rangamati",
+    "officialName": "Rangamati Cantonment",
+    "nameBn": "রাঙামাটি সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Rangamati area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-dighinala",
+    "officialName": "Dighinala Cantonment",
+    "nameBn": "দীঘিনালা সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Khagrachhari area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-kaptai",
+    "officialName": "Kaptai Cantonment",
+    "nameBn": "কাপ্তাই সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Rangamati area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-alikadam",
+    "officialName": "Alikadam Cantonment",
+    "nameBn": "আলীকদম সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Bandarban area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
+  },
+  {
+    "id": "cantonment-ramu",
+    "officialName": "Ramu Cantonment",
+    "nameBn": "রামু সেনানিবাস",
+    "alternativeNames": [],
+    "service": "army",
+    "category": "cantonment-presence",
+    "institutionType": "cantonment",
+    "region": "chattogram",
+    "districtOrBroadArea": "Cox's Bazar area",
+    "shortDescription": "Cantonment institutional presence — broad area only.",
+    "shortDescriptionBn": "সেনানিবাসের প্রাতিষ্ঠানিক উপস্থিতি — শুধু বিস্তৃত এলাকা।",
+    "fullDescription": "Named in the official Join Bangladesh Army cantonment locations list. Presence record only: where Army personnel work, train and live in this broad area. No layout, entry, unit or readiness information. The official list uses some older spellings and may be incomplete after later renamings — dataset under update.",
+    "historicalContext": null,
+    "officialWebsite": null,
+    "sourceReferences": [
+      {
+        "title": "Join Army cantonment locations",
+        "url": "https://join.army.mil.bd/home/page/cantonment-locations",
+        "publisher": "Bangladesh Army",
+        "accessedAt": "2026-12-19",
+        "official": true
+      }
+    ],
+    "verificationStatus": "partially-verified",
+    "lastVerifiedAt": "2026-12-19",
+    "publicAccessibility": "restricted",
+    "accessibilityNotes": "Restricted military area; not open to public. Broad region only."
   }
 ];
