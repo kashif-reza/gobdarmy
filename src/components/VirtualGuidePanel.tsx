@@ -82,6 +82,24 @@ export const VirtualGuidePanel: React.FC = () => {
   // Expand control is used, otherwise the taller canvas just scrolls
   // inside the capped panel body and nothing visibly changes.
   const [avatarExpanded, setAvatarExpanded] = useState<boolean>(false);
+  // Phone: launcher hides while scrolling down so it never covers card
+  // text/headings, reappears on scroll up or shortly after scrolling
+  // stops. Desktop (xl) always shows it via the xl: overrides below.
+  const [launcherHidden, setLauncherHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let stopTimer = 0;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y > lastY + 8 && y > 320) setLauncherHidden(true);
+      else if (y < lastY - 8) setLauncherHidden(false);
+      lastY = y;
+      window.clearTimeout(stopTimer);
+      stopTimer = window.setTimeout(() => setLauncherHidden(false), 1400);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { window.removeEventListener('scroll', onScroll); window.clearTimeout(stopTimer); };
+  }, []);
 
   // Contextual animation for the 3D commander, driven by navigation.
   // `nonce` re-triggers the same animation when the visitor returns to
@@ -401,7 +419,7 @@ export const VirtualGuidePanel: React.FC = () => {
     <>
       {/* Floating Tactical Launcher Button (Visible when minimized) */}
       {!isOpen && (
-        <aside aria-label="Tactical Guide Assistant" className="guide-panel fixed bottom-20 right-3 xl:bottom-5 sm:right-5 z-40">
+        <aside aria-label="Tactical Guide Assistant" className={`guide-panel fixed bottom-20 right-3 xl:bottom-5 sm:right-5 z-40 transition-all duration-300 ${launcherHidden ? 'translate-y-24 opacity-0 pointer-events-none xl:translate-y-0 xl:opacity-100 xl:pointer-events-auto' : ''}`}>
           <button
             onClick={handleToggleOpen}
             className="group relative flex min-h-11 items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-2xl bg-[#090f0c] hover:bg-[#121c16] border border-[#c5a059]/80 text-stone-100 shadow-2xl shadow-black/80 hover:scale-105 transition-all cursor-pointer backdrop-blur-md"

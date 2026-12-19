@@ -64,10 +64,20 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   // was clipped in every instance and hidden behind the HUD pill in the
   // narrow floating panel. These values leave the beret ~8–10% below the
   // top edge and the boots ~17–20% above the bottom edge.
-  const framingFor = (isCompact: boolean): { pos: [number, number, number]; lookY: number } =>
-    isCompact
-      ? { pos: [0, 1.48, 4.7], lookY: 0.95 }
-      : { pos: [0, 1.48, 4.4], lookY: 0.98 };
+  // Aspect-aware framing (GBA-PHONE-UX-001): portrait phone canvases get
+  // a longer camera distance so headgear-to-boots stays in frame with
+  // margin below the HUD; wide/desktop framing is unchanged.
+  const framingFor = (
+    isCompact: boolean,
+    aspect = 1.4
+  ): { pos: [number, number, number]; lookY: number } => {
+    const base = isCompact ? 4.7 : 4.4;
+    const portraitBoost = aspect < 0.85 ? 1.35 : aspect < 1.05 ? 1.18 : aspect < 1.25 ? 1.07 : 1;
+    return {
+      pos: [0, 1.48, base * portraitBoost],
+      lookY: aspect < 1.05 ? 0.94 : isCompact ? 0.95 : 0.98,
+    };
+  };
   const [stance, setStance] = useState<CommanderStance>(initialStance);
   const [headgear, setHeadgear] = useState<HeadgearType>(initialHeadgear);
   const [eyewear, setEyewear] = useState<boolean>(true);
@@ -403,7 +413,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     // flattens the perspective a touch, which reads more like a
     // portrait lens than a wide action cam.
     const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
-    const framing = framingFor(compact);
+    const framing = framingFor(compact, width / height);
     camera.position.set(...framing.pos);
     camera.lookAt(0, framing.lookY, 0);
     cameraRef.current = camera;
@@ -453,8 +463,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     keyLight.position.set(2.5, 4.0, 3.0);
     keyLight.castShadow = !isSoftwareGl;
     if (keyLight.castShadow) {
-      keyLight.shadow.mapSize.width = 1024;
-      keyLight.shadow.mapSize.height = 1024;
+      const shadowSize = width < 640 ? 512 : 1024;
+      keyLight.shadow.mapSize.width = shadowSize;
+      keyLight.shadow.mapSize.height = shadowSize;
       keyLight.shadow.bias = -0.001;
       keyLight.shadow.radius = 4;
     }
@@ -1084,6 +1095,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       const w = container.clientWidth || 400;
       const h = container.clientHeight || 460;
       camera.aspect = w / h;
+      const framing = framingFor(compact, w / h);
+      camera.position.set(...framing.pos);
+      camera.lookAt(0, framing.lookY, 0);
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
@@ -1495,7 +1509,8 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   useEffect(() => {
     const camera = cameraRef.current;
     if (!camera) return;
-    const framing = framingFor(compact);
+    const el = mountRef.current;
+    const framing = framingFor(compact, el ? el.clientWidth / Math.max(el.clientHeight, 1) : 1.4);
     camera.position.set(...framing.pos);
     camera.lookAt(0, framing.lookY, 0);
     camera.updateProjectionMatrix();
@@ -1541,7 +1556,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       {/* 3D Canvas Mount Point */}
       <div
         ref={mountRef}
-        className="w-full flex-1 cursor-grab active:cursor-grabbing select-none touch-pan-y [&>canvas]:touch-pan-y"
+        className="w-full flex-1 min-h-0 cursor-grab active:cursor-grabbing select-none touch-pan-y [&>canvas]:touch-pan-y"
         title="Click and drag to rotate Commander 360°"
       />
 
@@ -1563,7 +1578,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <div className="text-[11px] font-mono tracking-wider text-stone-200">
             <span className="text-[#c5a059] font-bold">ARMY GUIDE</span>
-            {!compact && ' // COMMANDER'}
+            {!compact && <span className="hidden sm:inline"> // COMMANDER</span>}
           </div>
           {!compact && (
             <span className="text-[10px] text-stone-500 font-mono hidden sm:inline">
@@ -1598,7 +1613,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       </div>
 
       {/* Active Gesture Prompt Badge */}
-      <div className="absolute bottom-16 sm:bottom-14 left-3 right-3 pointer-events-none flex justify-center">
+      <div className="relative z-10 px-3 py-1.5 pointer-events-none flex justify-center bg-[#060a08]/95">
         <div className="max-w-full px-3 py-1 rounded-full bg-black/75 border border-stone-800/80 backdrop-blur-md text-[11px] font-mono text-stone-300 flex items-center gap-2">
           <Radio className="w-3.5 h-3.5 text-[#c5a059]" />
           <span className="min-w-0 break-words text-center">{activeGestureNote}</span>
@@ -1609,7 +1624,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       {showControls && (
         <div className="p-2 sm:p-2.5 bg-[#060a08]/95 border-t border-stone-800/80 flex flex-col gap-2 z-10">
           {/* Animation controls — the 7 procedural guide animations */}
-          <div className="flex items-center gap-1.5 flex-wrap" role="group" aria-label="Commander animations">
+          <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="Commander animations">
             {GUIDE_ANIMATIONS.map((a) => (
               <button
                 key={a.name}
@@ -1622,7 +1637,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                   }
                 }}
                 disabled={a.name === 'salute' && isSaluting}
-                className={`min-h-11 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                className={`min-h-11 px-1 py-1 rounded-lg text-[11px] sm:text-xs font-mono transition-colors cursor-pointer ${
                   animation === a.name && !isSaluting
                     ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
                     : a.name === 'salute' && isSaluting
@@ -1640,7 +1655,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
                 triggerAnimation('idle');
                 setActiveGestureNote('Commander standing at attention');
               }}
-              className={`min-h-11 px-2.5 py-1 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+              className={`min-h-11 px-1 py-1 rounded-lg text-[11px] sm:text-xs font-mono transition-colors cursor-pointer ${
                 stance === 'attention'
                   ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/60 font-semibold'
                   : 'bg-stone-900 text-stone-400 hover:text-stone-200 border border-stone-800'

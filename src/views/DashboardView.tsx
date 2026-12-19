@@ -7,12 +7,10 @@ import { soundEngine } from '../utils/audio';
 import {
   Shield,
   Award,
-  Globe2,
   History,
   Anchor,
   Plane,
   Users,
-  Shirt,
   Compass,
   ArrowRight,
   ExternalLink,
@@ -22,7 +20,6 @@ import {
   Play,
   Camera,
   Sparkles,
-  UserCheck,
   Radio,
   SlidersHorizontal,
   X,
@@ -30,6 +27,7 @@ import {
 import { ItemImage } from '../components/ItemImage';
 import { ModalShell } from '../components/ModalShell';
 import { PERSONNEL_CHARACTERS, personnelPhoto } from '../data/personnelData';
+import { rankInsignia } from '../data/rankInsigniaData';
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
@@ -55,10 +53,11 @@ const ArmyGuideCommander3D = lazy(() =>
 const Gated3D: React.FC<{
   label: string;
   placeholderClassName: string;
-  children: React.ReactNode;
+  children: React.ReactNode | ((paused: boolean) => React.ReactNode);
 }> = ({ label, placeholderClassName, children }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [nearViewport, setNearViewport] = useState(false);
+  const [inViewport, setInViewport] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [optedIn, setOptedIn] = useState(false);
 
@@ -78,12 +77,13 @@ const Gated3D: React.FC<{
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setNearViewport(true);
-          observer.disconnect();
-        }
+        const entry = entries[0];
+        if (!entry) return;
+        // Load a little before arrival, then keep observing so the scene
+        // pauses rendering once scrolled off-screen (state stays mounted).
+        if (entry.isIntersecting) setNearViewport(true);
+        setInViewport(entry.isIntersecting);
       },
-      // Start loading a little before it scrolls in so it is ready on arrival.
       { rootMargin: '600px 0px' }
     );
     observer.observe(el);
@@ -95,7 +95,7 @@ const Gated3D: React.FC<{
   return (
     <div ref={ref}>
       {shouldLoad ? (
-        children
+        typeof children === 'function' ? children(!inViewport) : children
       ) : (
         <div
           className={`${placeholderClassName} flex flex-col items-center justify-center gap-3 text-center px-4`}
@@ -134,6 +134,9 @@ export const DashboardView: React.FC = () => {
     ranks,
     equipment,
     uniforms,
+    badges,
+    posts,
+    careers,
     capabilities,
     archivalExhibits,
     setSelectedExhibit,
@@ -162,11 +165,19 @@ export const DashboardView: React.FC = () => {
     { forceId: 'navy', item: equipment.find((e) => e.id === 'equip-bns-prottoy') },
     { forceId: 'air-force', item: equipment.find((e) => e.id === 'equip-mig-29') },
   ].map((c) => ({ ...c, force: forces.find((f) => f.id === c.forceId) })).filter((c) => c.item && c.force);
+  const rankCardInsignia = rankInsignia('Bangladesh Army', 'General');
+  const badgeCard = badges.find((b) => b.id === 'badge-biman-bahini-padak') ?? badges.find((b) => b.image);
+  const careerCard = careers.find((c) => c.image);
+  const personnelCardPhoto = personnelPhoto(PERSONNEL_CHARACTERS[0]);
   const collectionCards = [
     { view: 'equipment' as const, label: t(lang, 'Equipment', 'সরঞ্জাম'), sub: t(lang, '147 records', '১৪৭টি রেকর্ড'), image: heroItem?.image, credit: heroItem?.photoCredit, alt: heroItem?.name },
-    { view: 'history' as const, label: t(lang, 'History', 'ইতিহাস'), sub: t(lang, '47 milestones', '৪৭টি মাইলফলক'), image: archivalExhibits[0]?.image, credit: archivalExhibits[0]?.photoCredit, alt: archivalExhibits[0]?.title },
+    { view: 'ranks' as const, label: t(lang, 'Ranks', 'পদমর্যাদা'), sub: t(lang, '53 ranks, one list', '৫৩টি পদ, এক তালিকা'), image: rankCardInsignia.url, credit: rankCardInsignia.author ? `${rankCardInsignia.author}, ${rankCardInsignia.licence} — via Wikimedia Commons` : undefined, alt: 'Bangladesh Army General insignia' },
     { view: 'uniforms' as const, label: t(lang, 'Uniforms', 'ইউনিফর্ম'), sub: t(lang, '23 entries', '২৩টি এন্ট্রি'), image: uniforms[0]?.image, credit: uniforms[0]?.imageCredit, alt: uniforms[0]?.name },
+    { view: 'badges' as const, label: t(lang, 'Badges & Medals', 'ব্যাজ ও পদক'), sub: t(lang, '41 badges', '৪১টি ব্যাজ'), image: badgeCard?.image, credit: badgeCard?.imageCredit, alt: badgeCard?.name },
+    { view: 'posts' as const, label: t(lang, 'Posts & Roles', 'পদ ও ভূমিকা'), sub: t(lang, `${posts.length} posts + organisation`, `${posts.length}টি পদ + সংগঠন`), image: personnelCardPhoto.image, credit: personnelCardPhoto.imageCredit, alt: PERSONNEL_CHARACTERS[0].designation },
+    { view: 'history' as const, label: t(lang, 'History', 'ইতিহাস'), sub: t(lang, '47 milestones', '৪৭টি মাইলফলক'), image: archivalExhibits[0]?.image, credit: archivalExhibits[0]?.photoCredit, alt: archivalExhibits[0]?.title },
     { view: 'archive' as const, label: t(lang, 'Museum', 'জাদুঘর'), sub: t(lang, '28 credited photos', '২৮টি কৃতিত্বসহ ছবি'), image: archivalExhibits[1]?.image, credit: archivalExhibits[1]?.photoCredit, alt: archivalExhibits[1]?.title },
+    { view: 'careers' as const, label: t(lang, 'Careers & ISSB', 'ক্যারিয়ার ও ISSB'), sub: t(lang, '9 pathways', '৯টি পথ'), image: careerCard?.image, credit: careerCard?.imageCredit, alt: careerCard?.title },
   ];
 
   return (
@@ -239,25 +250,37 @@ export const DashboardView: React.FC = () => {
                 {c.image && <ItemImage src={c.image} alt={c.alt ?? c.label} variant="banner" credit={c.credit} className="aspect-[4/3] w-full" imgClassName="group-hover:scale-105 transition-transform duration-500" />}
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 pb-3 pt-10">
                   <span className="block text-base sm:text-lg font-bold text-stone-100 font-display">{c.label}</span>
-                  <span className="block text-[11px] leading-snug text-stone-300 line-clamp-2">{c.sub}{c.credit ? ` · ${c.credit}` : ''}</span>
+                  <span className="block text-[11px] leading-snug text-stone-200">{c.sub}</span>
+                  {c.credit ? <span className="block text-[10px] leading-snug text-stone-400 line-clamp-2">{c.credit}</span> : null}
                 </span>
               </button>
             ))}
           </div>
         </div>
 
-        {/* Start here — one clear journey for a first-time student */}
-        <div className="max-w-4xl mx-auto px-4 mt-6">
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-            <span className="font-mono uppercase tracking-wider text-stone-500">{t(lang, 'Start here:', 'এখান থেকে শুরু করুন:')}</span>
-            {([['explore','1 · Explore Journey'],['forces','2 · Three Forces'],['ranks','3 · Ranks'],['equipment','4 · Weapons & Equipment'],['careers','5 · Careers & ISSB']] as const).map(([view,label]) => (
-              <button key={view} onClick={() => setActiveView(view)} className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-stone-900/90 hover:bg-stone-800 border border-stone-700/80 text-stone-200 cursor-pointer">{label}</button>
-            ))}
-            <button type="button" onClick={() => setPersonnelOpen(true)} className="min-h-11 inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 rounded-lg bg-[#c5a059]/15 hover:bg-[#c5a059]/25 border border-[#c5a059]/60 text-[#e8cf8f] font-semibold cursor-pointer"><Users className="w-3.5 h-3.5" />{t(lang, 'Personnel', 'কর্মী পরিচিতি')}</button>
-            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noreferrer" className="min-h-11 inline-flex items-center whitespace-nowrap px-3 py-1.5 rounded-lg bg-emerald-950 hover:bg-emerald-900 border border-emerald-700/60 text-emerald-200 font-semibold">6 · Prepare on ISSB Bro ↗</a>
+        {/* ISSB Bro bridge — one prominent জানা থেকে প্রস্তুতি connection
+            directly after Collections (GBA-PHONE-UX-001: Start Here
+            duplicate shortcut row removed, routes stay in nav/collections) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+          <div className="rounded-2xl bg-gradient-to-r from-[#0a1810] via-[#09120c] to-[#070e0a] border border-emerald-800/60 p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl text-left">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#c5a059] uppercase tracking-wider">
+                <Compass className="w-4 h-4" />
+                <span>{t(lang, 'From knowing to preparing · জানা থেকে প্রস্তুতি', 'জানা থেকে প্রস্তুতি · From knowing to preparing')}</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-stone-100 font-display">
+                {t(lang, 'Want to become an officer? Prepare with ISSB Bro', 'অফিসার হতে চান? ISSB Bro-তে প্রস্তুতি নিন')}
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                {t(lang, 'Eligibility checker, preliminary mocks for Army, Navy and Air Force, medical self-check, PAT fitness plan and the 4-day ISSB. Independent prep site — not an official ISSB or Armed Forces website.', 'যোগ্যতা যাচাই, সেনা-নৌ-বিমান বাহিনীর প্রিলিমিনারি মক, মেডিকেল সেলফ-চেক, PAT ফিটনেস পরিকল্পনা ও ৪ দিনের ISSB। স্বাধীন প্রস্তুতি সাইট — অফিসিয়াল ISSB বা সশস্ত্র বাহিনীর ওয়েবসাইট নয়।')}
+              </p>
+            </div>
+            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="min-h-11 flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-xl shrink-0 cursor-pointer">
+              <span>{t(lang, 'Open ISSB Bro', 'ISSB Bro খুলুন')}</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </div>
-
 
         {/* Personnel — cinematic 3D / radar-surveillance entry (user request):
             the three verified character photos inside a technical radar frame,
@@ -333,9 +356,11 @@ export const DashboardView: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4">
           <Gated3D
             label="3D Tactical Radar"
-            placeholderClassName="h-[480px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 shadow-2xl"
+            placeholderClassName="h-[620px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 shadow-2xl"
           >
-            <Suspense fallback={<div className="h-[480px] lg:h-[580px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas /></Suspense>
+            {(paused) => (
+              <Suspense fallback={<div className="h-[620px] lg:h-[580px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas paused={paused} /></Suspense>
+            )}
           </Gated3D>
         </div>
       </section>
@@ -363,11 +388,12 @@ export const DashboardView: React.FC = () => {
 
               <Gated3D
                 label="Interactive 3D Army Guide — Commander Tanvir"
-                placeholderClassName="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800"
+                placeholderClassName="h-[580px] sm:h-[600px] lg:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800"
               >
+                {(paused) => (
                 <Suspense
                   fallback={
-                    <div className="h-[460px] sm:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
+                    <div className="h-[580px] sm:h-[600px] lg:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400">
                       Loading 3D Army Guide…
                     </div>
                   }
@@ -375,11 +401,13 @@ export const DashboardView: React.FC = () => {
                   <ArmyGuideCommander3D
                     initialStance="at-ease"
                     initialHeadgear="beret"
-                    heightClass="h-[460px] sm:h-[480px]"
+                    heightClass="h-[580px] sm:h-[600px] lg:h-[480px]"
                     showControls={true}
+                    paused={paused}
                     onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
                   />
                 </Suspense>
+                )}
               </Gated3D>
             </div>
 
@@ -682,91 +710,6 @@ export const DashboardView: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. Quick Jump Navigation Cards */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="border-b border-stone-800 pb-3">
-          <h2 className="text-2xl font-bold text-stone-100 font-display">Showcase Modules</h2>
-          <p className="text-xs text-stone-400 mt-0.5">Direct access to the eight specialized digital wings and historical archive</p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-3.5">
-          {[
-            {
-              title: 'Historical Archive',
-              desc: '28 photos & flip dossiers',
-              icon: Camera,
-              view: 'archive' as const,
-              color: 'text-[#c5a059]',
-            },
-            {
-              title: 'Rank Hierarchy',
-              desc: 'Researched insignia & equivalence',
-              icon: Award,
-              view: 'ranks' as const,
-              color: 'text-emerald-400',
-            },
-            {
-              title: 'Posts & Roles',
-              desc: 'Pilots, divers & commanders',
-              icon: Users,
-              view: 'posts' as const,
-              color: 'text-[#c5a059]',
-            },
-            {
-              title: 'Uniform Catalog',
-              desc: 'Camo, dress white & flight suits',
-              icon: Shirt,
-              view: 'uniforms' as const,
-              color: 'text-sky-400',
-            },
-            {
-              title: 'Badges & Medals',
-              desc: 'Bir Sreshtho & flight wings',
-              icon: Shield,
-              view: 'badges' as const,
-              color: 'text-amber-400',
-            },
-            {
-              title: 'Equipment & Gear',
-              desc: 'Tanks, frigates & jet fighters',
-              icon: Plane,
-              view: 'equipment' as const,
-              color: 'text-indigo-400',
-            },
-            {
-              title: 'Careers & ISSB',
-              desc: 'BMA, BNA & BAF academies',
-              icon: Compass,
-              view: 'careers' as const,
-              color: 'text-rose-400',
-            },
-            {
-              title: 'History',
-              desc: '1971 to today — the story',
-              icon: History,
-              view: 'history' as const,
-              color: 'text-amber-400',
-            },
-          ].map((mod, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveView(mod.view)}
-              className="p-4 rounded-xl bg-[#090f0c] hover:bg-stone-900 border border-stone-800 hover:border-stone-700 text-left transition-all group cursor-pointer flex flex-col justify-between h-36"
-            >
-              <div className={`p-2 rounded-lg bg-stone-900 w-fit ${mod.color}`}>
-                <mod.icon className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-stone-100 group-hover:text-[#c5a059] transition-colors">
-                  {mod.title}
-                </div>
-                <div className="text-[11px] text-stone-400 mt-0.5 line-clamp-1">{mod.desc}</div>
-              </div>
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Interactive ISSB Exam Simulator Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-2xl overflow-hidden border border-emerald-800/60 bg-gradient-to-r from-[#09150e] via-[#0b1c13] to-[#08120c] p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
@@ -794,28 +737,6 @@ export const DashboardView: React.FC = () => {
               <span>Launch Live Simulator</span>
             </button>
           </div>
-        </div>
-      </section>
-
-      {/* Sister project: ISSB Bro — officer preparation companion */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-gradient-to-r from-[#0a1810] via-[#09120c] to-[#070e0a] border border-emerald-800/60 p-6 sm:p-8 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#c5a059] uppercase tracking-wider">
-              <Compass className="w-4 h-4" />
-              <span>Sister Project · Prepare to Serve</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-stone-100 font-display">
-              Want to become an officer? Prepare with ISSB Bro
-            </h2>
-            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-              ISSB Bro is the complete preparation companion from the same maker — eligibility checker, preliminary written mocks for Army, Navy and Air Force, medical self-check, PAT fitness plan and the 4-day ISSB. A separate, independent prep site — not an official ISSB or Armed Forces website.
-            </p>
-          </div>
-          <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-xs transition-all shadow-xl hover:shadow-[#c5a059]/30 shrink-0 cursor-pointer">
-            <span>Open ISSB Bro</span>
-            <ExternalLink className="w-4 h-4" />
-          </a>
         </div>
       </section>
 
