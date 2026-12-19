@@ -288,6 +288,9 @@ export interface ArchivalExhibitItem {
   era: '1971 Liberation War' | 'Post-Independence & 1970s' | '1980-2000 Modernization' | '2000-Present Forces Goal 2030';
   category: 'Museum Showcase' | 'Fleet & Warships' | 'Aviation & Pilots' | 'Special Forces & Commandos' | 'Insignia & Regalia' | 'Leadership & Heritage' | 'Humanitarian & Peacekeeping';
   image: string;
+  photoCredit?: string;
+  photoSource?: string;
+  photoKind?: string;
   curatorialSummary: string;
   storyBehindTheImage: string;
   technicalContext?: string;

@@ -94,7 +94,7 @@ const MainContent: React.FC = () => {
         <Sidebar isCollapsed={sidebarCollapsed} setIsCollapsed={setSidebarCollapsed} />
 
         {/* Viewport Content */}
-        <main id="app-main" className="flex-1 overflow-y-auto">
+        <main id="app-main" className="flex-1 overflow-y-auto pb-16 xl:pb-0">
           {hasLocalChanges && activeView !== 'admin' && (
             <div className="mx-4 sm:mx-6 lg:mx-8 mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-amber-700/60 bg-amber-950/40 px-3 py-2 text-[11px] text-amber-200">
               <span>{t(lang, 'Local changes on this device are active — the published catalogue may differ here.', 'এই ডিভাইসে স্থানীয় পরিবর্তন চালু আছে — প্রকাশিত তালিকা এখানে ভিন্ন হতে পারে।')}</span>
