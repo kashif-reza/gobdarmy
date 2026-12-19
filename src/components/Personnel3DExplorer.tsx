@@ -29,6 +29,8 @@ interface Props {
   gesture?: { name: GuideAnimation; nonce: number } | null;
   /** Zoom step signal from studio controls (+1 in, -1 out). */
   zoomSignal?: { step: number; nonce: number } | null;
+  /** Camera preset signal (Operator Loadout Front/Back/Hero buttons). */
+  viewSignal?: { rotY: number; dist?: number; nonce: number } | null;
 }
 
 /** 3D anchor per hotspot id, in character-local units (height ≈ 3.7). */
@@ -270,7 +272,7 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
   return root;
 }
 
-export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, onSelect, gesture, zoomSignal }) => {
+export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, onSelect, gesture, zoomSignal, viewSignal }) => {
   const lang = useLang();
   const mountRef = useRef<HTMLDivElement>(null);
   const markerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -302,6 +304,20 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     s.auto = false;
     s.targetDist = Math.min(10, Math.max(3.6, s.targetDist - zoomSignal.step * 0.9));
   }, [zoomSignal]);
+
+  const lastViewNonce = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!viewSignal || viewSignal.nonce === lastViewNonce.current) return;
+    lastViewNonce.current = viewSignal.nonce;
+    const s = stateRef.current;
+    s.auto = false;
+    // Shortest-path rotation to the preset angle.
+    const twoPi = Math.PI * 2;
+    const delta = ((viewSignal.rotY - s.targetRotY) % twoPi + Math.PI * 3) % twoPi - Math.PI;
+    s.targetRotY += delta;
+    if (viewSignal.dist) s.targetDist = viewSignal.dist;
+    s.targetLook.set(0, 1.95, 0);
+  }, [viewSignal]);
 
   const resetView = () => {
     const s = stateRef.current;
