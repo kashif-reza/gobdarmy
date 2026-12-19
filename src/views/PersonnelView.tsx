@@ -23,6 +23,8 @@ const Personnel3DExplorer = React.lazy(() =>
   import('../components/Personnel3DExplorer').then((m) => ({ default: m.Personnel3DExplorer })));
 const CharacterStudio = React.lazy(() =>
   import('../components/CharacterStudio').then((m) => ({ default: m.CharacterStudio })));
+const OperatorLoadout = React.lazy(() =>
+  import('../components/OperatorLoadout').then((m) => ({ default: m.OperatorLoadout })));
 
 const SERVICE_ICON = { 'Bangladesh Army': Shield, 'Bangladesh Navy': Anchor, 'Bangladesh Air Force': Plane } as const;
 
@@ -40,6 +42,9 @@ export const PersonnelView: React.FC = () => {
   const [hotspotId, setHotspotId] = useState<string | null>(null);
   const [mode, setMode] = useState<'photo' | '3d'>('photo');
   const [showStudio, setShowStudio] = useState(false);
+  // Deep link: #/personnel/operator-loadout opens the hybrid preview.
+  const [showLoadout, setShowLoadout] = useState(
+    () => typeof window !== 'undefined' && window.location.hash.includes('operator-loadout'));
 
   const character = useMemo(
     () => PERSONNEL_CHARACTERS.find((c) => c.id === characterId) ?? null,
@@ -97,7 +102,23 @@ export const PersonnelView: React.FC = () => {
         }
       `}</style>
 
-      {showStudio ? (
+      {showLoadout ? (
+        <div className="personnel-rise">
+          <button
+            onClick={() => setShowLoadout(false)}
+            className="mb-4 flex min-h-11 items-center gap-2 text-xs font-semibold text-stone-300 hover:text-[#c5a059] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" /> {t(lang, 'All personnel', 'সব সদস্য')}
+          </button>
+          <Suspense fallback={
+            <div className="py-16 text-center text-xs text-stone-400" role="status">
+              {t(lang, 'Loading Operator Loadout…', 'অপারেটর লোডআউট লোড হচ্ছে…')}
+            </div>
+          }>
+            <OperatorLoadout />
+          </Suspense>
+        </div>
+      ) : showStudio ? (
         <div className="personnel-rise">
           <button
             onClick={() => setShowStudio(false)}
@@ -194,6 +215,12 @@ export const PersonnelView: React.FC = () => {
               className="flex items-center gap-2 px-6 py-3 rounded-xl border border-[#c5a059]/70 text-[#c5a059] hover:bg-[#c5a059]/10 font-extrabold text-sm tracking-wide cursor-pointer"
             >
               {t(lang, 'CHARACTER STUDIO', 'ক্যারেক্টার স্টুডিও')} <ChevronRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setShowLoadout(true)}
+              className="flex items-center gap-2 px-6 py-3 rounded-xl border border-amber-500/80 text-amber-400 hover:bg-amber-500/10 font-extrabold text-sm tracking-wide cursor-pointer"
+            >
+              {t(lang, 'OPERATOR LOADOUT', 'অপারেটর লোডআউট')} <ChevronRight className="w-4 h-4" />
             </button>
             <button
               onClick={open3D}
