@@ -5,11 +5,21 @@
  * file page. Where no Bangladesh-specific file exists the status is
  * 'unavailable' and the UI says so; foreign/generic stand-ins (e.g.
  * British RAF files Wikipedia borrows for BAF officers) are never shown.
+ * BAF commissioned officers (16 Dec 2026): no Bangladesh-specific file
+ * exists, so the documented light-blue-on-black sleeve/shoulder band
+ * pattern is drawn in-house and labelled SCHEMATIC — pattern sourced
+ * from Air Chief Marshal (Bangladesh) + Commonwealth rank-pattern
+ * descriptions cross-checked with BAF shoulder-epaulette photos;
+ * ceremonial star/device shoulder boards are not represented.
  * 'none' = the rank authentically wears no insignia.
  * Source research: gobdarmy-phase5-insignia-research.md (53 rows).
  */
 export interface RankInsignia {
-  status: 'available' | 'none' | 'unavailable';
+  status: 'available' | 'schematic' | 'none' | 'unavailable';
+  /** BAF officer sleeve/shoulder band pattern, top to bottom, drawn
+   *  in-house as a labelled schematic from the documented pattern. */
+  bands?: ('broad' | 'narrow' | 'thin')[];
+  pattern?: string;
   url?: string;
   author?: string;
   licence?: string;
@@ -56,16 +66,16 @@ const ENTRIES: Record<string, RankInsignia> = {
   "Bangladesh Navy|Leading Seaman": { status: 'available', url: "https://upload.wikimedia.org/wikipedia/commons/2/23/01.BNF-LSM.svg", author: "MrInfo2012", licence: "CC BY-SA 4.0", filePage: "https://commons.wikimedia.org/wiki/File:01.BNF-LSM.svg" },
   "Bangladesh Navy|Able Seaman": { status: 'none', note: "enwiki OR template: 'No insignia' — no file to fetch" },
   "Bangladesh Navy|Ordinary Seaman": { status: 'none', note: "enwiki OR template: 'No insignia' — no file to fetch" },
-  "Bangladesh Air Force|Air Chief Marshal": { status: 'unavailable', note: "No Bangladesh-specific rank-insignia SVG found; enwiki template uses British RAF OF-9.svg (RAF stand-in, not counted). A vehicle star plate exists (BAF Air Chief Marshal Star Plate.svg) — not rank insignia" },
-  "Bangladesh Air Force|Air Marshal": { status: 'unavailable', note: "Template uses British RAF OF-8.svg (not counted); vehicle star plate exists, not rank insignia" },
-  "Bangladesh Air Force|Air Vice Marshal": { status: 'unavailable', note: "Template uses British RAF OF-7.svg (not counted); vehicle star plate exists, not rank insignia" },
-  "Bangladesh Air Force|Air Commodore": { status: 'unavailable', note: "Template uses British RAF OF-6.svg (not counted); vehicle star plate exists, not rank insignia" },
-  "Bangladesh Air Force|Group Captain": { status: 'unavailable', note: "Template uses British RAF OF-5.svg (not counted)" },
-  "Bangladesh Air Force|Wing Commander": { status: 'unavailable', note: "Template uses British RAF OF-4.svg (not counted)" },
-  "Bangladesh Air Force|Squadron Leader": { status: 'unavailable', note: "Template uses British RAF OF-3.svg (not counted)" },
-  "Bangladesh Air Force|Flight Lieutenant": { status: 'unavailable', note: "Template uses British RAF OF-2.svg (not counted)" },
-  "Bangladesh Air Force|Flying Officer": { status: 'unavailable', note: "Template uses British RAF OF-1b.svg (not counted)" },
-  "Bangladesh Air Force|Pilot Officer": { status: 'unavailable', note: "Template uses British RAF OF-1a.svg (not counted). Bangladesh Air Force OF(D).svg is Officer Cadet, not Pilot Officer" },
+  "Bangladesh Air Force|Air Chief Marshal": { status: 'schematic', bands: ['narrow', 'narrow', 'narrow', 'broad'], pattern: 'Three narrow light-blue bands (each on a slightly wider black band) over a light-blue band on a broad black band; lower sleeve of service jacket, or shoulder of flying/working uniform.', note: 'Three narrow light-blue bands (each on a slightly wider black band) over a light-blue band on a broad black band; lower sleeve of service jacket, or shoulder of flying/working uniform. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Air Marshal": { status: 'schematic', bands: ['narrow', 'narrow', 'broad'], pattern: 'Two narrow light-blue bands over a light-blue band on a broad black band.', note: 'Two narrow light-blue bands over a light-blue band on a broad black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Air Vice Marshal": { status: 'schematic', bands: ['narrow', 'broad'], pattern: 'One narrow light-blue band over a light-blue band on a broad black band.', note: 'One narrow light-blue band over a light-blue band on a broad black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Air Commodore": { status: 'schematic', bands: ['broad'], pattern: 'One light-blue band on a broad black band.', note: 'One light-blue band on a broad black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Group Captain": { status: 'schematic', bands: ['narrow', 'narrow', 'narrow', 'narrow'], pattern: 'Four narrow light-blue bands, each on a slightly wider black band.', note: 'Four narrow light-blue bands, each on a slightly wider black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Wing Commander": { status: 'schematic', bands: ['narrow', 'narrow', 'narrow'], pattern: 'Three narrow light-blue bands, each on a slightly wider black band.', note: 'Three narrow light-blue bands, each on a slightly wider black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Squadron Leader": { status: 'schematic', bands: ['narrow', 'thin', 'narrow'], pattern: 'A thin light-blue band between two narrow light-blue bands, each on a slightly wider black band.', note: 'A thin light-blue band between two narrow light-blue bands, each on a slightly wider black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Flight Lieutenant": { status: 'schematic', bands: ['narrow', 'narrow'], pattern: 'Two narrow light-blue bands, each on a slightly wider black band.', note: 'Two narrow light-blue bands, each on a slightly wider black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Flying Officer": { status: 'schematic', bands: ['narrow'], pattern: 'One narrow light-blue band on a slightly wider black band.', note: 'One narrow light-blue band on a slightly wider black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
+  "Bangladesh Air Force|Pilot Officer": { status: 'schematic', bands: ['thin'], pattern: 'One thin light-blue band on a slightly wider black band.', note: 'One thin light-blue band on a slightly wider black band. Schematic drawn in-house from the documented BAF/Commonwealth band pattern — not an official release and not a British RAF file. Ceremonial shoulder boards with stars/devices are a different dress item and are not shown here.' },
   "Bangladesh Air Force|Master Warrant Officer": { status: 'available', url: "https://upload.wikimedia.org/wikipedia/commons/c/cb/08.BAF-CWO.svg", author: "MrInfo2012", licence: "CC BY-SA 4.0", filePage: "https://commons.wikimedia.org/wiki/File:08.BAF-CWO.svg", note: "enwiki OR template maps this file to Master Warrant Officer, but Commons description says 'Chief Warrant Officer of Bangladesh Air Force'. Verify naming visually/with BAF source before labelling", caution: true },
   "Bangladesh Air Force|Senior Warrant Officer": { status: 'available', url: "https://upload.wikimedia.org/wikipedia/commons/f/f2/07.BAF-SWO.svg", author: "MrInfo2012", licence: "CC BY-SA 4.0", filePage: "https://commons.wikimedia.org/wiki/File:07.BAF-SWO.svg" },
   "Bangladesh Air Force|Warrant Officer": { status: 'available', url: "https://upload.wikimedia.org/wikipedia/commons/2/28/06.BAF-WO.svg", author: "MrInfo2012", licence: "CC BY-SA 4.0", filePage: "https://commons.wikimedia.org/wiki/File:06.BAF-WO.svg" },
@@ -83,11 +93,12 @@ export function rankInsignia(force: string, name: string): RankInsignia {
 export const INSIGNIA_COUNTS = {
   total: 53,
   available: 38,
+  schematic: 10,
   none: 3,
-  unavailable: 12,
+  unavailable: 2,
   byForce: {
-    'Bangladesh Army': { available: 17, none: 0, unavailable: 0, total: 17 },
-    'Bangladesh Navy': { available: 14, none: 2, unavailable: 2, total: 18 },
-    'Bangladesh Air Force': { available: 7, none: 1, unavailable: 10, total: 18 },
-  } as Record<string, { available: number; none: number; unavailable: number; total: number }>,
+    'Bangladesh Army': { available: 17, schematic: 0, none: 0, unavailable: 0, total: 17 },
+    'Bangladesh Navy': { available: 14, schematic: 0, none: 2, unavailable: 2, total: 18 },
+    'Bangladesh Air Force': { available: 7, schematic: 10, none: 1, unavailable: 0, total: 18 },
+  } as Record<string, { available: number; schematic: number; none: number; unavailable: number; total: number }>,
 };

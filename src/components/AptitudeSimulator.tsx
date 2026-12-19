@@ -334,6 +334,11 @@ export const AptitudeSimulator: React.FC<AptitudeSimulatorProps> = ({ onClose })
                   className="w-full h-full"
                   imgClassName="group-hover:scale-105 transition-transform duration-500"
                 />
+                {currentQ.imageCredit && (
+                  <div className="absolute bottom-3 left-3 max-w-[65%] rounded-lg bg-black/75 px-2.5 py-1 text-[10px] leading-snug text-stone-300">
+                    {currentQ.imageCredit}
+                  </div>
+                )}
                 <button
                   onClick={() => setEnlargedImage(currentQ.image || null)}
                   className="min-h-11 absolute bottom-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-sm border border-stone-700 text-[11px] text-stone-200 hover:text-white"

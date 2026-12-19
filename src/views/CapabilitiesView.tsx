@@ -106,13 +106,16 @@ export const CapabilitiesView: React.FC = () => {
               {/* Media Preview & Description */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                 {cap.image && (
-                  <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 border border-stone-800 aspect-video flex items-center justify-center">
+                  <div className="lg:col-span-5 rounded-2xl overflow-hidden bg-black/60 border border-stone-800 flex flex-col">
                     <ItemImage
                       variant="equipment"
                       src={cap.image}
                       alt={cap.title}
                       className="w-full h-full"
                     />
+                    {cap.imageCredit && (
+                      <p className="px-3 py-2 text-[10px] leading-snug text-stone-400">{cap.imageCredit}</p>
+                    )}
                   </div>
                 )}
                 <div className={cap.image ? 'lg:col-span-7 space-y-3' : 'lg:col-span-12'}>

@@ -4,6 +4,7 @@ export interface SimulatorQuestion {
   question: string;
   scenario?: string;
   image?: string;
+  imageCredit?: string;
   options: string[];
   correctAnswerIndex: number;
   explanation: string;
@@ -16,7 +17,8 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     category: 'Aircraft & Fleet ID',
     question: 'Identify the multirole air superiority fighter aircraft depicted in this tactical cockpit HUD intercept profile:',
     scenario: 'BAF Air Defense radar detects a supersonic interceptor flying at Mach 2.0 with twin vertical fins and high-mounted delta wings. Cockpit instrumentation confirms dual Klimov turbofan thermal signature.',
-    image: '/src/assets/images/baf_cockpit_simulator_1793861251680.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/MiG-29_Fulcrum_Bangladesh_Air_Force_%28264%29_VGHS.jpg?width=1024',
+    imageCredit: 'Md Shaifuzzaman Ayon, CC BY-SA 4.0 — BAF MiG-29, via Wikimedia Commons',
     options: [
       'Chengdu F-7BGI Airguard',
       'Mikoyan MiG-29B Fulcrum',
@@ -32,7 +34,8 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     category: 'Radar & Azimuth Bearing',
     question: 'Your warship bridge radar observes an unidentified contact at Bearing 135° Range 14 Nautical Miles moving toward Chittagong outer anchorage at 22 knots. Which maritime quadrant does Bearing 135° represent?',
     scenario: 'Night watchstanders in the Combat Information Center (CIC) monitor automated radar plotting aids (ARPA) in the Bay of Bengal.',
-    image: '/src/assets/images/navy_bridge_command_1793861251418.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/BNS_Prottoy_during_Bongosagar_exercise_with_Indian_Navy.jpg?width=1024',
+    imageCredit: 'Indian Navy, GODL-India — BNS Prottoy at sea, via Wikimedia Commons',
     options: [
       'North-East (045° quadrant)',
       'South-East (090° to 180° quadrant)',
@@ -48,7 +51,8 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     category: 'Tactical Reaction (SRT)',
     question: 'During a UN peacekeeping patrol in an isolated sector, your platoon encounters a washed-out river bridge with stranded humanitarian supply trucks on the opposite bank and sunset approaching in 45 minutes. What is the immediate primary leadership decision?',
     scenario: 'Officer Cadets and field commanders at BMA are evaluated on rapid tactical assessment and prioritizing civilian protection under strict mission mandates.',
-    image: '/src/assets/images/cadet_issb_training_1793861251673.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024',
+    imageCredit: 'Lal Shôbuz Bengal Tigers, CC BY-SA 4.0 — BMA passing-out parade cadets, via Wikimedia Commons',
     options: [
       'Abandon the mission immediately and return to headquarters camp without reporting.',
       'Establish a 360° defensive perimeter, establish encrypted radio contact with HQ, and dispatch a combat engineer reconnaissance team to sound river ford depth.',
@@ -79,7 +83,8 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     category: 'Tactical Reaction (SRT)',
     question: 'Your UN Peacekeeping patrol convoy encounters an angry crowd blocking a humanitarian food corridor. You observe no weapons among civilians, but tension is rising rapidly. How does an officer proceed under UN Rules of Engagement (ROE)?',
     scenario: 'Bangladesh UN peacekeeper personnel are internationally praised for de-escalation, cultural sensitivity, and measured non-lethal conflict resolution.',
-    image: '/src/assets/images/army_un_peacekeeping_1793861251951.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladeshi_peacekeepers_offer_hope_to_villagers_in_Northern_Mali.jpg?width=1024',
+    imageCredit: 'MONUSCO Photos, CC BY-SA 4.0 — Bangladeshi peacekeepers in northern Mali, via Wikimedia Commons',
     options: [
       'Maintain disciplined standoff posture, use local language interpreters to initiate dialogue with community elders, and request UN civil liaison support while securing relief cargo.',
       'Fire warning shots directly into the crowd immediately.',
@@ -95,7 +100,8 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     category: 'Tactical Reaction (SRT)',
     question: 'During a night patrol, your section finds an injured civilian lying by the roadside. The area is not yet fully secured and your radio link to HQ is working. What is the correct immediate action?',
     scenario: 'Officer Cadets are tested on casualty care, reporting discipline, and force protection at the same time.',
-    image: '/src/assets/images/army_un_peacekeeping_1793861251951.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladeshi_peacekeepers_offer_hope_to_villagers_in_Northern_Mali.jpg?width=1024',
+    imageCredit: 'MONUSCO Photos, CC BY-SA 4.0 — Bangladeshi peacekeepers in northern Mali, via Wikimedia Commons',
     options: [
       'Leave the civilian and continue the patrol so the mission is not delayed.',
       'Secure the immediate area, give first aid, and report the casualty to HQ with location and condition.',
@@ -111,7 +117,8 @@ export const SIMULATOR_QUESTIONS: SimulatorQuestion[] = [
     category: 'Tactical Reaction (SRT)',
     question: 'Your team is behind schedule on an obstacle course and one cadet is struggling badly. The team will fail if anyone is left behind. As team leader, what do you do?',
     scenario: 'ISSB group tasks test leadership, teamwork, and how a candidate treats a struggling teammate under pressure.',
-    image: '/src/assets/images/cadet_issb_training_1793861251673.jpg',
+    image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Bangladesh_Military_Academy_%C2%B7_Military_Graduation_%26_Passing_Out_Parade_(Long-Course_of_Officers).jpg?width=1024',
+    imageCredit: 'Lal Shôbuz Bengal Tigers, CC BY-SA 4.0 — BMA passing-out parade cadets, via Wikimedia Commons',
     options: [
       'Leave the struggling cadet behind so the rest of the team can finish on time.',
       'Mock the cadet to motivate him, then run ahead alone.',

@@ -2,6 +2,7 @@ import React from 'react';
 import { RankItem, BadgeItem } from '../types/tactical';
 import { rankInsignia } from '../data/rankInsigniaData';
 import { useLang, t } from '../utils/i18n';
+import { ImageOff, Ban } from 'lucide-react';
 
 interface InsigniaViewProps {
   rank?: RankItem;
@@ -178,15 +179,23 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
   const credit =
     insignia.status === 'available'
       ? `${t(lang, 'Insignia', 'পদচিহ্ন')}: ${insignia.author}, ${insignia.licence}, via Wikimedia Commons`
-      : insignia.status === 'none'
+      : insignia.status === 'schematic'
+        ? t(lang, 'Schematic — documented band pattern, not official insignia', 'নকশা — নথিভুক্ত ব্যান্ডের ধরন, অফিসিয়াল পদচিহ্ন নয়')
+        : insignia.status === 'none'
         ? t(lang, 'This rank wears no insignia', 'এই পদে কোনো পদচিহ্ন নেই')
         : t(lang, 'Insignia image unavailable — not invented', 'পদচিহ্নের ছবি পাওয়া যায়নি — বানানো নয়');
 
   return (
     <div className={`flex flex-col items-center gap-1 ${className}`}>
       <div
-        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] border border-stone-800 p-1 shadow-inner shrink-0 ${rankWellSize}`}
+        className={`insignia-well relative flex items-center justify-center rounded-xl bg-[#0a120e] p-1 shadow-inner shrink-0 ${rankWellSize} ${
+          insignia.status === 'unavailable'
+            ? 'border-2 border-dashed border-amber-500/80 bg-amber-950/40'
+            : 'border border-stone-800'
+        }`}
         title={`${rank.name} — ${credit}`}
+        role={insignia.status === 'available' ? undefined : 'img'}
+        aria-label={insignia.status === 'available' ? undefined : `${rank.name} — ${credit}${insignia.pattern ? `. ${insignia.pattern}` : ''}`}
       >
         {insignia.status === 'available' && insignia.url ? (
           <img
@@ -196,17 +205,62 @@ export const InsigniaView: React.FC<InsigniaViewProps> = ({
             decoding="async"
             className="max-w-full max-h-full object-contain"
           />
+        ) : insignia.status === 'schematic' && insignia.bands ? (
+          /* BAF officers: no Bangladesh-specific insignia file exists and
+             British RAF stand-ins are never shown. This in-house drawing
+             follows only the documented light-blue-on-black sleeve/shoulder
+             band pattern and is labelled SCHEMATIC in the well itself. */
+          <>
+            <svg viewBox="0 0 80 120" className="max-w-full max-h-full" aria-hidden="true">
+              <rect x="14" y="4" width="52" height="112" rx="10" fill="#10243e" stroke="#3b5b7d" strokeWidth="2" />
+              {(() => {
+                const heights = { broad: 20, narrow: 9, thin: 5 } as const;
+                const total = insignia.bands.reduce((sum, b) => sum + heights[b] + 5, -5);
+                let y = 108 - total;
+                return insignia.bands.map((band, i) => {
+                  const h = heights[band];
+                  const top = y;
+                  y += h + 5;
+                  return (
+                    <g key={i}>
+                      <rect x="17" y={top - 2} width="46" height={h + 4} fill="#05080d" />
+                      <rect x="17" y={top} width="46" height={h} fill="#7dd3fc" />
+                    </g>
+                  );
+                });
+              })()}
+            </svg>
+            <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-amber-400 px-1 text-[7px] font-black tracking-wide text-black">
+              SCHEMATIC
+            </span>
+          </>
+        ) : insignia.status === 'none' ? (
+          <span className="flex flex-col items-center gap-1 text-center px-0.5">
+            <Ban className="w-4 h-4 text-stone-300" aria-hidden="true" />
+            <span className="text-[10px] leading-tight font-bold text-stone-100">
+              {t(lang, 'No insignia worn', 'পদচিহ্ন পরা হয় না')}
+            </span>
+          </span>
         ) : (
-          <span className="text-center text-[9px] leading-tight font-mono text-stone-400 px-0.5">
-            {insignia.status === 'none'
-              ? t(lang, 'No insignia', 'পদচিহ্ন নেই')
-              : t(lang, 'Image unavailable', 'ছবি নেই')}
+          /* Unavailable must be unmissable, never an empty-looking well:
+             e.g. Air Chief Marshal — no Bangladesh-specific insignia file
+             exists (Wikipedia borrows a British RAF stand-in, never shown
+             here), so the honest state itself is the visible badge. */
+          <span className="flex flex-col items-center gap-1 text-center px-0.5">
+            <ImageOff className="w-5 h-5 text-amber-300" aria-hidden="true" />
+            <span className="text-[10px] leading-tight font-bold text-amber-100">
+              {t(lang, 'Badge image unavailable', 'ব্যাজের ছবি পাওয়া যায়নি')}
+            </span>
+            <span className="text-[9px] leading-tight font-mono text-amber-200/90">
+              {t(lang, 'not invented', 'বানানো নয়')}
+            </span>
           </span>
         )}
       </div>
       {showLabel && (size === 'lg' || size === 'xl') && (
         <span className="block text-center text-[9px] leading-tight font-mono text-stone-500 max-w-[11rem]">
           {credit}
+          {insignia.pattern && <span className="block">{insignia.pattern}</span>}
           {insignia.caution && (
             <span className="block text-amber-400/90">
               {t(lang, 'File description uses a neighbouring rank name; mapped by the Wikipedia rank template.', 'ফাইলের বর্ণনায় পাশের পদের নাম আছে; উইকিপিডিয়া টেমপ্লেট অনুযায়ী মিলানো।')}
