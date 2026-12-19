@@ -223,19 +223,13 @@ export const DashboardView: React.FC = () => {
   const dashboardCharacter = PERSONNEL_CHARACTERS.find((c) => c.id === dashboardCharacterId) ?? PERSONNEL_CHARACTERS[0];
   const dashboardGuide = DASHBOARD_3D_CHARACTERS.find((c) => c.id === dashboardCharacterId) ?? DASHBOARD_3D_CHARACTERS[0];
   const DashboardGuideIcon = dashboardGuide.Icon;
-  const dashboardHotspot = dashboardCharacter.hotspots.find((h) => h.id === dashboardHotspotId) ?? null;
+  const kitCharacter = dashboardViewer === 'tanvir' ? (PERSONNEL_CHARACTERS.find((c) => c.id === 'army-soldier') ?? dashboardCharacter) : dashboardCharacter;
+  const dashboardHotspot = kitCharacter.hotspots.find((h) => h.id === dashboardHotspotId) ?? null;
   const selectDashboardCharacter = (id: DashboardCharacterId) => {
     setDashboardViewer('forces');
     setDashboardCharacterId(id);
     setDashboardGesture(null);
     setDashboardHotspotId(null);
-  };
-  const onDashboardTabKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault();
-    const next = (index + (e.key === 'ArrowRight' ? 1 : -1) + DASHBOARD_3D_CHARACTERS.length) % DASHBOARD_3D_CHARACTERS.length;
-    selectDashboardCharacter(DASHBOARD_3D_CHARACTERS[next].id);
-    document.getElementById(`dashboard-3d-tab-${DASHBOARD_3D_CHARACTERS[next].id}`)?.focus();
   };
 
   // One featured rank per force — the previous level filter picked Army ranks only.
@@ -556,181 +550,77 @@ export const DashboardView: React.FC = () => {
         <InstitutionsExplorerSection />
       </section>
 
-      {/* 2. Interactive 3D Guides — Commander Tanvir keeps his OWN
-          section (he is never replaced by the flip models), and the
-          three-force Army/Navy/Air Force figures flip in a separate
-          section below. Exactly one 3D model is mounted at a time for
-          phone performance: the inactive section shows a load card. */}
-      <section id="army-guide-section" aria-label={t(lang, 'Interactive 3D Guides', 'ইন্টারঅ্যাক্টিভ 3D গাইড')} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-          {/* Section 1 — Commander Tanvir (his own section, always here) */}
-          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 shadow-2xl relative overflow-hidden p-4 sm:p-5 space-y-3">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-[#c5a059]/5 rounded-full blur-3xl pointer-events-none" />
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono text-[11px] font-extrabold text-[#c5a059]">01</span>
-              <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Commander Tanvir', 'কমান্ডার তানভীর')}</h3>
-              <span className="hidden text-[11px] text-stone-500 sm:inline">{t(lang, 'Army Guide · your mentor', 'সেনা গাইড · আপনার মেন্টর')}</span>
-            </div>
-            <p className="hidden text-[11px] font-mono text-stone-500 leading-snug sm:block">
-              {t(lang, 'Drag to rotate 360° · One model at a time', 'ঘোরাতে টানুন ৩৬০° · একবারে একটি মডেল')}
-            </p>
-            {dashboardViewer === 'tanvir' ? (
-              <Gated3D
-                label={t(lang, 'Interactive 3D Guide — Commander Tanvir', 'ইন্টারঅ্যাক্টিভ 3D গাইড — কমান্ডার তানভীর')}
-                placeholderClassName="h-[500px] sm:h-[600px] lg:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800"
-              >
-                {(paused) => (
-                  <Suspense
-                    fallback={
-                      <div className="h-[500px] sm:h-[600px] lg:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400" role="status">
-                        {t(lang, 'Loading Commander Tanvir…', 'কমান্ডার তানভীর লোড হচ্ছে…')}
-                      </div>
-                    }
-                  >
-                    <ArmyGuideCommander3D
-                      key="dashboard-tanvir"
-                      initialStance="at-ease"
-                      initialHeadgear="beret"
-                      heightClass="h-[500px] sm:h-[600px] lg:h-[480px]"
-                      showControls={true}
-                      paused={paused}
-                      onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)}
-                    />
-                  </Suspense>
-                )}
-              </Gated3D>
-            ) : (
-              <button type="button" onClick={() => setDashboardViewer('tanvir')}
-                className="flex h-[240px] sm:h-[280px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-emerald-900/70 bg-black/30 px-4 text-center cursor-pointer hover:border-[#c5a059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
-                <Shield className="h-10 w-10 text-[#c5a059]" aria-hidden="true" />
-                <span className="text-base font-extrabold text-stone-100">{t(lang, 'Commander Tanvir', 'কমান্ডার তানভীর')}</span>
-                <span className="max-w-sm text-xs leading-relaxed text-stone-400">
-                  {t(lang, 'Paused while a three-force model is loaded, so your phone stays smooth. Tap to bring Commander Tanvir back.', 'ফোন মসৃণ রাখতে তিন-বাহিনীর মডেল চলার সময় বিরতি দেওয়া হয়েছে। কমান্ডার তানভীরকে ফিরিয়ে আনতে চাপ দিন।')}
-                </span>
-                <span className="mt-1 rounded-xl bg-[#c5a059] px-4 py-2 text-xs font-extrabold text-stone-950">
-                  {t(lang, 'Load Commander Tanvir', 'কমান্ডার তানভীর লোড করুন')}
-                </span>
-              </button>
-            )}
-          </div>
-
-          {/* Section 2 — Meet your guides (Tanvir briefing always visible) */}
-          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 shadow-2xl relative overflow-hidden p-4 sm:p-5 space-y-4">
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono text-[11px] font-extrabold text-[#c5a059]">02</span>
-              <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Meet your guides', 'আপনার গাইডদের জানুন')}</h3>
-              <span className="hidden text-[11px] text-stone-500 sm:inline">{t(lang, 'Briefing', 'ব্রিফিং')}</span>
-            </div>
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-950/80 border border-emerald-800 text-[11px] font-mono text-emerald-300">
-                <Shield className="w-3.5 h-3.5 text-[#c5a059]" />
-                <span>{t(lang, 'OFFICER IN FOCUS // BMA COMMISSION', 'ফোকাসে কর্মকর্তা // BMA কমিশন')}</span>
-              </div>
-              <h2 className="text-xl sm:text-3xl font-extrabold text-stone-100 font-display">
-                {t(lang, 'ARMY GUIDE', 'সেনা গাইড')} <span className="text-[#c5a059]">//</span> {t(lang, 'COMMANDER TANVIR', 'কমান্ডার তানভীর')}
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-400 leading-relaxed">
-                {t(lang, 'Your tactical digital mentor throughout the Go BD Army showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.', 'Go BD Army প্রদর্শনীজুড়ে আপনার কৌশলগত ডিজিটাল মেন্টর। ইউনিফর্মের ব্যাজ পরীক্ষা করুন, যাচাই করা অস্ত্রব্যবস্থা দেখুন, বা ISSB সিমুলেটরে যোগ্যতা অনুশীলন করুন।')}
-              </p>
-            </div>
-            <div className="p-3 sm:p-4 rounded-2xl bg-[#09110c] border border-emerald-900/80 space-y-2 shadow-inner">
-              <div className="flex items-center justify-between text-xs font-mono text-[#c5a059]">
-                <div className="flex items-center gap-2">
-                  <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
-                  <span className="font-bold">TACTICAL COMMS DISPATCH</span>
-                </div>
-                <button
-                  onClick={() => soundEngine.playRadioChirp()}
-                  className="p-1 rounded bg-stone-900 hover:bg-stone-800 text-stone-300 hover:text-white transition-colors cursor-pointer text-[10px]"
-                  title="Play Comms Transmission Squelch"
-                >
-                  Audio Squelch
+      {/* 2. Interactive 3D Guides — ONE game-card section (owner design
+          20 Dec 2026): Commander Tanvir + Army/Navy/Air Force are four
+          selectable modules in a single card. The selected model is
+          visible automatically (no load button, nothing hidden); exactly
+          one model is mounted at a time for phone performance. Character
+          + full properties on one side, about/kit note on the other,
+          and ONE under-update alert below the card. Valorant-inspired
+          original layout only — no game assets, names or artwork. */}
+      <section id="army-guide-section" aria-label={t(lang, 'Interactive 3D Guides', 'ইন্টারঅ্যাক্টিভ 3D গাইড')} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="keep-dark relative overflow-hidden rounded-3xl border border-emerald-900/60 shadow-2xl" style={{ background: 'linear-gradient(135deg, #0d1a12 0%, #070b09 55%, #0a1210 100%)' }}>
+          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#c5a059]/10 blur-3xl" />
+          {/* Module selector — 4 character cards */}
+          <div className="relative grid grid-cols-4 gap-1.5 p-3 pb-0 sm:gap-2 sm:p-4 sm:pb-0" role="tablist"
+            aria-label={t(lang, 'Choose 3D guide character', '3D গাইড চরিত্র বেছে নিন')}>
+            {[
+              { key: 'tanvir', tab: 'Tanvir', tabBn: 'তানভীর', name: 'Commander Tanvir', nameBn: 'কমান্ডার তানভীর', Icon: Shield },
+              ...DASHBOARD_3D_CHARACTERS.map((c) => ({ key: c.id, tab: c.tab, tabBn: c.tabBn, name: c.name, nameBn: c.nameBn, Icon: c.Icon })),
+            ].map(({ key, tab, tabBn, name, nameBn, Icon }, index, arr) => {
+              const active = key === 'tanvir' ? dashboardViewer === 'tanvir' : dashboardViewer === 'forces' && dashboardCharacterId === key;
+              const select = () => key === 'tanvir' ? setDashboardViewer('tanvir') : selectDashboardCharacter(key as DashboardCharacterId);
+              return (
+                <button key={key} id={`dashboard-3d-tab-${key}`} type="button" role="tab" aria-selected={active}
+                  aria-controls="dashboard-3d-panel" tabIndex={active ? 0 : -1} onClick={select}
+                  onKeyDown={(e) => {
+                    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                    e.preventDefault();
+                    const next = arr[(index + (e.key === 'ArrowRight' ? 1 : -1) + arr.length) % arr.length];
+                    document.getElementById(`dashboard-3d-tab-${next.key}`)?.click();
+                    document.getElementById(`dashboard-3d-tab-${next.key}`)?.focus();
+                  }}
+                  className={`min-h-11 rounded-xl px-1.5 py-2 text-[10px] sm:text-sm font-extrabold uppercase whitespace-nowrap tracking-wide transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active ? 'bg-[#c5a059] text-stone-950 shadow-lg shadow-black/25' : 'border border-stone-800 bg-stone-900/70 text-stone-300 hover:bg-emerald-950 hover:text-emerald-100'}`}>
+                  <span className="flex items-center justify-center gap-1 leading-tight">
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t(lang, tab, tabBn)}</span>
+                  </span>
+                  <span className={`mt-0.5 hidden text-[10px] font-semibold normal-case leading-tight sm:block ${active ? 'text-stone-800' : 'text-stone-500'}`}>{t(lang, name, nameBn)}</span>
                 </button>
-              </div>
-              <p className="text-xs text-stone-300 italic leading-relaxed">
-                "{t(lang, 'Stand firm, be disciplined, and remain ever vigilant in service of the Motherland. Whether serving in the riverine delta, coastal EEZ, or deployed under the UN flag, our commitment is absolute.', 'দৃঢ় থাকুন, শৃঙ্খলাবদ্ধ থাকুন এবং মাতৃভূমির সেবায় সর্বদা সতর্ক থাকুন। নদীবিধৌত বদ্বীপ, উপকূলীয় EEZ বা জাতিসংঘের পতাকার অধীনে—আমাদের অঙ্গীকার অটল।')}"
-              </p>
-              <div className="text-[11px] text-stone-500 font-mono pt-1 border-t border-stone-800/80 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <span>{t(lang, 'Duty Station: AHQ Dhaka Cantonment', 'দায়িত্বস্থল: AHQ ঢাকা ক্যান্টনমেন্ট')}</span>
-                <span className="text-emerald-400 whitespace-nowrap tabular-nums">{t(lang, 'Salutes Exchanged', 'স্যালুট বিনিময়')}: {commanderSalutes}</span>
-              </div>
-            </div>
-            <div className="border-t border-stone-800 pt-3 space-y-1">
-              <div className="text-[11px] font-mono uppercase tracking-wider text-[#c5a059]">
-                {t(lang, 'Three-force guide selected below', 'নিচে বেছে নেওয়া তিন-বাহিনীর গাইড')}
-              </div>
-              <div className="text-sm font-extrabold text-stone-100">
-                {t(lang, dashboardGuide.headingA, dashboardGuide.headingABn)} <span className="text-[#c5a059]">//</span> {t(lang, dashboardGuide.headingB, dashboardGuide.headingBBn)}
-              </div>
-              <p className="text-xs leading-relaxed text-stone-400">{t(lang, dashboardGuide.description, dashboardGuide.descriptionBn)}</p>
-              <p className="text-[11px] font-mono text-stone-500">{t(lang, dashboardGuide.duty, dashboardGuide.dutyBn)} · {t(lang, 'Fictional educational figure', 'কাল্পনিক শিক্ষামূলক চরিত্র')}</p>
-            </div>
+              );
+            })}
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
-          {/* Section 3 — Three-force 3D guides: Army / Navy / Air Force flip.
-              Separate from Commander Tanvir above; these schematic figures
-              carry an honest under-update notation, not final imagery. */}
-          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 shadow-2xl relative overflow-hidden p-4 sm:p-5 space-y-3">
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono text-[11px] font-extrabold text-[#c5a059]">03</span>
-              <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Three-force 3D guides', 'তিন-বাহিনীর 3D গাইড')}</h3>
-              <span className="hidden text-[11px] text-stone-500 sm:inline">{t(lang, 'Flip Army · Navy · Air Force', 'সেনা · নৌ · বিমান ফ্লিপ করুন')}</span>
-            </div>
-            <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-emerald-900/70 bg-black/30 p-1.5" role="tablist"
-              aria-label={t(lang, 'Choose three-force 3D guide model', 'তিন-বাহিনীর 3D গাইড মডেল বেছে নিন')}>
-              {DASHBOARD_3D_CHARACTERS.map(({ id, tab, tabBn, name, nameBn, Icon }, index) => {
-                const active = dashboardViewer === 'forces' && id === dashboardCharacterId;
-                return (
-                  <button key={id} id={`dashboard-3d-tab-${id}`} type="button" role="tab"
-                    aria-selected={active} aria-controls="dashboard-3d-panel"
-                    tabIndex={active || (dashboardViewer !== 'forces' && index === 0) ? 0 : -1}
-                    onClick={() => selectDashboardCharacter(id)}
-                    onKeyDown={(e) => onDashboardTabKeyDown(e, index)}
-                    className={`min-h-11 rounded-xl px-2 py-2 text-xs sm:text-sm font-extrabold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white ${active ? 'bg-[#c5a059] text-stone-950 shadow-lg shadow-black/25' : 'bg-stone-900/70 text-stone-300 hover:bg-emerald-950 hover:text-emerald-100 border border-stone-800'}`}>
-                    <span className="flex items-center justify-center gap-1.5 leading-tight">
-                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                      <span>{t(lang, tab, tabBn)}</span>
-                    </span>
-                    <span className={`mt-0.5 hidden text-[10px] font-semibold leading-tight sm:block ${active ? 'text-stone-800' : 'text-stone-500'}`}>
-                      {t(lang, name, nameBn)}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div id="dashboard-3d-panel" role="tabpanel" aria-label={t(lang, dashboardGuide.name, dashboardGuide.nameBn)}>
-              {dashboardViewer === 'forces' ? (
-                <Gated3D
-                  label={t(lang, `Three-force 3D Guide — ${dashboardGuide.name}`, `তিন-বাহিনীর 3D গাইড — ${dashboardGuide.nameBn}`)}
-                  placeholderClassName="h-[500px] sm:h-[600px] lg:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800"
-                >
+          <div className="relative grid grid-cols-1 lg:grid-cols-12">
+            {/* Character side — vertical name strip + model, always visible */}
+            <div id="dashboard-3d-panel" role="tabpanel" className="relative lg:col-span-7 p-3 sm:p-4">
+              <div aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 z-10 hidden -translate-y-1/2 select-none text-5xl font-black uppercase tracking-tight text-stone-100/10 lg:block"
+                style={{ writingMode: 'vertical-rl', transform: 'translateY(-50%) rotate(180deg)' }}>
+                {dashboardViewer === 'tanvir' ? 'TANVIR' : dashboardGuide.tab}
+              </div>
+              {dashboardViewer === 'tanvir' ? (
+                <Gated3D label={t(lang, 'Interactive 3D Guide — Commander Tanvir', 'ইন্টারঅ্যাক্টিভ 3D গাইড — কমান্ডার তানভীর')}
+                  placeholderClassName="h-[500px] sm:h-[600px] lg:h-[560px] rounded-2xl bg-stone-900/60 border border-stone-800">
                   {(paused) => (
-                    <Suspense
-                      fallback={
-                        <div className="h-[500px] sm:h-[600px] lg:h-[480px] rounded-2xl bg-stone-900/60 border border-stone-800 flex items-center justify-center text-xs text-stone-400" role="status">
-                          {t(lang, `Loading ${dashboardGuide.name}…`, `${dashboardGuide.nameBn} লোড হচ্ছে…`)}
-                        </div>
-                      }
-                    >
-                      <div key={`dashboard-${dashboardCharacter.id}`} className="flex h-[500px] sm:h-[600px] lg:h-[480px] flex-col overflow-hidden rounded-2xl border border-stone-800"
+                    <Suspense fallback={<div className="flex h-[500px] sm:h-[600px] lg:h-[560px] items-center justify-center rounded-2xl border border-stone-800 bg-stone-900/60 text-xs text-stone-400" role="status">{t(lang, 'Loading Commander Tanvir…', 'কমান্ডার তানভীর লোড হচ্ছে…')}</div>}>
+                      <ArmyGuideCommander3D key="dashboard-tanvir" initialStance="at-ease" initialHeadgear="beret"
+                        heightClass="h-[500px] sm:h-[600px] lg:h-[560px]" showControls={true} paused={paused}
+                        onSaluteComplete={() => setCommanderSalutes((prev) => prev + 1)} />
+                    </Suspense>
+                  )}
+                </Gated3D>
+              ) : (
+                <Gated3D label={t(lang, `3D Guide — ${dashboardGuide.name}`, `3D গাইড — ${dashboardGuide.nameBn}`)}
+                  placeholderClassName="h-[500px] sm:h-[600px] lg:h-[560px] rounded-2xl bg-stone-900/60 border border-stone-800">
+                  {() => (
+                    <Suspense fallback={<div className="flex h-[500px] sm:h-[600px] lg:h-[560px] items-center justify-center rounded-2xl border border-stone-800 bg-stone-900/60 text-xs text-stone-400" role="status">{t(lang, `Loading ${dashboardGuide.name}…`, `${dashboardGuide.nameBn} লোড হচ্ছে…`)}</div>}>
+                      <div key={`dashboard-${dashboardCharacter.id}`} className="flex h-[500px] sm:h-[600px] lg:h-[560px] flex-col overflow-hidden rounded-2xl border border-stone-800"
                         style={{ background: 'radial-gradient(70% 90% at 50% 30%, #14231a 0%, #070b09 70%)' }}>
                         <div className="relative min-h-0 flex-1">
-                          <div role="note" aria-label={t(lang, 'Under update, not complete yet', 'আপডেট চলছে, এখনো সম্পূর্ণ নয়')} className="pointer-events-none absolute inset-x-0 bottom-0 z-20 border-t border-amber-500/70 bg-amber-950/90 px-3 py-1.5 text-center text-[11px] sm:text-xs font-extrabold leading-snug text-amber-100 shadow-lg">
-                            ⚠ Under update — not complete yet · আপডেট চলছে — এখনো সম্পূর্ণ নয়
-                          </div>
-                          <Personnel3DExplorer
-                            character={dashboardCharacter}
-                            selectedId={dashboardHotspotId}
-                            onSelect={setDashboardHotspotId}
-                            gesture={dashboardGesture}
-                          />
+                          <Personnel3DExplorer character={dashboardCharacter} selectedId={dashboardHotspotId}
+                            onSelect={setDashboardHotspotId} gesture={dashboardGesture} />
                         </div>
                         <div className="border-t border-stone-800 bg-[#060a08]/95 p-2.5 sm:p-3">
-                          <div className="grid grid-cols-4 gap-1.5" role="group"
-                            aria-label={t(lang, `${dashboardGuide.name} gestures`, `${dashboardGuide.nameBn} অঙ্গভঙ্গি`)}>
+                          <div className="grid grid-cols-4 gap-1.5" role="group" aria-label={t(lang, `${dashboardGuide.name} gestures`, `${dashboardGuide.nameBn} অঙ্গভঙ্গি`)}>
                             {GUIDE_ANIMATIONS.map((a) => (
                               <button key={a.name} type="button"
                                 onClick={() => setDashboardGesture((g) => ({ name: a.name, nonce: (g?.nonce ?? 0) + 1 }))}
@@ -747,122 +637,106 @@ export const DashboardView: React.FC = () => {
                     </Suspense>
                   )}
                 </Gated3D>
-              ) : (
-                <button type="button" onClick={() => setDashboardViewer('forces')}
-                  className="flex h-[240px] sm:h-[280px] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-emerald-900/70 bg-black/30 px-4 text-center cursor-pointer hover:border-[#c5a059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
-                  <DashboardGuideIcon className="h-10 w-10 text-[#c5a059]" aria-hidden="true" />
-                  <span className="text-base font-extrabold text-stone-100">{t(lang, dashboardGuide.name, dashboardGuide.nameBn)}</span>
-                  <span className="max-w-sm text-xs leading-relaxed text-stone-400">
-                    {t(lang, 'Army, Navy and Air Force guides flip here. Tap a tab above, or load the selected model — Commander Tanvir stays in his own section above.', 'সেনা, নৌ ও বিমানবাহিনীর গাইড এখানে ফ্লিপ হয়। ওপরে ট্যাবে চাপ দিন, বা বেছে নেওয়া মডেল লোড করুন — কমান্ডার তানভীর ওপরে নিজের সেকশনেই থাকেন।')}
-                  </span>
-                  <span className="mt-1 rounded-xl bg-[#c5a059] px-4 py-2 text-xs font-extrabold text-stone-950">
-                    {t(lang, 'Load three-force model', 'তিন-বাহিনীর মডেল লোড করুন')}
-                  </span>
-                </button>
               )}
             </div>
-            <div role="note" className="rounded-xl border border-amber-700/70 bg-amber-950/50 px-3 py-2 text-[11px] sm:text-xs font-semibold leading-relaxed text-amber-200">
-              {t(lang, 'Under update — not complete yet. This 3D model may not work properly or look good yet; it will be completed. Please be aware — we are keeping it visible while we improve it, not removing it. Schematic figure and salute are not official; uniform details are documented.', 'আপডেট চলছে — এখনো সম্পূর্ণ নয়। এই 3D মডেল এখনো ঠিকমতো কাজ নাও করতে পারে বা দেখতে ভালো নাও লাগতে পারে; এটি সম্পূর্ণ করা হবে। অনুগ্রহ করে সচেতন থাকুন — আমরা এটি সরিয়ে না দিয়ে দৃশ্যমান রেখে উন্নত করছি। নকশা মূর্তি ও স্যালুট অফিসিয়াল নয়; ইউনিফর্মের বিবরণ নথিভুক্ত।')}
-            </div>
-          </div>
 
-          {/* Section 4 — Inspect the kit (three-force markers) */}
-          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 shadow-2xl relative overflow-hidden p-4 sm:p-5 space-y-3">
-            <div className="flex items-baseline gap-2">
-              <span className="font-mono text-[11px] font-extrabold text-[#c5a059]">04</span>
-              <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Inspect the kit', 'কিট পরীক্ষা করুন')}</h3>
-              <span className="hidden text-[11px] text-stone-500 sm:inline">{t(lang, 'Tap a numbered marker', 'নম্বরযুক্ত মার্কারে চাপ দিন')}</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t(lang, 'Kit items', 'কিটের জিনিস')}>
-              {dashboardCharacter.hotspots.map((h) => (
-                <button key={h.id} type="button" aria-pressed={h.id === dashboardHotspotId}
-                  onClick={() => { setDashboardViewer('forces'); setDashboardHotspotId(h.id === dashboardHotspotId ? null : h.id); }}
-                  className={`min-h-11 rounded-lg border px-2.5 py-2 text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${h.id === dashboardHotspotId ? 'border-[#c5a059] bg-[#c5a059] text-stone-950' : 'border-stone-700 bg-stone-900/80 text-stone-200 hover:border-[#c5a059] hover:text-white'}`}>
-                  {t(lang, h.name, h.nameBn)}
-                </button>
-              ))}
-            </div>
-            <div aria-live="polite">
-              {dashboardHotspot ? (
-                <>
-                  <h3 className="text-sm font-extrabold text-stone-100">{t(lang, dashboardHotspot.name, dashboardHotspot.nameBn)}</h3>
-                  <p className="mt-1 text-xs leading-relaxed text-stone-300">{dashboardHotspot.purpose}</p>
-                  <p className="mt-2 text-[10px] font-mono text-stone-500">
-                    {dashboardHotspot.sourceLabel} ·{' '}
-                    <a href={dashboardHotspot.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] underline">
-                      {t(lang, 'Source', 'উৎস')}
-                    </a>
-                  </p>
-                </>
-              ) : (
-                <p className="text-xs leading-relaxed text-stone-400">
-                  {t(lang, 'Tap a numbered marker on the three-force model, or a kit chip above, to inspect documented kit here.', 'নথিভুক্ত কিট এখানে দেখতে তিন-বাহিনীর মডেলের নম্বরযুক্ত মার্কারে, বা ওপরের কিট চিপে চাপ দিন।')}
+            {/* About side — character, role, biography, properties, kit */}
+            <div className="relative space-y-4 p-4 pt-1 sm:p-5 sm:pt-2 lg:col-span-5 lg:pt-5">
+              <div>
+                <div className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#c5a059]">
+                  {dashboardViewer === 'tanvir'
+                    ? t(lang, 'Character // Army Guide', 'চরিত্র // সেনা গাইড')
+                    : t(lang, dashboardGuide.eyebrow, dashboardGuide.eyebrowBn)}
+                </div>
+                <h2 className="mt-1 text-3xl sm:text-4xl font-black uppercase leading-none tracking-tight text-stone-100 font-display">
+                  {dashboardViewer === 'tanvir'
+                    ? t(lang, 'Commander Tanvir', 'কমান্ডার তানভীর')
+                    : t(lang, dashboardGuide.name, dashboardGuide.nameBn)}
+                </h2>
+                <div className="mt-2 text-[11px] font-mono uppercase tracking-wider text-emerald-300">
+                  {t(lang, 'Role', 'ভূমিকা')} · {dashboardViewer === 'tanvir'
+                    ? t(lang, 'Mentor — BMA commission', 'মেন্টর — BMA কমিশন')
+                    : t(lang, dashboardGuide.tab, dashboardGuide.tabBn)}
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-stone-300">
+                  {dashboardViewer === 'tanvir'
+                    ? t(lang, 'Your tactical digital mentor throughout the Go BD Army showcase. Inspect uniform insignia, explore verified weapon systems, or practice aptitude in the ISSB simulator.', 'Go BD Army প্রদর্শনীজুড়ে আপনার কৌশলগত ডিজিটাল মেন্টর। ইউনিফর্মের ব্যাজ পরীক্ষা করুন, যাচাই করা অস্ত্রব্যবস্থা দেখুন, বা ISSB সিমুলেটরে যোগ্যতা অনুশীলন করুন।')
+                    : t(lang, dashboardGuide.description, dashboardGuide.descriptionBn)}
                 </p>
-              )}
-              <p className="mt-3 rounded-xl border border-amber-700/70 bg-amber-950/50 px-3 py-2 text-[11px] font-semibold leading-relaxed text-amber-200">
-                {t(lang, 'Under update — not complete yet. Where a model or image is not proper yet, it stays visible with this notice and will be completed, instead of being shown as final or removed.', 'আপডেট চলছে — এখনো সম্পূর্ণ নয়। যেখানে মডেল বা ছবি এখনো সঠিক নয়, সেখানে চূড়ান্ত হিসেবে না দেখিয়ে বা সরিয়ে না দিয়ে এই নোটিশসহ দৃশ্যমান রাখা হয়েছে এবং সম্পূর্ণ করা হবে।')}
-              </p>
+                <p className="mt-2 text-xs italic leading-relaxed text-stone-400">
+                  “{dashboardViewer === 'tanvir'
+                    ? t(lang, 'Stand firm, be disciplined, and remain ever vigilant in service of the Motherland.', 'দৃঢ় থাকুন, শৃঙ্খলাবদ্ধ থাকুন এবং মাতৃভূমির সেবায় সর্বদা সতর্ক থাকুন।')
+                    : t(lang, dashboardGuide.quote, dashboardGuide.quoteBn)}”
+                </p>
+              </div>
+
+              <dl className="grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded-xl border border-stone-800 bg-black/30 p-3">
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-stone-500">{t(lang, 'Duty', 'দায়িত্ব')}</dt>
+                  <dd className="mt-1 font-semibold leading-snug text-stone-200">{dashboardViewer === 'tanvir'
+                    ? t(lang, 'AHQ Dhaka Cantonment', 'AHQ ঢাকা ক্যান্টনমেন্ট')
+                    : t(lang, dashboardGuide.duty, dashboardGuide.dutyBn)}</dd>
+                </div>
+                <div className="rounded-xl border border-stone-800 bg-black/30 p-3">
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-stone-500">{dashboardViewer === 'tanvir' ? t(lang, 'Salutes exchanged', 'স্যালুট বিনিময়') : t(lang, 'Kit items', 'কিটের জিনিস')}</dt>
+                  <dd className="mt-1 font-semibold tabular-nums text-emerald-300">{dashboardViewer === 'tanvir' ? commanderSalutes : kitCharacter.hotspots.length}</dd>
+                </div>
+                <div className="rounded-xl border border-stone-800 bg-black/30 p-3">
+                  <dt className="font-mono text-[10px] uppercase tracking-wider text-stone-500">{t(lang, 'Figure', 'মূর্তি')}</dt>
+                  <dd className="mt-1 font-semibold leading-snug text-stone-200">{t(lang, 'Fictional educational 3D', 'কাল্পনিক শিক্ষামূলক 3D')}</dd>
+                </div>
+                <button type="button" onClick={() => soundEngine.playRadioChirp()}
+                  className="rounded-xl border border-stone-800 bg-black/30 p-3 text-left cursor-pointer hover:border-[#c5a059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                  <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-stone-500"><Radio className="h-3.5 w-3.5 text-emerald-400" />{t(lang, 'Comms', 'যোগাযোগ')}</span>
+                  <span className="mt-1 block font-semibold text-stone-200">{t(lang, 'Play radio squelch', 'রেডিও শব্দ শুনুন')}</span>
+                </button>
+              </dl>
+
+              <div>
+                <h3 className="text-xs font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Inspect the kit', 'কিট পরীক্ষা করুন')}</h3>
+                <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label={t(lang, 'Kit items', 'কিটের জিনিস')}>
+                  {kitCharacter.hotspots.map((h) => (
+                    <button key={h.id} type="button" aria-pressed={h.id === dashboardHotspotId}
+                      onClick={() => setDashboardHotspotId(h.id === dashboardHotspotId ? null : h.id)}
+                      className={`min-h-11 rounded-lg border px-2.5 py-2 text-[11px] font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${h.id === dashboardHotspotId ? 'border-[#c5a059] bg-[#c5a059] text-stone-950' : 'border-stone-700 bg-stone-900/80 text-stone-200 hover:border-[#c5a059] hover:text-white'}`}>
+                      {t(lang, h.name, h.nameBn)}
+                    </button>
+                  ))}
+                </div>
+                <div aria-live="polite" className="mt-2 min-h-[64px] rounded-xl border border-emerald-900/70 bg-[#09110c] p-3">
+                  {dashboardHotspot ? (
+                    <>
+                      <div className="text-sm font-extrabold text-stone-100">{t(lang, dashboardHotspot.name, dashboardHotspot.nameBn)}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-stone-300">{dashboardHotspot.purpose}</p>
+                      <p className="mt-1.5 text-[10px] font-mono text-stone-500">{dashboardHotspot.sourceLabel} ·{' '}
+                        <a href={dashboardHotspot.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] underline">{t(lang, 'Source', 'উৎস')}</a></p>
+                    </>
+                  ) : (
+                    <p className="text-xs leading-relaxed text-stone-400">{t(lang, 'Select a kit item — or tap a numbered marker on the model — and its documented note appears here.', 'কিটের জিনিস বেছে নিন — বা মডেলের নম্বরযুক্ত মার্কারে চাপ দিন — নথিভুক্ত নোট এখানে আসবে।')}</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-4 gap-1.5">
+                {[
+                  { view: 'simulator' as const, label: 'ISSB Simulator', Icon: Timer },
+                  { view: 'archive' as const, label: 'Museum', Icon: Camera },
+                  { view: 'ranks' as const, label: 'Ranks', Icon: Award },
+                  { view: 'compare' as const, label: 'Compare', Icon: SlidersHorizontal },
+                ].map(({ view, label, Icon }) => (
+                  <button key={view} type="button" onClick={() => setActiveView(view)}
+                    className="min-h-11 rounded-lg border border-stone-800 bg-stone-900/80 px-1 py-2 text-[10px] font-bold leading-tight text-stone-200 cursor-pointer hover:border-[#c5a059] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                    <Icon className="mx-auto mb-1 h-4 w-4 text-[#c5a059]" aria-hidden="true" />{label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Section 5 — Direct field actions */}
-        <div className="rounded-3xl bg-gradient-to-b from-[#0c1610] to-[#070b09] border border-emerald-900/60 shadow-2xl relative overflow-hidden p-4 sm:p-5 space-y-3">
-          <div className="flex items-baseline gap-2">
-            <span className="font-mono text-[11px] font-extrabold text-[#c5a059]">05</span>
-            <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Next steps', 'পরের ধাপ')}</h3>
-            <span className="hidden text-[11px] text-stone-500 sm:inline">{t(lang, 'Jump to a tool', 'টুলে যান')}</span>
-          </div>
-          <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-            <button
-              onClick={() => setActiveView('simulator')}
-              className="p-2.5 sm:p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-rose-800 text-left transition-all cursor-pointer group"
-            >
-              <div className="flex items-center gap-2 text-rose-400 font-bold text-xs mb-1">
-                <Timer className="w-4 h-4" />
-                <span>ISSB Simulator</span>
-              </div>
-              <div className="hidden sm:block text-[11px] text-stone-400 leading-snug">
-                120s real-time officer cadet screening battery.
-              </div>
-            </button>
-            <button
-              onClick={() => setActiveView('archive')}
-              className="p-2.5 sm:p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-amber-700 text-left transition-all cursor-pointer group"
-            >
-              <div className="flex items-center gap-2 text-[#c5a059] font-bold text-xs mb-1">
-                <Camera className="w-4 h-4" />
-                <span>Museum Archive</span>
-              </div>
-              <div className="hidden sm:block text-[11px] text-stone-400 leading-snug">
-                28 credited photos with 3D flip inspection — author and licence on every card.
-              </div>
-            </button>
-            <button
-              onClick={() => setActiveView('ranks')}
-              className="p-2.5 sm:p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-emerald-700 text-left transition-all cursor-pointer group"
-            >
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs mb-1">
-                <Award className="w-4 h-4" />
-                <span>Rank Hierarchy</span>
-              </div>
-              <div className="hidden sm:block text-[11px] text-stone-400 leading-snug">
-                Commissioned, JCO, and NCO shoulder boards.
-              </div>
-            </button>
-            <button
-              onClick={() => setActiveView('compare')}
-              className="p-2.5 sm:p-3 rounded-xl bg-stone-900/90 hover:bg-stone-800 border border-stone-800 hover:border-sky-700 text-left transition-all cursor-pointer group"
-            >
-              <div className="flex items-center gap-2 text-sky-400 font-bold text-xs mb-1">
-                <SlidersHorizontal className="w-4 h-4" />
-                <span>Compare Matrix</span>
-              </div>
-              <div className="hidden sm:block text-[11px] text-stone-400 leading-snug">
-                Side-by-side technical evaluation.
-              </div>
-            </button>
-          </div>
+        {/* The single under-update alert for the whole section */}
+        <div role="note" className="mt-3 rounded-2xl border border-amber-700/70 bg-amber-950/50 px-4 py-3 text-xs sm:text-sm font-semibold leading-relaxed text-amber-200">
+          ⚠ {t(lang, 'Under update — not complete yet. These 3D models may not work properly or look good yet; they will be completed. Please be aware — we are keeping them visible while we improve them, not removing them. Schematic figures and salutes are not official; uniform details are documented.', 'আপডেট চলছে — এখনো সম্পূর্ণ নয়। এই 3D মডেলগুলো এখনো ঠিকমতো কাজ নাও করতে পারে বা দেখতে ভালো নাও লাগতে পারে; এগুলো সম্পূর্ণ করা হবে। অনুগ্রহ করে সচেতন থাকুন — আমরা সরিয়ে না দিয়ে দৃশ্যমান রেখে উন্নত করছি। নকশা মূর্তি ও স্যালুট অফিসিয়াল নয়; ইউনিফর্মের বিবরণ নথিভুক্ত।')}
         </div>
       </section>
 
