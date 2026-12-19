@@ -638,9 +638,6 @@ export const DashboardView: React.FC = () => {
               <h3 className="text-sm sm:text-base font-extrabold uppercase tracking-wide text-stone-100">{t(lang, 'Three-force 3D guides', 'তিন-বাহিনীর 3D গাইড')}</h3>
               <span className="hidden text-[11px] text-stone-500 sm:inline">{t(lang, 'Flip Army · Navy · Air Force', 'সেনা · নৌ · বিমান ফ্লিপ করুন')}</span>
             </div>
-            <div role="note" className="rounded-xl border border-amber-700/70 bg-amber-950/50 px-3 py-2 text-[11px] sm:text-xs font-semibold leading-relaxed text-amber-200">
-              {t(lang, 'Under update — schematic 3D model, not a final proper image. Uniform details are documented; the figure and salute are not official.', 'আপডেট চলছে — নকশা 3D মডেল, চূড়ান্ত সঠিক ছবি নয়। ইউনিফর্মের বিবরণ নথিভুক্ত; মূর্তি ও স্যালুট অফিসিয়াল নয়।')}
-            </div>
             <div className="grid grid-cols-3 gap-1.5 rounded-2xl border border-emerald-900/70 bg-black/30 p-1.5" role="tablist"
               aria-label={t(lang, 'Choose three-force 3D guide model', 'তিন-বাহিনীর 3D গাইড মডেল বেছে নিন')}>
               {DASHBOARD_3D_CHARACTERS.map(({ id, tab, tabBn, name, nameBn, Icon }, index) => {
@@ -681,6 +678,9 @@ export const DashboardView: React.FC = () => {
                       <div key={`dashboard-${dashboardCharacter.id}`} className="flex h-[500px] sm:h-[600px] lg:h-[480px] flex-col overflow-hidden rounded-2xl border border-stone-800"
                         style={{ background: 'radial-gradient(70% 90% at 50% 30%, #14231a 0%, #070b09 70%)' }}>
                         <div className="relative min-h-0 flex-1">
+                          <div role="note" aria-label={t(lang, 'Under update, not complete yet', 'আপডেট চলছে, এখনো সম্পূর্ণ নয়')} className="pointer-events-none absolute inset-x-0 bottom-0 z-20 border-t border-amber-500/70 bg-amber-950/90 px-3 py-1.5 text-center text-[11px] sm:text-xs font-extrabold leading-snug text-amber-100 shadow-lg">
+                            ⚠ Under update — not complete yet · আপডেট চলছে — এখনো সম্পূর্ণ নয়
+                          </div>
                           <Personnel3DExplorer
                             character={dashboardCharacter}
                             selectedId={dashboardHotspotId}
@@ -721,6 +721,9 @@ export const DashboardView: React.FC = () => {
                 </button>
               )}
             </div>
+            <div role="note" className="rounded-xl border border-amber-700/70 bg-amber-950/50 px-3 py-2 text-[11px] sm:text-xs font-semibold leading-relaxed text-amber-200">
+              {t(lang, 'Under update — not complete yet. This 3D model may not work properly or look good yet; it will be completed. Please be aware — we are keeping it visible while we improve it, not removing it. Schematic figure and salute are not official; uniform details are documented.', 'আপডেট চলছে — এখনো সম্পূর্ণ নয়। এই 3D মডেল এখনো ঠিকমতো কাজ নাও করতে পারে বা দেখতে ভালো নাও লাগতে পারে; এটি সম্পূর্ণ করা হবে। অনুগ্রহ করে সচেতন থাকুন — আমরা এটি সরিয়ে না দিয়ে দৃশ্যমান রেখে উন্নত করছি। নকশা মূর্তি ও স্যালুট অফিসিয়াল নয়; ইউনিফর্মের বিবরণ নথিভুক্ত।')}
+            </div>
           </div>
 
           {/* Section 4 — Inspect the kit (three-force markers) */}
@@ -757,7 +760,7 @@ export const DashboardView: React.FC = () => {
                 </p>
               )}
               <p className="mt-3 rounded-xl border border-amber-700/70 bg-amber-950/50 px-3 py-2 text-[11px] font-semibold leading-relaxed text-amber-200">
-                {t(lang, 'Under update — where a model or image is not proper yet, it is labelled schematic here instead of being shown as final.', 'আপডেট চলছে — যেখানে মডেল বা ছবি এখনো সঠিক নয়, সেখানে চূড়ান্ত হিসেবে না দেখিয়ে নকশা হিসেবে চিহ্নিত করা হয়েছে।')}
+                {t(lang, 'Under update — not complete yet. Where a model or image is not proper yet, it stays visible with this notice and will be completed, instead of being shown as final or removed.', 'আপডেট চলছে — এখনো সম্পূর্ণ নয়। যেখানে মডেল বা ছবি এখনো সঠিক নয়, সেখানে চূড়ান্ত হিসেবে না দেখিয়ে বা সরিয়ে না দিয়ে এই নোটিশসহ দৃশ্যমান রাখা হয়েছে এবং সম্পূর্ণ করা হবে।')}
               </p>
             </div>
           </div>
