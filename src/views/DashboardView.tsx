@@ -261,24 +261,83 @@ export const DashboardView: React.FC = () => {
         {/* ISSB Bro bridge — one prominent জানা থেকে প্রস্তুতি connection
             directly after Collections (GBA-PHONE-UX-001: Start Here
             duplicate shortcut row removed, routes stay in nav/collections) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-          <div className="rounded-2xl bg-gradient-to-r from-[#0a1810] via-[#09120c] to-[#070e0a] border border-emerald-800/60 p-5 sm:p-6 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="space-y-1.5 max-w-2xl text-left">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono text-[#c5a059] uppercase tracking-wider">
-                <Compass className="w-4 h-4" />
-                <span>{t(lang, 'From knowing to preparing · জানা থেকে প্রস্তুতি', 'জানা থেকে প্রস্তুতি · From knowing to preparing')}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10">
+          <div className="guide-panel relative overflow-hidden rounded-[1.75rem] border-2 border-[#c5a059]/80 bg-[#07130d] shadow-[0_24px_70px_-24px_rgba(197,160,89,0.55)] ring-1 ring-emerald-300/20">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-500 via-[#c5a059] to-red-700" />
+            <div aria-hidden="true" className="absolute -right-24 -top-28 h-72 w-72 rounded-full border border-[#c5a059]/25" />
+            <div aria-hidden="true" className="absolute -right-10 -top-14 h-44 w-44 rounded-full border border-emerald-300/20" />
+            <div aria-hidden="true" className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
+            <div aria-hidden="true" className="absolute -bottom-32 left-1/3 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
+            <Compass aria-hidden="true" className="absolute -right-5 bottom-16 hidden h-36 w-36 text-[#c5a059]/10 lg:block" />
+
+            <div className="relative grid gap-5 p-4 pt-6 sm:gap-6 sm:p-8 sm:pt-9 lg:grid-cols-[minmax(0,1.45fr)_minmax(300px,0.75fr)] lg:items-stretch lg:gap-0">
+              <div className="text-left lg:pr-10">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#c5a059] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.14em] text-stone-950 shadow-lg shadow-black/25">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {t(lang, 'Your next step', 'আপনার পরের ধাপ')}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-emerald-200">
+                    <Compass className="h-4 w-4 text-[#e8cf8f]" />
+                    {t(lang, 'From knowing to preparing · জানা থেকে প্রস্তুতি', 'জানা থেকে প্রস্তুতি · From knowing to preparing')}
+                  </span>
+                </div>
+
+                <h2 className="mt-3 max-w-3xl text-[1.9rem] sm:mt-4 font-extrabold leading-[1.05] tracking-tight text-stone-50 font-display sm:text-5xl">
+                  {t(lang, 'Want to become an officer?', 'অফিসার হতে চান?')}
+                  <span className="mt-1 block text-[#e8cf8f]">
+                    {t(lang, 'Prepare with ISSB Bro', 'ISSB Bro-তে প্রস্তুতি নিন')}
+                  </span>
+                </h2>
+                <p className="mt-2.5 max-w-2xl text-sm leading-relaxed sm:mt-3 text-stone-200 sm:text-base">
+                  {t(lang, 'Move from exploring the Armed Forces to practising for officer entry — in one connected journey.', 'সশস্ত্র বাহিনীকে জানা থেকে অফিসার প্রবেশের অনুশীলনে যান — এক সংযুক্ত যাত্রায়।')}
+                </p>
+
+                <ul className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 text-left sm:flex sm:flex-wrap" aria-label={t(lang, 'ISSB Bro preparation features', 'ISSB Bro প্রস্তুতির সুবিধা')}>
+                  {[
+                    { icon: Shield, label: t(lang, 'Eligibility checker', 'যোগ্যতা যাচাই') },
+                    { icon: Timer, label: t(lang, 'Preliminary mocks', 'প্রিলিমিনারি মক') },
+                    { icon: Award, label: t(lang, 'Medical + PAT plan', 'মেডিকেল + PAT পরিকল্পনা') },
+                    { icon: Compass, label: t(lang, '4-Day ISSB practice', '৪ দিনের ISSB অনুশীলন') },
+                  ].map(({ icon: Icon, label }) => (
+                    <li key={label} className="flex min-h-10 items-center gap-2 rounded-xl sm:min-h-11 border border-emerald-200/20 bg-emerald-950/70 px-3 py-2 text-xs font-semibold leading-snug text-stone-100 backdrop-blur-sm sm:text-sm">
+                      <Icon className="h-4 w-4 shrink-0 text-[#e8cf8f]" />
+                      <span>{label}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p className="mt-3 flex max-w-2xl items-start sm:mt-4 gap-2 text-[11px] leading-relaxed text-stone-400 sm:text-xs">
+                  <Shield className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" />
+                  <span>{t(lang, 'Independent prep site — not an official ISSB or Armed Forces website.', 'স্বাধীন প্রস্তুতি সাইট — অফিসিয়াল ISSB বা সশস্ত্র বাহিনীর ওয়েবসাইট নয়।')}</span>
+                </p>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-stone-100 font-display">
-                {t(lang, 'Want to become an officer? Prepare with ISSB Bro', 'অফিসার হতে চান? ISSB Bro-তে প্রস্তুতি নিন')}
-              </h2>
-              <p className="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                {t(lang, 'Eligibility checker, preliminary mocks for Army, Navy and Air Force, medical self-check, PAT fitness plan and the 4-day ISSB. Independent prep site — not an official ISSB or Armed Forces website.', 'যোগ্যতা যাচাই, সেনা-নৌ-বিমান বাহিনীর প্রিলিমিনারি মক, মেডিকেল সেলফ-চেক, PAT ফিটনেস পরিকল্পনা ও ৪ দিনের ISSB। স্বাধীন প্রস্তুতি সাইট — অফিসিয়াল ISSB বা সশস্ত্র বাহিনীর ওয়েবসাইট নয়।')}
-              </p>
+
+              <div className="flex flex-col justify-center rounded-3xl border border-[#c5a059]/35 bg-black/25 p-4 sm:p-6 text-center shadow-inner sm:p-6 lg:border-l lg:border-y-0 lg:border-r-0 lg:bg-transparent lg:shadow-none">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-[0.28em] text-emerald-200">
+                  {t(lang, 'Army · Navy · Air Force', 'সেনা · নৌ · বিমান বাহিনী')}
+                </div>
+                <div className="mt-1.5 text-[2.35rem] font-extrabold sm:mt-2 sm:text-5xl uppercase leading-none tracking-tight text-stone-50 font-display sm:text-5xl">
+                  ISSB <span className="text-[#e8cf8f]">Bro</span>
+                </div>
+                <div className="mt-2 text-sm font-semibold text-stone-300">
+                  {t(lang, 'জানা → প্রস্তুতি', 'Know → Prepare')}
+                </div>
+                <a
+                  href="https://issbbro-three.vercel.app"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group mt-4 flex min-h-[52px] sm:mt-5 sm:min-h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#c5a059] px-6 py-3.5 text-base font-extrabold uppercase tracking-wide text-stone-950 shadow-[0_16px_35px_-12px_rgba(197,160,89,0.9)] transition hover:bg-[#d9b76c] focus:outline-none focus-visible:ring-4 focus-visible:ring-white/80"
+                >
+                  <span>{t(lang, 'Open ISSB Bro', 'ISSB Bro খুলুন')}</span>
+                  <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+                <p className="mt-3 text-xs font-medium text-stone-400">
+                  {t(lang, 'Continue your preparation journey', 'আপনার প্রস্তুতির যাত্রা চালিয়ে যান')}
+                </p>
+              </div>
             </div>
-            <a href="https://issbbro-three.vercel.app" target="_blank" rel="noopener noreferrer" className="min-h-11 flex items-center gap-2.5 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af37] text-stone-950 font-bold text-sm transition-all shadow-xl shrink-0 cursor-pointer">
-              <span>{t(lang, 'Open ISSB Bro', 'ISSB Bro খুলুন')}</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
           </div>
         </div>
 
