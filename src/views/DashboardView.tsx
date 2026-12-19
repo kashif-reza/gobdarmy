@@ -514,6 +514,27 @@ export const DashboardView: React.FC = () => {
             )}
           </Gated3D>
         </div>
+        {/* GBA-3D-RADAR-002 prototype entry — coexists with the radar above */}
+        <div className="max-w-6xl mx-auto px-4 mt-4">
+          <button
+            type="button"
+            onClick={() => setActiveView('institutions')}
+            className="w-full min-h-11 rounded-2xl border border-[#c5a059]/50 bg-gradient-to-r from-emerald-950/80 to-stone-950 p-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] hover:border-[#c5a059]"
+          >
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-amber-950 border border-amber-700/70 px-2.5 py-0.5 text-[10px] font-bold text-amber-200">
+                ⚠ {t(lang, 'Prototype — under update', 'প্রোটোটাইপ — আপডেট চলছে')}
+              </span>
+              <span className="text-sm sm:text-base font-extrabold text-stone-100">
+                {t(lang, 'Defence Institutions Explorer', 'প্রতিরক্ষা প্রতিষ্ঠান এক্সপ্লোরার')}
+              </span>
+              <ArrowRight className="w-4 h-4 text-[#c5a059] ml-auto" aria-hidden="true" />
+            </span>
+            <span className="mt-1 block text-xs text-stone-400 leading-relaxed">
+              {t(lang, 'Academies, ISSB, medical education, museum & recruitment — by broad region only, not a facility locator.', 'একাডেমি, ISSB, চিকিৎসা শিক্ষা, জাদুঘর ও নিয়োগ — শুধু বিস্তৃত এলাকা অনুযায়ী, স্থাপনার অবস্থান নির্দেশক নয়।')}
+            </span>
+          </button>
+        </div>
       </section>
 
       {/* 2. Interactive 3D Guides — Commander Tanvir keeps his OWN
