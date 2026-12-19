@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { RADAR_TELEMETRY_NODES } from '../data/defenseData';
 import { Shield, Eye, Compass, RotateCcw, Crosshair, ChevronDown, ChevronUp } from 'lucide-react';
 
-export const ThreeRadarCanvas: React.FC = () => {
+export const ThreeRadarCanvas: React.FC<{ paused?: boolean }> = ({ paused = false }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [selectedNode, setSelectedNode] = useState<typeof RADAR_TELEMETRY_NODES[0] | null>(null);
   const [isDockCollapsed, setIsDockCollapsed] = useState(false);
@@ -17,9 +17,14 @@ export const ThreeRadarCanvas: React.FC = () => {
     targetLookAt: new THREE.Vector3(0, 0, 0),
   });
 
+  const pausedRef = useRef(paused);
+  const aspectRef = useRef(1.4);
   useEffect(() => {
     stateRef.current.speed = radarSpeed;
   }, [radarSpeed]);
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -44,7 +49,15 @@ export const ThreeRadarCanvas: React.FC = () => {
     scene.fog = new THREE.FogExp2(0x060907, 0.08);
 
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
-    camera.position.set(0, 3.8, 5.0);
+    // Aspect-aware distance: portrait phones pull back so the full disc
+    // (radius 3.2) fits horizontally; desktop framing unchanged.
+    const homeDistance = (aspect: number) => (aspect < 0.9 ? 7.6 : aspect < 1.15 ? 6.4 : 5.2);
+    aspectRef.current = width / height;
+    {
+      const d = homeDistance(width / height);
+      camera.position.set(0, d * 0.72, d * 0.94);
+      stateRef.current.targetCameraPos.copy(camera.position);
+    }
 
     // Renderer
     const renderer = new THREE.WebGLRenderer({
@@ -53,7 +66,7 @@ export const ThreeRadarCanvas: React.FC = () => {
       alpha: true,
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, width < 640 ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.1;
@@ -272,7 +285,7 @@ export const ThreeRadarCanvas: React.FC = () => {
     let prevMouseY = 0;
     let orbitAzimuth = 0;
     let orbitPolar = Math.PI / 4;
-    const orbitDistance = 5.2;
+    const orbitDistance = () => (aspectRef.current < 0.9 ? 7.6 : aspectRef.current < 1.15 ? 6.4 : 5.2);
 
     const onMouseDown = (e: MouseEvent) => {
       // only drag if clicked on canvas
@@ -294,9 +307,9 @@ export const ThreeRadarCanvas: React.FC = () => {
       orbitPolar = Math.max(0.15, Math.min(Math.PI / 2.2, orbitPolar - dy * 0.006));
 
       stateRef.current.targetCameraPos.set(
-        Math.sin(orbitAzimuth) * Math.cos(orbitPolar) * orbitDistance,
-        Math.sin(orbitPolar) * orbitDistance,
-        Math.cos(orbitAzimuth) * Math.cos(orbitPolar) * orbitDistance
+        Math.sin(orbitAzimuth) * Math.cos(orbitPolar) * orbitDistance(),
+        Math.sin(orbitPolar) * orbitDistance(),
+        Math.cos(orbitAzimuth) * Math.cos(orbitPolar) * orbitDistance()
       );
     };
 
@@ -325,10 +338,27 @@ export const ThreeRadarCanvas: React.FC = () => {
       }
     };
 
+    let lastTickAt = performance.now();
+    let tabHidden = document.hidden;
+    const onVisibility = () => { tabHidden = document.hidden; };
+    document.addEventListener('visibilitychange', onVisibility);
+    // Off-screen pause (in addition to the dashboard gate prop).
+    let inViewport = true;
+    const viewportObserver = typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => { inViewport = entries[0]?.isIntersecting ?? true; }, { rootMargin: '80px 0px' })
+      : null;
+    viewportObserver?.observe(container);
+
     const tick = () => {
-      // 1. Rotate radar scanner
-      const sweepDelta = 0.025 * stateRef.current.speed;
-      angle += sweepDelta;
+      const now = performance.now();
+      const deltaSeconds = Math.min((now - lastTickAt) / 1000, 0.05);
+      lastTickAt = now;
+      if (tabHidden || pausedRef.current || !inViewport) {
+        scheduleNextFrame();
+        return;
+      }
+      // 1. Rotate radar scanner (delta-time: refresh-rate independent)
+      angle += deltaSeconds * 1.5 * stateRef.current.speed;
 
       sweepMesh.rotation.z = -angle;
       leadLine.rotation.y = angle;
@@ -337,7 +367,7 @@ export const ThreeRadarCanvas: React.FC = () => {
       nodeMeshes.forEach((g, i) => {
         const core = g.children[0] as THREE.Mesh;
         if (core) {
-          core.rotation.y += 0.015;
+          core.rotation.y += deltaSeconds * 0.9;
           core.rotation.x = Math.sin(angle * 1.5 + i) * 0.2;
         }
         const ring = g.children[1] as THREE.Mesh;
@@ -364,14 +394,20 @@ export const ThreeRadarCanvas: React.FC = () => {
       if (!container) return;
       width = container.clientWidth;
       height = container.clientHeight;
+      aspectRef.current = width / Math.max(height, 1);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
     };
 
     window.addEventListener('resize', handleResize);
+    const resizeObserver = new ResizeObserver(() => handleResize());
+    resizeObserver.observe(container);
 
     return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      viewportObserver?.disconnect();
+      resizeObserver.disconnect();
       cancelAnimationFrame(frameId);
       clearTimeout(timerId);
       container.removeEventListener('mousemove', handlePointerMove);
@@ -388,7 +424,8 @@ export const ThreeRadarCanvas: React.FC = () => {
   }, []);
 
   const resetView = () => {
-    stateRef.current.targetCameraPos.set(0, 3.8, 5.0);
+    const d = aspectRef.current < 0.9 ? 7.6 : aspectRef.current < 1.15 ? 6.4 : 5.2;
+    stateRef.current.targetCameraPos.set(0, d * 0.72, d * 0.94);
     stateRef.current.targetLookAt.set(0, 0, 0);
     setSelectedNode(null);
   };
@@ -420,21 +457,21 @@ export const ThreeRadarCanvas: React.FC = () => {
   };
 
   return (
-    <div className="radar-panel relative w-full h-[480px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 overflow-hidden shadow-2xl">
+    <div className="radar-panel relative w-full lg:h-[580px] flex flex-col rounded-2xl bg-[#060a08] border border-stone-800/80 overflow-hidden shadow-2xl">
       {/* Three.js Canvas Mount */}
-      <div ref={mountRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing touch-pan-y [&>canvas]:touch-pan-y" />
+      <div ref={mountRef} className="relative order-2 h-[340px] sm:h-[420px] w-full lg:absolute lg:inset-0 lg:h-full cursor-grab active:cursor-grabbing touch-pan-y [&>canvas]:touch-pan-y" />
 
       {/* Top Telemetry Overlay (Header HUD) */}
-      <div className="absolute top-3 sm:top-4 left-3 sm:left-4 right-3 sm:right-4 flex items-start sm:items-center justify-between gap-2 pointer-events-none z-10">
+      <div className="relative order-1 px-3 pt-3 pb-1 sm:px-4 lg:absolute lg:top-4 lg:left-4 lg:right-4 lg:p-0 flex items-start sm:items-center justify-between gap-2 pointer-events-none z-10">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className="p-1.5 rounded-lg bg-emerald-950/80 border border-emerald-800/50 text-[#c5a059]">
             <Crosshair className="w-4 h-4 text-emerald-400" />
           </div>
           <div>
-            <div className="text-xs uppercase tracking-wider text-emerald-400 font-semibold flex items-center gap-2">
-              <span className="truncate">EDUCATIONAL RADAR VISUALIZATION</span>
+            <div className="text-xs uppercase tracking-wider text-emerald-400 font-semibold flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span className="break-words">EDUCATIONAL RADAR VISUALIZATION</span>
               <span className="hidden sm:inline text-stone-500 font-normal">·</span>
-              <span className="hidden sm:inline text-stone-400 font-mono text-[11px]">NOT LIVE TRACKING · লাইভ ট্র্যাকিং নয়</span>
+              <span className="text-stone-400 font-mono text-[11px]">NOT LIVE TRACKING · লাইভ ট্র্যাকিং নয়</span>
             </div>
             <div className="hidden min-[420px]:block text-[11px] text-stone-400 font-mono">
               INTERACTIVE 3D SECTOR MODEL · DRAG TO ROTATE · শিক্ষামূলক মডেল
@@ -456,7 +493,7 @@ export const ThreeRadarCanvas: React.FC = () => {
 
       {/* Inspector Card (when node selected) */}
       {selectedNode && (
-        <div className="absolute top-16 left-3 right-3 sm:left-auto sm:right-4 sm:max-w-sm sm:w-full max-h-[calc(100%-9rem)] overflow-y-auto overscroll-contain bg-[#090f0c]/95 border border-emerald-800/70 p-4 rounded-xl shadow-2xl z-20 text-left backdrop-blur-none animate-fadeIn">
+        <div className="relative order-3 mx-3 mb-3 lg:absolute lg:top-16 lg:left-auto lg:right-4 lg:mx-0 lg:mb-0 lg:max-w-sm lg:w-full lg:max-h-[calc(100%-9rem)] overflow-y-auto overscroll-contain bg-[#090f0c]/95 border border-emerald-800/70 p-4 rounded-xl shadow-2xl z-20 text-left backdrop-blur-none animate-fadeIn">
           <div className="flex items-start justify-between gap-2 border-b border-stone-800/80 pb-2.5 mb-2.5">
             <div>
               <div className="text-[10px] uppercase font-mono tracking-wider text-emerald-400">
@@ -500,7 +537,7 @@ export const ThreeRadarCanvas: React.FC = () => {
       )}
 
       {/* Unified Bottom Control Dock (Collapsible, Zero Viewport Occlusion) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-[92%] max-w-2xl z-20 transition-all duration-300">
+      <div className="relative order-4 px-3 pb-3 w-full lg:absolute lg:bottom-4 lg:left-1/2 lg:-translate-x-1/2 lg:w-[92%] lg:max-w-2xl lg:px-0 lg:pb-0 z-20 transition-all duration-300">
         <div className="flex justify-center">
           <button
             onClick={() => setIsDockCollapsed(!isDockCollapsed)}
@@ -521,10 +558,10 @@ export const ThreeRadarCanvas: React.FC = () => {
         </div>
 
         {!isDockCollapsed && (
-          <div className="p-3 bg-[#0a110d]/95 border border-stone-700/80 rounded-xl shadow-2xl flex flex-wrap items-center justify-between gap-3">
+          <div className="p-3 bg-[#0a110d]/95 border border-stone-700/80 rounded-xl shadow-2xl flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-3">
             {/* Sector Presets */}
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] text-stone-400 uppercase font-mono mr-1">Sector:</span>
+            <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:flex-wrap">
+              <span className="col-span-3 sm:col-span-1 text-[11px] text-stone-400 uppercase font-mono mr-1">Sector:</span>
               <button
                 onClick={() => focusSector('all')}
                 className="min-h-11 px-2.5 py-1 text-xs rounded bg-stone-800 hover:bg-stone-700 text-stone-200 transition-colors"
@@ -558,8 +595,8 @@ export const ThreeRadarCanvas: React.FC = () => {
             </div>
 
             {/* Sweep Speed Control */}
-            <div className="flex items-center gap-2 text-xs text-stone-300 ml-auto">
-              <span className="text-stone-400 text-[11px] font-mono">Sweep:</span>
+            <div className="grid grid-cols-3 items-center gap-1.5 text-xs text-stone-300 sm:flex sm:ml-auto">
+              <span className="col-span-3 sm:col-span-1 text-stone-400 text-[11px] font-mono">Sweep:</span>
               <button
                 onClick={() => setRadarSpeed(0.5)}
                 className={`min-h-11 px-2 py-0.5 rounded text-[11px] ${radarSpeed === 0.5 ? 'bg-emerald-600 text-white font-medium' : 'bg-stone-800 text-stone-400'}`}
