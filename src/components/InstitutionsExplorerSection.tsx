@@ -39,9 +39,9 @@ const CATEGORIES: { id: InstitutionCategory | 'all'; en: string; bn: string }[] 
 
 /** Schematic anchors (% of panel) — broad division position only. */
 const REGIONS: { id: BroadRegion; en: string; bn: string; x: number; y: number }[] = [
-  { id: 'rangpur', en: 'Rangpur', bn: 'রংপুর', x: 30, y: 13 },
+  { id: 'rangpur', en: 'Rangpur', bn: 'রংপুর', x: 25, y: 16 },
   { id: 'rajshahi', en: 'Rajshahi', bn: 'রাজশাহী', x: 26, y: 36 },
-  { id: 'mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ', x: 53, y: 25 },
+  { id: 'mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ', x: 60, y: 23 },
   { id: 'sylhet', en: 'Sylhet', bn: 'সিলেট', x: 80, y: 29 },
   { id: 'dhaka', en: 'Dhaka', bn: 'ঢাকা', x: 52, y: 49 },
   { id: 'khulna', en: 'Khulna', bn: 'খুলনা', x: 28, y: 65 },
@@ -132,7 +132,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
       perRegion.set(r.region, i + 1);
       const anchor = REGIONS.find((x) => x.id === r.region) ?? REGIONS[4];
       const angle = i * 2.39996; // golden angle spread
-      const radius = i === 0 ? 0 : 5 + Math.sqrt(i) * 3.8;
+      const radius = i === 0 ? 0 : Math.min(14, 2.4 * Math.sqrt(i)); // tight cluster: 125 spots, densest region 38
       return {
         record: r,
         x: Math.min(96, Math.max(4, anchor.x + Math.cos(angle) * radius)),
@@ -228,7 +228,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                   className="absolute z-20 -translate-x-1/2 -translate-y-[190%] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-100/85 pointer-events-none whitespace-nowrap rounded bg-black/35 px-1 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
                   style={{ left: `${r.x}%`, top: `${r.y}%` }}
                 >
-                  {t(lang, r.en, r.bn)}
+                  {t(lang, r.en, r.bn)} · {filtered.filter((x) => x.region === r.id).length}
                 </span>
               ))}
               {spots.map(({ record: r, x, y }) => {
@@ -241,7 +241,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                     aria-label={`${t(lang, r.officialName, r.nameBn)} — ${regionLabel(r.region) ? t(lang, regionLabel(r.region)!.en, regionLabel(r.region)!.bn) : r.region}`}
                     title={t(lang, r.officialName, r.nameBn)}
                     onClick={() => setSelectedId(r.id)}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+                    className={`absolute -translate-x-1/2 -translate-y-1/2 ${spots.length > 70 ? 'w-7 h-7' : 'w-9 h-9'} rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]`}
                     style={{ left: `${x}%`, top: `${y}%`, zIndex: active ? 20 : 10 }}
                   >
                     <span

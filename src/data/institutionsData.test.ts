@@ -7,9 +7,9 @@ const SERVICES = ['army', 'navy', 'air-force', 'joint', 'independent-organisatio
 const CATEGORIES = ['education-training', 'issb-selection', 'medical-welfare', 'museum-heritage', 'recruitment', 'cantonment-presence'];
 
 describe('institutions infrastructure dataset safety', () => {
-  it('has 54 unique records across services and categories', () => {
-    expect(INSTITUTIONS).toHaveLength(54);
-    expect(new Set(INSTITUTIONS.map((r) => r.id)).size).toBe(54);
+  it('has 125 unique records across services and categories', () => {
+    expect(INSTITUTIONS).toHaveLength(125);
+    expect(new Set(INSTITUTIONS.map((r) => r.id)).size).toBe(125);
     for (const s of ['army', 'navy', 'air-force', 'joint']) {
       expect(INSTITUTIONS.some((r) => r.service === s)).toBe(true);
     }
@@ -37,6 +37,18 @@ describe('institutions infrastructure dataset safety', () => {
       expect(r.shortDescriptionBn.length).toBeGreaterThan(0);
       expect(r.lastVerifiedAt).toBe('2026-12-19');
     }
+  });
+
+  it('next tier: nursing, BAIUST, individual CMHs, Shaheen/BN, cadet colleges, cantonments', () => {
+    const ids = new Set(INSTITUTIONS.map((r) => r.id));
+    for (const id of ['anc-cumilla','anc-rangpur','baiust','cmh-chattogram','cmh-bhatiary','baf-shaheen-dhaka','baf-shaheen-english-medium','bn-college-dhaka','bn-college-patuakhali','cadet-college-faujdarhat','cadet-college-joypurhat-girls','cantonment-dhaka','cantonment-ramu']) {
+      expect(ids.has(id)).toBe(true);
+    }
+    expect(INSTITUTIONS.filter((r) => r.id.startsWith('cmh-'))).toHaveLength(20); // Dhaka + 19 DGMS-listed
+    expect(INSTITUTIONS.filter((r) => r.id.startsWith('cadet-college-'))).toHaveLength(12);
+    expect(INSTITUTIONS.filter((r) => r.id.startsWith('cantonment-'))).toHaveLength(26);
+    expect(ids.has('cadet-colleges')).toBe(false); // grouped record split, no repetition
+    expect(ids.has('cantonment-network')).toBe(false);
   });
 
   it('demonstrates unknown public accessibility honestly', () => {
