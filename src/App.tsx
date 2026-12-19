@@ -36,7 +36,6 @@ const AboutView = lazyNamed(() => import('./views/AboutView'), 'AboutView');
 const HistoryView = lazyNamed(() => import('./views/HistoryView'), 'HistoryView');
 const ExploreView = lazyNamed(() => import('./views/ExploreView'), 'ExploreView');
 const PersonnelView = lazyNamed(() => import('./views/PersonnelView'), 'PersonnelView');
-const InstitutionsExplorerView = lazyNamed(() => import('./views/InstitutionsExplorerView'), 'InstitutionsExplorerView');
 const MuseumArchiveGallery = lazyNamed(() => import('./components/MuseumArchiveGallery'), 'MuseumArchiveGallery');
 const RankDetailModal = lazyNamed(() => import('./components/modals/RankDetailModal'), 'RankDetailModal');
 const PostDetailModal = lazyNamed(() => import('./components/modals/PostDetailModal'), 'PostDetailModal');
@@ -128,7 +127,6 @@ const MainContent: React.FC = () => {
           {activeView === 'history' && <HistoryView />}
           {activeView === 'explore' && <ExploreView />}
           {activeView === 'personnel' && <PersonnelView />}
-          {activeView === 'institutions' && <InstitutionsExplorerView />}
           </Suspense>
 
           {/* Footer */}

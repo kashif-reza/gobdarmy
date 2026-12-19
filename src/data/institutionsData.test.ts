@@ -2,15 +2,19 @@ import { describe, expect, it } from 'vitest';
 import { INSTITUTIONS } from './institutionsData';
 
 const FORBIDDEN_KEYS = ['lat', 'lng', 'latitude', 'longitude', 'coordinates', 'address', 'readiness', 'qra'];
-const REGIONS = ['dhaka', 'chattogram', 'khulna', 'nationwide-online'];
+const REGIONS = ['dhaka', 'chattogram', 'khulna', 'rajshahi', 'rangpur', 'sylhet', 'barishal', 'mymensingh', 'nationwide-online'];
 const SERVICES = ['army', 'navy', 'air-force', 'joint', 'independent-organisation'];
+const CATEGORIES = ['education-training', 'issb-selection', 'medical-welfare', 'museum-heritage', 'recruitment', 'cantonment-presence'];
 
-describe('institutions prototype dataset safety', () => {
-  it('has 12 unique sample records across services', () => {
-    expect(INSTITUTIONS).toHaveLength(12);
-    expect(new Set(INSTITUTIONS.map((r) => r.id)).size).toBe(12);
+describe('institutions infrastructure dataset safety', () => {
+  it('has 54 unique records across services and categories', () => {
+    expect(INSTITUTIONS).toHaveLength(54);
+    expect(new Set(INSTITUTIONS.map((r) => r.id)).size).toBe(54);
     for (const s of ['army', 'navy', 'air-force', 'joint']) {
       expect(INSTITUTIONS.some((r) => r.service === s)).toBe(true);
+    }
+    for (const c of CATEGORIES) {
+      expect(INSTITUTIONS.some((r) => r.category === c)).toBe(true);
     }
   });
 
@@ -19,14 +23,16 @@ describe('institutions prototype dataset safety', () => {
       for (const k of FORBIDDEN_KEYS) expect(r).not.toHaveProperty(k);
       expect(REGIONS).toContain(r.region);
       expect(SERVICES).toContain(r.service);
+      expect(CATEGORIES).toContain(r.category);
       expect(JSON.stringify(r)).not.toMatch(/\b\d{2}\.\d{3,}\s*,\s*\d{2}\.\d{3,}\b/);
     }
   });
 
-  it('every record has traceable official-first sources and Bangla text', () => {
+  it('every record has traceable https sources and Bangla text', () => {
     for (const r of INSTITUTIONS) {
       expect(r.sourceReferences.length).toBeGreaterThan(0);
       expect(r.sourceReferences.every((s) => s.url.startsWith('https://'))).toBe(true);
+      if (r.officialWebsite) expect(r.officialWebsite.startsWith('https://')).toBe(true);
       expect(r.nameBn.length).toBeGreaterThan(0);
       expect(r.shortDescriptionBn.length).toBeGreaterThan(0);
       expect(r.lastVerifiedAt).toBe('2026-12-19');
@@ -36,5 +42,6 @@ describe('institutions prototype dataset safety', () => {
   it('demonstrates unknown public accessibility honestly', () => {
     expect(INSTITUTIONS.some((r) => r.publicAccessibility === 'unknown')).toBe(true);
     expect(INSTITUTIONS.find((r) => r.id === 'issb')?.category).toBe('issb-selection');
+    expect(INSTITUTIONS.filter((r) => r.publicAccessibility === 'publicly-accessible')).toHaveLength(1);
   });
 });

@@ -347,19 +347,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isCollapsed, setIsCollapsed })
           {!isCollapsed && <span>{t(lang, 'Explore / Complete Guide', 'ঘুরে দেখুন / সম্পূর্ণ গাইড')}</span>}
         </button>
 
-        <button
-          onClick={() => setActiveView('institutions')}
-          className={`min-h-11 w-full flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
-            activeView === 'institutions'
-              ? 'bg-emerald-950 text-[#c5a059] border border-emerald-700/60 font-semibold'
-              : 'text-stone-300 hover:bg-stone-900 hover:text-white'
-          }`}
-          title="Defence Institutions Explorer (prototype)"
-        >
-          <Globe2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          {!isCollapsed && <span>{t(lang, 'Institutions Explorer', 'প্রতিষ্ঠান এক্সপ্লোরার')}</span>}
-        </button>
-
         {/* Workbench & Tools */}
         <div className="pt-3 pb-1 border-t border-stone-800/80">
           {!isCollapsed && (
