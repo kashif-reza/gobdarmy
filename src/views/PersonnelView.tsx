@@ -21,6 +21,8 @@ import {
 
 const Personnel3DExplorer = React.lazy(() =>
   import('../components/Personnel3DExplorer').then((m) => ({ default: m.Personnel3DExplorer })));
+const CharacterStudio = React.lazy(() =>
+  import('../components/CharacterStudio').then((m) => ({ default: m.CharacterStudio })));
 
 const SERVICE_ICON = { 'Bangladesh Army': Shield, 'Bangladesh Navy': Anchor, 'Bangladesh Air Force': Plane } as const;
 
@@ -37,6 +39,7 @@ export const PersonnelView: React.FC = () => {
   const [step, setStep] = useState(0);
   const [hotspotId, setHotspotId] = useState<string | null>(null);
   const [mode, setMode] = useState<'photo' | '3d'>('photo');
+  const [showStudio, setShowStudio] = useState(false);
 
   const character = useMemo(
     () => PERSONNEL_CHARACTERS.find((c) => c.id === characterId) ?? null,
@@ -94,7 +97,23 @@ export const PersonnelView: React.FC = () => {
         }
       `}</style>
 
-      {!character ? (
+      {showStudio ? (
+        <div className="personnel-rise">
+          <button
+            onClick={() => setShowStudio(false)}
+            className="mb-4 flex min-h-11 items-center gap-2 text-xs font-semibold text-stone-300 hover:text-[#c5a059] cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" /> {t(lang, 'All personnel', 'সব সদস্য')}
+          </button>
+          <Suspense fallback={
+            <div className="py-16 text-center text-xs text-stone-400" role="status">
+              {t(lang, 'Loading Character Studio…', 'ক্যারেক্টার স্টুডিও লোড হচ্ছে…')}
+            </div>
+          }>
+            <CharacterStudio />
+          </Suspense>
+        </div>
+      ) : !character ? (
         <>
           {/* ---------- Character selection ---------- */}
           <div className="text-center max-w-3xl mx-auto space-y-3 personnel-rise">
@@ -169,6 +188,12 @@ export const PersonnelView: React.FC = () => {
               className="flex items-center gap-2 px-6 py-3 rounded-xl bg-[#c5a059] hover:bg-[#d4af6e] text-[#161006] font-extrabold text-sm tracking-wide cursor-pointer"
             >
               3D CHARACTER INSPECTION <ChevronRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => setShowStudio(true)}
+              className="flex items-center gap-2 px-6 py-3 rounded-xl border border-[#c5a059]/70 text-[#c5a059] hover:bg-[#c5a059]/10 font-extrabold text-sm tracking-wide cursor-pointer"
+            >
+              {t(lang, 'CHARACTER STUDIO', 'ক্যারেক্টার স্টুডিও')} <ChevronRight className="w-4 h-4" />
             </button>
             <button
               onClick={open3D}
