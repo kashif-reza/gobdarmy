@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { Eye, EyeOff, RotateCcw } from 'lucide-react';
 import { PersonnelCharacter } from '../data/personnelData';
 import { useLang, t } from '../utils/i18n';
+import { createGestureMachine, dampFactor } from './characterAnimation';
+import type { GuideAnimation } from './guideAnimations';
 
 /**
  * Personnel Explorer 2.0 — circular-annotation 3D character inspection.
@@ -23,6 +25,10 @@ interface Props {
   character: PersonnelCharacter;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
+  /** Character Studio gesture driver (shared state machine). */
+  gesture?: { name: GuideAnimation; nonce: number } | null;
+  /** Zoom step signal from studio controls (+1 in, -1 out). */
+  zoomSignal?: { step: number; nonce: number } | null;
 }
 
 /** 3D anchor per hotspot id, in character-local units (height ≈ 3.7). */
@@ -133,16 +139,26 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
   // Torso (tapered) + pelvis
   root.add(mesh(new THREE.CylinderGeometry(0.52, 0.42, 1.15, 24), uniform, [0, 2.32, 0], [0, 0, 0], [1.18, 1, 0.78]));
   root.add(mesh(new THREE.SphereGeometry(0.46, 24, 16), trousers, [0, 1.78, 0], [0, 0, 0], [1.12, 0.62, 0.8]));
-  // Arms, slightly away from body, hands
+  // Arms on shoulder pivots (Character Studio gestures). Pivot at the
+  // shoulder joint; children keep their original world offsets, so the
+  // rest pose is unchanged and rotation animates the whole arm.
+  const armPivots: Record<'right' | 'left', THREE.Group> = {} as never;
   for (const s of [-1, 1]) {
-    const arm = mesh(new THREE.CapsuleGeometry(0.16, 0.95, 6, 14), uniform, [0.78 * s, 2.28, 0.02], [0, 0, 0.16 * s]);
-    root.add(arm);
+    const pivot = new THREE.Group();
+    pivot.position.set(0.62 * s, 2.78, 0);
+    const rel = (x: number, y: number, z: number): [number, number, number] =>
+      [x - 0.62 * s, y - 2.78, z];
+    const arm = mesh(new THREE.CapsuleGeometry(0.16, 0.95, 6, 14), uniform, rel(0.78 * s, 2.28, 0.02), [0, 0, 0.16 * s]);
+    pivot.add(arm);
     const handMat = service === 'Bangladesh Air Force' ? mat('#3c4438', 0.9) : skin;
-    root.add(mesh(new THREE.SphereGeometry(0.15, 16, 12), handMat, [0.92 * s, 1.62, 0.06], [0, 0, 0], [0.85, 1.05, 0.9]));
+    pivot.add(mesh(new THREE.SphereGeometry(0.15, 16, 12), handMat, rel(0.92 * s, 1.62, 0.06), [0, 0, 0], [0.85, 1.05, 0.9]));
     for (let f = 0; f < 4; f++) // fingers
-      root.add(mesh(new THREE.CapsuleGeometry(0.032, 0.13, 4, 8), handMat, [0.92 * s + (f - 1.5) * 0.055, 1.42, 0.08], [0.15, 0, 0.05 * s]));
-    root.add(mesh(new THREE.CapsuleGeometry(0.036, 0.11, 4, 8), handMat, [0.82 * s, 1.5, 0.14], [0.4, 0, 0.7 * s])); // thumb
-    root.add(mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.14, 14), uniform, [0.86 * s, 1.82, 0.04], [0, 0, 0.16 * s])); // cuff
+      pivot.add(mesh(new THREE.CapsuleGeometry(0.032, 0.13, 4, 8), handMat, rel(0.92 * s + (f - 1.5) * 0.055, 1.42, 0.08), [0.15, 0, 0.05 * s]));
+    pivot.add(mesh(new THREE.CapsuleGeometry(0.036, 0.11, 4, 8), handMat, rel(0.82 * s, 1.5, 0.14), [0.4, 0, 0.7 * s])); // thumb
+    pivot.add(mesh(new THREE.CylinderGeometry(0.17, 0.18, 0.14, 14), uniform, rel(0.86 * s, 1.82, 0.04), [0, 0, 0.16 * s])); // cuff
+    root.add(pivot);
+    // s=-1 is the character's RIGHT arm (viewer's left).
+    armPivots[s === -1 ? 'right' : 'left'] = pivot;
     // Shoulder slide / board — plain, no invented rank device
     root.add(mesh(new THREE.BoxGeometry(0.34, 0.06, 0.2),
       service === 'Bangladesh Air Force' ? mat('#101418', 0.8) : uniform, [0.56 * s, 2.86, 0], [0, 0, -0.18 * s]));
@@ -184,6 +200,7 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
     root.add(white, iris); eyes.push(white, iris);
   }
   root.userData.eyes = eyes;
+  root.userData.armPivots = armPivots;
 
   if (service === 'Bangladesh Army') {
     const helmetMat = new THREE.MeshStandardMaterial({ map: uniformTex, roughness: 0.75 });
@@ -253,7 +270,7 @@ function buildCharacter(service: PersonnelCharacter['service']): THREE.Group {
   return root;
 }
 
-export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, onSelect }) => {
+export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, onSelect, gesture, zoomSignal }) => {
   const lang = useLang();
   const mountRef = useRef<HTMLDivElement>(null);
   const markerRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
@@ -264,6 +281,27 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
   const [failed, setFailed] = useState(false);
   const selectedRef = useRef(selectedId);
   selectedRef.current = selectedId;
+  const gestureMachineRef = useRef(
+    createGestureMachine({
+      reducedMotion:
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    })
+  );
+  const lastGestureNonce = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!gesture || gesture.nonce === lastGestureNonce.current) return;
+    lastGestureNonce.current = gesture.nonce;
+    gestureMachineRef.current.trigger(gesture.name);
+  }, [gesture]);
+  const lastZoomNonce = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    if (!zoomSignal || zoomSignal.nonce === lastZoomNonce.current) return;
+    lastZoomNonce.current = zoomSignal.nonce;
+    const s = stateRef.current;
+    s.auto = false;
+    s.targetDist = Math.min(10, Math.max(3.6, s.targetDist - zoomSignal.step * 0.9));
+  }, [zoomSignal]);
 
   const resetView = () => {
     const s = stateRef.current;
@@ -288,7 +326,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     } catch { setFailed(true); return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 640 ? 1.5 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     mount.appendChild(renderer.domElement);
@@ -301,7 +339,8 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x1a241c, 0.95));
     const key = new THREE.DirectionalLight(0xfff1dd, 2.4);
     key.position.set(4, 7, 5); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024);
+    const shadowSize = window.innerWidth < 640 ? 512 : 1024;
+    key.shadow.mapSize.set(shadowSize, shadowSize);
     scene.add(key);
     const rim = new THREE.DirectionalLight(new THREE.Color(character.accent), 1.5);
     rim.position.set(-5, 4, -5); scene.add(rim);
@@ -344,6 +383,15 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     const resize = () => {
       const w = mount.clientWidth || 600, h = mount.clientHeight || 560;
       renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+      // Portrait stages (Character Studio phone) need a longer camera
+      // distance or headgear/boots crop out of frame.
+      const aspect = w / h;
+      const minDist = aspect < 0.8 ? 10.5 : aspect < 1.1 ? 9 : 7.2;
+      const st = stateRef.current;
+      if (st.targetDist < minDist && !selectedRef.current) {
+        st.targetDist = minDist;
+        st.dist = Math.max(st.dist, minDist);
+      }
     };
     resize();
     const ro = new ResizeObserver(resize); ro.observe(mount);
@@ -361,14 +409,14 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()];
         const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (lastPinch) s.targetDist = THREE.MathUtils.clamp(s.targetDist * (lastPinch / d), 3.6, 10);
+        if (lastPinch) s.targetDist = THREE.MathUtils.clamp(s.targetDist * (lastPinch / d), 3.6, 12);
         lastPinch = d;
       }
     };
     const onUp = (e: PointerEvent) => { pointers.delete(e.pointerId); lastPinch = 0; stateRef.current.dragging = pointers.size > 0; };
     const onWheel = (e: WheelEvent) => {
       e.preventDefault(); stateRef.current.auto = false;
-      stateRef.current.targetDist = THREE.MathUtils.clamp(stateRef.current.targetDist + e.deltaY * 0.01, 3.6, 10);
+      stateRef.current.targetDist = THREE.MathUtils.clamp(stateRef.current.targetDist + e.deltaY * 0.01, 3.6, 12);
     };
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointermove', onMove);
@@ -378,9 +426,43 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
 
     const v = new THREE.Vector3(); const world = new THREE.Vector3();
     let raf = 0; const clock = new THREE.Clock();
+    let visible = true;
+    const io = new IntersectionObserver(
+      (entries) => { visible = entries[0]?.isIntersecting ?? true; },
+      { rootMargin: '120px' }
+    );
+    io.observe(mount);
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const dt = Math.min(clock.getDelta(), 0.05); const time = clock.elapsedTime;
+      const machine = gestureMachineRef.current;
+      machine.setPaused(!visible || document.hidden);
+      if (!visible || document.hidden) return; // off-screen: no render work
+      machine.advance(dt);
+      // Simplified single-piece-arm gesture poses (schematic, fictional
+      // educational figures — not drill-accurate). Salute = right arm.
+      const pivots = figure.userData.armPivots as
+        | Record<'right' | 'left', THREE.Group> | undefined;
+      if (pivots) {
+        const b = machine.state.blend;
+        const osc = machine.oscillation;
+        const wave = Math.sin(time * 5.5) * 0.35 * osc;
+        const POSES: Record<string, { r: [number, number]; l: [number, number] }> = {
+          idle: { r: [0, 0], l: [0, 0] },
+          salute: { r: [-0.35, -2.8], l: [0, 0] },
+          welcome: { r: [0, 0], l: [-0.3, 2.5 + wave] },
+          goodbye: { r: [0, 0], l: [-0.3, 2.65 + wave] },
+          explain: { r: [-0.85, -0.35], l: [-0.85, 0.35] },
+          point: { r: [0, 0], l: [-0.2, 1.5] },
+          think: { r: [-0.9, -0.55], l: [-0.35, 0.2] },
+        };
+        const pose = POSES[machine.state.active] ?? POSES.idle;
+        const k = dampFactor(dt, 9);
+        pivots.right.rotation.x += (pose.r[0] * b - pivots.right.rotation.x) * k;
+        pivots.right.rotation.z += (pose.r[1] * b - pivots.right.rotation.z) * k;
+        pivots.left.rotation.x += (pose.l[0] * b - pivots.left.rotation.x) * k;
+        pivots.left.rotation.z += (pose.l[1] * b - pivots.left.rotation.z) * k;
+      }
       const s = stateRef.current;
       if (s.auto && !selectedRef.current) s.targetRotY += dt * 0.22;
       const k = 1 - Math.pow(0.0018, dt); // smooth cinematic easing
@@ -433,7 +515,7 @@ export const Personnel3DExplorer: React.FC<Props> = ({ character, selectedId, on
     tick();
 
     return () => {
-      cancelAnimationFrame(raf); ro.disconnect();
+      cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
       el.removeEventListener('pointerdown', onDown);
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);

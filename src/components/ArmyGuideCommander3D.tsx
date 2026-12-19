@@ -26,6 +26,7 @@ export type { GuideAnimation } from './guideAnimations';
 export { GUIDE_ANIMATIONS, GUIDE_ANIMATION_DURATIONS } from './guideAnimations';
 import type { GuideAnimation } from './guideAnimations';
 import { GUIDE_ANIMATIONS, GUIDE_ANIMATION_DURATIONS } from './guideAnimations';
+import { createGestureMachine, dampFactor } from './characterAnimation';
 
 interface ArmyGuideCommander3DProps {
   initialStance?: CommanderStance;
@@ -145,6 +146,26 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
     pausedRef.current = paused;
   }, [paused]);
 
+  // Shared gesture state machine: salute priority + queue, interruption
+  // cross-fade, exactly-once completion (see characterAnimation.ts).
+  const gestureMachineRef = useRef(
+    createGestureMachine({
+      reducedMotion:
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    })
+  );
+  const saluteCompleteTimerRef = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (saluteCompleteTimerRef.current !== null) {
+        window.clearTimeout(saluteCompleteTimerRef.current);
+        saluteCompleteTimerRef.current = null;
+      }
+    },
+    []
+  );
+
   // Keep the state machine in sync with React state
   useEffect(() => {
     animRef.current.animation = animation;
@@ -176,6 +197,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
   // Trigger any guide animation through the state machine. Timed
   // animations cross-fade back to idle when their duration ends.
   const triggerAnimation = useCallback((name: GuideAnimation) => {
+    const machine = gestureMachineRef.current;
+    if (!machine.trigger(name)) return; // re-trigger: no snap/double-fire
+    if (machine.state.active !== name) return; // queued behind salute
     const meta = GUIDE_ANIMATIONS.find((a) => a.name === name);
     animRef.current.animation = name;
     animRef.current.animTime = 0;
@@ -196,13 +220,17 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       animRef.current.saluteWeight = 0;
       setIsSaluting(true);
       soundEngine.playSaluteAcknowledge();
-      setTimeout(() => {
+      if (saluteCompleteTimerRef.current !== null) {
+        window.clearTimeout(saluteCompleteTimerRef.current);
+      }
+      saluteCompleteTimerRef.current = window.setTimeout(() => {
+        saluteCompleteTimerRef.current = null;
         if (onSaluteComplete) onSaluteComplete();
       }, 2000);
     } else {
       // Deliberately do NOT clear the salute latch here: a competing
       // gesture arriving mid-salute must not pull the arm down.
-      setIsSaluting(false);
+      if (!gestureMachineRef.current.state.saluting) setIsSaluting(false);
       if (name === 'welcome' || name === 'goodbye') soundEngine.playRadioChirp();
       else soundEngine.playClick();
     }
@@ -1211,6 +1239,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       animationFrameId = requestAnimationFrame(animate);
 
       // Hidden tab or paused panel: keep the loop alive but skip work
+      gestureMachineRef.current.setPaused(tabHidden || pausedRef.current);
       if (tabHidden || pausedRef.current) {
         // Freeze the salute clock while paused, so a salute triggered
         // just before the panel is minimised or the tab switched does
@@ -1258,12 +1287,12 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       animRef.current.currentHeadRotY = THREE.MathUtils.lerp(
         animRef.current.currentHeadRotY,
         animRef.current.targetHeadRotY,
-        0.08
+        dampFactor(delta, 5)
       );
       animRef.current.currentHeadRotX = THREE.MathUtils.lerp(
         animRef.current.currentHeadRotX,
         animRef.current.targetHeadRotX,
-        0.08
+        dampFactor(delta, 5)
       );
       const idleSwayY =
         animRef.current.animation === 'idle' ? Math.sin(time * 0.5) * 0.04 : 0;
@@ -1276,7 +1305,7 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       animRef.current.baseGroupRotY = THREE.MathUtils.lerp(
         animRef.current.baseGroupRotY,
         animRef.current.targetGroupRotY,
-        0.1
+        dampFactor(delta, 6.5)
       );
       const nowSec = Date.now() / 1000;
       const orbitTarget =
@@ -1286,10 +1315,30 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       animRef.current.orbitPhase = THREE.MathUtils.lerp(
         animRef.current.orbitPhase,
         orbitTarget,
-        0.03
+        dampFactor(delta, 1.8)
       );
       commanderRoot.rotation.y =
         animRef.current.baseGroupRotY + animRef.current.orbitPhase;
+
+      // Shared gesture machine: advance + start any gesture that was
+      // queued behind a salute, exactly when the salute completes.
+      {
+        const machine = gestureMachineRef.current;
+        const completed = machine.advance(delta);
+        if (
+          completed.length > 0 &&
+          machine.state.active !== 'idle' &&
+          machine.state.active !== animRef.current.animation
+        ) {
+          const next = machine.state.active;
+          animRef.current.animation = next;
+          animRef.current.animTime = 0;
+          animRef.current.animDuration = GUIDE_ANIMATION_DURATIONS[next];
+          setAnimation(next);
+          const meta = GUIDE_ANIMATIONS.find((g) => g.name === next);
+          if (meta) setActiveGestureNote(meta.note);
+        }
+      }
 
       // 3. Animation state machine — advance timed animations, blend
       // poses with a smoothstep envelope, then cross-fade back to idle.
@@ -1362,8 +1411,9 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       // Wave moves the forearm about its Z axis: measured on the new
       // wave pose, ±0.45 on rForeZ swings the hand ±0.23 sideways — the
       // largest lateral swing of the three forearm axes.
-      const gesture = Math.sin(time * 2.4) * 0.12;
-      const wave = Math.sin(time * 5.5) * 0.45;
+      const osc = gestureMachineRef.current.oscillation;
+      const gesture = Math.sin(time * 2.4) * 0.12 * osc;
+      const wave = Math.sin(time * 5.5) * 0.45 * osc;
       let target: Pose = pose;
       if (blend > 0 && a.animation === 'welcome') {
         target = { ...pose, rForeZ: pose.rForeZ + wave * blend };
@@ -1410,8 +1460,11 @@ export const ArmyGuideCommander3D: React.FC<ArmyGuideCommander3DProps> = ({
       // Eased cross-fade toward the target pose (frame-rate independent)
       const k = 1 - Math.exp(-delta * 9);
       const base = a.stance === 'attention' ? ATTENTION_POSE : IDLE_POSE;
+      // Salute weight must survive a competing gesture's envelope:
+      // mix by max(blend, saluteWeight), never by blend alone.
+      const armBlend = Math.max(blend, a.saluteWeight);
       const mix = (idleVal: number, targetVal: number) =>
-        THREE.MathUtils.lerp(idleVal, targetVal, blend);
+        THREE.MathUtils.lerp(idleVal, targetVal, armBlend);
       rightArmGroup.rotation.x = THREE.MathUtils.lerp(
         rightArmGroup.rotation.x, mix(base.rArmX, target.rArmX), k
       );
