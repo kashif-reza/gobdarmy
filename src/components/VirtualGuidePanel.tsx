@@ -401,7 +401,7 @@ export const VirtualGuidePanel: React.FC = () => {
     <>
       {/* Floating Tactical Launcher Button (Visible when minimized) */}
       {!isOpen && (
-        <aside aria-label="Tactical Guide Assistant" className="guide-panel fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-40">
+        <aside aria-label="Tactical Guide Assistant" className="guide-panel fixed bottom-20 right-3 xl:bottom-5 sm:right-5 z-40">
           <button
             onClick={handleToggleOpen}
             className="group relative flex min-h-11 items-center gap-2.5 sm:gap-3 px-3 sm:px-4 py-2.5 rounded-2xl bg-[#090f0c] hover:bg-[#121c16] border border-[#c5a059]/80 text-stone-100 shadow-2xl shadow-black/80 hover:scale-105 transition-all cursor-pointer backdrop-blur-md"
@@ -419,7 +419,7 @@ export const VirtualGuidePanel: React.FC = () => {
               <Shield className="w-4 h-4 text-emerald-400" />
             </div>
 
-            <div className="text-left">
+            <div className="hidden sm:block text-left">
               <div className="text-[10px] font-mono uppercase tracking-wider text-[#c5a059]">
                 GO BD ARMY
               </div>
@@ -434,7 +434,7 @@ export const VirtualGuidePanel: React.FC = () => {
 
       {/* Expanded Tactical Guide Assistant Panel */}
       {isOpen && (
-        <aside aria-label="Tactical Guide Assistant" className={`guide-panel fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-4 sm:right-6 z-40 w-auto ${avatarExpanded ? 'sm:w-[560px] max-h-[92dvh]' : 'sm:w-[420px] max-h-[82dvh]'} flex flex-col rounded-2xl bg-[#070b09]/98 border border-emerald-900/80 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden transition-all duration-300`}>
+        <aside aria-label="Tactical Guide Assistant" className={`guide-panel fixed bottom-20 right-3 left-3 sm:left-auto xl:bottom-4 sm:right-6 z-40 w-auto ${avatarExpanded ? 'sm:w-[560px] max-h-[92dvh]' : 'sm:w-[420px] max-h-[82dvh]'} flex flex-col rounded-2xl bg-[#070b09]/98 border border-emerald-900/80 shadow-2xl shadow-black/90 backdrop-blur-xl overflow-hidden transition-all duration-300`}>
           {/* Header Bar */}
           <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-[#0a120e] border-b border-stone-800/80">
             <div className="flex items-center gap-2.5 min-w-0">
