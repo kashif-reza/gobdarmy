@@ -29,14 +29,10 @@ import { ModalShell } from '../components/ModalShell';
 import { PERSONNEL_CHARACTERS, personnelPhoto } from '../data/personnelData';
 import { GUIDE_ANIMATIONS, type GuideAnimation } from '../components/guideAnimations';
 import { rankInsignia } from '../data/rankInsigniaData';
+import { InstitutionsExplorerSection } from '../components/InstitutionsExplorerSection';
 
 // Lazy-loaded: the Three.js commander chunk stays out of the initial bundle
 // so the dashboard stays fast on mobile; it loads when the section renders.
-// Lazy-loaded too: ThreeRadarCanvas pulls in Three.js, which should not
-// block first paint of the dashboard on mobile.
-const ThreeRadarCanvas = lazy(() =>
-  import('../components/ThreeRadarCanvas').then((m) => ({ default: m.ThreeRadarCanvas }))
-);
 const ArmyGuideCommander3D = lazy(() =>
   import('../components/ArmyGuideCommander3D').then((m) => ({
     default: m.ArmyGuideCommander3D,
@@ -503,17 +499,8 @@ export const DashboardView: React.FC = () => {
           </div>
         </div>
 
-        {/* 3D Tactical Radar Canvas — gated until near viewport / opt-in */}
-        <div className="max-w-6xl mx-auto px-4">
-          <Gated3D
-            label="3D Tactical Radar"
-            placeholderClassName="h-[620px] lg:h-[580px] rounded-2xl bg-[#060a08] border border-stone-800/80 shadow-2xl"
-          >
-            {(paused) => (
-              <Suspense fallback={<div className="h-[620px] lg:h-[580px] rounded-2xl bg-stone-900 border border-stone-800" aria-label="Loading radar" />}><ThreeRadarCanvas paused={paused} /></Suspense>
-            )}
-          </Gated3D>
-        </div>
+        {/* Infrastructure explorer — replaces the old radar section */}
+        <InstitutionsExplorerSection />
       </section>
 
       {/* 2. Interactive 3D Guides — Commander Tanvir keeps his OWN
