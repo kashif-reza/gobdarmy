@@ -1126,3 +1126,20 @@ html.light ::selection { background: #006a4e; color: #ffffff; }
    (.insignia-well is a dark context); only the well itself is set here,
    after the surface remap, so it cannot be lightened. */
 html.light .insignia-well { background-color: #12241a !important; border-color: #b9c8bd !important; }
+
+/* Infrastructure radar: a spot pulses as the educational sweep reaches it.
+   The parent sets animation-duration/delay from the sweep period and pauses
+   this with the canvas off-screen or for reduced-motion users. */
+@keyframes gobd-radar-spot-ping {
+  0% { opacity: 0.85; transform: translate(-50%, -50%) scale(0.55); }
+  18% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.4); }
+}
+.radar-spot-ping {
+  animation-name: gobd-radar-spot-ping;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar-spot-ping { animation: none; opacity: 0; }
+}

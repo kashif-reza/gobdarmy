@@ -1,5 +1,8 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, MapPin, ExternalLink, ShieldCheck, Landmark } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
+import { Search, MapPin, ExternalLink, ShieldCheck, Landmark, Pause, Play, RotateCcw, Crosshair } from 'lucide-react';
+import { RADAR_SWEEP_PERIOD_SECONDS, radarSpotPulseDelaySeconds } from './radarSweep';
+
+const InfrastructureRadarCanvas = lazy(() => import('./InfrastructureRadarCanvas'));
 import { useLang, t } from '../utils/i18n';
 import {
   INSTITUTIONS,
@@ -10,10 +13,10 @@ import {
 } from '../data/institutionsData';
 
 /**
- * Bangladesh Armed Forces infrastructure explorer — replaces the old
- * dashboard radar. Schematic broad-region grid/map: spots are clustered by
- * division/area only and are NOT precise locations. Educational overview,
- * not a facility locator, not live tracking.
+ * Bangladesh Armed Forces infrastructure explorer in the dashboard radar
+ * box: a continuously sweeping educational 3D radar with every institution
+ * spot clickable. Spots are clustered by broad division/area only and are
+ * NOT precise locations. Not a facility locator, not live tracking.
  */
 
 const SERVICES: { id: InstitutionService | 'all'; en: string; bn: string }[] = [
@@ -44,7 +47,7 @@ const REGIONS: { id: BroadRegion; en: string; bn: string; x: number; y: number }
   { id: 'khulna', en: 'Khulna', bn: 'খুলনা', x: 28, y: 65 },
   { id: 'barishal', en: 'Barishal', bn: 'বরিশাল', x: 52, y: 74 },
   { id: 'chattogram', en: 'Chattogram', bn: 'চট্টগ্রাম', x: 80, y: 66 },
-  { id: 'nationwide-online', en: 'Nationwide / Online', bn: 'সারাদেশ / অনলাইন', x: 50, y: 93 },
+  { id: 'nationwide-online', en: 'Nationwide / Online', bn: 'সারাদেশ / অনলাইন', x: 50, y: 88 },
 ];
 
 const ACCESS_LABEL: Record<InstitutionRecord['publicAccessibility'], { en: string; bn: string }> = {
@@ -80,6 +83,25 @@ export const InstitutionsExplorerSection: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string>('issb');
   const [shown, setShown] = useState(PAGE);
   const detailRef = useRef<HTMLDivElement>(null);
+  const radarRef = useRef<HTMLDivElement>(null);
+  const [radarInView, setRadarInView] = useState(true);
+  const [sweepPaused, setSweepPaused] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const [sweepSpeed, setSweepSpeed] = useState(1);
+  const [resetSignal, setResetSignal] = useState(0);
+
+  // Pause the sweep (canvas + spot pulses) while the box is off-screen.
+  useEffect(() => {
+    const el = radarRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => setRadarInView(entries.some((entry) => entry.isIntersecting)),
+      { rootMargin: '120px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -148,27 +170,49 @@ export const InstitutionsExplorerSection: React.FC = () => {
           <p className="text-sm text-stone-400 max-w-3xl leading-relaxed">
             {t(
               lang,
-              'Academies, training schools, ISSB, medical institutions, museum, cantonments and recruitment — tap a spot on the schematic grid or a card below. Broad division/area only: spots are not precise locations, and this is not a facility locator or live tracking.',
-              'একাডেমি, প্রশিক্ষণ স্কুল, ISSB, চিকিৎসা প্রতিষ্ঠান, জাদুঘর, সেনানিবাস ও নিয়োগ — নকশা-গ্রিডের বিন্দুতে বা নিচের কার্ডে চাপ দিন। শুধু বিস্তৃত বিভাগ/এলাকা: বিন্দুগুলো সুনির্দিষ্ট অবস্থান নয়, এটি স্থাপনার অবস্থান নির্দেশক বা লাইভ ট্র্যাকিং নয়।'
+              'Academies, training schools, ISSB, medical institutions, museum, cantonments and recruitment — the educational radar sweep continuously covers the schematic Bangladesh box; tap any spot or a card below. Broad division/area only: spots are not precise locations, and this is not a facility locator or live tracking.',
+              'একাডেমি, প্রশিক্ষণ স্কুল, ISSB, চিকিৎসা প্রতিষ্ঠান, জাদুঘর, সেনানিবাস ও নিয়োগ — শিক্ষামূলক রাডার সুইপ নকশাগত বাংলাদেশ বাক্সটি ক্রমাগত ঢেকে ঘোরে; যেকোনো বিন্দুতে বা নিচের কার্ডে চাপ দিন। শুধু বিস্তৃত বিভাগ/এলাকা: বিন্দুগুলো সুনির্দিষ্ট অবস্থান নয়, এটি স্থাপনার অবস্থান নির্দেশক বা লাইভ ট্র্যাকিং নয়।'
             )}
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-          {/* Schematic Bangladesh grid/map */}
-          <div>
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
+          {/* 3D educational radar box + schematic Bangladesh spots */}
+          <div className="lg:col-span-3">
             <div
-              className="relative w-full aspect-[4/5] max-h-[560px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden"
+              ref={radarRef}
+              className="radar-panel keep-dark relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/11] max-h-[620px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden"
               style={{
                 backgroundImage:
                   'linear-gradient(rgba(52,211,153,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,0.07) 1px, transparent 1px)',
                 backgroundSize: '36px 36px',
               }}
               role="group"
-              aria-label={t(lang, 'Schematic broad-region spots — not precise locations', 'নকশাগত বিস্তৃত-এলাকার বিন্দু — সুনির্দিষ্ট অবস্থান নয়')}
+              aria-label={t(lang, 'Educational radar visualization, not live tracking. Schematic broad-region spots — not precise locations', 'শিক্ষামূলক রাডার দৃশ্য, লাইভ ট্র্যাকিং নয়। নকশাগত বিস্তৃত-এলাকার বিন্দু — সুনির্দিষ্ট অবস্থান নয়')}
             >
+              <Suspense fallback={null}>
+                <InfrastructureRadarCanvas paused={sweepPaused || !radarInView} speed={sweepSpeed} resetSignal={resetSignal} />
+              </Suspense>
+              <div className="pointer-events-none absolute left-3 top-3 z-30 max-w-[calc(100%-8.5rem)] rounded-xl bg-black/60 px-2.5 py-2 backdrop-blur-sm">
+                <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-emerald-300">
+                  <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  {t(lang, 'Educational radar visualization', 'শিক্ষামূলক রাডার দৃশ্য')}
+                  <span className="font-bold text-stone-300">· {t(lang, 'Not live tracking', 'লাইভ ট্র্যাকিং নয়')}</span>
+                </p>
+                <p className="mt-0.5 hidden sm:block text-[11px] font-semibold uppercase tracking-wide text-stone-300">
+                  {t(lang, 'Sweep covers schematic broad regions · Drag box to rotate · Tap a spot', 'সুইপ নকশাগত বিস্তৃত এলাকা ঢাকে · বাক্স টেনে ঘোরান · বিন্দুতে চাপ দিন')}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setResetSignal((value) => value + 1)}
+                className="absolute right-3 top-3 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-900/90 px-3 text-xs font-bold text-stone-200 cursor-pointer hover:border-[#c5a059]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                {t(lang, 'Reset view', 'দৃশ্য রিসেট')}
+              </button>
               {/* Outline-ish Bangladesh shape (schematic only) */}
-              <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden="true">
+              <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-10 w-full h-full opacity-70" aria-hidden="true">
                 <polygon
                   points="22,8 38,4 46,14 58,10 72,16 88,20 92,32 84,40 86,54 96,72 90,92 78,104 66,96 58,108 46,100 34,106 24,92 14,84 18,64 10,48 16,30"
                   fill="rgba(16,60,40,0.35)"
@@ -181,7 +225,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                 <span
                   key={r.id}
                   aria-hidden="true"
-                  className="absolute -translate-x-1/2 -translate-y-[190%] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-200/70 pointer-events-none whitespace-nowrap"
+                  className="absolute z-20 -translate-x-1/2 -translate-y-[190%] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-100/85 pointer-events-none whitespace-nowrap rounded bg-black/35 px-1 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
                   style={{ left: `${r.x}%`, top: `${r.y}%` }}
                 >
                   {t(lang, r.en, r.bn)}
@@ -202,6 +246,15 @@ export const InstitutionsExplorerSection: React.FC = () => {
                   >
                     <span
                       aria-hidden="true"
+                      className="radar-spot-ping pointer-events-none absolute left-1/2 top-1/2 h-4 w-4 rounded-full border border-emerald-300/80"
+                      style={{
+                        animationDuration: `${RADAR_SWEEP_PERIOD_SECONDS / sweepSpeed}s`,
+                        animationDelay: `${radarSpotPulseDelaySeconds(x, y, sweepSpeed)}s`,
+                        animationPlayState: sweepPaused || !radarInView ? 'paused' : 'running',
+                      }}
+                    />
+                    <span
+                      aria-hidden="true"
                       className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border ${
                         active
                           ? 'w-5 h-5 bg-[#c5a059] border-white shadow-[0_0_0_6px_rgba(197,160,89,0.35)]'
@@ -212,17 +265,43 @@ export const InstitutionsExplorerSection: React.FC = () => {
                 );
               })}
             </div>
+            <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label={t(lang, 'Radar sweep controls', 'রাডার সুইপ নিয়ন্ত্রণ')}>
+              <button
+                type="button"
+                aria-pressed={sweepPaused}
+                onClick={() => setSweepPaused((value) => !value)}
+                className={chip(sweepPaused)}
+              >
+                {sweepPaused ? <Play className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" /> : <Pause className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" />}
+                {sweepPaused ? t(lang, 'Resume sweep', 'সুইপ চালু করুন') : t(lang, 'Pause sweep', 'সুইপ থামান')}
+              </button>
+              <span className="text-[11px] font-bold uppercase tracking-wide text-stone-500">{t(lang, 'Sweep', 'সুইপ')}</span>
+              {[0.5, 1, 2].map((speed) => (
+                <button
+                  key={speed}
+                  type="button"
+                  aria-pressed={sweepSpeed === speed}
+                  onClick={() => setSweepSpeed(speed)}
+                  className={chip(sweepSpeed === speed)}
+                >
+                  {speed.toFixed(1)}×
+                </button>
+              ))}
+              <span className="text-[11px] text-stone-500" role="status">
+                {spots.length} {t(lang, 'spots on radar', 'টি বিন্দু রাডারে')}
+              </span>
+            </div>
             <p className="mt-2 text-[11px] text-stone-500 leading-relaxed">
               {t(
                 lang,
-                'Schematic grid — spots are clustered by broad division/area only, never precise locations. Colours: Army green, Navy blue, Air Force violet, Joint amber.',
-                'নকশাগত গ্রিড — বিন্দুগুলো শুধু বিস্তৃত বিভাগ/এলাকা অনুযায়ী গুচ্ছবদ্ধ, কখনো সুনির্দিষ্ট অবস্থান নয়। রঙ: সেনা সবুজ, নৌ নীল, বিমান বেগুনি, যৌথ হলুদ।'
+                'Schematic radar box — every matching institution is a spot, clustered by broad division/area only, never precise locations. Colours: Army green, Navy blue, Air Force violet, Joint amber.',
+                'নকশাগত রাডার বাক্স — মিল থাকা প্রতিটি প্রতিষ্ঠান একটি বিন্দু, শুধু বিস্তৃত বিভাগ/এলাকা অনুযায়ী গুচ্ছবদ্ধ, কখনো সুনির্দিষ্ট অবস্থান নয়। রঙ: সেনা সবুজ, নৌ নীল, বিমান বেগুনি, যৌথ হলুদ।'
               )}
             </p>
           </div>
 
           {/* Detail panel */}
-          <div ref={detailRef} className="rounded-2xl border border-stone-800 bg-stone-900/60 p-4 sm:p-5 space-y-3 scroll-mt-24" aria-live="polite">
+          <div ref={detailRef} className="lg:col-span-2 rounded-2xl border border-stone-800 bg-stone-900/60 p-4 sm:p-5 space-y-3 scroll-mt-24" aria-live="polite">
             <div className="flex items-start gap-3">
               <span className="rounded-xl bg-emerald-950 border border-emerald-800/70 p-2 shrink-0">
                 <Landmark className="w-6 h-6 text-[#c5a059]" aria-hidden="true" />
