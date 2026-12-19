@@ -1,22 +1,17 @@
-import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
-import { Search, MapPin, ExternalLink, ShieldCheck, Landmark, Pause, Play, RotateCcw, Crosshair } from 'lucide-react';
-import { RADAR_SWEEP_PERIOD_SECONDS, radarSpotPulseDelaySeconds } from './radarSweep';
-
-const InfrastructureRadarCanvas = lazy(() => import('./InfrastructureRadarCanvas'));
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Search, MapPin, ExternalLink, ShieldCheck, Landmark, Pause, Play, Plus, Minus, RotateCcw } from 'lucide-react';
 import { useLang, t } from '../utils/i18n';
-import {
-  INSTITUTIONS,
-  type InstitutionRecord,
-  type InstitutionService,
-  type InstitutionCategory,
-  type BroadRegion,
-} from '../data/institutionsData';
+import { type InstitutionRecord, type InstitutionService, type BroadRegion } from '../data/institutionsData';
+import { TOP100_INSTITUTIONS, INSTITUTION_IMAGES } from '../data/institutionsTop100';
 
 /**
- * Bangladesh Armed Forces infrastructure explorer in the dashboard radar
- * box: a continuously sweeping educational 3D radar with every institution
- * spot clickable. Spots are clustered by broad division/area only and are
- * NOT precise locations. Not a facility locator, not live tracking.
+ * Top 100 Bangladesh Armed Forces infrastructure map (owner design,
+ * 19 Dec 2026): one Bangladesh map with image pins, click a pin for a
+ * short note beside (laptop) / below (phone). No card compilation on
+ * the dashboard. Pins cluster by broad division/area only — schematic
+ * positions, never precise locations, not a facility locator and not
+ * live tracking. A subtle educational radar sweep is integrated over
+ * the map; it can be paused and respects reduced-motion.
  */
 
 const SERVICES: { id: InstitutionService | 'all'; en: string; bn: string }[] = [
@@ -27,456 +22,432 @@ const SERVICES: { id: InstitutionService | 'all'; en: string; bn: string }[] = [
   { id: 'joint', en: 'Joint', bn: 'যৌথ' },
 ];
 
-const CATEGORIES: { id: InstitutionCategory | 'all'; en: string; bn: string }[] = [
-  { id: 'all', en: 'All categories', bn: 'সব বিভাগ' },
-  { id: 'education-training', en: 'Education & Training', bn: 'শিক্ষা ও প্রশিক্ষণ' },
-  { id: 'issb-selection', en: 'ISSB Selection', bn: 'ISSB নির্বাচন' },
-  { id: 'medical-welfare', en: 'Medical & Welfare', bn: 'চিকিৎসা ও কল্যাণ' },
-  { id: 'museum-heritage', en: 'Museum & Heritage', bn: 'জাদুঘর ও ঐতিহ্য' },
-  { id: 'recruitment', en: 'Recruitment', bn: 'নিয়োগ' },
-  { id: 'cantonment-presence', en: 'Cantonment & Presence', bn: 'সেনানিবাস ও উপস্থিতি' },
-];
+const CATEGORY_LABEL: Record<InstitutionRecord['category'], { en: string; bn: string }> = {
+  'education-training': { en: 'Education & Training', bn: 'শিক্ষা ও প্রশিক্ষণ' },
+  'issb-selection': { en: 'ISSB Selection', bn: 'ISSB নির্বাচন' },
+  'medical-welfare': { en: 'Medical & Welfare', bn: 'চিকিৎসা ও কল্যাণ' },
+  'museum-heritage': { en: 'Museum & Heritage', bn: 'জাদুঘর ও ঐতিহ্য' },
+  recruitment: { en: 'Recruitment', bn: 'নিয়োগ' },
+  'cantonment-presence': { en: 'Cantonment & Presence', bn: 'সেনানিবাস ও উপস্থিতি' },
+};
 
-/** Schematic anchors (% of panel) — broad division position only. */
+/** Schematic anchors (% of map) — broad division position only. */
 const REGIONS: { id: BroadRegion; en: string; bn: string; x: number; y: number }[] = [
-  { id: 'rangpur', en: 'Rangpur', bn: 'রংপুর', x: 30, y: 13 },
-  { id: 'rajshahi', en: 'Rajshahi', bn: 'রাজশাহী', x: 26, y: 36 },
-  { id: 'mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ', x: 53, y: 25 },
-  { id: 'sylhet', en: 'Sylhet', bn: 'সিলেট', x: 80, y: 29 },
-  { id: 'dhaka', en: 'Dhaka', bn: 'ঢাকা', x: 52, y: 49 },
-  { id: 'khulna', en: 'Khulna', bn: 'খুলনা', x: 28, y: 65 },
-  { id: 'barishal', en: 'Barishal', bn: 'বরিশাল', x: 52, y: 74 },
-  { id: 'chattogram', en: 'Chattogram', bn: 'চট্টগ্রাম', x: 80, y: 66 },
-  { id: 'nationwide-online', en: 'Nationwide / Online', bn: 'সারাদেশ / অনলাইন', x: 50, y: 88 },
+  { id: 'rangpur', en: 'Rangpur', bn: 'রংপুর', x: 24, y: 15 },
+  { id: 'rajshahi', en: 'Rajshahi', bn: 'রাজশাহী', x: 23, y: 36 },
+  { id: 'mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ', x: 57, y: 22 },
+  { id: 'sylhet', en: 'Sylhet', bn: 'সিলেট', x: 81, y: 28 },
+  { id: 'dhaka', en: 'Dhaka', bn: 'ঢাকা', x: 50, y: 47 },
+  { id: 'khulna', en: 'Khulna', bn: 'খুলনা', x: 27, y: 66 },
+  { id: 'barishal', en: 'Barishal', bn: 'বরিশাল', x: 50, y: 73 },
+  { id: 'chattogram', en: 'Chattogram', bn: 'চট্টগ্রাম', x: 79, y: 65 },
+  { id: 'nationwide-online', en: 'Online', bn: 'অনলাইন', x: 50, y: 90 },
 ];
 
 const ACCESS_LABEL: Record<InstitutionRecord['publicAccessibility'], { en: string; bn: string }> = {
   'publicly-accessible': { en: 'Publicly accessible', bn: 'জনসাধারণের জন্য উন্মুক্ত' },
-  restricted: { en: 'Restricted', bn: 'সীমাবদ্ধ প্রবেশ' },
+  restricted: { en: 'Restricted entry', bn: 'সীমাবদ্ধ প্রবেশ' },
   'appointment-required': { en: 'By call-up / appointment', bn: 'ডাক/অ্যাপয়েন্টমেন্ট অনুযায়ী' },
   unknown: { en: 'Public access unknown', bn: 'জনপ্রবেশ অজানা' },
   'not-applicable': { en: 'Online service', bn: 'অনলাইন সেবা' },
 };
 
-const SERVICE_DOT: Record<string, string> = {
+const SERVICE_PIN: Record<string, string> = {
   army: 'bg-emerald-400',
   navy: 'bg-sky-400',
   'air-force': 'bg-violet-400',
   joint: 'bg-amber-300',
 };
+const SERVICE_RING: Record<string, string> = {
+  army: 'ring-emerald-400',
+  navy: 'ring-sky-400',
+  'air-force': 'ring-violet-400',
+  joint: 'ring-amber-300',
+};
 
 const chip = (active: boolean) =>
-  `min-h-11 px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${
+  `min-h-11 shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] ${
     active
       ? 'bg-[#c5a059] text-stone-950 border-[#c5a059]'
       : 'bg-stone-900 text-stone-300 border-stone-700 hover:border-[#c5a059]/60 hover:text-white'
   }`;
 
-const PAGE = 12;
-
 export const InstitutionsExplorerSection: React.FC = () => {
   const lang = useLang();
   const [query, setQuery] = useState('');
   const [service, setService] = useState<InstitutionService | 'all'>('all');
-  const [category, setCategory] = useState<InstitutionCategory | 'all'>('all');
-  const [region, setRegion] = useState<BroadRegion | 'all'>('all');
   const [selectedId, setSelectedId] = useState<string>('issb');
-  const [shown, setShown] = useState(PAGE);
+  const [zoomRegion, setZoomRegion] = useState<BroadRegion | 'all'>('all');
+  const [zoom, setZoom] = useState(1);
   const detailRef = useRef<HTMLDivElement>(null);
-  const radarRef = useRef<HTMLDivElement>(null);
-  const [radarInView, setRadarInView] = useState(true);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [mapInView, setMapInView] = useState(true);
   const [sweepPaused, setSweepPaused] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
-  const [sweepSpeed, setSweepSpeed] = useState(1);
-  const [resetSignal, setResetSignal] = useState(0);
 
-  // Pause the sweep (canvas + spot pulses) while the box is off-screen.
   useEffect(() => {
-    const el = radarRef.current;
+    const el = mapRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
     const observer = new IntersectionObserver(
-      (entries) => setRadarInView(entries.some((entry) => entry.isIntersecting)),
+      (entries) => setMapInView(entries.some((entry) => entry.isIntersecting)),
       { rootMargin: '120px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const filtered = useMemo(() => {
+  const matches = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return INSTITUTIONS.filter((r) => {
+    return TOP100_INSTITUTIONS.filter((r) => {
       if (service !== 'all' && r.service !== service) return false;
-      if (category !== 'all' && r.category !== category) return false;
-      if (region !== 'all' && r.region !== region) return false;
       if (!q) return true;
       const hay = [r.officialName, r.nameBn, ...r.alternativeNames, r.shortDescription, r.shortDescriptionBn, r.districtOrBroadArea ?? '']
         .join(' ')
         .toLowerCase();
       return q.split(/\s+/).every((w) => hay.includes(w));
     });
-  }, [query, service, category, region]);
+  }, [query, service]);
 
-  useEffect(() => setShown(PAGE), [query, service, category, region]);
-
-  const selected = INSTITUTIONS.find((r) => r.id === selectedId) ?? filtered[0] ?? INSTITUTIONS[0];
+  const matchIds = useMemo(() => new Set(matches.map((r) => r.id)), [matches]);
+  const selected = TOP100_INSTITUTIONS.find((r) => r.id === selectedId) ?? matches[0] ?? TOP100_INSTITUTIONS[0];
+  const selectedRank = TOP100_INSTITUTIONS.findIndex((r) => r.id === selected.id) + 1;
+  const selectedImage = INSTITUTION_IMAGES[selected.id];
   const regionLabel = (id: BroadRegion) => REGIONS.find((x) => x.id === id);
   const serviceLabel = (id: string) => SERVICES.find((s) => s.id === id);
-  const categoryLabel = (id: string) => CATEGORIES.find((c) => c.id === id);
 
   /** Deterministic cluster offsets around each broad-region anchor. */
-  const spots = useMemo(() => {
+  const pins = useMemo(() => {
     const perRegion = new Map<string, number>();
-    return filtered.map((r) => {
+    return TOP100_INSTITUTIONS.map((r) => {
       const i = perRegion.get(r.region) ?? 0;
       perRegion.set(r.region, i + 1);
       const anchor = REGIONS.find((x) => x.id === r.region) ?? REGIONS[4];
       const angle = i * 2.39996; // golden angle spread
-      const radius = i === 0 ? 0 : 5 + Math.sqrt(i) * 3.8;
+      const radius = i === 0 ? 0 : Math.min(13, 2.3 * Math.sqrt(i));
       return {
         record: r,
-        x: Math.min(96, Math.max(4, anchor.x + Math.cos(angle) * radius)),
-        y: Math.min(97, Math.max(3, anchor.y + Math.sin(angle) * radius * 0.9)),
+        x: Math.min(95, Math.max(5, anchor.x + Math.cos(angle) * radius)),
+        y: Math.min(96, Math.max(4, anchor.y + Math.sin(angle) * radius * 0.9)),
       };
     });
-  }, [filtered]);
+  }, []);
 
-  const selectFromCard = (id: string) => {
+  const select = (id: string, scroll = false) => {
     setSelectedId(id);
-    requestAnimationFrame(() =>
-      detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-    );
+    if (scroll && typeof window !== 'undefined' && window.innerWidth < 1024) {
+      requestAnimationFrame(() => detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
+    }
   };
+
+  const zoomAnchor = zoomRegion === 'all' ? { x: 50, y: 50 } : regionLabel(zoomRegion) ?? { x: 50, y: 50 };
+  const effectiveZoom = zoomRegion === 'all' ? zoom : Math.max(zoom, 1.9);
 
   return (
     <div className="max-w-6xl mx-auto px-4">
       <section
         id="institutions-explorer"
-        aria-label={t(lang, 'Bangladesh Armed Forces infrastructure explorer', 'বাংলাদেশ সশস্ত্র বাহিনীর অবকাঠামো এক্সপ্লোরার')}
-        className="rounded-3xl border border-emerald-900/70 bg-gradient-to-b from-[#0c1610] to-[#070b09] shadow-2xl p-4 sm:p-6 space-y-5"
+        aria-label={t(lang, 'Top 100 Bangladesh Armed Forces infrastructure map', 'শীর্ষ ১০০ বাংলাদেশ সশস্ত্র বাহিনীর অবকাঠামো মানচিত্র')}
+        className="rounded-3xl border border-emerald-900/70 bg-gradient-to-b from-[#0c1610] to-[#070b09] shadow-2xl p-4 sm:p-6 space-y-4"
       >
         <header className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-950 border border-amber-700/70 px-3 py-1 text-[11px] font-bold text-amber-200">
-              ⚠ {t(lang, 'Under update — dataset incomplete, will be completed', 'আপডেট চলছে — তথ্যভাণ্ডার অসম্পূর্ণ, সম্পূর্ণ করা হবে')}
+              ⚠ {t(lang, 'Under update — not complete yet, will be completed', 'আপডেট চলছে — এখনো সম্পূর্ণ নয়, সম্পূর্ণ করা হবে')}
             </span>
             <span className="text-[11px] font-mono text-stone-500">
-              {INSTITUTIONS.length} {t(lang, 'publicly documented institutions', 'টি প্রকাশ্যে নথিভুক্ত প্রতিষ্ঠান')}
+              {t(lang, 'Top 100 priority infrastructures', 'শীর্ষ ১০০ অগ্রাধিকার অবকাঠামো')}
             </span>
           </div>
           <h2 className="text-xl sm:text-3xl font-extrabold text-stone-100 leading-tight">
-            {t(lang, 'Armed Forces Infrastructure Explorer', 'সশস্ত্র বাহিনীর অবকাঠামো এক্সপ্লোরার')}
+            {t(lang, 'Top 100 Armed Forces Infrastructure Map', 'শীর্ষ ১০০ সশস্ত্র বাহিনীর অবকাঠামো মানচিত্র')}
           </h2>
           <p className="text-sm text-stone-400 max-w-3xl leading-relaxed">
             {t(
               lang,
-              'Academies, training schools, ISSB, medical institutions, museum, cantonments and recruitment — the educational radar sweep continuously covers the schematic Bangladesh box; tap any spot or a card below. Broad division/area only: spots are not precise locations, and this is not a facility locator or live tracking.',
-              'একাডেমি, প্রশিক্ষণ স্কুল, ISSB, চিকিৎসা প্রতিষ্ঠান, জাদুঘর, সেনানিবাস ও নিয়োগ — শিক্ষামূলক রাডার সুইপ নকশাগত বাংলাদেশ বাক্সটি ক্রমাগত ঢেকে ঘোরে; যেকোনো বিন্দুতে বা নিচের কার্ডে চাপ দিন। শুধু বিস্তৃত বিভাগ/এলাকা: বিন্দুগুলো সুনির্দিষ্ট অবস্থান নয়, এটি স্থাপনার অবস্থান নির্দেশক বা লাইভ ট্র্যাকিং নয়।'
+              'Tap any pin on the Bangladesh map for a short note. Pins are clustered by broad division/area only — schematic, not precise locations, not live tracking.',
+              'বাংলাদেশ মানচিত্রের যেকোনো পিনে চাপ দিন ছোট নোটের জন্য। পিন শুধু বিস্তৃত বিভাগ/এলাকা অনুযায়ী — নকশাগত, সুনির্দিষ্ট অবস্থান নয়, লাইভ ট্র্যাকিং নয়।'
             )}
           </p>
         </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
-          {/* 3D educational radar box + schematic Bangladesh spots */}
-          <div className="lg:col-span-3">
-            <div
-              ref={radarRef}
-              className="radar-panel keep-dark relative w-full aspect-[4/5] sm:aspect-[16/10] lg:aspect-[16/11] max-h-[620px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden"
-              style={{
-                backgroundImage:
-                  'linear-gradient(rgba(52,211,153,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,0.07) 1px, transparent 1px)',
-                backgroundSize: '36px 36px',
-              }}
-              role="group"
-              aria-label={t(lang, 'Educational radar visualization, not live tracking. Schematic broad-region spots — not precise locations', 'শিক্ষামূলক রাডার দৃশ্য, লাইভ ট্র্যাকিং নয়। নকশাগত বিস্তৃত-এলাকার বিন্দু — সুনির্দিষ্ট অবস্থান নয়')}
-            >
-              <Suspense fallback={null}>
-                <InfrastructureRadarCanvas paused={sweepPaused || !radarInView} speed={sweepSpeed} resetSignal={resetSignal} />
-              </Suspense>
-              <div className="pointer-events-none absolute left-3 top-3 z-30 max-w-[calc(100%-8.5rem)] rounded-xl bg-black/60 px-2.5 py-2 backdrop-blur-sm">
-                <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-emerald-300">
-                  <Crosshair className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  {t(lang, 'Educational radar visualization', 'শিক্ষামূলক রাডার দৃশ্য')}
-                  <span className="font-bold text-stone-300">· {t(lang, 'Not live tracking', 'লাইভ ট্র্যাকিং নয়')}</span>
-                </p>
-                <p className="mt-0.5 hidden sm:block text-[11px] font-semibold uppercase tracking-wide text-stone-300">
-                  {t(lang, 'Sweep covers schematic broad regions · Drag box to rotate · Tap a spot', 'সুইপ নকশাগত বিস্তৃত এলাকা ঢাকে · বাক্স টেনে ঘোরান · বিন্দুতে চাপ দিন')}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setResetSignal((value) => value + 1)}
-                className="absolute right-3 top-3 z-30 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-700 bg-stone-900/90 px-3 text-xs font-bold text-stone-200 cursor-pointer hover:border-[#c5a059]/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
-              >
-                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                {t(lang, 'Reset view', 'দৃশ্য রিসেট')}
-              </button>
-              {/* Outline-ish Bangladesh shape (schematic only) */}
-              <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-10 w-full h-full opacity-70" aria-hidden="true">
-                <polygon
-                  points="22,8 38,4 46,14 58,10 72,16 88,20 92,32 84,40 86,54 96,72 90,92 78,104 66,96 58,108 46,100 34,106 24,92 14,84 18,64 10,48 16,30"
-                  fill="rgba(16,60,40,0.35)"
-                  stroke="rgba(52,211,153,0.45)"
-                  strokeWidth="0.7"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              {REGIONS.map((r) => (
-                <span
-                  key={r.id}
-                  aria-hidden="true"
-                  className="absolute z-20 -translate-x-1/2 -translate-y-[190%] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-100/85 pointer-events-none whitespace-nowrap rounded bg-black/35 px-1 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
-                  style={{ left: `${r.x}%`, top: `${r.y}%` }}
-                >
-                  {t(lang, r.en, r.bn)}
-                </span>
-              ))}
-              {spots.map(({ record: r, x, y }) => {
-                const active = r.id === selected.id;
-                return (
-                  <button
-                    key={r.id}
-                    type="button"
-                    aria-pressed={active}
-                    aria-label={`${t(lang, r.officialName, r.nameBn)} — ${regionLabel(r.region) ? t(lang, regionLabel(r.region)!.en, regionLabel(r.region)!.bn) : r.region}`}
-                    title={t(lang, r.officialName, r.nameBn)}
-                    onClick={() => setSelectedId(r.id)}
-                    className="absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
-                    style={{ left: `${x}%`, top: `${y}%`, zIndex: active ? 20 : 10 }}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="radar-spot-ping pointer-events-none absolute left-1/2 top-1/2 h-4 w-4 rounded-full border border-emerald-300/80"
-                      style={{
-                        animationDuration: `${RADAR_SWEEP_PERIOD_SECONDS / sweepSpeed}s`,
-                        animationDelay: `${radarSpotPulseDelaySeconds(x, y, sweepSpeed)}s`,
-                        animationPlayState: sweepPaused || !radarInView ? 'paused' : 'running',
-                      }}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border ${
-                        active
-                          ? 'w-5 h-5 bg-[#c5a059] border-white shadow-[0_0_0_6px_rgba(197,160,89,0.35)]'
-                          : `w-3 h-3 ${SERVICE_DOT[r.service] ?? 'bg-stone-300'} border-stone-950/70 opacity-90`
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
-            <div className="mt-2 flex flex-wrap items-center gap-1.5" role="group" aria-label={t(lang, 'Radar sweep controls', 'রাডার সুইপ নিয়ন্ত্রণ')}>
-              <button
-                type="button"
-                aria-pressed={sweepPaused}
-                onClick={() => setSweepPaused((value) => !value)}
-                className={chip(sweepPaused)}
-              >
-                {sweepPaused ? <Play className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" /> : <Pause className="inline w-3.5 h-3.5 mr-1 -mt-0.5" aria-hidden="true" />}
-                {sweepPaused ? t(lang, 'Resume sweep', 'সুইপ চালু করুন') : t(lang, 'Pause sweep', 'সুইপ থামান')}
-              </button>
-              <span className="text-[11px] font-bold uppercase tracking-wide text-stone-500">{t(lang, 'Sweep', 'সুইপ')}</span>
-              {[0.5, 1, 2].map((speed) => (
-                <button
-                  key={speed}
-                  type="button"
-                  aria-pressed={sweepSpeed === speed}
-                  onClick={() => setSweepSpeed(speed)}
-                  className={chip(sweepSpeed === speed)}
-                >
-                  {speed.toFixed(1)}×
-                </button>
-              ))}
-              <span className="text-[11px] text-stone-500" role="status">
-                {spots.length} {t(lang, 'spots on radar', 'টি বিন্দু রাডারে')}
-              </span>
-            </div>
-            <p className="mt-2 text-[11px] text-stone-500 leading-relaxed">
-              {t(
-                lang,
-                'Schematic radar box — every matching institution is a spot, clustered by broad division/area only, never precise locations. Colours: Army green, Navy blue, Air Force violet, Joint amber.',
-                'নকশাগত রাডার বাক্স — মিল থাকা প্রতিটি প্রতিষ্ঠান একটি বিন্দু, শুধু বিস্তৃত বিভাগ/এলাকা অনুযায়ী গুচ্ছবদ্ধ, কখনো সুনির্দিষ্ট অবস্থান নয়। রঙ: সেনা সবুজ, নৌ নীল, বিমান বেগুনি, যৌথ হলুদ।'
-              )}
-            </p>
-          </div>
-
-          {/* Detail panel */}
-          <div ref={detailRef} className="lg:col-span-2 rounded-2xl border border-stone-800 bg-stone-900/60 p-4 sm:p-5 space-y-3 scroll-mt-24" aria-live="polite">
-            <div className="flex items-start gap-3">
-              <span className="rounded-xl bg-emerald-950 border border-emerald-800/70 p-2 shrink-0">
-                <Landmark className="w-6 h-6 text-[#c5a059]" aria-hidden="true" />
-              </span>
-              <div className="min-w-0">
-                <h3 className="text-lg sm:text-xl font-extrabold text-stone-100 leading-snug">
-                  {t(lang, selected.officialName, selected.nameBn)}
-                </h3>
-                <p className="text-xs text-stone-500">{lang === 'bn' ? selected.officialName : selected.nameBn}</p>
-              </div>
-            </div>
-            <p className="text-sm text-stone-300 leading-relaxed">{t(lang, selected.shortDescription, selected.shortDescriptionBn)}</p>
-            <p className="text-sm text-stone-400 leading-relaxed">{selected.fullDescription}</p>
-            {selected.historicalContext && <p className="text-xs text-stone-500">{selected.historicalContext}</p>}
-            <dl className="grid grid-cols-2 gap-2 text-xs">
-              {[
-                [t(lang, 'Service', 'বাহিনী'), serviceLabel(selected.service) ? t(lang, serviceLabel(selected.service)!.en, serviceLabel(selected.service)!.bn) : selected.service],
-                [t(lang, 'Category', 'বিভাগ'), categoryLabel(selected.category) ? t(lang, categoryLabel(selected.category)!.en, categoryLabel(selected.category)!.bn) : selected.category],
-                [t(lang, 'Broad location', 'বিস্তৃত অবস্থান'), `${regionLabel(selected.region) ? t(lang, regionLabel(selected.region)!.en, regionLabel(selected.region)!.bn) : selected.region}${selected.districtOrBroadArea ? ` · ${selected.districtOrBroadArea}` : ''}`],
-                [t(lang, 'Public access', 'জনপ্রবেশ'), t(lang, ACCESS_LABEL[selected.publicAccessibility].en, ACCESS_LABEL[selected.publicAccessibility].bn)],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-xl bg-stone-950/60 border border-stone-800 px-3 py-2">
-                  <dt className="text-[10px] font-bold uppercase tracking-wide text-stone-500">{k}</dt>
-                  <dd className="mt-0.5 font-semibold text-stone-200 leading-snug">{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="text-xs text-stone-500 leading-relaxed">{selected.accessibilityNotes}</p>
-            <p className="flex items-center gap-1.5 text-[11px] text-emerald-300">
-              <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              {selected.verificationStatus === 'verified'
-                ? t(lang, 'Verified from official source', 'অফিসিয়াল উৎস থেকে যাচাই করা')
-                : t(lang, 'Partially verified — details being confirmed', 'আংশিক যাচাই করা — বিবরণ নিশ্চিত করা হচ্ছে')}
-              {' · '}{selected.lastVerifiedAt}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {selected.officialWebsite && (
-                <a
-                  href={selected.officialWebsite}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 px-3.5 rounded-xl bg-[#c5a059] text-stone-950 text-xs font-extrabold focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                >
-                  {t(lang, 'Official website', 'অফিসিয়াল ওয়েবসাইট')}
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span className="sr-only">({t(lang, 'opens in new tab', 'নতুন ট্যাবে খুলবে')})</span>
-                </a>
-              )}
-              {selected.sourceReferences.map((s) => (
-                <a
-                  key={s.url}
-                  href={s.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-1 px-3.5 rounded-xl bg-stone-900 border border-stone-700 text-xs font-bold text-[#c5a059] underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
-                >
-                  {t(lang, 'Official source', 'অফিসিয়াল উৎস')}: {s.title}
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  <span className="sr-only">({t(lang, 'opens in new tab', 'নতুন ট্যাবে খুলবে')})</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Search + filters */}
-        <div className="space-y-3">
-          <label className="flex items-center gap-2 rounded-2xl border border-stone-700 bg-stone-900 px-3.5 focus-within:ring-2 focus-within:ring-[#c5a059]">
+        {/* Compact search + service filter */}
+        <div className="flex flex-col sm:flex-row gap-2">
+          <label className="flex flex-1 items-center gap-2 rounded-2xl border border-stone-700 bg-stone-900 px-3.5 focus-within:ring-2 focus-within:ring-[#c5a059]">
             <Search className="w-4 h-4 text-stone-400 shrink-0" aria-hidden="true" />
-            <span className="sr-only">{t(lang, 'Search institutions', 'প্রতিষ্ঠান খুঁজুন')}</span>
+            <span className="sr-only">{t(lang, 'Search Top 100 institutions', 'শীর্ষ ১০০ প্রতিষ্ঠান খুঁজুন')}</span>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={t(lang, 'Search name, e.g. BMA, ISSB, জাদুঘর…', 'নাম খুঁজুন, যেমন BMA, ISSB, জাদুঘর…')}
+              placeholder={t(lang, 'Search, e.g. BMA, ISSB, জাদুঘর…', 'খুঁজুন, যেমন BMA, ISSB, জাদুঘর…')}
               className="min-h-11 w-full bg-transparent text-base text-stone-100 placeholder:text-stone-500 focus:outline-none"
             />
           </label>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={t(lang, 'Service filter', 'বাহিনী ফিল্টার')}>
+          <div className="flex gap-1.5 overflow-x-auto pb-1 sm:pb-0" role="group" aria-label={t(lang, 'Service filter', 'বাহিনী ফিল্টার')}>
             {SERVICES.map((s) => (
               <button key={s.id} type="button" aria-pressed={service === s.id} onClick={() => setService(s.id)} className={chip(service === s.id)}>
                 {t(lang, s.en, s.bn)}
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={t(lang, 'Category filter', 'বিভাগ ফিল্টার')}>
-            {CATEGORIES.map((c) => (
-              <button key={c.id} type="button" aria-pressed={category === c.id} onClick={() => setCategory(c.id)} className={chip(category === c.id)}>
-                {t(lang, c.en, c.bn)}
-              </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label={t(lang, 'Broad region filter', 'বিস্তৃত এলাকা ফিল্টার')}>
-            <button type="button" aria-pressed={region === 'all'} onClick={() => setRegion('all')} className={chip(region === 'all')}>
-              {t(lang, 'All regions', 'সব এলাকা')}
-            </button>
-            {REGIONS.map((r) => (
+        </div>
+
+        {query.trim() && (
+          <div className="flex flex-wrap items-center gap-1.5" role="status">
+            <span className="text-xs text-stone-500">
+              {matches.length} {t(lang, 'match in Top 100', 'টি মিল শীর্ষ ১০০-এ')}
+            </span>
+            {matches.slice(0, 8).map((r) => (
               <button
                 key={r.id}
                 type="button"
-                aria-pressed={region === r.id}
-                onClick={() => setRegion(region === r.id ? 'all' : r.id)}
-                className={chip(region === r.id)}
+                onClick={() => select(r.id, true)}
+                className="min-h-11 rounded-full border border-emerald-800 bg-emerald-950 px-3 py-1.5 text-xs font-semibold text-emerald-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
               >
-                <MapPin className="inline w-3 h-3 mr-1 -mt-0.5" aria-hidden="true" />
-                {t(lang, r.en, r.bn)} ({INSTITUTIONS.filter((x) => x.region === r.id).length})
+                {t(lang, r.officialName, r.nameBn)}
               </button>
             ))}
           </div>
-          <p className="text-xs text-stone-500" role="status">
-            {t(lang, `Showing ${Math.min(shown, filtered.length)} of ${filtered.length} matching institutions (${INSTITUTIONS.length} total)`, `${filtered.length}টি মিলের মধ্যে ${Math.min(shown, filtered.length)}টি দেখানো হচ্ছে (মোট ${INSTITUTIONS.length}টি)`)}
-          </p>
-        </div>
-
-        {/* Compact card list */}
-        {filtered.length === 0 ? (
-          <p className="rounded-2xl border border-stone-800 bg-stone-900/70 p-6 text-center text-sm text-stone-400">
-            {t(lang, 'No institution matches. Clear search or filters.', 'কোনো প্রতিষ্ঠান মেলেনি। খোঁজ বা ফিল্টার মুছুন।')}
-          </p>
-        ) : (
-          <>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 list-none p-0 m-0">
-              {filtered.slice(0, shown).map((r) => {
-                const active = r.id === selected.id;
-                return (
-                  <li key={r.id}>
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      aria-expanded={active}
-                      onClick={() => selectFromCard(r.id)}
-                      className={`w-full min-h-11 h-full text-left rounded-2xl border p-3.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] transition-colors ${
-                        active ? 'bg-emerald-950 border-[#c5a059]/80' : 'bg-stone-900/70 border-stone-800 hover:border-emerald-800'
-                      }`}
-                    >
-                      <span className="flex items-start gap-2">
-                        <span aria-hidden="true" className={`mt-1.5 w-2.5 h-2.5 rounded-full shrink-0 ${SERVICE_DOT[r.service] ?? 'bg-stone-300'}`} />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-bold text-stone-100 leading-snug">{t(lang, r.officialName, r.nameBn)}</span>
-                          <span className="mt-0.5 block text-[11px] text-stone-500 leading-snug">
-                            {serviceLabel(r.service) ? t(lang, serviceLabel(r.service)!.en, serviceLabel(r.service)!.bn) : r.service}
-                            {' · '}
-                            {regionLabel(r.region) ? t(lang, regionLabel(r.region)!.en, regionLabel(r.region)!.bn) : r.region}
-                            {' · '}
-                            {t(lang, ACCESS_LABEL[r.publicAccessibility].en, ACCESS_LABEL[r.publicAccessibility].bn)}
-                          </span>
-                          <span className="mt-1 block text-xs text-stone-400 leading-relaxed">{t(lang, r.shortDescription, r.shortDescriptionBn)}</span>
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            {shown < filtered.length && (
-              <button
-                type="button"
-                aria-expanded={false}
-                onClick={() => setShown((s) => s + PAGE)}
-                className="w-full min-h-11 rounded-2xl border border-[#c5a059]/60 bg-stone-900 text-sm font-extrabold text-[#c5a059] cursor-pointer hover:border-[#c5a059] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
-              >
-                {t(lang, `Show more (${filtered.length - shown} remaining)`, `আরও দেখান (বাকি ${filtered.length - shown}টি)`)}
-              </button>
-            )}
-          </>
         )}
 
-        <footer className="rounded-2xl border border-stone-800 bg-stone-900/60 p-4 text-xs text-stone-400 leading-relaxed space-y-1">
-          <p>
-            {t(
-              lang,
-              'Under update: this dataset of publicly documented institutions is incomplete and will be completed. Broad locations only — no coordinates, addresses, layouts or readiness information. ISSB is the official selection board; ISSB Bro is a separate independent preparation resource.',
-              'আপডেট চলছে: প্রকাশ্যে নথিভুক্ত প্রতিষ্ঠানের এই তথ্যভাণ্ডার অসম্পূর্ণ এবং সম্পূর্ণ করা হবে। শুধু বিস্তৃত অবস্থান — কোনো স্থানাঙ্ক, ঠিকানা, বিন্যাস বা প্রস্তুতির তথ্য নেই। ISSB অফিসিয়াল নির্বাচন পর্ষদ; ISSB Bro আলাদা স্বাধীন প্রস্তুতি মাধ্যম।'
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
+          {/* Bangladesh map with image pins */}
+          <div className="lg:col-span-3 space-y-2">
+            <div
+              ref={mapRef}
+              className="radar-panel keep-dark relative w-full aspect-[4/5] max-h-[720px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden"
+              style={{
+                backgroundImage:
+                  'linear-gradient(rgba(52,211,153,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,0.06) 1px, transparent 1px)',
+                backgroundSize: '36px 36px',
+              }}
+              role="group"
+              aria-label={t(lang, 'Bangladesh map, Top 100 infrastructure pins by broad region. Schematic, not precise locations, not live tracking', 'বাংলাদেশ মানচিত্র, বিস্তৃত এলাকা অনুযায়ী শীর্ষ ১০০ অবকাঠামো পিন। নকশাগত, সুনির্দিষ্ট অবস্থান নয়, লাইভ ট্র্যাকিং নয়')}
+            >
+              <div
+                className="absolute inset-0 transition-transform duration-500 ease-out"
+                style={{ transform: `scale(${effectiveZoom})`, transformOrigin: `${zoomAnchor.x}% ${zoomAnchor.y}%` }}
+              >
+                {/* Subtle educational sweep over the map */}
+                <div
+                  aria-hidden="true"
+                  className="gobd-map-sweep pointer-events-none absolute left-1/2 top-[47%] z-[5] aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60"
+                  style={{
+                    background:
+                      'conic-gradient(from 0deg, rgba(52,211,153,0.20) 0deg, rgba(52,211,153,0.05) 42deg, transparent 70deg, transparent 360deg)',
+                    animationPlayState: sweepPaused || !mapInView ? 'paused' : 'running',
+                  }}
+                />
+                {/* Schematic Bangladesh outline */}
+                <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[6] w-full h-full" aria-hidden="true">
+                  <polygon
+                    points="18,10 30,5 40,9 47,16 56,11 66,15 78,17 90,24 93,35 85,42 87,55 94,70 90,88 84,104 76,116 68,104 60,110 50,102 40,108 30,100 20,92 13,80 16,64 9,50 13,34 12,20"
+                    fill="rgba(16,60,40,0.38)"
+                    stroke="rgba(52,211,153,0.55)"
+                    strokeWidth="0.7"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                {REGIONS.map((r) => (
+                  <span
+                    key={r.id}
+                    aria-hidden="true"
+                    className="absolute z-[7] -translate-x-1/2 -translate-y-[210%] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-100/85 pointer-events-none whitespace-nowrap rounded bg-black/35 px-1 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
+                    style={{ left: `${r.x}%`, top: `${r.y}%` }}
+                  >
+                    {t(lang, r.en, r.bn)}
+                  </span>
+                ))}
+                {pins.map(({ record: r, x, y }) => {
+                  const active = r.id === selected.id;
+                  const dim = !matchIds.has(r.id);
+                  const img = INSTITUTION_IMAGES[r.id];
+                  return (
+                    <button
+                      key={r.id}
+                      type="button"
+                      aria-pressed={active}
+                      aria-label={`${t(lang, r.officialName, r.nameBn)} — ${regionLabel(r.region) ? t(lang, regionLabel(r.region)!.en, regionLabel(r.region)!.bn) : r.region}`}
+                      title={t(lang, r.officialName, r.nameBn)}
+                      onClick={() => select(r.id)}
+                      className={`absolute w-8 h-8 -translate-x-1/2 -translate-y-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] rounded-full transition-opacity ${dim ? 'opacity-20 pointer-events-none' : 'opacity-100'}`}
+                      style={{ left: `${x}%`, top: `${y}%`, zIndex: active ? 30 : img ? 15 : 10 }}
+                    >
+                      {active && (
+                        <span className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-[130%] max-w-[170px] truncate whitespace-nowrap rounded-full bg-[#c5a059] px-2.5 py-1 text-[11px] font-extrabold text-stone-950 shadow-lg">
+                          {t(lang, r.officialName, r.nameBn)}
+                        </span>
+                      )}
+                      {img ? (
+                        <span
+                          className={`relative mx-auto block h-6 w-6 overflow-hidden rounded-full ring-2 ${SERVICE_PIN[r.service] ?? 'bg-stone-300'} ${active ? 'ring-[#c5a059] scale-125' : SERVICE_RING[r.service] ?? 'ring-stone-300'} shadow-[0_2px_8px_rgba(0,0,0,0.7)] transition-transform`}
+                        >
+                          <img src={img.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                        </span>
+                      ) : (
+                        <span
+                          aria-hidden="true"
+                          className={`mx-auto mt-2 block rounded-full border border-stone-950/70 ${active ? 'h-4 w-4 bg-[#c5a059] shadow-[0_0_0_6px_rgba(197,160,89,0.35)]' : `h-3 w-3 ${SERVICE_PIN[r.service] ?? 'bg-stone-300'}`}`}
+                        />
+                      )}
+                      <span
+                        aria-hidden="true"
+                        className={`mx-auto block h-0 w-0 border-x-[5px] border-t-[7px] border-x-transparent ${active ? 'border-t-[#c5a059]' : img ? 'border-t-stone-100/90' : 'border-t-stone-400/70'}`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Map controls */}
+              <div className="absolute right-3 top-3 z-40 flex flex-col gap-1.5">
+                <button type="button" aria-label={t(lang, 'Zoom in', 'বড় করুন')} onClick={() => setZoom((z) => Math.min(2.6, +(z + 0.4).toFixed(1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                  <Plus className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button type="button" aria-label={t(lang, 'Zoom out', 'ছোট করুন')} onClick={() => setZoom((z) => Math.max(1, +(z - 0.4).toFixed(1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                  <Minus className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={t(lang, 'Reset map view', 'মানচিত্র রিসেট')}
+                  onClick={() => { setZoom(1); setZoomRegion('all'); }}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+                >
+                  <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+              <button
+                type="button"
+                aria-pressed={sweepPaused}
+                onClick={() => setSweepPaused((v) => !v)}
+                className="absolute left-3 top-3 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-700 bg-black/60 px-3 text-[11px] font-bold uppercase tracking-wide text-emerald-200 backdrop-blur-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+              >
+                {sweepPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
+                {t(lang, 'Educational sweep · Not live tracking', 'শিক্ষামূলক সুইপ · লাইভ ট্র্যাকিং নয়')}
+              </button>
+            </div>
+
+            {/* Region zoom row */}
+            <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label={t(lang, 'Zoom to broad region', 'বিস্তৃত এলাকায় জুম')}>
+              <button type="button" aria-pressed={zoomRegion === 'all'} onClick={() => setZoomRegion('all')} className={chip(zoomRegion === 'all')}>
+                {t(lang, 'Whole Bangladesh', 'সমগ্র বাংলাদেশ')}
+              </button>
+              {REGIONS.map((r) => (
+                <button
+                  key={r.id}
+                  type="button"
+                  aria-pressed={zoomRegion === r.id}
+                  onClick={() => setZoomRegion(zoomRegion === r.id ? 'all' : r.id)}
+                  className={chip(zoomRegion === r.id)}
+                >
+                  <MapPin className="inline w-3 h-3 mr-1 -mt-0.5" aria-hidden="true" />
+                  {t(lang, r.en, r.bn)}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-stone-500 leading-relaxed">
+              {t(
+                lang,
+                'Photo pins use credited free-licence images; colour dots are under update for a proper image. Colours: Army green, Navy blue, Air Force violet, Joint amber.',
+                'ছবির পিনে কৃতিত্বসহ ফ্রি-লাইসেন্স ছবি; রঙিন বিন্দু সঠিক ছবির জন্য আপডেট চলছে। রঙ: সেনা সবুজ, নৌ নীল, বিমান বেগুনি, যৌথ হলুদ।'
+              )}
+            </p>
+          </div>
+
+          {/* Short note beside (laptop) / below (phone) */}
+          <div ref={detailRef} className="lg:col-span-2 overflow-hidden rounded-2xl border border-stone-800 bg-stone-900/60 scroll-mt-24" aria-live="polite">
+            {selectedImage ? (
+              <figure className="relative flex min-h-44 items-center justify-center bg-stone-950/70 sm:min-h-52"><span aria-hidden="true" className="absolute px-6 text-center text-xs text-stone-500">{selectedImage.alt}</span>
+                <img key={selected.id} src={selectedImage.src} alt={selectedImage.alt} loading="lazy" decoding="async" className="h-44 w-full object-cover sm:h-52" onError={(e) => { e.currentTarget.style.opacity = '0'; }} />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-4 pb-2 pt-8 text-[11px] text-stone-200">
+                  {selectedImage.credit}
+                </figcaption>
+              </figure>
+            ) : (
+              <div className="flex h-32 flex-col items-center justify-center gap-2 bg-stone-950/70 px-4 text-center">
+                <Landmark className="w-8 h-8 text-[#c5a059]" aria-hidden="true" />
+                <p className="text-[11px] font-bold text-amber-200">
+                  ⚠ {t(lang, 'Under update — proper image not added yet, will be completed', 'আপডেট চলছে — সঠিক ছবি এখনো যোগ হয়নি, সম্পূর্ণ করা হবে')}
+                </p>
+              </div>
             )}
-          </p>
-          <p>{t(lang, 'Independent educational showcase, not an official source. Verify against official sources.', 'স্বাধীন শিক্ষামূলক শোকেস, অফিসিয়াল উৎস নয়। অফিসিয়াল উৎসে যাচাই করুন।')}</p>
+            <div className="space-y-3 p-4 sm:p-5">
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-wide text-[#c5a059]">
+                  #{selectedRank} · {t(lang, 'Top 100 priority', 'শীর্ষ ১০০ অগ্রাধিকার')}
+                </p>
+                <h3 className="mt-1 text-lg sm:text-xl font-extrabold text-stone-100 leading-snug">
+                  {t(lang, selected.officialName, selected.nameBn)}
+                </h3>
+                <p className="text-xs text-stone-500">{lang === 'bn' ? selected.officialName : selected.nameBn}</p>
+              </div>
+              <p className="text-sm text-stone-300 leading-relaxed">{t(lang, selected.shortDescription, selected.shortDescriptionBn)}</p>
+              <ul className="space-y-1.5 text-xs text-stone-400 leading-relaxed">
+                <li>
+                  <strong className="text-stone-200">{t(lang, 'Service', 'বাহিনী')}:</strong>{' '}
+                  {serviceLabel(selected.service) ? t(lang, serviceLabel(selected.service)!.en, serviceLabel(selected.service)!.bn) : selected.service}
+                  {' · '}
+                  {t(lang, CATEGORY_LABEL[selected.category].en, CATEGORY_LABEL[selected.category].bn)}
+                </li>
+                <li>
+                  <strong className="text-stone-200">{t(lang, 'Broad location', 'বিস্তৃত অবস্থান')}:</strong>{' '}
+                  {regionLabel(selected.region) ? t(lang, regionLabel(selected.region)!.en, regionLabel(selected.region)!.bn) : selected.region}
+                  {selected.districtOrBroadArea ? ` · ${selected.districtOrBroadArea}` : ''}
+                </li>
+                <li>
+                  <strong className="text-stone-200">{t(lang, 'Public access', 'জনপ্রবেশ')}:</strong>{' '}
+                  {t(lang, ACCESS_LABEL[selected.publicAccessibility].en, ACCESS_LABEL[selected.publicAccessibility].bn)}
+                </li>
+                {selected.historicalContext && (
+                  <li>
+                    <strong className="text-stone-200">{t(lang, 'History', 'ইতিহাস')}:</strong> {selected.historicalContext}
+                  </li>
+                )}
+              </ul>
+              <p className="flex items-center gap-1.5 text-[11px] text-emerald-300">
+                <ShieldCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                {selected.verificationStatus === 'verified'
+                  ? t(lang, 'Verified from official source', 'অফিসিয়াল উৎস থেকে যাচাই করা')
+                  : t(lang, 'Partially verified — details being confirmed', 'আংশিক যাচাই করা — বিবরণ নিশ্চিত করা হচ্ছে')}
+                {' · '}{selected.lastVerifiedAt}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {selected.officialWebsite && (
+                  <a
+                    href={selected.officialWebsite}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1 px-3.5 rounded-xl bg-[#c5a059] text-stone-950 text-xs font-extrabold focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    {t(lang, 'Official website', 'অফিসিয়াল ওয়েবসাইট')}
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="sr-only">({t(lang, 'opens in new tab', 'নতুন ট্যাবে খুলবে')})</span>
+                  </a>
+                )}
+                {selected.sourceReferences.slice(0, 1).map((s) => (
+                  <a
+                    key={s.url}
+                    href={s.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-1 px-3.5 rounded-xl bg-stone-900 border border-stone-700 text-xs font-bold text-[#c5a059] underline underline-offset-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
+                  >
+                    {t(lang, 'Source', 'উৎস')}: {s.title}
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    <span className="sr-only">({t(lang, 'opens in new tab', 'নতুন ট্যাবে খুলবে')})</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer className="text-xs text-stone-500 leading-relaxed">
+          {t(
+            lang,
+            'Under update: Top 100 priority infrastructures only on this dashboard map; the full documented dataset will be presented elsewhere. Broad locations only — no coordinates, addresses, layouts or readiness. ISSB is the official selection board; ISSB Bro is a separate independent preparation resource. Independent educational showcase, not an official source.',
+            'আপডেট চলছে: এই ড্যাশবোর্ড মানচিত্রে শুধু শীর্ষ ১০০ অগ্রাধিকার অবকাঠামো; পূর্ণ নথিভুক্ত তথ্যভাণ্ডার অন্যত্র উপস্থাপন করা হবে। শুধু বিস্তৃত অবস্থান — কোনো স্থানাঙ্ক, ঠিকানা, বিন্যাস বা প্রস্তুতির তথ্য নয়। ISSB অফিসিয়াল নির্বাচন পর্ষদ; ISSB Bro আলাদা স্বাধীন প্রস্তুতি মাধ্যম। স্বাধীন শিক্ষামূলক শোকেস, অফিসিয়াল উৎস নয়।'
+          )}
         </footer>
       </section>
     </div>
