@@ -188,6 +188,45 @@ export const InstitutionsExplorerSection: React.FC = () => {
     const scale = 2.3;
     setView(clampView({ scale, tx: 50 - a.x * scale, ty: 50 - a.y * scale }));
   };
+  const viewRef = useRef(view);
+  viewRef.current = view;
+
+  // Zoom stays INSIDE the map section only (owner, 24 Dec): native
+  // non-passive listeners scoped to the map element stop the browser
+  // page-zooming on pinch / Ctrl+wheel / Safari gesture events.
+  // React synthetic handlers are passive in some browsers, so their
+  // preventDefault() cannot stop page zoom. Nothing outside the map
+  // element is affected — the rest of the website never zooms.
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const onWheelNative = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * 100;
+      const cy = ((e.clientY - rect.top) / rect.height) * 100;
+      zoomAt(viewRef.current.scale * (e.deltaY < 0 ? 1.15 : 0.87), cx, cy);
+    };
+    const onTouchMoveNative = (e: TouchEvent) => {
+      if (e.touches.length > 1) e.preventDefault();
+    };
+    const onGestureNative = (e: Event) => e.preventDefault();
+    el.addEventListener('wheel', onWheelNative, { passive: false });
+    el.addEventListener('touchmove', onTouchMoveNative, { passive: false });
+    el.addEventListener('gesturestart', onGestureNative);
+    el.addEventListener('gesturechange', onGestureNative);
+    el.addEventListener('gestureend', onGestureNative);
+    return () => {
+      el.removeEventListener('wheel', onWheelNative);
+      el.removeEventListener('touchmove', onTouchMoveNative);
+      el.removeEventListener('gesturestart', onGestureNative);
+      el.removeEventListener('gesturechange', onGestureNative);
+      el.removeEventListener('gestureend', onGestureNative);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const pinScale = (detailLevel === 0 ? 0.72 : 1) / Math.sqrt(view.scale);
   const regionCounts = useMemo(() => {
     const m = new Map<string, number>();
@@ -311,7 +350,6 @@ export const InstitutionsExplorerSection: React.FC = () => {
               onPointerMove={onPointerMove}
               onPointerUp={endPointer}
               onPointerCancel={endPointer}
-              onWheel={(e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomAt(view.scale * (e.deltaY < 0 ? 1.15 : 0.87)); } }}
               className="radar-panel keep-dark relative w-full aspect-[100/138] max-h-[760px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing"
               style={{
                 backgroundImage:
