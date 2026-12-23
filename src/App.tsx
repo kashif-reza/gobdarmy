@@ -9,6 +9,7 @@ import { ShowcaseProvider, useShowcase } from './context/ShowcaseContext';
 import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { ToastContainer } from './components/ToastContainer';
+import { ProfilePopup } from './components/ProfilePopup';
 
 // Modals
 
@@ -220,6 +221,9 @@ const MainContent: React.FC = () => {
 
       {/* 3D Army Guide Commander Virtual Assistant */}
       <Suspense fallback={null}><VirtualGuidePanel /></Suspense>
+
+      {/* Visitor profile pop-up: no login, localStorage only (23 Dec 2026) */}
+      <ProfilePopup />
 
       {/* Floating Notifications */}
       <ToastContainer />
