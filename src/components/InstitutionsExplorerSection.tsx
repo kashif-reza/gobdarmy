@@ -257,8 +257,8 @@ export const InstitutionsExplorerSection: React.FC = () => {
           <p className="text-sm text-stone-400 max-w-3xl leading-relaxed">
             {t(
               lang,
-              'Tap any pin on the Bangladesh map for a short note. Pins are clustered by broad division/area only — schematic, not precise locations, not live tracking.',
-              'বাংলাদেশ মানচিত্রের যেকোনো পিনে চাপ দিন ছোট নোটের জন্য। পিন শুধু বিস্তৃত বিভাগ/এলাকা অনুযায়ী — নকশাগত, সুনির্দিষ্ট অবস্থান নয়, লাইভ ট্র্যাকিং নয়।'
+              'Tap a pin for a short note. Zoom in — more detail appears. Broad areas only, not precise locations.',
+              'পিনে চাপ দিন ছোট নোটের জন্য। জুম করুন — আরও বিবরণ আসবে। শুধু বিস্তৃত এলাকা, সুনির্দিষ্ট অবস্থান নয়।'
             )}
           </p>
         </header>
@@ -328,7 +328,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                 {/* Subtle educational sweep over the map */}
                 <div
                   aria-hidden="true"
-                  className="gobd-map-sweep pointer-events-none absolute left-1/2 top-[47%] z-[5] aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60"
+                  className="gobd-map-sweep pointer-events-none absolute left-1/2 top-[47%] z-[5] aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25"
                   style={{
                     background:
                       'conic-gradient(from 0deg, rgba(52,211,153,0.20) 0deg, rgba(52,211,153,0.05) 42deg, transparent 70deg, transparent 360deg)',
@@ -353,7 +353,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                   <span
                     key={r.id}
                     aria-hidden="true"
-                    className="absolute z-[25] font-bold uppercase tracking-wide text-emerald-100/90 pointer-events-none whitespace-nowrap rounded-full bg-black/45 px-1.5 py-0.5 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
+                    className="absolute z-[25] font-bold uppercase tracking-wide text-emerald-100/90 pointer-events-none whitespace-nowrap rounded-full px-1.5 py-0.5 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
                     style={{ left: `${r.x}%`, top: `${r.y}%`, fontSize: `${(detailLevel === 0 ? 10 : 12) * pinScale}px`, transform: 'translate(-50%,-330%)' }}
                   >
                     {t(lang, r.en, r.bn)}{detailLevel === 0 && r.id !== 'nationwide-online' ? ` · ${regionCounts.get(r.id) ?? 0}` : ''}
@@ -420,9 +420,11 @@ export const InstitutionsExplorerSection: React.FC = () => {
               <span aria-hidden="true" className="absolute bottom-3 right-3 z-40 rounded-lg bg-black/60 px-2 py-1 text-[11px] font-bold text-emerald-100">
                 {Math.round(view.scale * 100)}%
               </span>
-              <span className="absolute bottom-3 left-3 z-40 rounded-lg bg-black/60 px-2 py-1 text-[11px] font-semibold text-stone-200">
-                {t(lang, 'Drag to move · Pinch or + to zoom — more detail appears', 'টেনে সরান · পিঞ্চ বা + দিয়ে জুম — আরও বিবরণ আসবে')}
-              </span>
+              {view.scale === 1 && (
+                <span className="absolute bottom-3 left-3 z-40 rounded-lg bg-black/55 px-2 py-1 text-[11px] font-semibold text-stone-200">
+                  {t(lang, 'Pinch or + to zoom', 'পিঞ্চ বা + দিয়ে জুম')}
+                </span>
+              )}
               <button
                 type="button"
                 aria-pressed={sweepPaused}
@@ -430,7 +432,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                 className="absolute left-3 top-3 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-700 bg-black/60 px-3 text-[11px] font-bold uppercase tracking-wide text-emerald-200 backdrop-blur-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
               >
                 {sweepPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
-                {t(lang, 'Educational sweep · Not live tracking', 'শিক্ষামূলক সুইপ · লাইভ ট্র্যাকিং নয়')}
+                {t(lang, 'Not live tracking', 'লাইভ ট্র্যাকিং নয়')}
               </button>
             </div>
 
