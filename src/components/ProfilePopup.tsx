@@ -173,13 +173,13 @@ export const ProfilePopup: React.FC = () => {
                   {t(lang, `Step ${step + 1} of 3 · No login`, `ধাপ ${step + 1} / ৩ · লগইন নেই`)}
                 </p>
                 <h2 className="mt-1 pr-12 text-xl font-bold">
-                  {t(lang, 'Tell us a little — get advice for your situation', 'একটু বলুন — আপনার অবস্থা অনুযায়ী পরামর্শ পান')}
+                  {t(lang, 'Quick profile — personal advice', 'ছোট প্রোফাইল — ব্যক্তিগত পরামর্শ')}
                 </h2>
                 <p className="mt-2 flex items-start gap-2 text-sm text-stone-400">
                   <ShieldCheck size={18} className="mt-0.5 shrink-0 text-emerald-400" aria-hidden />
                   {t(lang,
-                    'Your data — including your date of birth — stays on your phone (browser storage only). No login, no account, nothing is sent to a server. Edit or delete it anytime.',
-                    'আপনার তথ্য — জন্মতারিখসহ — আপনার ফোনেই থাকে (শুধু ব্রাউজার স্টোরেজ)। লগইন নেই, অ্যাকাউন্ট নেই, সার্ভারে কিছু পাঠানো হয় না। যেকোনো সময় বদলাতে বা মুছতে পারবেন।')}
+                    'Optional — no info is needed to use this site. Answers stay on your phone. No login.',
+                    'ঐচ্ছিক — সাইট ব্যবহারে কোনো তথ্য লাগবে না। উত্তর আপনার ফোনেই থাকে। লগইন নেই।')}
                 </p>
                 <div className="mt-3 flex gap-1.5" aria-hidden>
                   {[0, 1, 2].map((i) => (
@@ -199,7 +199,7 @@ export const ProfilePopup: React.FC = () => {
                 </div>
                 <fieldset>
                   <legend className={labelCls}>
-                    {t(lang, 'Date of birth — so your exact age can be identified', 'জন্মতারিখ — যাতে আপনার সঠিক বয়স জানা যায়')}
+                    {t(lang, 'Date of birth (exact age)', 'জন্মতারিখ (সঠিক বয়স)')}
                   </legend>
                   {legacyAge !== undefined && (
                     <p className="mb-2 rounded-xl border border-amber-900/70 bg-amber-950/40 px-3 py-2 text-sm text-amber-200">
@@ -310,9 +310,10 @@ export const ProfilePopup: React.FC = () => {
 
             {step < 3 && (
               <div className="mt-6 flex items-center justify-between gap-3">
-                <button className="min-h-11 px-3 text-sm font-semibold text-stone-400 cursor-pointer"
+                <button className="flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-600 px-4 py-2 text-sm font-bold text-stone-200 cursor-pointer"
                   onClick={() => (step === 0 ? close(true) : setStep((step - 1) as Step))}>
-                  {step === 0 ? t(lang, 'Not now', 'এখন নয়') : t(lang, 'Back', 'পেছনে')}
+                  <Compass size={16} aria-hidden />
+                  {step === 0 ? t(lang, 'Skip — explore the site', 'বাদ দিন — সাইট দেখুন') : t(lang, 'Back', 'পেছনে')}
                 </button>
                 <button
                   className="min-h-11 rounded-xl bg-[#c5a059] px-6 py-2 text-sm font-bold text-[#171207] disabled:opacity-40 cursor-pointer"
@@ -327,7 +328,7 @@ export const ProfilePopup: React.FC = () => {
             {step === 3 && profile && (
               <div>
                 <p className="text-xs font-bold uppercase tracking-widest text-[#c5a059]">
-                  {t(lang, 'Your personal advice · saved on this phone only', 'আপনার ব্যক্তিগত পরামর্শ · শুধু এই ফোনে সংরক্ষিত')}
+                  {t(lang, 'Your advice · on this phone only', 'আপনার পরামর্শ · শুধু এই ফোনে')}
                 </p>
                 <h2 className="mt-1 pr-12 text-xl font-bold">
                   {t(lang, `Assalamu alaikum, ${profile.name}`, `আসসালামু আলাইকুম, ${profile.name}`)}
@@ -336,14 +337,14 @@ export const ProfilePopup: React.FC = () => {
                 {profileAge && profile.dob ? (
                   <p className="mt-3 rounded-xl border border-[#c5a059]/40 bg-[#c5a059]/10 px-3 py-2 text-sm text-stone-200">
                     {t(lang,
-                      `Your exact age today (${formatDateParts(today, 'en')}, Dhaka): ${formatExactAge(profileAge, 'en')} — born ${formatDateParts(parseDob(profile.dob)!, 'en')}. Age fit below uses this exact age against each pathway's stated age rule.`,
-                      `আজ (${formatDateParts(today, 'bn')}, ঢাকা) আপনার সঠিক বয়স: ${formatExactAge(profileAge, 'bn')} — জন্ম ${formatDateParts(parseDob(profile.dob)!, 'bn')}। নিচের বয়স-মিল এই সঠিক বয়স দিয়েই প্রতিটি পথের উল্লিখিত বয়সের নিয়মের সঙ্গে মেলানো হয়েছে।`)}
+                      `Exact age today: ${formatExactAge(profileAge, 'en')}.`,
+                      `আজ সঠিক বয়স: ${formatExactAge(profileAge, 'bn')}।`)}
                   </p>
                 ) : (
                   <div className="mt-3 rounded-xl border border-amber-900/70 bg-amber-950/40 px-3 py-2 text-sm text-amber-200">
                     <p>{t(lang,
-                      'Your saved profile has no date of birth yet, so exact age fit cannot be identified. Complete it to see how your exact age compares with each stated age rule.',
-                      'আপনার সংরক্ষিত প্রোফাইলে এখনো জন্মতারিখ নেই, তাই সঠিক বয়সের মিল জানা যাচ্ছে না। সম্পূর্ণ করুন, তাহলে প্রতিটি উল্লিখিত বয়সের নিয়মের সঙ্গে আপনার সঠিক বয়স মেলানো যাবে।')}</p>
+                      'Add date of birth to see exact age fit.',
+                      'সঠিক বয়সের মিল দেখতে জন্মতারিখ যোগ করুন।')}</p>
                     <button className="mt-2 min-h-11 rounded-xl bg-[#c5a059] px-4 py-2 text-sm font-bold text-[#171207] cursor-pointer"
                       onClick={() => { populateDraft(profile); setStep(0); }}>
                       {t(lang, 'Add my date of birth', 'আমার জন্মতারিখ যোগ করুন')}
@@ -351,14 +352,14 @@ export const ProfilePopup: React.FC = () => {
                   </div>
                 )}
 
-                {notes.map((n, i) => (
+                {notes.slice(0, 1).map((n, i) => (
                   <p key={i} className="mt-3 rounded-xl border border-stone-800 bg-stone-900/50 px-3 py-2 text-sm text-stone-300">
                     {t(lang, n.en, n.bn)}
                   </p>
                 ))}
 
                 <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-stone-300">
-                  {t(lang, 'Pathways for your dream — honest status', 'আপনার স্বপ্নের পথ — সৎ অবস্থা')}
+                  {t(lang, 'Your pathways', 'আপনার পথ')}
                 </h3>
                 <ul className="mt-2 space-y-2">
                   {matched.map((c) => (
@@ -370,14 +371,11 @@ export const ProfilePopup: React.FC = () => {
                         </span>
                       </div>
                       {c.circularLabel && <p className="mt-1 text-xs text-stone-400">{c.circularLabel}</p>}
-                      <p className="mt-1 text-xs text-stone-500">
-                        {t(lang, 'Eligibility (from site record): ', 'যোগ্যতা (সাইটের রেকর্ড থেকে): ')}{c.eligibilityEducation[0]}
-                      </p>
                       <AgeFitBlock lang={lang} fit={ageFit(profile, c, today)} today={today}
                         source={c.source} lastVerified={c.lastVerified} />
                       <a href={c.officialPortalUrl} target="_blank" rel="noopener noreferrer"
                         className="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#e8cf9a]">
-                        {t(lang, 'Official portal — watch this circular', 'অফিসিয়াল পোর্টাল — এই বিজ্ঞপ্তিতে নজর রাখুন')}
+                        {t(lang, 'Official portal', 'অফিসিয়াল পোর্টাল')}
                         <ExternalLink size={14} aria-hidden />
                       </a>
                     </li>
@@ -390,12 +388,12 @@ export const ProfilePopup: React.FC = () => {
                 </ul>
                 <p className="mt-2 text-xs text-stone-500">
                   {t(lang,
-                    'Open application windows re-checked 23 Dec 2026 (BNA Officer Cadet to 7 Jan 2027, 96 BAFA to 6 Apr 2027, Sainik to 31 Jan 2027). Exact age/GPA/height rules change per circular — the official circular is the final authority, not this advice.',
-                    'খোলা আবেদনের সময় ২৩ ডিসেম্বর ২০২৬ আবার যাচাই করা (BNA অফিসার ক্যাডেট ৭ জানুয়ারি ২০২৭, 96 BAFA ৬ এপ্রিল ২০২৭, সৈনিক ৩১ জানুয়ারি ২০২৭ পর্যন্ত)। সঠিক বয়স/GPA/উচ্চতার নিয়ম বিজ্ঞপ্তি অনুযায়ী বদলায় — অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত, এই পরামর্শ নয়।')}
+                    'Status re-checked 23 Dec 2026. Official circular is final.',
+                    'অবস্থা ২৩ ডিসেম্বর ২০২৬ যাচাই করা। অফিসিয়াল বিজ্ঞপ্তিই চূড়ান্ত।')}
                 </p>
 
                 <h3 className="mt-4 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-stone-300">
-                  <Compass size={16} aria-hidden /> {t(lang, 'Recommended next steps', 'প্রস্তাবিত পরের ধাপ')}
+                  <Compass size={16} aria-hidden /> {t(lang, 'Next steps', 'পরের ধাপ')}
                 </h3>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <button className={chip(false)} onClick={() => { close(false); setActiveView('careers'); }}>
@@ -483,9 +481,9 @@ function dobErrorText(lang: 'en' | 'bn', reason: 'incomplete' | 'invalid-date' |
 }
 
 /**
- * Per-pathway age fit. Only an explicit as-of date in the site record can
- * produce within/below/above; every other case says "cannot confirm"
- * plainly and points to the official circular. Never an eligibility verdict.
+ * Per-pathway age fit — one short line. Only an explicit as-of date in
+ * the site record can produce within/below/above; otherwise the honest
+ * answer is "cannot confirm — check circular". Never a verdict.
  */
 function AgeFitBlock({ lang, fit, today, source, lastVerified }: {
   lang: 'en' | 'bn';
@@ -501,76 +499,34 @@ function AgeFitBlock({ lang, fit, today, source, lastVerified }: {
     : fit.status === 'above' ? 'bg-red-900/70 text-red-200'
     : 'bg-amber-900/70 text-amber-200';
   const badge =
-    fit.status === 'within' ? t(lang, 'Age: within stated range', 'বয়স: উল্লিখিত সীমার মধ্যে')
-    : fit.status === 'below' ? t(lang, 'Age: below stated minimum', 'বয়স: উল্লিখিত সর্বনিম্নের নিচে')
-    : fit.status === 'above' ? t(lang, 'Age: above stated maximum', 'বয়স: উল্লিখিত সর্বোচ্চের উপরে')
-    : t(lang, 'Age: cannot confirm — check circular', 'বয়স: নিশ্চিত করা যাচ্ছে না — বিজ্ঞপ্তি দেখুন');
-
+    fit.status === 'within' ? t(lang, 'Age ✓ within range', 'বয়স ✓ সীমার মধ্যে')
+    : fit.status === 'below' ? t(lang, 'Age: below minimum', 'বয়স: সর্বনিম্নের নিচে')
+    : fit.status === 'above' ? t(lang, 'Age: above maximum', 'বয়স: সর্বোচ্চের উপরে')
+    : t(lang, 'Age: check circular', 'বয়স: বিজ্ঞপ্তি দেখুন');
   const num = (n: number) => (lang === 'bn' ? bnDigits(n) : String(n));
   const range = rule
     ? rule.minYears !== undefined && rule.maxYears !== undefined
-      ? t(lang, `${rule.minYears}–${rule.maxYears} years`, `${num(rule.minYears)}–${num(rule.maxYears)} বছর`)
-      : rule.maxYears !== undefined
-        ? t(lang, `maximum ${rule.maxYears} years`, `সর্বোচ্চ ${num(rule.maxYears)} বছর`)
-        : t(lang, `minimum ${rule.minYears} years`, `সর্বনিম্ন ${num(rule.minYears ?? 0)} বছর`)
+      ? `${num(rule.minYears)}–${num(rule.maxYears)}`
+      : rule.maxYears !== undefined ? `≤${num(rule.maxYears)}` : `≥${num(rule.minYears ?? 0)}`
     : null;
-
-  const lines: string[] = [];
-  if (!rule) {
-    lines.push(t(lang,
-      'No age figure is stated in this site record — the exact age rule is only in the official circular.',
-      'এই সাইটের রেকর্ডে বয়সের কোনো সংখ্যা উল্লেখ নেই — সঠিক বয়সের নিয়ম শুধু অফিসিয়াল বিজ্ঞপ্তিতেই আছে।'));
-  } else if (rule.basis === 'explicit-date' && rule.asOf) {
-    lines.push(t(lang,
-      `Stated age rule: ${range} as of ${formatDateParts(rule.asOf, 'en')}${rule.note ? ` (${rule.note})` : ''}.`,
-      `উল্লিখিত বয়সের নিয়ম: ${formatDateParts(rule.asOf, 'bn')} তারিখে ${range}${rule.note ? ` (${rule.note})` : ''}।`));
-    if (fit.ageAtAsOf) {
-      lines.push(t(lang,
-        `Your exact age on that date: ${formatExactAge(fit.ageAtAsOf, 'en')}.`,
-        `ওই তারিখে আপনার সঠিক বয়স: ${formatExactAge(fit.ageAtAsOf, 'bn')}।`));
-    }
-    if (fit.status === 'below' && fit.reachesMinOn) {
-      lines.push(t(lang,
-        `You reach the stated minimum on ${formatDateParts(fit.reachesMinOn, 'en')}.`,
-        `উল্লিখিত সর্বনিম্ন বয়সে পৌঁছাবেন ${formatDateParts(fit.reachesMinOn, 'bn')} তারিখে।`));
-    }
-    if (fit.reason === 'max-boundary-wording') {
-      lines.push(t(lang,
-        'Your completed years equal the stated maximum but your exact age is past it — circulars word this boundary differently, so check the official circular wording.',
-        'আপনার পূর্ণ বছর উল্লিখিত সর্বোচ্চের সমান, কিন্তু সঠিক বয়স তার বেশি — বিজ্ঞপ্তিতে এই সীমার ভাষা ভিন্ন হতে পারে, তাই অফিসিয়াল বিজ্ঞপ্তির ভাষা দেখুন।'));
-    }
-  } else {
-    const basisText =
-      rule.basis === 'entry-date-unknown'
-        ? t(lang, 'at date of entry — that date is not in the site record', 'প্রবেশের তারিখে — সেই তারিখ সাইটের রেকর্ডে নেই')
-        : rule.basis === 'typically'
-          ? t(lang, '“typically”, on date of enrollment — not a fixed rule', '“সাধারণত”, তালিকাভুক্তির তারিখে — নির্দিষ্ট নিয়ম নয়')
-          : t(lang, 'with no as-of date in the site record', 'সাইটের রেকর্ডে কোনো হিসাবের তারিখ ছাড়া');
-    lines.push(t(lang,
-      `Stated age rule: ${range} ${basisText}${rule.note ? ` (${rule.note})` : ''}. So a fit cannot be confirmed from today alone — check the official circular.`,
-      `উল্লিখিত বয়সের নিয়ম: ${range}, ${basisText}${rule.note ? ` (${rule.note})` : ''}। তাই শুধু আজকের বয়স দিয়ে মিল নিশ্চিত করা যায় না — অফিসিয়াল বিজ্ঞপ্তি দেখুন।`));
-  }
-  if (fit.ageToday) {
-    lines.push(t(lang,
-      `Your exact age today (${formatDateParts(today, 'en')}, Dhaka): ${formatExactAge(fit.ageToday, 'en')}.`,
-      `আজ (${formatDateParts(today, 'bn')}, ঢাকা) আপনার সঠিক বয়স: ${formatExactAge(fit.ageToday, 'bn')}।`));
-  } else if (fit.reason === 'no-dob') {
-    lines.push(t(lang,
-      'Add your date of birth (Edit profile) to identify your exact age against this rule.',
-      'এই নিয়মের সঙ্গে সঠিক বয়স মেলাতে জন্মতারিখ যোগ করুন (প্রোফাইল বদলান)।'));
-  }
-
+  const line = !rule
+    ? t(lang, 'No age figure in site record.', 'সাইটের রেকর্ডে বয়সের সংখ্যা নেই।')
+    : rule.basis === 'explicit-date' && rule.asOf && fit.ageAtAsOf
+      ? t(lang,
+          `Rule ${range} yrs on ${formatDateParts(rule.asOf, 'en')} · you: ${formatExactAge(fit.ageAtAsOf, 'en')}${fit.status === 'below' && fit.reachesMinOn ? ` · reach minimum ${formatDateParts(fit.reachesMinOn, 'en')}` : ''}`,
+          `নিয়ম ${range} বছর, ${formatDateParts(rule.asOf, 'bn')} · আপনি: ${formatExactAge(fit.ageAtAsOf, 'bn')}${fit.status === 'below' && fit.reachesMinOn ? ` · সর্বনিম্নে পৌঁছাবেন ${formatDateParts(fit.reachesMinOn, 'bn')}` : ''}`)
+      : t(lang,
+          `Rule ${range} yrs — no fixed date in record, so cannot confirm today.`,
+          `নিয়ম ${range} বছর — রেকর্ডে নির্দিষ্ট তারিখ নেই, আজ নিশ্চিত করা যাচ্ছে না।`);
+  void today;
   return (
-    <div className="mt-2 rounded-lg border border-stone-800 bg-stone-950/50 px-2.5 py-2">
+    <div className="mt-2 flex flex-wrap items-center gap-2">
       <span className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${badgeCls}`}>{badge}</span>
-      {lines.map((line, i) => (
-        <p key={i} className="mt-1 text-xs text-stone-400">{line}</p>
-      ))}
+      <span className="text-xs text-stone-400">{line}</span>
       {(source || lastVerified) && (
-        <p className="mt-1 text-[11px] text-stone-500">
-          {t(lang, 'Age rule source: ', 'বয়সের নিয়মের উৎস: ')}{source}
-          {lastVerified ? t(lang, ` · last verified ${lastVerified}`, ` · শেষ যাচাই ${bnDigits(lastVerified)}`) : ''}
-        </p>
+        <span className="text-[11px] text-stone-600">
+          {source}{lastVerified ? ` · ${lang === 'bn' ? bnDigits(lastVerified) : lastVerified}` : ''}
+        </span>
       )}
     </div>
   );

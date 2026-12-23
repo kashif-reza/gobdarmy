@@ -121,14 +121,14 @@ export function situationNotes(profile: VisitorProfile, today: DateParts = today
   const notes: { en: string; bn: string }[] = [];
   if (profile.dreamPath === 'officer' && profile.education === 'ssc') {
     notes.push({
-      en: 'Officer cadet pathways on this site list HSC / A-Level in their eligibility — finishing HSC strongly is your next step. Exact GPA and subject rules are in each official circular.',
-      bn: 'এই সাইটের অফিসার ক্যাডেট পথগুলোতে যোগ্যতা হিসেবে HSC / A-Level আছে — ভালোভাবে HSC শেষ করাই আপনার পরের ধাপ। সঠিক GPA ও বিষয়ের নিয়ম প্রতিটি অফিসিয়াল বিজ্ঞপ্তিতে থাকে।',
+      en: 'Next step: finish HSC strongly — officer cadet paths list HSC / A-Level.',
+      bn: 'পরের ধাপ: ভালোভাবে HSC শেষ করুন — অফিসার ক্যাডেট পথে HSC / A-Level লাগে।',
     });
   }
   if (profile.dreamPath === 'officer' && profile.education === 'degree') {
     notes.push({
-      en: 'With a degree, also look at Direct Entry / Short Service specialist pathways — they open by batch, so watch the official portal.',
-      bn: 'ডিগ্রি থাকলে Direct Entry / Short Service বিশেষজ্ঞ পথগুলোও দেখুন — ব্যাচ অনুযায়ী খোলে, তাই অফিসিয়াল পোর্টালে নজর রাখুন।',
+      en: 'Degree? Also watch Direct Entry / Short Service batches.',
+      bn: 'ডিগ্রি থাকলে Direct Entry / Short Service ব্যাচেও নজর রাখুন।',
     });
   }
   const exactYears = profile.dob ? exactAge(profile.dob, today)?.years : undefined;
@@ -141,14 +141,14 @@ export function situationNotes(profile: VisitorProfile, today: DateParts = today
   }
   if (knownYears !== undefined && knownYears < 16) {
     notes.push({
-      en: 'You are early — use this time to learn the forces, keep studies strong and build fitness gradually. Age limits are fixed in each circular.',
-      bn: 'আপনি এখনো আগেভাগে আছেন — এই সময়ে বাহিনীগুলোকে জানুন, পড়াশোনা শক্ত রাখুন, ধীরে ধীরে ফিটনেস গড়ুন। বয়সসীমা প্রতিটি বিজ্ঞপ্তিতে নির্ধারিত থাকে।',
+      en: 'You are early — studies + fitness first.',
+      bn: 'আপনি আগেভাগে আছেন — পড়াশোনা + ফিটনেস আগে।',
     });
   }
   if (profile.heightCm === undefined && profile.weightKg === undefined) {
     notes.push({
-      en: 'Height/weight standards differ by pathway and circular — they are shown on each career card; measure yourself before applying.',
-      bn: 'উচ্চতা/ওজনের মান পথ ও বিজ্ঞপ্তি অনুযায়ী আলাদা — প্রতিটি ক্যারিয়ার কার্ডে দেওয়া আছে; আবেদনের আগে নিজে মেপে নিন।',
+      en: 'Measure height/weight before applying — standards vary by circular.',
+      bn: 'আবেদনের আগে উচ্চতা/ওজন মেপে নিন — মান বিজ্ঞপ্তি অনুযায়ী আলাদা।',
     });
   }
   return notes;
