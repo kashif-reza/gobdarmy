@@ -3,6 +3,7 @@ import { Search, MapPin, ExternalLink, ShieldCheck, Landmark, Pause, Play, Plus,
 import { useLang, t } from '../utils/i18n';
 import { type InstitutionRecord, type InstitutionService, type BroadRegion } from '../data/institutionsData';
 import { TOP100_INSTITUTIONS, INSTITUTION_IMAGES } from '../data/institutionsTop100';
+import { DIVISION_SHAPES, BANGLADESH_VIEWBOX } from '../data/bangladeshMap';
 
 /**
  * Top 100 Bangladesh Armed Forces infrastructure map (owner design,
@@ -33,15 +34,15 @@ const CATEGORY_LABEL: Record<InstitutionRecord['category'], { en: string; bn: st
 
 /** Schematic anchors (% of map) — broad division position only. */
 const REGIONS: { id: BroadRegion; en: string; bn: string; x: number; y: number }[] = [
-  { id: 'rangpur', en: 'Rangpur', bn: 'রংপুর', x: 24, y: 15 },
-  { id: 'rajshahi', en: 'Rajshahi', bn: 'রাজশাহী', x: 23, y: 36 },
-  { id: 'mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ', x: 57, y: 22 },
-  { id: 'sylhet', en: 'Sylhet', bn: 'সিলেট', x: 81, y: 28 },
-  { id: 'dhaka', en: 'Dhaka', bn: 'ঢাকা', x: 50, y: 47 },
-  { id: 'khulna', en: 'Khulna', bn: 'খুলনা', x: 27, y: 66 },
-  { id: 'barishal', en: 'Barishal', bn: 'বরিশাল', x: 50, y: 73 },
-  { id: 'chattogram', en: 'Chattogram', bn: 'চট্টগ্রাম', x: 79, y: 65 },
-  { id: 'nationwide-online', en: 'Online', bn: 'অনলাইন', x: 50, y: 90 },
+  { id: 'rangpur', en: 'Rangpur', bn: 'রংপুর', x: 23, y: 13 },
+  { id: 'rajshahi', en: 'Rajshahi', bn: 'রাজশাহী', x: 22, y: 34 },
+  { id: 'mymensingh', en: 'Mymensingh', bn: 'ময়মনসিংহ', x: 51, y: 32 },
+  { id: 'sylhet', en: 'Sylhet', bn: 'সিলেট', x: 76, y: 34 },
+  { id: 'dhaka', en: 'Dhaka', bn: 'ঢাকা', x: 48, y: 46 },
+  { id: 'khulna', en: 'Khulna', bn: 'খুলনা', x: 29, y: 63 },
+  { id: 'barishal', en: 'Barishal', bn: 'বরিশাল', x: 52, y: 72 },
+  { id: 'chattogram', en: 'Chattogram', bn: 'চট্টগ্রাম', x: 77, y: 65 },
+  { id: 'nationwide-online', en: 'Online', bn: 'অনলাইন', x: 50, y: 95 },
 ];
 
 const ACCESS_LABEL: Record<InstitutionRecord['publicAccessibility'], { en: string; bn: string }> = {
@@ -78,7 +79,13 @@ export const InstitutionsExplorerSection: React.FC = () => {
   const [service, setService] = useState<InstitutionService | 'all'>('all');
   const [selectedId, setSelectedId] = useState<string>('issb');
   const [zoomRegion, setZoomRegion] = useState<BroadRegion | 'all'>('all');
-  const [zoom, setZoom] = useState(1);
+  // Map viewport: scale + pan offset (% of map box). Zoom reveals
+  // more detail (division labels -> pin names); pan by drag, pinch
+  // or buttons. Broad-region schematic pins only, never precise.
+  const [view, setView] = useState({ scale: 1, tx: 0, ty: 0 });
+  const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const gesture = useRef<{ dist: number; scale: number; moved: boolean } | null>(null);
+  const suppressClickUntil = useRef(0);
   const detailRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const [mapInView, setMapInView] = useState(true);
@@ -116,7 +123,9 @@ export const InstitutionsExplorerSection: React.FC = () => {
   const regionLabel = (id: BroadRegion) => REGIONS.find((x) => x.id === id);
   const serviceLabel = (id: string) => SERVICES.find((s) => s.id === id);
 
-  /** Deterministic cluster offsets around each broad-region anchor. */
+  const spread = 1 + (view.scale - 1) * 0.45;
+  const detailLevel = view.scale >= 2.1 ? 2 : view.scale >= 1.45 ? 1 : 0;
+  /** Deterministic cluster offsets around each broad-region anchor; spread widens as you zoom so clusters expand. */
   const pins = useMemo(() => {
     const perRegion = new Map<string, number>();
     return TOP100_INSTITUTIONS.map((r) => {
@@ -124,14 +133,33 @@ export const InstitutionsExplorerSection: React.FC = () => {
       perRegion.set(r.region, i + 1);
       const anchor = REGIONS.find((x) => x.id === r.region) ?? REGIONS[4];
       const angle = i * 2.39996; // golden angle spread
-      const radius = i === 0 ? 0 : Math.min(13, 2.3 * Math.sqrt(i));
+      const radius = i === 0 ? 0 : Math.min(13, 1.95 * Math.sqrt(i)) * spread;
       return {
         record: r,
         x: Math.min(95, Math.max(5, anchor.x + Math.cos(angle) * radius)),
         y: Math.min(96, Math.max(4, anchor.y + Math.sin(angle) * radius * 0.9)),
       };
     });
-  }, []);
+  }, [spread]);
+
+  // At deep zoom, name labels appear — greedily, only where they do
+  // not collide on screen, highest priority first.
+  const labelIds = useMemo(() => {
+    if (detailLevel < 2) return new Set<string>();
+    const accepted: { x: number; y: number }[] = [];
+    const ids = new Set<string>();
+    for (const pin of pins) {
+      if (!matchIds.has(pin.record.id)) continue;
+      const sx = view.tx + pin.x * view.scale;
+      const sy = view.ty + pin.y * view.scale;
+      if (sx < 4 || sx > 96 || sy < 6 || sy > 96) continue;
+      if (accepted.some((a) => Math.abs(a.x - sx) < 24 && Math.abs(a.y - sy) < 7)) continue;
+      accepted.push({ x: sx, y: sy });
+      ids.add(pin.record.id);
+      if (ids.size >= 14) break;
+    }
+    return ids;
+  }, [detailLevel, pins, matchIds, view]);
 
   const select = (id: string, scroll = false) => {
     setSelectedId(id);
@@ -140,8 +168,111 @@ export const InstitutionsExplorerSection: React.FC = () => {
     }
   };
 
-  const zoomAnchor = zoomRegion === 'all' ? { x: 50, y: 50 } : regionLabel(zoomRegion) ?? { x: 50, y: 50 };
-  const effectiveZoom = zoomRegion === 'all' ? zoom : Math.max(zoom, 1.9);
+  const clampView = (v: { scale: number; tx: number; ty: number }) => {
+    const scale = Math.min(4, Math.max(1, v.scale));
+    const min = -(scale - 1) * 100;
+    return { scale, tx: Math.min(0, Math.max(min, v.tx)), ty: Math.min(0, Math.max(min, v.ty)) };
+  };
+  const zoomAt = (nextScale: number, cx = 50, cy = 50) =>
+    setView((v) => {
+      const scale = Math.min(4, Math.max(1, nextScale));
+      // keep the point under (cx,cy)% fixed while scaling
+      const px = (cx - v.tx) / v.scale;
+      const py = (cy - v.ty) / v.scale;
+      return clampView({ scale, tx: cx - px * scale, ty: cy - py * scale });
+    });
+  const zoomToRegion = (id: BroadRegion | 'all') => {
+    setZoomRegion(id);
+    if (id === 'all') { setView({ scale: 1, tx: 0, ty: 0 }); return; }
+    const a = regionLabel(id) ?? { x: 50, y: 50 };
+    const scale = 2.3;
+    setView(clampView({ scale, tx: 50 - a.x * scale, ty: 50 - a.y * scale }));
+  };
+  const viewRef = useRef(view);
+  viewRef.current = view;
+
+  // Zoom stays INSIDE the map section only (owner, 24 Dec): native
+  // non-passive listeners scoped to the map element stop the browser
+  // page-zooming on pinch / Ctrl+wheel / Safari gesture events.
+  // React synthetic handlers are passive in some browsers, so their
+  // preventDefault() cannot stop page zoom. Nothing outside the map
+  // element is affected — the rest of the website never zooms.
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const onWheelNative = (e: WheelEvent) => {
+      if (!(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const cx = ((e.clientX - rect.left) / rect.width) * 100;
+      const cy = ((e.clientY - rect.top) / rect.height) * 100;
+      zoomAt(viewRef.current.scale * (e.deltaY < 0 ? 1.15 : 0.87), cx, cy);
+    };
+    const onTouchMoveNative = (e: TouchEvent) => {
+      if (e.touches.length > 1) e.preventDefault();
+    };
+    const onGestureNative = (e: Event) => e.preventDefault();
+    el.addEventListener('wheel', onWheelNative, { passive: false });
+    el.addEventListener('touchmove', onTouchMoveNative, { passive: false });
+    el.addEventListener('gesturestart', onGestureNative);
+    el.addEventListener('gesturechange', onGestureNative);
+    el.addEventListener('gestureend', onGestureNative);
+    return () => {
+      el.removeEventListener('wheel', onWheelNative);
+      el.removeEventListener('touchmove', onTouchMoveNative);
+      el.removeEventListener('gesturestart', onGestureNative);
+      el.removeEventListener('gesturechange', onGestureNative);
+      el.removeEventListener('gestureend', onGestureNative);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const pinScale = (detailLevel === 0 ? 0.72 : 1) / Math.sqrt(view.scale);
+  const regionCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    TOP100_INSTITUTIONS.forEach((r) => m.set(r.region, (m.get(r.region) ?? 0) + 1));
+    return m;
+  }, []);
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2) {
+      const [a, b] = [...pointers.current.values()];
+      gesture.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), scale: view.scale, moved: true };
+    } else {
+      gesture.current = { dist: 0, scale: view.scale, moved: false };
+    }
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const prev = pointers.current.get(e.pointerId);
+    if (!prev) return;
+    const rect = mapRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.current.size === 2 && gesture.current) {
+      const [a, b] = [...pointers.current.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (gesture.current.dist > 0) {
+        const cx = (((a.x + b.x) / 2 - rect.left) / rect.width) * 100;
+        const cy = (((a.y + b.y) / 2 - rect.top) / rect.height) * 100;
+        zoomAt(gesture.current.scale * (dist / gesture.current.dist), cx, cy);
+      }
+      suppressClickUntil.current = Date.now() + 250;
+      return;
+    }
+    const dx = ((e.clientX - prev.x) / rect.width) * 100;
+    const dy = ((e.clientY - prev.y) / rect.height) * 100;
+    if (Math.abs(dx) + Math.abs(dy) > 0.4 && view.scale > 1) {
+      if (gesture.current) gesture.current.moved = true;
+      suppressClickUntil.current = Date.now() + 250;
+      setView((v) => clampView({ ...v, tx: v.tx + dx, ty: v.ty + dy }));
+    }
+  };
+  const endPointer = (e: React.PointerEvent) => {
+    pointers.current.delete(e.pointerId);
+    if (pointers.current.size === 0) gesture.current = null;
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4">
@@ -165,8 +296,8 @@ export const InstitutionsExplorerSection: React.FC = () => {
           <p className="text-sm text-stone-400 max-w-3xl leading-relaxed">
             {t(
               lang,
-              'Tap any pin on the Bangladesh map for a short note. Pins are clustered by broad division/area only — schematic, not precise locations, not live tracking.',
-              'বাংলাদেশ মানচিত্রের যেকোনো পিনে চাপ দিন ছোট নোটের জন্য। পিন শুধু বিস্তৃত বিভাগ/এলাকা অনুযায়ী — নকশাগত, সুনির্দিষ্ট অবস্থান নয়, লাইভ ট্র্যাকিং নয়।'
+              'Tap a pin for a short note. Zoom in — more detail appears. Broad areas only, not precise locations.',
+              'পিনে চাপ দিন ছোট নোটের জন্য। জুম করুন — আরও বিবরণ আসবে। শুধু বিস্তৃত এলাকা, সুনির্দিষ্ট অবস্থান নয়।'
             )}
           </p>
         </header>
@@ -215,7 +346,11 @@ export const InstitutionsExplorerSection: React.FC = () => {
           <div className="lg:col-span-3 space-y-2">
             <div
               ref={mapRef}
-              className="radar-panel keep-dark relative w-full aspect-[4/5] max-h-[720px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden"
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endPointer}
+              onPointerCancel={endPointer}
+              className="radar-panel keep-dark relative w-full aspect-[100/138] max-h-[760px] rounded-2xl border border-emerald-900/80 bg-[#060a08] overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing"
               style={{
                 backgroundImage:
                   'linear-gradient(rgba(52,211,153,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(52,211,153,0.06) 1px, transparent 1px)',
@@ -225,37 +360,41 @@ export const InstitutionsExplorerSection: React.FC = () => {
               aria-label={t(lang, 'Bangladesh map, Top 100 infrastructure pins by broad region. Schematic, not precise locations, not live tracking', 'বাংলাদেশ মানচিত্র, বিস্তৃত এলাকা অনুযায়ী শীর্ষ ১০০ অবকাঠামো পিন। নকশাগত, সুনির্দিষ্ট অবস্থান নয়, লাইভ ট্র্যাকিং নয়')}
             >
               <div
-                className="absolute inset-0 transition-transform duration-500 ease-out"
-                style={{ transform: `scale(${effectiveZoom})`, transformOrigin: `${zoomAnchor.x}% ${zoomAnchor.y}%` }}
+                className="absolute inset-0 will-change-transform"
+                style={{ transform: `translate(${view.tx}%, ${view.ty}%) scale(${view.scale})`, transformOrigin: '0 0' }}
               >
                 {/* Subtle educational sweep over the map */}
                 <div
                   aria-hidden="true"
-                  className="gobd-map-sweep pointer-events-none absolute left-1/2 top-[47%] z-[5] aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-60"
+                  className="gobd-map-sweep pointer-events-none absolute left-1/2 top-[47%] z-[5] aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25"
                   style={{
                     background:
                       'conic-gradient(from 0deg, rgba(52,211,153,0.20) 0deg, rgba(52,211,153,0.05) 42deg, transparent 70deg, transparent 360deg)',
                     animationPlayState: sweepPaused || !mapInView ? 'paused' : 'running',
                   }}
                 />
-                {/* Schematic Bangladesh outline */}
-                <svg viewBox="0 0 100 125" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[6] w-full h-full" aria-hidden="true">
-                  <polygon
-                    points="18,10 30,5 40,9 47,16 56,11 66,15 78,17 90,24 93,35 85,42 87,55 94,70 90,88 84,104 76,116 68,104 60,110 50,102 40,108 30,100 20,92 13,80 16,64 9,50 13,34 12,20"
-                    fill="rgba(16,60,40,0.38)"
-                    stroke="rgba(52,211,153,0.55)"
-                    strokeWidth="0.7"
-                    strokeLinejoin="round"
-                  />
+                {/* Full Bangladesh shape with division boundaries
+                    (geoBoundaries ADM1, CC0; generalised outline) */}
+                <svg viewBox={BANGLADESH_VIEWBOX} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-[6] w-full h-full" aria-hidden="true">
+                  {DIVISION_SHAPES.map((d) => (
+                    <path
+                      key={d.id}
+                      d={d.path}
+                      fill={zoomRegion === d.id ? 'rgba(52,211,153,0.34)' : 'rgba(22,84,54,0.50)'}
+                      stroke="rgba(110,231,183,0.65)"
+                      strokeWidth={0.55 / view.scale}
+                      strokeLinejoin="round"
+                    />
+                  ))}
                 </svg>
                 {REGIONS.map((r) => (
                   <span
                     key={r.id}
                     aria-hidden="true"
-                    className="absolute z-[7] -translate-x-1/2 -translate-y-[210%] text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-emerald-100/85 pointer-events-none whitespace-nowrap rounded bg-black/35 px-1 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
-                    style={{ left: `${r.x}%`, top: `${r.y}%` }}
+                    className="absolute z-[25] font-bold uppercase tracking-wide text-emerald-100/90 pointer-events-none whitespace-nowrap rounded-full px-1.5 py-0.5 [text-shadow:0_1px_2px_rgba(0,0,0,0.9)]"
+                    style={{ left: `${r.x}%`, top: `${r.y}%`, fontSize: `${(detailLevel === 0 ? 10 : 12) * pinScale}px`, transform: 'translate(-50%,-330%)' }}
                   >
-                    {t(lang, r.en, r.bn)}
+                    {t(lang, r.en, r.bn)}{detailLevel === 0 && r.id !== 'nationwide-online' ? ` · ${regionCounts.get(r.id) ?? 0}` : ''}
                   </span>
                 ))}
                 {pins.map(({ record: r, x, y }) => {
@@ -269,12 +408,12 @@ export const InstitutionsExplorerSection: React.FC = () => {
                       aria-pressed={active}
                       aria-label={`${t(lang, r.officialName, r.nameBn)} — ${regionLabel(r.region) ? t(lang, regionLabel(r.region)!.en, regionLabel(r.region)!.bn) : r.region}`}
                       title={t(lang, r.officialName, r.nameBn)}
-                      onClick={() => select(r.id)}
-                      className={`absolute w-8 h-8 -translate-x-1/2 -translate-y-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] rounded-full transition-opacity ${dim ? 'opacity-20 pointer-events-none' : 'opacity-100'}`}
-                      style={{ left: `${x}%`, top: `${y}%`, zIndex: active ? 30 : img ? 15 : 10 }}
+                      onClick={() => { if (Date.now() < suppressClickUntil.current) return; select(r.id); }}
+                      className={`absolute w-8 h-8 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059] rounded-full transition-opacity ${dim ? 'opacity-20 pointer-events-none' : 'opacity-100'}`}
+                      style={{ left: `${x}%`, top: `${y}%`, zIndex: active ? 30 : img ? 15 : 10, transform: `translate(-50%,-100%) scale(${pinScale})`, transformOrigin: '50% 100%' }}
                     >
-                      {active && (
-                        <span className="pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-[130%] max-w-[170px] truncate whitespace-nowrap rounded-full bg-[#c5a059] px-2.5 py-1 text-[11px] font-extrabold text-stone-950 shadow-lg">
+                      {(active || labelIds.has(r.id)) && (
+                        <span className={`pointer-events-none absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-[130%] max-w-[150px] truncate whitespace-nowrap rounded-full px-2 py-0.5 text-[10px] font-extrabold shadow-lg ${active ? 'bg-[#c5a059] text-stone-950' : 'bg-black/70 text-emerald-50'}`}>
                           {t(lang, r.officialName, r.nameBn)}
                         </span>
                       )}
@@ -301,21 +440,29 @@ export const InstitutionsExplorerSection: React.FC = () => {
 
               {/* Map controls */}
               <div className="absolute right-3 top-3 z-40 flex flex-col gap-1.5">
-                <button type="button" aria-label={t(lang, 'Zoom in', 'বড় করুন')} onClick={() => setZoom((z) => Math.min(2.6, +(z + 0.4).toFixed(1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                <button type="button" aria-label={t(lang, 'Zoom in', 'বড় করুন')} onClick={() => zoomAt(view.scale * 1.45)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
                   <Plus className="w-4 h-4" aria-hidden="true" />
                 </button>
-                <button type="button" aria-label={t(lang, 'Zoom out', 'ছোট করুন')} onClick={() => setZoom((z) => Math.max(1, +(z - 0.4).toFixed(1)))} className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
+                <button type="button" aria-label={t(lang, 'Zoom out', 'ছোট করুন')} onClick={() => zoomAt(view.scale / 1.45)} className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]">
                   <Minus className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   aria-label={t(lang, 'Reset map view', 'মানচিত্র রিসেট')}
-                  onClick={() => { setZoom(1); setZoomRegion('all'); }}
+                  onClick={() => zoomToRegion('all')}
                   className="flex h-11 w-11 items-center justify-center rounded-xl border border-stone-700 bg-stone-900/90 text-stone-100 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
                 >
                   <RotateCcw className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
+              <span aria-hidden="true" className="absolute bottom-3 right-3 z-40 rounded-lg bg-black/60 px-2 py-1 text-[11px] font-bold text-emerald-100">
+                {Math.round(view.scale * 100)}%
+              </span>
+              {view.scale === 1 && (
+                <span className="absolute bottom-3 left-3 z-40 rounded-lg bg-black/55 px-2 py-1 text-[11px] font-semibold text-stone-200">
+                  {t(lang, 'Pinch or + to zoom', 'পিঞ্চ বা + দিয়ে জুম')}
+                </span>
+              )}
               <button
                 type="button"
                 aria-pressed={sweepPaused}
@@ -323,13 +470,13 @@ export const InstitutionsExplorerSection: React.FC = () => {
                 className="absolute left-3 top-3 z-40 inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-700 bg-black/60 px-3 text-[11px] font-bold uppercase tracking-wide text-emerald-200 backdrop-blur-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c5a059]"
               >
                 {sweepPaused ? <Play className="w-3.5 h-3.5" aria-hidden="true" /> : <Pause className="w-3.5 h-3.5" aria-hidden="true" />}
-                {t(lang, 'Educational sweep · Not live tracking', 'শিক্ষামূলক সুইপ · লাইভ ট্র্যাকিং নয়')}
+                {t(lang, 'Not live tracking', 'লাইভ ট্র্যাকিং নয়')}
               </button>
             </div>
 
             {/* Region zoom row */}
             <div className="flex gap-1.5 overflow-x-auto pb-1" role="group" aria-label={t(lang, 'Zoom to broad region', 'বিস্তৃত এলাকায় জুম')}>
-              <button type="button" aria-pressed={zoomRegion === 'all'} onClick={() => setZoomRegion('all')} className={chip(zoomRegion === 'all')}>
+              <button type="button" aria-pressed={zoomRegion === 'all'} onClick={() => zoomToRegion('all')} className={chip(zoomRegion === 'all')}>
                 {t(lang, 'Whole Bangladesh', 'সমগ্র বাংলাদেশ')}
               </button>
               {REGIONS.map((r) => (
@@ -337,7 +484,7 @@ export const InstitutionsExplorerSection: React.FC = () => {
                   key={r.id}
                   type="button"
                   aria-pressed={zoomRegion === r.id}
-                  onClick={() => setZoomRegion(zoomRegion === r.id ? 'all' : r.id)}
+                  onClick={() => zoomToRegion(zoomRegion === r.id ? 'all' : r.id)}
                   className={chip(zoomRegion === r.id)}
                 >
                   <MapPin className="inline w-3 h-3 mr-1 -mt-0.5" aria-hidden="true" />
@@ -445,8 +592,8 @@ export const InstitutionsExplorerSection: React.FC = () => {
         <footer className="text-xs text-stone-500 leading-relaxed">
           {t(
             lang,
-            'Under update: Top 100 priority infrastructures only on this dashboard map; the full documented dataset will be presented elsewhere. Broad locations only — no coordinates, addresses, layouts or readiness. ISSB is the official selection board; ISSB Bro is a separate independent preparation resource. Independent educational showcase, not an official source.',
-            'আপডেট চলছে: এই ড্যাশবোর্ড মানচিত্রে শুধু শীর্ষ ১০০ অগ্রাধিকার অবকাঠামো; পূর্ণ নথিভুক্ত তথ্যভাণ্ডার অন্যত্র উপস্থাপন করা হবে। শুধু বিস্তৃত অবস্থান — কোনো স্থানাঙ্ক, ঠিকানা, বিন্যাস বা প্রস্তুতির তথ্য নয়। ISSB অফিসিয়াল নির্বাচন পর্ষদ; ISSB Bro আলাদা স্বাধীন প্রস্তুতি মাধ্যম। স্বাধীন শিক্ষামূলক শোকেস, অফিসিয়াল উৎস নয়।'
+            'Map shape: geoBoundaries Bangladesh divisions (CC0), generalised outline. Under update: Top 100 priority infrastructures only on this dashboard map; the full documented dataset will be presented elsewhere. Broad locations only — no coordinates, addresses, layouts or readiness. ISSB is the official selection board; ISSB Bro is a separate independent preparation resource. Independent educational showcase, not an official source.',
+            'মানচিত্রের আকৃতি: geoBoundaries বাংলাদেশ বিভাগ (CC0), সাধারণীকৃত রূপরেখা। আপডেট চলছে: এই ড্যাশবোর্ড মানচিত্রে শুধু শীর্ষ ১০০ অগ্রাধিকার অবকাঠামো; পূর্ণ নথিভুক্ত তথ্যভাণ্ডার অন্যত্র উপস্থাপন করা হবে। শুধু বিস্তৃত অবস্থান — কোনো স্থানাঙ্ক, ঠিকানা, বিন্যাস বা প্রস্তুতির তথ্য নয়। ISSB অফিসিয়াল নির্বাচন পর্ষদ; ISSB Bro আলাদা স্বাধীন প্রস্তুতি মাধ্যম। স্বাধীন শিক্ষামূলক শোকেস, অফিসিয়াল উৎস নয়।'
           )}
         </footer>
       </section>
