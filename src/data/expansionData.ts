@@ -178,8 +178,9 @@ export const BADGES_EXPANSION: BadgeItem[] = [
 // ---------------- Equipment expansion (researched 2026-12-15) ----------------
 // Official service sites publish almost no inventory; in-service status is
 // from the fetched open lists below. Quantities are labelled "reported"
-// where sources vary. Planned/on-order types (J-10CE, Typhoon, JF-17,
-// T-129, UH-60, RQ-21) are deliberately NOT listed as in service.
+// where sources vary. Merely planned types (Typhoon LOI, JF-17, T-129,
+// UH-60, RQ-21) are deliberately NOT listed as in service. The signed
+// J-10CE agreement is listed once as ordered — not yet delivered.
 const ARMY_LIST = 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Army';
 const NAVY_LIST = 'https://en.wikipedia.org/wiki/List_of_active_ships_of_the_Bangladesh_Navy';
 const NAVY_EQUIP = 'https://en.wikipedia.org/wiki/List_of_equipment_of_the_Bangladesh_Navy';
@@ -437,6 +438,38 @@ export const EQUIPMENT_EXPANSION: EquipmentItem[] = [
     publicVerificationStatus: 'Modernisation programme described in open sources; model names and rollout extent are not verified — not confirmed as issued kit.' }),
 
   // Aviation additions
+  equip({ id: 'equip-j10ce', name: 'Chengdu J-10CE', nativeName: 'চেংদু জে-১০সিই',
+    category: 'Aviation & Combat Aircraft', force: 'Bangladesh Air Force',
+    image: img('J-10CE_for_Pakistan_air_force_in_Zhuhai_airshow_2024.jpg'), photoKind: 'representative',
+    photoCredit: 'Z3144228, CC0 1.0 — Representative — Pakistan Air Force aircraft, not Bangladesh Air Force, via Wikimedia Commons',
+    photoDifference: 'Representative — Pakistan Air Force aircraft, not Bangladesh Air Force. No Bangladesh J-10CE has been delivered or pictured in BAF service.',
+    photoDifferenceBn: 'প্রতিনিধি ছবি — পাকিস্তান বিমান বাহিনীর বিমান, বাংলাদেশ বিমান বাহিনীর নয়। বাংলাদেশের কোনো জে-১০সিই এখনো সরবরাহ হয়নি বা বিমান বাহিনীর সেবায় ছবিতে আসেনি।',
+    description: 'Bangladesh signed a government-to-government agreement with CATIC on 24 December 2026 to procure J-10CE multirole combat aircraft. ISPR did not disclose the number, final value or delivery schedule. Media reports say 20 aircraft and about US$2.3 billion including support, with first delivery possibly in 2027; these figures are reported, not officially confirmed. The aircraft is not yet in BAF service.',
+    descriptionBn: '২৪ ডিসেম্বর ২০২৬ বাংলাদেশ বিমান বাহিনী ও চীনের CATIC-এর মধ্যে জে-১০সিই বহুমুখী যুদ্ধবিমান কেনার সরকার-থেকে-সরকার চুক্তি স্বাক্ষরিত হয়েছে। বিমানের সংখ্যা, চূড়ান্ত মূল্য ও সরবরাহের সময়সূচি ISPR জানায়নি। গণমাধ্যমে ২০টি বিমান ও সহায়তাসহ প্রায় ২.৩ বিলিয়ন মার্কিন ডলারের কথা বলা হয়েছে এবং ২০২৭ সালে প্রথম সরবরাহের সম্ভাবনার কথা এসেছে; এগুলো প্রতিবেদনভিত্তিক, আনুষ্ঠানিকভাবে নিশ্চিত নয়। বিমানটি এখনো বাংলাদেশ বিমান বাহিনীর সেবায় যোগ দেয়নি।',
+    generalPurpose: 'Future multirole combat aircraft role after delivery and induction; not currently in BAF service.',
+    manufacturerOrigin: 'Chengdu Aircraft Corporation, China; export through CATIC',
+    manufacturer: 'Chengdu Aircraft Corporation (export through CATIC)',
+    countryOfOrigin: 'China',
+    introducedPeriod: 'Ordered 24 Dec 2026; not yet delivered',
+    status: 'ordered',
+    specifications: {
+      'Agreement': 'Government-to-government procurement agreement signed 24 December 2026',
+      'Service status': 'Ordered — not yet delivered / অর্ডার হয়েছে — এখনো আসেনি',
+      'Officially disclosed': 'Aircraft number, final contract value, weapons package and delivery schedule were not disclosed by ISPR',
+      'Reported figures (not official)': '20 aircraft; about US$2.3 billion including training, logistics and infrastructure; payments over ten fiscal years; first delivery possibly in 2027',
+    },
+    relatedRole: 'post-fighter-pilot',
+    publicVerificationStatus: 'Ordered — not yet delivered. ISPR reported the 24 December 2026 BAF–CATIC signing; no verified delivery or BAF induction as of 30 December 2026.',
+    source: 'ISPR signing report via Janes and FlightGlobal; The Business Standard procurement reports (checked 2026-12-30)',
+    sourceUrl: 'https://www.janes.com/defence-intelligence-insights/defence-news/defence/bangladesh-signs-agreement-for-j-10ce-fighters',
+    sourceUrls: [
+      { label: 'Janes — Bangladesh signs agreement for J-10CE fighters', url: 'https://www.janes.com/defence-intelligence-insights/defence-news/defence/bangladesh-signs-agreement-for-j-10ce-fighters' },
+      { label: 'FlightGlobal — Bangladesh orders J-10CE', url: 'https://www.flightglobal.com/defence/2026/12/bangladesh-orders-j-10ce-in-export-success-for-china/' },
+      { label: 'The Business Standard — Bangladesh inks deal with China', url: 'https://www.tbsnews.net/bangladesh/bangladesh-inks-deal-china-buy-j-10ce-fighter-jets-1641871' },
+      { label: 'The Business Standard — reported figures explainer', url: 'https://www.tbsnews.net/explainer/what-type-chinese-fighter-jets-bangladesh-buying-and-what-could-they-change-1642551' },
+      { label: 'Wikimedia Commons — representative photo file and CC0 licence', url: 'https://commons.wikimedia.org/wiki/File:J-10CE_for_Pakistan_air_force_in_Zhuhai_airshow_2024.jpg' },
+    ],
+    lastVerified: '2026-12-30' }),
   equip({ id: 'equip-aw139', name: 'AgustaWestland AW139 Helicopter', category: 'Aviation & Combat Aircraft', force: 'Bangladesh Air Force',
     image: img('Bangladesh_Air_Force_AW-139_(6).png'), photoCredit: 'Bangladesh Air Force, CC BY-SA 4.0 — via Wikimedia Commons',
     description: 'Maritime search-and-rescue / utility helicopter of the Air Force.',

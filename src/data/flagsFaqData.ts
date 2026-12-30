@@ -227,8 +227,8 @@ export const FAQS: FaqEntry[] = [
     id: 'faq-equipment-status',
     q: 'Is every equipment item currently in service?',
     qBn: 'সব সরঞ্জামই কি বর্তমানে সার্ভিসে আছে?',
-    a: 'Equipment carries a status filter: Current, Proposed-reported and Unconfirmed (Historical/Retired are defined but currently empty). Planned types such as J-10CE are never listed as in service. Manufacturer, country and introduced period are shown only where documented in the record — otherwise “Not documented in current record”.',
-    aBn: 'সরঞ্জামে অবস্থা ফিল্টার আছে: বর্তমান, প্রস্তাবিত-প্রতিবেদিত ও অনিশ্চিত (ঐতিহাসিক/অবসরপ্রাপ্ত সংজ্ঞা আছে, এখন খালি)। J-10CE-এর মতো পরিকল্পিত সরঞ্জাম কখনো সার্ভিসে আছে বলে দেখানো হয় না। প্রস্তুতকারক, দেশ ও চালুর সময় শুধু নথিভুক্ত থাকলেই দেখানো হয় — না থাকলে “বর্তমান রেকর্ডে নথিভুক্ত নয়”।',
+    a: 'Equipment carries a status filter: Current, Ordered — not yet delivered, Proposed-reported and Unconfirmed (Historical/Retired are defined but currently empty). The J-10CE agreement was signed on 24 December 2026, but the aircraft is not yet delivered or in BAF service. Manufacturer, country and introduced period are shown only where documented in the record — otherwise “Not documented in current record”.',
+    aBn: 'সরঞ্জামে অবস্থা ফিল্টার আছে: বর্তমান, অর্ডার হয়েছে — এখনো আসেনি, প্রস্তাবিত-প্রতিবেদিত ও অনিশ্চিত (ঐতিহাসিক/অবসরপ্রাপ্ত সংজ্ঞা আছে, এখন খালি)। ২৪ ডিসেম্বর ২০২৬ জে-১০সিই চুক্তি স্বাক্ষরিত হয়েছে, কিন্তু বিমানটি এখনো সরবরাহ হয়নি বা বাংলাদেশ বিমান বাহিনীর সেবায় যোগ দেয়নি। প্রস্তুতকারক, দেশ ও চালুর সময় শুধু নথিভুক্ত থাকলেই দেখানো হয় — না থাকলে “বর্তমান রেকর্ডে নথিভুক্ত নয়”।',
     view: 'equipment',
   },
   {

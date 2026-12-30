@@ -2,9 +2,10 @@
  * Weapons / systems / equipment completion — final audit 15 Dec 2026.
  * Learned/collected from open lists (Wikipedia CC BY-SA, paraphrased) and
  * cross-checked against official/DGDP references cited in those lists.
- * Quantities are reported figures; sources vary. Planned/on-order types
- * (J-10CE, Eurofighter, JF-17, T-129, UH-60, RQ-21/RQ-12B) are NOT listed
- * as in service. Photos added 2026-12-15 only where a free-licence file
+ * Quantities are reported figures; sources vary. Planned types
+ * (Eurofighter LOI, JF-17, T-129, UH-60, RQ-21/RQ-12B) are NOT listed
+ * as in service; the signed J-10CE order is catalogued separately as
+ * ordered — not yet delivered. Photos added 2026-12-15 only where a free-licence file
  * was verified on Wikimedia Commons (per-file licence + author checked);
  * Bangladesh-service photos are credited as such, other-service photos of
  * the same type are labelled "representative example". Remaining entries

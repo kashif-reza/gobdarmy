@@ -825,10 +825,10 @@ export const SERVICE_GUIDES: Record<'army' | 'navy' | 'air-force', ServiceGuide>
         {
           title: 'Multi-Role 4.5-Generation Combat Aircraft Acquisition',
           category: 'Fighter Modernisation Plan',
-          statusLabel: 'Planned — Forces Goal 2030',
+          statusLabel: 'J-10CE ordered — not yet delivered',
           summary:
-            'Phasing out older F-7 interceptors over time in favour of modern multi-role combat aircraft (public reports cite evaluations of options such as J-10CE and Eurofighter Typhoon, with final procurements subject to government approval).',
-          source: 'Wikipedia — Bangladesh Air Force / Forces Goal 2030',
+            'Bangladesh signed a government-to-government agreement with CATIC on 24 December 2026 to procure Chengdu J-10CE multirole combat aircraft. ISPR did not disclose the number, final value or delivery schedule, and the aircraft is not yet in BAF service. The separate Eurofighter Typhoon letter of intent is not a purchase contract.',
+          source: 'ISPR signing report via Janes and FlightGlobal; checked 2026-12-30',
         },
         {
           title: 'Upgraded Long-Range Radars & Medium-Range Surface-to-Air Missiles',

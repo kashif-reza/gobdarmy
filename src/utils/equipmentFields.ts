@@ -15,6 +15,7 @@ export const NOT_DOCUMENTED_BN = 'প্রকাশ্যে নথিভুক
 
 export const EQUIPMENT_STATUS_LABELS: Record<EquipmentStatus, { en: string; bn: string; className: string }> = {
   current: { en: 'Current', bn: 'বর্তমান', className: 'bg-emerald-950 text-emerald-300 border-emerald-700' },
+  ordered: { en: 'Ordered — not yet delivered', bn: 'অর্ডার হয়েছে — এখনো আসেনি', className: 'bg-sky-950 text-sky-200 border-sky-700' },
   historical: { en: 'Historical', bn: 'ঐতিহাসিক', className: 'bg-stone-900 text-stone-300 border-stone-600' },
   retired: { en: 'Retired', bn: 'অবসরপ্রাপ্ত', className: 'bg-stone-900 text-stone-400 border-stone-700' },
   'proposed-reported': { en: 'Proposed / reported', bn: 'প্রস্তাবিত / প্রতিবেদিত', className: 'bg-sky-950/60 text-sky-300 border-sky-800/60' },
@@ -22,15 +23,15 @@ export const EQUIPMENT_STATUS_LABELS: Record<EquipmentStatus, { en: string; bn: 
 };
 
 export const EQUIPMENT_STATUSES: EquipmentStatus[] = [
-  'current', 'historical', 'retired', 'proposed-reported', 'unconfirmed',
+  'current', 'ordered', 'historical', 'retired', 'proposed-reported', 'unconfirmed',
 ];
 
 /**
  * Explicit per-item status where the catalogue text itself flags it.
  * Everything else is classified from its own sourced verification text;
- * planned types (J-10CE, Eurofighter LOI, JF-17, T-129, UH-60, RQ-21)
- * are deliberately NOT catalogue items, so nothing here is proposed
- * unless a future item is added with that evidence.
+ * merely planned types (Eurofighter LOI, JF-17, T-129, UH-60, RQ-21)
+ * are deliberately NOT catalogue items. A signed but undelivered type
+ * such as J-10CE carries the explicit ordered status in its own record.
  */
 const FIELD_OVERRIDES: Record<string, Partial<EquipmentFields>> = {
   'equip-khan-jahan-ali': { manufacturer: NOT_DOCUMENTED, countryOfOrigin: NOT_DOCUMENTED },

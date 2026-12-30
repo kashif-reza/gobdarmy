@@ -188,6 +188,7 @@ export type PhotoKind =
  */
 export type EquipmentStatus =
   | 'current'            // documented in Bangladesh service in open sources
+  | 'ordered'            // signed procurement agreement, not yet delivered/in service
   | 'historical'         // formerly operated, kept for heritage context
   | 'retired'            // documented as withdrawn/decommissioned
   | 'proposed-reported'  // reported/proposed acquisition, not in service
@@ -206,6 +207,7 @@ export interface EquipmentItem {
   photoDifference?: string;
   photoDifferenceBn?: string;
   description: string;
+  descriptionBn?: string;
   generalPurpose: string;
   manufacturerOrigin: string;
   /**
@@ -224,6 +226,7 @@ export interface EquipmentItem {
   source: string;
   lastVerified?: string;
   sourceUrl?: string;
+  sourceUrls?: { label: string; url: string }[];
 }
 
 export interface CapabilityItem {
