@@ -35,6 +35,7 @@ export const EquipmentDetailModal: React.FC = () => {
               <span className="text-stone-300">{selectedEquipment.category}</span>
             </div>
             <h3 className="text-2xl font-bold text-stone-100 font-display mt-0.5">{selectedEquipment.name}</h3>
+            {selectedEquipment.nativeName && <div className="text-sm text-[#c5a059] font-medium font-display">{selectedEquipment.nativeName}</div>}
           </div>
 
           <button
@@ -107,7 +108,7 @@ export const EquipmentDetailModal: React.FC = () => {
               <span>Technical Profile</span>
             </h4>
             <p className="text-xs text-stone-300 leading-relaxed bg-stone-900/30 p-3.5 rounded-xl border border-stone-800">
-              {selectedEquipment.description}
+              {lang === 'bn' && selectedEquipment.descriptionBn ? selectedEquipment.descriptionBn : selectedEquipment.description}
             </p>
           </div>
 
@@ -133,7 +134,17 @@ export const EquipmentDetailModal: React.FC = () => {
             {selectedEquipment.photoDifference && <div className="text-amber-300/90">Difference / পার্থক্য: {selectedEquipment.photoDifference}{selectedEquipment.photoDifferenceBn ? ` · ${selectedEquipment.photoDifferenceBn}` : ''}</div>}
             <ImageCredit credit={selectedEquipment.photoCredit} kind={selectedEquipment.photoKind} src={selectedEquipment.image} />
             {selectedEquipment.lastVerified && <div>Verified: {selectedEquipment.lastVerified}</div>}
-            {selectedEquipment.sourceUrl && (
+            {selectedEquipment.sourceUrls?.length ? (
+              <div className="space-y-1">
+                {selectedEquipment.sourceUrls.map((source) => (
+                  <div key={source.url}>
+                    <a href={source.url} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
+                      {source.label} ↗
+                    </a>
+                  </div>
+                ))}
+              </div>
+            ) : selectedEquipment.sourceUrl && (
               <div>
                 <a href={selectedEquipment.sourceUrl} target="_blank" rel="noreferrer" className="text-[#c5a059] hover:underline">
                   Open source ↗

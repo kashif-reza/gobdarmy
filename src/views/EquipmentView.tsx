@@ -74,6 +74,7 @@ export const EquipmentView: React.FC = () => {
       const matchesSearch =
         eq.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (eq.descriptionBn ?? '').includes(searchQuery) ||
         eq.generalPurpose.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.manufacturerOrigin.toLowerCase().includes(searchQuery.toLowerCase()) ||
         eq.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -120,7 +121,7 @@ export const EquipmentView: React.FC = () => {
           {t(lang, 'Equipment & Fleet Explorer', 'সরঞ্জাম ও নৌবহর')}
         </h1>
         <p className="text-sm text-stone-400 mt-1 max-w-2xl leading-relaxed">
-          {t(lang, 'What weapons, systems and equipment do we have? One list, each item once — small arms, artillery, missiles, tanks, ships, aircraft, radar and support systems, from open sources. Planned/on-order types are not shown as in service — use the status filter: Current / Historical / Retired / Proposed-reported / Unconfirmed.', 'আমাদের কী অস্ত্র, সিস্টেম ও সরঞ্জাম আছে? একটাই তালিকা, প্রতিটি একবার — ছোট অস্ত্র, কামান, ক্ষেপণাস্ত্র, ট্যাংক, জাহাজ, বিমান, রাডার ও সহায়ক সিস্টেম।')}
+          {t(lang, 'What weapons, systems and equipment do we have? One list, each item once — small arms, artillery, missiles, tanks, ships, aircraft, radar and support systems, from open sources. Ordered or planned types are not shown as in service — use the status filter: Current / Ordered — not yet delivered / Historical / Retired / Proposed-reported / Unconfirmed.', 'আমাদের কী অস্ত্র, সিস্টেম ও সরঞ্জাম আছে? একটাই তালিকা, প্রতিটি একবার — ছোট অস্ত্র, কামান, ক্ষেপণাস্ত্র, ট্যাংক, জাহাজ, বিমান, রাডার ও সহায়ক সিস্টেম।')}
         </p>
       </div>
 

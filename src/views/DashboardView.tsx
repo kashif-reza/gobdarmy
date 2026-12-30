@@ -251,7 +251,7 @@ export const DashboardView: React.FC = () => {
   const careerCard = careers.find((c) => c.image);
   const personnelCardPhoto = personnelPhoto(PERSONNEL_CHARACTERS[0]);
   const collectionCards = [
-    { view: 'equipment' as const, label: t(lang, 'Equipment', 'সরঞ্জাম'), sub: t(lang, '147 records', '১৪৭টি রেকর্ড'), image: heroItem?.image, credit: heroItem?.photoCredit, alt: heroItem?.name },
+    { view: 'equipment' as const, label: t(lang, 'Equipment', 'সরঞ্জাম'), sub: t(lang, '148 records', '১৪৮টি রেকর্ড'), image: heroItem?.image, credit: heroItem?.photoCredit, alt: heroItem?.name },
     { view: 'ranks' as const, label: t(lang, 'Ranks', 'পদমর্যাদা'), sub: t(lang, '53 ranks, one list', '৫৩টি পদ, এক তালিকা'), image: rankCardInsignia.url, credit: rankCardInsignia.author ? `${rankCardInsignia.author}, ${rankCardInsignia.licence} — via Wikimedia Commons` : undefined, alt: 'Bangladesh Army General insignia' },
     { view: 'uniforms' as const, label: t(lang, 'Uniforms', 'ইউনিফর্ম'), sub: t(lang, '23 entries', '২৩টি এন্ট্রি'), image: uniforms[0]?.image, credit: uniforms[0]?.imageCredit, alt: uniforms[0]?.name },
     { view: 'badges' as const, label: t(lang, 'Badges & Medals', 'ব্যাজ ও পদক'), sub: t(lang, '41 badges', '৪১টি ব্যাজ'), image: badgeCard?.image, credit: badgeCard?.imageCredit, alt: badgeCard?.name },
